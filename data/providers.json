@@ -262,13 +262,14 @@
       "Kimi K3.1 Pro (batch)",
       "Kimi K3"
     ],
-    "model_count": 7,
+    "model_count": 9,
     "last_updated": "2026-10-23",
     "modalities": [
       "视频",
-      "多模态"
+      "多模态",
+      "文本"
     ],
-    "live_summary": "OpenRouter 已收录 7 个该作者/厂商相关模型，最近更新为 Kimi K3.1 Pro",
+    "live_summary": "OpenRouter 已收录 9 个该作者/厂商相关模型，最近更新为 Kimi K3.1 Pro",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=moonshot.cn&sz=64"
   },
@@ -1502,17 +1503,15 @@
     "pricing": "按量计费",
     "api": true,
     "provider_kind": "manual",
-    "source": "openrouter",
+    "source": "manual",
     "latest_models": [
       "Particle AI: Particle-1",
       "Particle AI: Particle-1 (free)"
     ],
-    "model_count": 2,
-    "last_updated": "2026-10-28",
-    "modalities": [
-      "多模态"
-    ],
-    "live_summary": "OpenRouter 已收录 2 个该作者/厂商相关模型，最近更新为 Particle AI: Particle-1"
+    "model_count": 0,
+    "last_updated": "",
+    "modalities": [],
+    "live_summary": "站内手工维护，待补充实时模型索引"
   },
   {
     "id": "prism-ml",
@@ -1528,17 +1527,15 @@
     "pricing": "按量计费",
     "api": true,
     "provider_kind": "manual",
-    "source": "openrouter",
+    "source": "manual",
     "latest_models": [
       "PrismML: Ternary Bonsai 2 9B",
       "PrismML: Ternary Bonsai 2 27B"
     ],
-    "model_count": 2,
-    "last_updated": "2026-10-16",
-    "modalities": [
-      "多模态"
-    ],
-    "live_summary": "OpenRouter 已收录 2 个该作者/厂商相关模型，最近更新为 PrismML: Ternary Bonsai 2 9B"
+    "model_count": 0,
+    "last_updated": "",
+    "modalities": [],
+    "live_summary": "站内手工维护，待补充实时模型索引"
   },
   {
     "id": "moondream",
@@ -1554,17 +1551,15 @@
     "pricing": "按量计费",
     "api": true,
     "provider_kind": "manual",
-    "source": "openrouter",
+    "source": "manual",
     "latest_models": [
       "Moondream: Moondream 3 Preview",
       "Moondream: Moondream 3.1"
     ],
-    "model_count": 2,
-    "last_updated": "2026-10-15",
-    "modalities": [
-      "多模态"
-    ],
-    "live_summary": "OpenRouter 已收录 2 个该作者/厂商相关模型，最近更新为 Moondream: Moondream 3 Preview"
+    "model_count": 0,
+    "last_updated": "",
+    "modalities": [],
+    "live_summary": "站内手工维护，待补充实时模型索引"
   },
   {
     "id": "scaledown",
@@ -1580,17 +1575,15 @@
     "pricing": "按量计费",
     "api": true,
     "provider_kind": "manual",
-    "source": "openrouter",
+    "source": "manual",
     "latest_models": [
       "ScaleDown: Summarize",
       "ScaleDown: Extract"
     ],
-    "model_count": 2,
-    "last_updated": "2026-10-13",
-    "modalities": [
-      "多模态"
-    ],
-    "live_summary": "OpenRouter 已收录 2 个该作者/厂商相关模型，最近更新为 ScaleDown: Summarize"
+    "model_count": 0,
+    "last_updated": "",
+    "modalities": [],
+    "live_summary": "站内手工维护，待补充实时模型索引"
   },
   {
     "id": "perceptron",
@@ -1606,16 +1599,14 @@
     "pricing": "按量计费",
     "api": true,
     "provider_kind": "manual",
-    "source": "openrouter",
+    "source": "manual",
     "latest_models": [
       "Perceptron: Perceptron Mk1.5",
       "Perceptron: Perceptron Mk1"
     ],
-    "model_count": 2,
-    "last_updated": "2026-09-25",
-    "modalities": [
-      "视频"
-    ],
-    "live_summary": "OpenRouter 已收录 2 个该作者/厂商相关模型，最近更新为 Perceptron: Perceptron Mk1.5"
+    "model_count": 0,
+    "last_updated": "",
+    "modalities": [],
+    "live_summary": "站内手工维护，待补充实时模型索引"
   }
 ]

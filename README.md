@@ -2,11 +2,11 @@
 
 > GitHub 只放首页摘要，**完整版请直接去网站看**：热点更全、搜索更强、导航更完整。
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-408-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-91-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-408-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-98-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-11-26 18:53:08
+🕐 **最近更新**：2026-11-27 05:14:11
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,36 +16,40 @@
 
 ## 🔥 今日热点
 
-1. [OpenAI 表示，随着 Chat 和 Work 的合并，ChatGPT 的大量用户可能会更快达到极限](https://aihot.bt199.com/news/68617ed988fe/)
-   - OpenAI 将在 ChatGPT 中引入单一使用计量表，因为它结合了聊天和工作体验
-   - `TechCrunch AI · 2026-11-25`
+1. [英伟达暂停向东南亚供应芯片](https://aihot.bt199.com/news/4c9ff179b519/)
+   - 随着美国加大力度阻止人工智能芯片进入中国，英伟达已通知制造合作伙伴暂停向马来西亚、新加坡、泰国和印度尼西亚出口服务器
+   - `TechCrunch AI · 2026-11-26`
 
-2. [42 个州的 AG 正试图阻止 Character.AI 出售用户的聊天内容](https://aihot.bt199.com/news/2b77243de9e1/)
+2. [Grand Theft Auto VI 证明了为什么效率不是一种美德](https://aihot.bt199.com/news/ed1460477a26/)
+   - 在 Anthropic 进入公开市场的同一天，一款精心设计的人类视频游戏成为有史以来最成功的娱乐产品之一
+   - `TechCrunch AI · 2026-11-26`
+
+3. [42 个州的 AG 正试图阻止 Character.AI 出售用户的聊天内容](https://aihot.bt199.com/news/2b77243de9e1/)
    - 由 42 名州总检察长组成的联盟正试图阻止 Character.AI 在根据美国破产法第 11 章进行破产程序时出售用户…
    - `The Verge AI · 2026-11-26`
 
-3. [谷歌的定制人工智能视频源专利描绘了娱乐业未来的黯淡景象](https://aihot.bt199.com/news/6d162717023f/)
+4. [谷歌的定制人工智能视频源专利描绘了娱乐业未来的黯淡景象](https://aihot.bt199.com/news/6d162717023f/)
    - 去年，谷歌为名为“我的频道”的系统申请了专利，该系统旨在根据该公司了解的用户信息创建充满个性化、人工智能生成的视频和广告…
    - `The Verge AI · 2026-11-25`
 
-4. [数据中心如何推动美国天然气繁荣](https://aihot.bt199.com/news/a33de435eff5/)
+5. [数据中心如何推动美国天然气繁荣](https://aihot.bt199.com/news/a33de435eff5/)
    - 2025 年 5 月，我的同事 David Rotman 撰写了一篇专题报道，描述人工智能如何让我们继续依赖天然气。仅仅…
    - `MIT Tech Review · 2026-11-25`
 
-5. [Backblaze 解释了为何与广告商共享客户信息](https://aihot.bt199.com/news/346cdde741e1/)
+6. [Backblaze 解释了为何与广告商共享客户信息](https://aihot.bt199.com/news/346cdde741e1/)
    - Backblaze 告诉 Ars，它不会与广告商共享用户的备份、存储文件
    - `Ars Technica AI · 2026-11-25`
 
-6. [标准普尔考虑因治理和“关键人物”风险而下调英伟达信用评级](https://aihot.bt199.com/news/bf17d49ef61f/)
-   - 信用评级机构可能会将英伟达的信用评级下调至第四高评级AA-
-   - `TechCrunch AI · 2026-11-25`
+7. [亚马逊表示，黑客的AI Agent在几乎没有人类输入的情况下发现并利用了 0day](https://aihot.bt199.com/news/dad9742e3b9b/)
+   - 事实证明，Cairn 人工智能框架对于防御者和攻击者来说都是一个福音
+   - `Ars Technica AI · 2026-11-24`
 
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、量子位、The Verge AI），关注焦点包括：「我开始受 AI 毒害了」、「42 个州的 AG 正试图阻止 Character.AI 出售用户的聊天…」、「顶尖商用级AI视频每秒只要5毛！中国开源新势力拿下全球第一」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、TechCrunch AI、V2EX），关注焦点包括：「英伟达暂停向东南亚供应芯片」、「381个AI直播冲刺证明P=NP！把GitHub干崩了」、「下载：更好的仿生手和人工智能的天然气热潮」。
 
-`基于 20 条新闻 · 2026-11-26`
+`基于 20 条新闻 · 2026-11-27`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
@@ -82,7 +86,7 @@
 - [🛠️ AI工具（185）](https://aihot.bt199.com/tools/)
 - [🧠 AI模型（408）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
-- [📰 AI新闻（91）](https://aihot.bt199.com/news/)
+- [📰 AI新闻（98）](https://aihot.bt199.com/news/)
 - [🏢 AI提供商（64）](https://aihot.bt199.com/providers/)
 - [⚔️ 工具对比](https://aihot.bt199.com/compare/)
 - [🔍 全站搜索](https://aihot.bt199.com/search/)
