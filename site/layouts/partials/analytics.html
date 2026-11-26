@@ -1,0 +1,28 @@
+{{ with .Site.Params.analytics }}
+  {{- with .cloudflare_token }}
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>
+  {{- end }}
+  {{- with .ga4_id }}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{ . }}');
+    </script>
+  {{- end }}
+  {{- with .umami_website_id }}
+    <script defer src="{{ $.Site.Params.analytics.umami_script_url | default "https://cloud.umami.is/script.js" }}" data-website-id="{{ . }}"></script>
+  {{- end }}
+  {{- with .baidu_id }}
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?{{ . }}";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  {{- end }}
+{{ end }}

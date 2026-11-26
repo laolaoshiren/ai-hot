@@ -148,7 +148,7 @@
     {{ $briefing := hugo.Data.briefing }}
     {{ if $briefing }}
     <div class="card" style="border-left:3px solid var(--accent);background:linear-gradient(180deg,rgba(255,107,53,.06),rgba(255,255,255,0))">
-        <div class="card-title">🤖 每日 AI 快报 <span class="hot-badge fire">AI 生成</span></div>
+        <div class="card-title">🤖 每日 AI 快报 <span class="hot-badge fire">动态速览</span></div>
         <div style="font-size:16px;line-height:1.95;color:var(--text1);font-weight:700;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03)">
             {{ with $briefing.emoji }}{{ . }} {{ end }}{{ $briefing.content }}
         </div>

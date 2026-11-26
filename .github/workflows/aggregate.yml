@@ -41,9 +41,9 @@ jobs:
         run: |
           git config user.name "AI热榜 Bot"
           git config user.email "bot@airebang.com"
-          # site/data/ 不再入库（与 data/ 完全重复，会让仓库体积翻倍），
-          # deploy 时会从 data/ 同步，所以这里只提交 data/。
-          git add data/ README.md site/content/news/ site/content/tools/ site/static/ scripts/ .github/workflows/aggregate.yml
+          # site/data/ 与 site/content/news/*.md 不再入库（构建部署前动态生成），
+          # 避免每次聚合产生数千个文件 diff 把仓库历史撑爆。
+          git add data/ README.md site/content/tools/ site/static/
           if git diff --staged --quiet; then
             echo "No changes"
           else

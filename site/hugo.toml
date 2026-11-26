@@ -29,6 +29,14 @@ disableKinds = ["sitemap"]
   showTrending = true
   showHotNews = true
 
+# 流量统计配置位：填入任意一项 ID/Token 即可自动生效，全部留空时不渲染任何脚本
+[params.analytics]
+  cloudflare_token = ""   # Cloudflare Web Analytics Beacon Token
+  ga4_id = ""             # Google Analytics 4 (如 G-XXXXXXXXXX)
+  umami_website_id = ""   # Umami Website ID
+  umami_script_url = "https://cloud.umami.is/script.js"
+  baidu_id = ""           # 百度统计 hm.js? 后的 32 位 ID
+
 [taxonomies]
   category = "categories"
   tag = "tags"

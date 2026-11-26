@@ -62,6 +62,25 @@ def strip_urls(text: str) -> str:
     return re.sub(r'https?://\S+', '', str(text or '')).strip()
 
 
+AI_TERM_FIXES = (
+    ('大型法学硕士', '大语言模型'),
+    ('小型法学硕士', '小型大模型'),
+    ('法学硕士', '大语言模型'),
+    ('基于变压器', '基于 Transformer '),
+    ('变压器模型', 'Transformer 模型'),
+    ('元补丁', 'Meta 修复'),
+    ('人工智能代理', 'AI Agent'),
+)
+
+
+def fix_ai_translation_terms(text: str) -> str:
+    """修正常见机器翻译误译（如 LLM -> 法学硕士、Meta -> 元、Transformer -> 变压器）。"""
+    out = str(text or '')
+    for wrong, right in AI_TERM_FIXES:
+        out = out.replace(wrong, right)
+    return re.sub(r'[ \t]{2,}', ' ', out).strip()
+
+
 def translate(text: str, source='en', target='zh-CN') -> str:
     """调用现有的 Google 翻译端点。
 
@@ -86,7 +105,8 @@ def translate(text: str, source='en', target='zh-CN') -> str:
     )
     with urllib.request.urlopen(request, timeout=20) as resp:
         data = json.loads(resp.read().decode('utf-8'))
-    return ''.join(part[0] for part in data[0] if part and part[0]).strip()
+    raw = ''.join(part[0] for part in data[0] if part and part[0]).strip()
+    return fix_ai_translation_terms(raw) if target.lower().startswith('zh') else raw
 
 
 def zh_ratio(text: str) -> float:

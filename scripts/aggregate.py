@@ -8,8 +8,7 @@ import os
 import sys
 import json
 import shutil
-from datetime import datetime
-from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
 
@@ -34,14 +33,13 @@ from generate_tool_pages import generate_tool_pages
 from generate_news_pages import generate_news_pages
 from news_content_extract import extract_news_content
 from news_article_enhance import enhance_news
-from news_rewrite import process_news
 from openrouter_providers import update_providers
 from enrich_hot_data import enrich_hot_data
 from update_readme_links import update_readme_links
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 SITE_DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "site", "data")
-SH_TZ = ZoneInfo("Asia/Shanghai")
+SH_TZ = timezone(timedelta(hours=8))
 
 
 def sh_now():
@@ -108,13 +106,12 @@ def main():
         ("🔗 链接检查", quick_check),
     ]
 
-    # Phase 3: AI 增强
+    # Phase 3: AI 增强（已移除模板式标题洗稿）
     print("\n🤖 Phase 3: AI 增强")
     steps_ai = [
         ("📝 新闻摘要", summarize_news),
         ("📄 正文抽取", extract_news_content),
         ("✍️ 新闻文章增强", enhance_news),
-        ("🔄 新闻洗稿", process_news),
         ("📰 每日快报", generate_daily_briefing),
         ("⭐ 工具评分", score_tools),
     ]

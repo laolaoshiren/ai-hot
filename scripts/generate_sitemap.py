@@ -3,14 +3,13 @@
 
 import json
 from pathlib import Path
-from datetime import datetime
-from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / 'data'
 SITE_DIR = ROOT / 'site' / 'static'
 BASE_URL = 'https://aihot.bt199.com'
-SH_TZ = ZoneInfo('Asia/Shanghai')
+SH_TZ = timezone(timedelta(hours=8))
 
 
 def today_str():

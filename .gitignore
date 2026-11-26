@@ -11,3 +11,8 @@ site/resources/
 # 一起入库会让每次数据更新提交双份 35MB，仓库体积直接翻倍。
 # 构建流程见 .github/workflows/deploy.yml 的 Sync data to Hugo 步骤。
 site/data/*.json
+
+# 自动生成的新闻静态页不再入库：news.json 每次新增几条就会改写全量页码，
+# 造成每轮数千个文件 diff 把仓库历史撑爆。构建部署前由 generate_news_pages.py 动态生成。
+site/content/news/*.md
+!site/content/news/_index.md

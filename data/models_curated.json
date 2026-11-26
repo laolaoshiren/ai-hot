@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-09-25T02:44:50.070685",
+  "updated_at": "2026-11-26T18:54:56.241562",
   "total": 33,
   "categories": [
     {
@@ -49,10 +49,10 @@
     {
       "category": "top",
       "source": "OpenRouter",
-      "name": "GPT-6 Luna",
+      "name": "GPT-6.2 Astra",
       "provider": "OpenAI",
-      "url": "https://openrouter.ai/openai/gpt-6-luna",
-      "freshness": "2026-09-22",
+      "url": "https://openrouter.ai/openai/gpt-6.2-astra",
+      "freshness": "2026-11-17",
       "badge": "综合王者",
       "why": "OpenAI 最新一线通用主力，推理、写作、执行力都很强",
       "meta": "1.1M 上下文",
@@ -66,12 +66,12 @@
     {
       "category": "top",
       "source": "OpenRouter",
-      "name": "Claude Fable 5.1",
+      "name": "Claude Fable 5.2",
       "provider": "Anthropic",
-      "url": "https://openrouter.ai/anthropic/claude-fable-5.1",
-      "freshness": "2026-09-01",
+      "url": "https://openrouter.ai/anthropic/claude-fable-5.2",
+      "freshness": "2026-11-09",
       "badge": "长文与复杂任务",
-      "why": "Anthropic 当前旗舰，2026-09-01 发布，复杂任务稳定性强，长上下文和专业写作很能打",
+      "why": "Anthropic 当前旗舰线，复杂任务稳定性强，长上下文和专业写作很能打",
       "meta": "1M 上下文",
       "tags": [
         "多模态",
@@ -89,7 +89,7 @@
       "freshness": "2026-08-18",
       "badge": "国产主力",
       "why": "智谱当前一代通用模型，2026-08-18 发布，编程能力较 5.2 明显提升",
-      "meta": "1.3M 上下文",
+      "meta": "1.0M 上下文",
       "tags": [
         "文本"
       ],
@@ -169,10 +169,10 @@
     {
       "category": "coding",
       "source": "OpenRouter",
-      "name": "GPT-6 Luna Pro",
+      "name": "GPT-6.2 Astra Pro",
       "provider": "OpenAI",
-      "url": "https://openrouter.ai/openai/gpt-6-luna-pro",
-      "freshness": "2026-09-22",
+      "url": "https://openrouter.ai/openai/gpt-6.2-astra-pro",
+      "freshness": "2026-11-17",
       "badge": "重度编码",
       "why": "OpenAI 最新 Pro 线，适合复杂工程任务和严肃编程场景",
       "meta": "1.1M 上下文",
@@ -186,12 +186,12 @@
     {
       "category": "coding",
       "source": "OpenRouter",
-      "name": "Claude Sonnet 5",
+      "name": "Claude Sonnet 5.5",
       "provider": "Anthropic",
-      "url": "https://openrouter.ai/anthropic/claude-sonnet-5",
-      "freshness": "2026-06-30",
+      "url": "https://openrouter.ai/anthropic/claude-sonnet-5.5",
+      "freshness": "2026-09-28",
       "badge": "开发者高频",
-      "why": "Claude Code 生态当前底座，2026-06-30 发布，真实开发采用广",
+      "why": "Claude Code 生态当前主力底座，真实工程开发采用广",
       "meta": "1M 上下文",
       "tags": [
         "多模态",
@@ -506,7 +506,7 @@
       "freshness": "2026-05-28",
       "badge": "阶跃星辰新锐",
       "why": "阶跃星辰最新 Step 3.7 Flash，2026-05-28 发布",
-      "meta": "262K 上下文",
+      "meta": "256K 上下文",
       "tags": [
         "多模态",
         "文本",
@@ -524,7 +524,7 @@
       "freshness": "2026-08-11",
       "badge": "NVIDIA 新动向",
       "why": "NVIDIA 最新开源线，2026-08-11 发布，面向常驻 Agent 场景",
-      "meta": "262K 上下文",
+      "meta": "1.0M 上下文",
       "tags": [
         "文本"
       ],
@@ -566,10 +566,10 @@
     {
       "category": "watch",
       "source": "OpenRouter",
-      "name": "MiMo-V2.6-Pro-UltraSpeed",
+      "name": "MiMo-V2.6-Flash-MOPD",
       "provider": "Xiaomi",
-      "url": "https://openrouter.ai/xiaomi/mimo-v2.6-pro-ultraspeed",
-      "freshness": "2026-09-21",
+      "url": "https://openrouter.ai/xiaomi/mimo-v2.6-flash-mopd",
+      "freshness": "2026-11-23",
       "badge": "自动发现",
       "why": "从 OpenRouter 自动发现的高关注国产模型，应该进入候选榜单",
       "meta": "1.0M 上下文",

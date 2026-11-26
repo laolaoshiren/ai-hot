@@ -5,15 +5,19 @@ import os
 import json
 import re
 import hashlib
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 try:
     import feedparser
 except ImportError:
-    os.system("pip install feedparser -q")
-    import feedparser
+    feedparser = None
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
+
+# 滚动保留最近 30 天的新闻，防止 news.json 与仓库体积无限膨胀
+NEWS_RETENTION_DAYS = 30
+NEWS_MAX_ITEMS = 600
+NEWS_MIN_FALLBACK = 30
 
 # AI 专用 RSS 源
 RSS_SOURCES = [
@@ -126,9 +130,93 @@ def strip_html(text):
     return text[:300]  # 截断过长
 
 
+def parse_news_datetime(value):
+    """尽量把新闻中的 published / collected_at 解析为 UTC aware datetime。"""
+    if not value:
+        return None
+    if isinstance(value, (int, float)):
+        try:
+            return datetime.fromtimestamp(value, tz=timezone.utc)
+        except Exception:
+            return None
+    text = str(value).strip()
+    if not text:
+        return None
+    if text.isdigit():
+        try:
+            return datetime.fromtimestamp(int(text), tz=timezone.utc)
+        except Exception:
+            return None
+    normalized = text.replace("Z", "+00:00")
+    try:
+        dt = datetime.fromisoformat(normalized)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except ValueError:
+        pass
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(text[:len(fmt)], fmt).replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+    return None
+
+
+def strip_fake_rewrite(item):
+    """还原旧版模板洗稿留下的夸张前缀（重磅！/突发：/据悉，等）。"""
+    if item.get("rewritten"):
+        if item.get("title_original"):
+            item["title"] = item["title_original"]
+        if item.get("summary_original"):
+            item["summary"] = item["summary_original"]
+        for key in ("rewritten", "rewritten_at", "title_original", "summary_original"):
+            item.pop(key, None)
+    return item
+
+
+def prune_old_news(
+    items,
+    retention_days=NEWS_RETENTION_DAYS,
+    max_items=NEWS_MAX_ITEMS,
+    min_fallback=NEWS_MIN_FALLBACK,
+    now=None,
+):
+    """按时间窗口裁剪旧新闻，保留最近 retention_days 天，同时防止源故障时页面变空。"""
+    now_utc = now or datetime.now(timezone.utc)
+    if now_utc.tzinfo is None:
+        now_utc = now_utc.replace(tzinfo=timezone.utc)
+    cutoff = now_utc - timedelta(days=retention_days)
+
+    cleaned = [strip_fake_rewrite(dict(item)) for item in items]
+    cleaned.sort(key=lambda x: str(x.get("published") or x.get("collected_at") or ""), reverse=True)
+
+    kept = []
+    for item in cleaned:
+        dt = parse_news_datetime(item.get("published")) or parse_news_datetime(item.get("collected_at"))
+        if dt is None or dt >= cutoff:
+            kept.append(item)
+
+    if len(kept) < min_fallback:
+        seen = {x.get("id") for x in kept}
+        for item in cleaned:
+            if item.get("id") not in seen:
+                kept.append(item)
+                seen.add(item.get("id"))
+            if len(kept) >= min_fallback:
+                break
+
+    if max_items and len(kept) > max_items:
+        kept = kept[:max_items]
+    return kept
+
+
 def collect_rss_news():
+    global feedparser
+    if feedparser is None:
+        import feedparser as _feedparser
+        feedparser = _feedparser
     all_news = []
-    # 不再限制时间，永久保留所有新闻
     filtered_count = 0
 
     for source in RSS_SOURCES:
@@ -212,7 +300,12 @@ def collect_rss_news():
     ), reverse=False)
     combined.sort(key=lambda x: x.get("published") or "", reverse=True)
 
-    # 永久保留所有新闻，不再限制数量
+    # 滚动保留最近 30 天新闻（上限 600 条），防止仓库体积持续膨胀
+    before_prune = len(combined)
+    combined = prune_old_news(combined)
+    pruned_count = before_prune - len(combined)
+    if pruned_count > 0:
+        print(f"  ✂️ 滚动清理 {pruned_count} 条超过 {NEWS_RETENTION_DAYS} 天的旧新闻")
 
     if recleaned_count > 0:
         print(f"  🧹 依据新规则额外清理 {recleaned_count} 条旧脏新闻")

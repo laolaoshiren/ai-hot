@@ -30,7 +30,7 @@ CATEGORY_ORDER = [
 CURATED_ITEMS = [
     # 顶级通用
     {'category': 'top', 'source': 'openrouter-latest', 'provider_prefix': 'openai', 'family': 'gpt', 'variant': 'base', 'label': '综合王者', 'why': 'OpenAI 最新一线通用主力，推理、写作、执行力都很强'},
-    {'category': 'top', 'source': 'openrouter', 'id': 'anthropic/claude-fable-5.1', 'label': '长文与复杂任务', 'why': 'Anthropic 当前旗舰，2026-09-01 发布，复杂任务稳定性强，长上下文和专业写作很能打'},
+    {'category': 'top', 'source': 'openrouter', 'id': 'anthropic/claude-fable-5.2', 'label': '长文与复杂任务', 'why': 'Anthropic 当前旗舰线，复杂任务稳定性强，长上下文和专业写作很能打'},
     {'category': 'top', 'source': 'openrouter', 'id': 'z-ai/glm-5.3', 'label': '国产主力', 'why': '智谱当前一代通用模型，2026-08-18 发布，编程能力较 5.2 明显提升'},
     {'category': 'top', 'source': 'openrouter', 'id': 'deepseek/deepseek-v4.1-flash', 'label': '国产旗舰', 'why': 'DeepSeek 当前主力：官方已把 V4-Pro 的请求全部路由到 V4.1-Flash，速度与性价比更优'},
     {'category': 'top', 'source': 'openrouter', 'id': 'minimax/minimax-m3', 'label': '国产长上下文主力', 'why': 'MiniMax 最新 M3，2026-05-31 发布，国产一线主力'},
@@ -39,7 +39,7 @@ CURATED_ITEMS = [
 
     # 编程
     {'category': 'coding', 'source': 'openrouter-latest', 'provider_prefix': 'openai', 'family': 'gpt', 'variant': 'pro', 'label': '重度编码', 'why': 'OpenAI 最新 Pro 线，适合复杂工程任务和严肃编程场景'},
-    {'category': 'coding', 'source': 'openrouter', 'id': 'anthropic/claude-sonnet-5', 'label': '开发者高频', 'why': 'Claude Code 生态当前底座，2026-06-30 发布，真实开发采用广'},
+    {'category': 'coding', 'source': 'openrouter', 'id': 'anthropic/claude-sonnet-5.5', 'label': '开发者高频', 'why': 'Claude Code 生态当前主力底座，真实工程开发采用广'},
     {'category': 'coding', 'source': 'openrouter', 'id': 'moonshotai/kimi-k2.7-code', 'label': 'Kimi 编程线', 'why': '月之暗面编码专用线当前版本（2026-06-12），通用旗舰 K3 见开源榜'},
     {'category': 'coding', 'source': 'huggingface', 'url': 'https://huggingface.co/Qwen/Qwen3-Coder-Next', 'label': '开源代码旗舰', 'why': '开源阵营里实用度高，开发者关注度高'},
 
@@ -458,11 +458,43 @@ def build_item(spec, openrouter_map, hf_map):
     return item
 
 
+def upgrade_superseded_openrouter_specs(specs, openrouter_map):
+    """自动把写死 id 的 OpenRouter 条目平滑升级到同厂商同产品线的最新版，避免定时任务因小版本更新挂掉。"""
+    upgraded = []
+    for spec in specs:
+        if spec.get('source') != 'openrouter':
+            upgraded.append(spec)
+            continue
+        mid = spec.get('id', '')
+        current = openrouter_map.get(mid)
+        if not current or '/' not in mid:
+            upgraded.append(spec)
+            continue
+        provider = mid.split('/')[0]
+        signature = _variant_signature(mid)
+        newer = [
+            model for model in openrouter_map.values()
+            if model['id'].startswith(provider + '/')
+            and _variant_signature(model['id']) == signature
+            and (model.get('created') or 0) > (current.get('created') or 0)
+            and not any(k in model['id'].lower() for k in NON_MODEL_VARIANT_KEYWORDS)
+        ]
+        if newer:
+            newest = max(newer, key=lambda model: model.get('created') or 0)
+            updated = dict(spec)
+            updated['id'] = newest['id']
+            upgraded.append(updated)
+        else:
+            upgraded.append(spec)
+    return upgraded
+
+
 def generate_curated_models():
     openrouter_map = fetch_openrouter_models()
     hf_map = load_local_models()
 
     base_specs = materialize_latest_specs(CURATED_ITEMS, openrouter_map)
+    base_specs = upgrade_superseded_openrouter_specs(base_specs, openrouter_map)
     curated_specs = merge_curated_items(base_specs, build_auto_discovery_specs(openrouter_map))
     curated_specs = archive_superseded_openrouter_specs(curated_specs, openrouter_map)
 

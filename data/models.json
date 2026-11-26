@@ -131,6 +131,40 @@
     "is_core": true
   },
   {
+    "id": "hf-meta-llama--Meta-Llama-3-8B-Instruct",
+    "name": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "display_name": "Meta-Llama-3-8B-Instruct",
+    "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+    "author": "meta-llama",
+    "pipeline_tag": "text-generation",
+    "likes": 6695,
+    "downloads": 469704,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "llama",
+      "text-generation",
+      "facebook",
+      "meta",
+      "pytorch",
+      "llama-3",
+      "conversational",
+      "en",
+      "license:llama3",
+      "eval-results",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ],
+    "created_at": "2024-04-17T09:35:12.000Z",
+    "source": "hf-text-gen",
+    "collected_at": "2026-11-26T18:51:29.127123",
+    "display_priority": 9,
+    "is_core": true
+  },
+  {
     "id": "hf-meta-llama--Llama-3.1-8B-Instruct",
     "name": "meta-llama/Llama-3.1-8B-Instruct",
     "display_name": "Llama-3.1-8B-Instruct",
@@ -169,7 +203,7 @@
     "created_at": "2024-07-18T08:56:00.000Z",
     "source": "hf-text-gen",
     "collected_at": "2026-04-21T13:07:47.953517",
-    "display_priority": 9,
+    "display_priority": 10,
     "is_core": true
   },
   {
@@ -198,7 +232,7 @@
     "created_at": "2026-06-13T06:42:57.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-27T19:17:05.267027",
-    "display_priority": 10,
+    "display_priority": 11,
     "is_core": true
   },
   {
@@ -226,7 +260,7 @@
     "created_at": "2025-08-04T22:33:06.000Z",
     "source": "hf-text-gen",
     "collected_at": "2026-05-26T14:51:20.129142",
-    "display_priority": 11,
+    "display_priority": 12,
     "is_core": true
   },
   {
@@ -254,7 +288,7 @@
     "created_at": "2024-07-31T19:58:05.000Z",
     "source": "hf-text-to-image",
     "collected_at": "2026-04-21T13:07:48.062856",
-    "display_priority": 12,
+    "display_priority": 13,
     "is_core": true
   },
   {
@@ -282,7 +316,37 @@
     "created_at": "2025-08-04T22:33:29.000Z",
     "source": "hf-text-gen",
     "collected_at": "2026-05-26T14:51:20.129144",
-    "display_priority": 13,
+    "display_priority": 14,
+    "is_core": true
+  },
+  {
+    "id": "hf-black-forest-labs--flux-3-image-klein-comfy",
+    "name": "black-forest-labs/flux-3-image-klein-comfy",
+    "display_name": "flux-3-image-klein-comfy",
+    "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+    "author": "black-forest-labs",
+    "pipeline_tag": "image-to-image",
+    "likes": 4633,
+    "downloads": 860476,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "image-generation",
+      "image-editing",
+      "flux",
+      "flux-3",
+      "black-forest-labs",
+      "image-to-image",
+      "en",
+      "base_model:black-forest-labs/flux-3-image-klein",
+      "base_model:finetune:black-forest-labs/flux-3-image-klein",
+      "license:other",
+      "region:us"
+    ],
+    "created_at": "2026-10-14T12:00:13.000Z",
+    "source": "hf-trending",
+    "collected_at": "2026-11-26T18:51:28.157270",
+    "display_priority": 15,
     "is_core": true
   },
   {
@@ -307,7 +371,7 @@
     "created_at": "2026-04-22T06:04:45.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-26T14:51:20.000620",
-    "display_priority": 14,
+    "display_priority": 16,
     "is_core": true
   },
   {
@@ -342,7 +406,7 @@
     "created_at": "2024-01-27T17:07:29.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-05T19:19:22.370877",
-    "display_priority": 15,
+    "display_priority": 17,
     "is_core": true
   },
   {
@@ -368,7 +432,7 @@
     "created_at": "2024-05-22T09:57:04.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-09T06:42:26.444384",
-    "display_priority": 16,
+    "display_priority": 18,
     "is_core": true
   },
   {
@@ -392,7 +456,7 @@
     "created_at": "2023-11-27T15:19:11.000Z",
     "source": "hf-text-to-image",
     "collected_at": "2026-05-02T10:22:45.432060",
-    "display_priority": 17,
+    "display_priority": 19,
     "is_core": true
   },
   {
@@ -417,7 +481,7 @@
     "created_at": "2026-08-24T08:24:59.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-26T12:35:55.022734",
-    "display_priority": 18,
+    "display_priority": 20,
     "is_core": true
   },
   {
@@ -456,7 +520,7 @@
     "created_at": "2024-09-18T15:03:14.000Z",
     "source": "hf-text-gen",
     "collected_at": "2026-05-27T02:41:45.535199",
-    "display_priority": 19,
+    "display_priority": 21,
     "is_core": true
   },
   {
@@ -483,7 +547,7 @@
     "created_at": "2026-03-11T18:22:36.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733875",
-    "display_priority": 20,
+    "display_priority": 22,
     "is_core": true
   },
   {
@@ -510,7 +574,7 @@
     "created_at": "2025-08-02T04:58:07.000Z",
     "source": "hf-text-to-image",
     "collected_at": "2026-06-20T08:45:51.487649",
-    "display_priority": 21,
+    "display_priority": 23,
     "is_core": true
   },
   {
@@ -548,7 +612,7 @@
     "created_at": "2024-07-14T22:20:15.000Z",
     "source": "hf-text-gen",
     "collected_at": "2026-05-27T09:34:19.275601",
-    "display_priority": 22,
+    "display_priority": 24,
     "is_core": true
   },
   {
@@ -588,7 +652,7 @@
     "created_at": "2024-09-18T15:19:20.000Z",
     "source": "hf-text-gen",
     "collected_at": "2026-05-27T20:05:25.934651",
-    "display_priority": 23,
+    "display_priority": 25,
     "is_core": true
   },
   {
@@ -611,7 +675,7 @@
     "created_at": "2026-01-21T08:56:49.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-18T18:53:19.908224",
-    "display_priority": 24,
+    "display_priority": 26,
     "is_core": true
   },
   {
@@ -644,7 +708,7 @@
     "created_at": "2025-04-27T03:42:21.000Z",
     "source": "hf-text-gen",
     "collected_at": "2026-09-13T20:04:38.985176",
-    "display_priority": 25,
+    "display_priority": 27,
     "is_core": true
   },
   {
@@ -684,7 +748,7 @@
     "created_at": "2024-09-18T15:12:47.000Z",
     "source": "hf-text-gen",
     "collected_at": "2026-05-24T19:07:32.234808",
-    "display_priority": 26,
+    "display_priority": 28,
     "is_core": true
   },
   {
@@ -713,7 +777,7 @@
     "created_at": "2026-02-27T12:58:26.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733937",
-    "display_priority": 27,
+    "display_priority": 29,
     "is_core": true
   },
   {
@@ -740,7 +804,7 @@
     "created_at": "2026-01-30T15:08:18.000Z",
     "source": "hf-text-gen",
     "collected_at": "2026-04-21T13:07:47.953513",
-    "display_priority": 28,
+    "display_priority": 30,
     "is_core": true
   },
   {
@@ -765,7 +829,7 @@
     "created_at": "2026-04-22T06:04:20.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-26T14:51:20.000653",
-    "display_priority": 29,
+    "display_priority": 31,
     "is_core": true
   },
   {
@@ -795,7 +859,7 @@
     "created_at": "2025-04-27T03:40:08.000Z",
     "source": "hf-text-gen",
     "collected_at": "2026-05-11T02:28:59.008602",
-    "display_priority": 30,
+    "display_priority": 32,
     "is_core": true
   },
   {
@@ -828,7 +892,7 @@
     "created_at": "2024-09-16T11:55:40.000Z",
     "source": "hf-text-gen",
     "collected_at": "2026-04-24T07:53:16.684477",
-    "display_priority": 31,
+    "display_priority": 33,
     "is_core": true
   },
   {
@@ -857,7 +921,7 @@
     "created_at": "2026-04-03T09:28:47.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733879",
-    "display_priority": 32,
+    "display_priority": 34,
     "is_core": true
   },
   {
@@ -937,7 +1001,7 @@
     "created_at": "2026-01-21T15:04:18.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-29T08:05:56.331246",
-    "display_priority": 33,
+    "display_priority": 35,
     "is_core": true
   },
   {
@@ -965,7 +1029,7 @@
     "created_at": "2022-03-02T23:29:05.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-02T02:11:23.045111",
-    "display_priority": 34,
+    "display_priority": 36,
     "is_core": true
   },
   {
@@ -993,7 +1057,7 @@
     "created_at": "2026-05-23T01:17:15.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-17T11:23:27.131872",
-    "display_priority": 35,
+    "display_priority": 37,
     "is_core": true
   },
   {
@@ -1028,7 +1092,7 @@
     "created_at": "2024-08-16T20:48:26.000Z",
     "source": "hf-text-gen",
     "collected_at": "2026-08-05T13:48:53.914403",
-    "display_priority": 36,
+    "display_priority": 38,
     "is_core": true
   },
   {
@@ -1055,7 +1119,7 @@
     "created_at": "2026-04-15T05:59:19.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733831",
-    "display_priority": 37,
+    "display_priority": 39,
     "is_core": true
   },
   {
@@ -1082,7 +1146,7 @@
     "created_at": "2025-07-31T07:04:55.000Z",
     "source": "hf-text-gen",
     "collected_at": "2026-05-11T09:29:32.972323",
-    "display_priority": 38,
+    "display_priority": 40,
     "is_core": true
   },
   {
@@ -1107,7 +1171,7 @@
     "created_at": "2026-06-09T12:40:12.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-17T11:23:27.131836",
-    "display_priority": 39,
+    "display_priority": 41,
     "is_core": true
   },
   {
@@ -1133,7 +1197,7 @@
     "created_at": "2025-09-25T06:28:28.000Z",
     "source": "hf-text-to-image",
     "collected_at": "2026-05-13T08:38:21.271390",
-    "display_priority": 40,
+    "display_priority": 42,
     "is_core": true
   },
   {
@@ -1186,7 +1250,7 @@
     "created_at": "2024-06-24T08:05:41.000Z",
     "source": "hf-text-gen",
     "collected_at": "2026-08-05T13:48:53.914413",
-    "display_priority": 41,
+    "display_priority": 43,
     "is_core": true
   },
   {
@@ -1213,7 +1277,7 @@
     "created_at": "2026-03-02T19:57:40.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733902",
-    "display_priority": 42,
+    "display_priority": 44,
     "is_core": true
   },
   {
@@ -1240,7 +1304,7 @@
     "created_at": "2026-03-11T21:25:57.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733903",
-    "display_priority": 43,
+    "display_priority": 45,
     "is_core": true
   },
   {
@@ -1266,7 +1330,7 @@
     "created_at": "2024-10-29T10:27:32.000Z",
     "source": "hf-text-to-image",
     "collected_at": "2026-04-23T07:27:21.283375",
-    "display_priority": 44,
+    "display_priority": 46,
     "is_core": true
   },
   {
@@ -1293,7 +1357,7 @@
     "created_at": "2026-03-02T19:58:09.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733944",
-    "display_priority": 45,
+    "display_priority": 47,
     "is_core": true
   },
   {
@@ -1320,7 +1384,7 @@
     "created_at": "2026-06-11T07:51:47.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-17T11:23:27.131843",
-    "display_priority": 46,
+    "display_priority": 48,
     "is_core": true
   },
   {
@@ -1342,7 +1406,7 @@
     "created_at": "2023-11-27T16:41:20.000Z",
     "source": "hf-text-to-image",
     "collected_at": "2026-05-11T02:28:59.084663",
-    "display_priority": 47,
+    "display_priority": 49,
     "is_core": true
   },
   {
@@ -1376,7 +1440,7 @@
     "created_at": "2026-04-02T13:02:10.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733849",
-    "display_priority": 48,
+    "display_priority": 50,
     "is_core": true
   },
   {
@@ -1405,7 +1469,7 @@
     "created_at": "2026-06-16T07:39:20.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-17T11:23:27.131846",
-    "display_priority": 49,
+    "display_priority": 51,
     "is_core": true
   },
   {
@@ -1430,7 +1494,39 @@
     "created_at": "2026-05-23T02:43:54.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-17T11:23:27.131931",
-    "display_priority": 50,
+    "display_priority": 52,
+    "is_core": true
+  },
+  {
+    "id": "hf-tencent--Hy4-flash",
+    "name": "tencent/Hy4-flash",
+    "display_name": "Hy4-flash",
+    "url": "https://huggingface.co/tencent/Hy4-flash",
+    "author": "tencent",
+    "pipeline_tag": "image-text-to-text",
+    "likes": 718,
+    "downloads": 10479,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "hy_v4_flash",
+      "text-generation",
+      "hunyuan",
+      "hy4-flash",
+      "moe",
+      "multimodal",
+      "instruct",
+      "image-text-to-text",
+      "conversational",
+      "license:other",
+      "eval-results",
+      "endpoints_compatible",
+      "region:us"
+    ],
+    "created_at": "2026-11-17T03:44:46.000Z",
+    "source": "hf-trending",
+    "collected_at": "2026-11-26T18:51:28.157270",
+    "display_priority": 53,
     "is_core": true
   },
   {
@@ -1459,7 +1555,7 @@
     "created_at": "2026-04-14T04:23:36.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733843",
-    "display_priority": 51,
+    "display_priority": 54,
     "is_core": true
   },
   {
@@ -1488,7 +1584,7 @@
     "created_at": "2025-10-30T18:56:59.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-15T19:22:13.749213",
-    "display_priority": 52,
+    "display_priority": 55,
     "is_core": true
   },
   {
@@ -1523,7 +1619,7 @@
     "created_at": "2026-06-22T14:49:37.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-02T02:33:49.535493",
-    "display_priority": 53,
+    "display_priority": 56,
     "is_core": true
   },
   {
@@ -1550,7 +1646,7 @@
     "created_at": "2026-04-10T03:05:17.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733853",
-    "display_priority": 54,
+    "display_priority": 57,
     "is_core": true
   },
   {
@@ -1627,33 +1723,40 @@
     "created_at": "2026-05-15T21:52:25.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-17T11:23:27.131878",
-    "display_priority": 55,
+    "display_priority": 58,
     "is_core": true
   },
   {
-    "id": "hf-Qwen--Qwen3.8-2.4T-A95B",
-    "name": "Qwen/Qwen3.8-2.4T-A95B",
-    "display_name": "Qwen3.8-2.4T-A95B",
-    "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
-    "author": "Qwen",
-    "pipeline_tag": "text-generation",
-    "likes": 504,
-    "downloads": 978,
+    "id": "hf-tencent--Hy4",
+    "name": "tencent/Hy4",
+    "display_name": "Hy4",
+    "url": "https://huggingface.co/tencent/Hy4",
+    "author": "tencent",
+    "pipeline_tag": "image-text-to-text",
+    "likes": 336,
+    "downloads": 2898,
     "tags": [
       "transformers",
       "safetensors",
-      "qwen3_5_moe_text",
-      "text-generation",
+      "hy_v4_vl",
+      "image-text-to-text",
+      "hunyuan",
+      "hy4",
+      "moe",
+      "multimodal",
+      "instruct",
       "conversational",
+      "arxiv:2512.02556",
+      "arxiv:2603.12201",
       "license:other",
       "eval-results",
       "endpoints_compatible",
       "region:us"
     ],
-    "created_at": "2026-08-08T01:50:52.000Z",
+    "created_at": "2026-10-29T08:29:16.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-08-13T01:16:11.888534",
-    "display_priority": 56,
+    "collected_at": "2026-11-26T18:51:28.157270",
+    "display_priority": 59,
     "is_core": true
   },
   {
@@ -1679,7 +1782,7 @@
     "created_at": "2026-04-21T07:50:43.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-22T19:04:20.232094",
-    "display_priority": 57,
+    "display_priority": 60,
     "is_core": true
   },
   {
@@ -1706,7 +1809,7 @@
     "created_at": "2026-09-14T03:47:26.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-20T15:11:52.566111",
-    "display_priority": 58,
+    "display_priority": 61,
     "is_core": true
   },
   {
@@ -1767,7 +1870,7 @@
     "created_at": "2026-05-11T08:22:10.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-22T08:53:24.188088",
-    "display_priority": 59,
+    "display_priority": 62,
     "is_core": true
   },
   {
@@ -1786,7 +1889,7 @@
     "created_at": "2026-04-06T15:14:07.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733873",
-    "display_priority": 60,
+    "display_priority": 63,
     "is_core": true
   },
   {
@@ -1813,7 +1916,42 @@
     "created_at": "2026-06-09T07:18:27.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-17T11:23:27.131883",
-    "display_priority": 61,
+    "display_priority": 64,
+    "is_core": true
+  },
+  {
+    "id": "hf-nvidia--Nemotron-Labs-Image-30B-A3B",
+    "name": "nvidia/Nemotron-Labs-Image-30B-A3B",
+    "display_name": "Nemotron-Labs-Image-30B-A3B",
+    "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
+    "author": "nvidia",
+    "pipeline_tag": "text-to-image",
+    "likes": 212,
+    "downloads": 218,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "nemotron_h",
+      "text-generation",
+      "nvidia",
+      "nemotron",
+      "image-generation",
+      "nvidia-license",
+      "text-to-image",
+      "custom_code",
+      "arxiv:2610.38095",
+      "arxiv:2606.15007",
+      "arxiv:2606.02800",
+      "arxiv:2503.15558",
+      "arxiv:2611.31358",
+      "license:other",
+      "endpoints_compatible",
+      "region:us"
+    ],
+    "created_at": "2026-09-24T21:13:25.000Z",
+    "source": "hf-trending",
+    "collected_at": "2026-11-26T18:51:28.157270",
+    "display_priority": 65,
     "is_core": true
   },
   {
@@ -1839,7 +1977,7 @@
     "created_at": "2026-04-17T21:38:35.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-22T19:04:20.232114",
-    "display_priority": 62,
+    "display_priority": 66,
     "is_core": true
   },
   {
@@ -1872,7 +2010,7 @@
     "created_at": "2026-09-01T13:16:57.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-24T02:27:27.740231",
-    "display_priority": 63,
+    "display_priority": 67,
     "is_core": true
   },
   {
@@ -1900,7 +2038,7 @@
     "created_at": "2026-08-24T22:05:51.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-01T10:53:15.300517",
-    "display_priority": 64,
+    "display_priority": 68,
     "is_core": true
   },
   {
@@ -1939,7 +2077,7 @@
     "created_at": "2026-09-02T15:46:22.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-06T14:44:38.912917",
-    "display_priority": 65,
+    "display_priority": 69,
     "is_core": true
   },
   {
@@ -2000,7 +2138,7 @@
     "created_at": "2026-05-11T07:43:51.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-22T08:53:24.188119",
-    "display_priority": 66,
+    "display_priority": 70,
     "is_core": true
   },
   {
@@ -2038,7 +2176,7 @@
     "created_at": "2026-07-16T10:24:13.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-05T08:23:38.326349",
-    "display_priority": 67,
+    "display_priority": 71,
     "is_core": true
   },
   {
@@ -2108,7 +2246,7 @@
     "created_at": "2026-07-14T07:32:18.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-17T07:56:37.994123",
-    "display_priority": 68,
+    "display_priority": 72,
     "is_core": true
   },
   {
@@ -2169,7 +2307,7 @@
     "created_at": "2026-05-11T14:56:58.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-23T13:08:00.366335",
-    "display_priority": 69,
+    "display_priority": 73,
     "is_core": true
   },
   {
@@ -2206,7 +2344,7 @@
     "created_at": "2026-08-25T03:10:55.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-27T17:25:07.542661",
-    "display_priority": 70,
+    "display_priority": 74,
     "is_core": true
   },
   {
@@ -2242,7 +2380,7 @@
     "created_at": "2026-08-14T04:55:07.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-24T06:45:32.444376",
-    "display_priority": 71,
+    "display_priority": 75,
     "is_core": true
   },
   {
@@ -2271,7 +2409,7 @@
     "created_at": "2026-06-30T20:14:50.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-09T18:29:19.392283",
-    "display_priority": 72,
+    "display_priority": 76,
     "is_core": true
   },
   {
@@ -2308,7 +2446,7 @@
     "created_at": "2026-08-25T03:10:05.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-31T22:15:38.912560",
-    "display_priority": 73,
+    "display_priority": 77,
     "is_core": true
   },
   {
@@ -2341,7 +2479,7 @@
     "created_at": "2026-08-27T08:14:27.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-08T15:45:36.808786",
-    "display_priority": 74,
+    "display_priority": 78,
     "is_core": true
   },
   {
@@ -2373,7 +2511,7 @@
     "created_at": "2026-08-18T07:08:36.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-11T02:16:56.993478",
-    "display_priority": 75,
+    "display_priority": 79,
     "is_core": true
   },
   {
@@ -2401,7 +2539,7 @@
     "created_at": "2026-04-20T04:40:42.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-29T02:15:56.691873",
-    "display_priority": 76,
+    "display_priority": 80,
     "is_core": true
   },
   {
@@ -2429,7 +2567,7 @@
     "created_at": "2026-05-27T04:19:33.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-06T01:50:33.715200",
-    "display_priority": 77,
+    "display_priority": 81,
     "is_core": true
   },
   {
@@ -2460,7 +2598,7 @@
     "created_at": "2026-07-25T08:29:09.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-29T08:26:39.569338",
-    "display_priority": 78,
+    "display_priority": 82,
     "is_core": true
   },
   {
@@ -2489,7 +2627,7 @@
     "created_at": "2026-07-21T10:57:40.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-22T13:26:51.012075",
-    "display_priority": 79,
+    "display_priority": 83,
     "is_core": true
   },
   {
@@ -2517,7 +2655,7 @@
     "created_at": "2026-07-29T17:46:48.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-04T13:53:21.014804",
-    "display_priority": 80,
+    "display_priority": 84,
     "is_core": true
   },
   {
@@ -2587,7 +2725,7 @@
     "created_at": "2026-07-14T07:38:49.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-18T12:57:54.706206",
-    "display_priority": 81,
+    "display_priority": 85,
     "is_core": true
   },
   {
@@ -2613,7 +2751,7 @@
     "created_at": "2026-07-01T21:54:04.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-21T08:12:55.574887",
-    "display_priority": 82,
+    "display_priority": 86,
     "is_core": true
   },
   {
@@ -2633,7 +2771,7 @@
     "created_at": "2026-06-29T23:04:41.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-01T09:34:09.965279",
-    "display_priority": 83,
+    "display_priority": 87,
     "is_core": true
   },
   {
@@ -2671,7 +2809,7 @@
     "created_at": "2026-07-17T20:09:59.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-25T01:56:42.305303",
-    "display_priority": 84,
+    "display_priority": 88,
     "is_core": true
   },
   {
@@ -2700,7 +2838,7 @@
     "created_at": "2026-07-21T11:00:22.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-25T07:54:46.200692",
-    "display_priority": 85,
+    "display_priority": 89,
     "is_core": true
   },
   {
@@ -2734,7 +2872,7 @@
     "created_at": "2026-07-01T20:55:41.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-28T01:50:08.675790",
-    "display_priority": 86,
+    "display_priority": 90,
     "is_core": true
   },
   {
@@ -2759,49 +2897,7 @@
     "created_at": "2026-05-15T06:06:39.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-23T02:15:28.689275",
-    "display_priority": 87,
-    "is_core": true
-  },
-  {
-    "id": "hf-nvidia--LocateAnything-3B",
-    "name": "nvidia/LocateAnything-3B",
-    "display_name": "LocateAnything-3B",
-    "url": "https://huggingface.co/nvidia/LocateAnything-3B",
-    "author": "nvidia",
-    "pipeline_tag": "image-text-to-text",
-    "likes": 52,
-    "downloads": 14,
-    "tags": [
-      "transformers",
-      "safetensors",
-      "locateanything",
-      "feature-extraction",
-      "nvidia",
-      "eagle",
-      "vision",
-      "object-detection",
-      "grounding",
-      "arxiv:2605.27365",
-      "image-text-to-text",
-      "conversational",
-      "custom_code",
-      "en",
-      "arxiv:2504.07491",
-      "arxiv:2109.10852",
-      "arxiv:2510.12798",
-      "arxiv:2303.05499",
-      "arxiv:1405.0312",
-      "arxiv:1908.03195",
-      "arxiv:2504.07981",
-      "base_model:Qwen/Qwen2.5-3B-Instruct",
-      "base_model:finetune:Qwen/Qwen2.5-3B-Instruct",
-      "license:other",
-      "region:us"
-    ],
-    "created_at": "2026-03-02T20:05:49.000Z",
-    "source": "hf-trending",
-    "collected_at": "2026-05-27T20:05:25.726062",
-    "display_priority": 88,
+    "display_priority": 91,
     "is_core": true
   },
   {
@@ -2830,7 +2926,7 @@
     "created_at": "2026-04-28T00:41:46.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-25T19:19:18.889401",
-    "display_priority": 89,
+    "display_priority": 92,
     "is_core": true
   },
   {
@@ -2859,7 +2955,7 @@
     "created_at": "2026-07-21T11:03:55.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-23T19:03:48.499417",
-    "display_priority": 90,
+    "display_priority": 93,
     "is_core": true
   },
   {
@@ -2884,7 +2980,7 @@
     "created_at": "2026-05-15T01:53:50.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-23T13:08:00.366385",
-    "display_priority": 91,
+    "display_priority": 94,
     "is_core": true
   },
   {
@@ -2906,39 +3002,7 @@
     "created_at": "2026-07-01T16:43:19.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-04T02:07:16.720911",
-    "display_priority": 92,
-    "is_core": true
-  },
-  {
-    "id": "hf-microsoft--GELab-Zero-4B-preview-Sico-Evolution",
-    "name": "microsoft/GELab-Zero-4B-preview-Sico-Evolution",
-    "display_name": "GELab-Zero-4B-preview-Sico-Evolution",
-    "url": "https://huggingface.co/microsoft/GELab-Zero-4B-preview-Sico-Evolution",
-    "author": "microsoft",
-    "pipeline_tag": "image-text-to-text",
-    "likes": 45,
-    "downloads": 489,
-    "tags": [
-      "transformers",
-      "safetensors",
-      "qwen3_vl",
-      "image-text-to-text",
-      "gui-agent",
-      "mobile-agent",
-      "vision-language",
-      "qwen3-vl",
-      "lora",
-      "conversational",
-      "en",
-      "zh",
-      "license:apache-2.0",
-      "endpoints_compatible",
-      "region:us"
-    ],
-    "created_at": "2026-06-30T12:46:05.000Z",
-    "source": "hf-trending",
-    "collected_at": "2026-07-06T19:46:55.506375",
-    "display_priority": 93,
+    "display_priority": 95,
     "is_core": true
   },
   {
@@ -2967,7 +3031,7 @@
     "created_at": "2026-05-17T01:51:33.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-25T14:40:25.249680",
-    "display_priority": 94,
+    "display_priority": 96,
     "is_core": true
   },
   {
@@ -2992,7 +3056,7 @@
     "created_at": "2026-04-23T18:55:29.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-05T19:09:56.013992",
-    "display_priority": 95,
+    "display_priority": 97,
     "is_core": true
   },
   {
@@ -3017,7 +3081,7 @@
     "created_at": "2026-04-23T20:16:46.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-06T02:05:39.564036",
-    "display_priority": 96,
+    "display_priority": 98,
     "is_core": true
   },
   {
@@ -3047,7 +3111,7 @@
     "created_at": "2026-05-17T01:50:14.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-21T14:52:02.705505",
-    "display_priority": 97,
+    "display_priority": 99,
     "is_core": true
   },
   {
@@ -3072,7 +3136,7 @@
     "created_at": "2026-04-23T18:35:40.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-08T13:15:04.246378",
-    "display_priority": 98,
+    "display_priority": 100,
     "is_core": true
   },
   {
@@ -3097,7 +3161,7 @@
     "created_at": "2026-04-23T18:44:33.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-06T19:28:23.277963",
-    "display_priority": 99,
+    "display_priority": 101,
     "is_core": true
   },
   {
@@ -3153,7 +3217,7 @@
     "created_at": "2026-06-26T08:39:00.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-26T08:55:31.927675",
-    "display_priority": 100,
+    "display_priority": 102,
     "is_core": true
   },
   {
@@ -3172,7 +3236,7 @@
     "created_at": "2026-09-16T10:18:58.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-16T10:35:17.169885",
-    "display_priority": 101,
+    "display_priority": 103,
     "is_core": true
   },
   {
@@ -3208,7 +3272,7 @@
     "created_at": "2026-06-26T08:42:01.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-26T08:55:31.927662",
-    "display_priority": 102,
+    "display_priority": 104,
     "is_core": true
   },
   {
@@ -3239,7 +3303,7 @@
     "created_at": "2022-08-20T13:26:13.000Z",
     "source": "hf-text-to-image",
     "collected_at": "2026-05-02T10:22:45.432065",
-    "display_priority": 103,
+    "display_priority": 105,
     "is_core": true
   },
   {
@@ -3265,7 +3329,7 @@
     "created_at": "2024-12-26T00:20:08.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-18T20:15:23.806270",
-    "display_priority": 104,
+    "display_priority": 106,
     "is_core": true
   },
   {
@@ -3293,7 +3357,36 @@
     "created_at": "2025-11-25T15:09:48.000Z",
     "source": "hf-text-to-image",
     "collected_at": "2026-04-21T13:07:48.062853",
-    "display_priority": 105,
+    "display_priority": 107,
+    "is_core": true
+  },
+  {
+    "id": "hf-MiniMaxAI--MiniMax-H3-Image",
+    "name": "MiniMaxAI/MiniMax-H3-Image",
+    "display_name": "MiniMax-H3-Image",
+    "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
+    "author": "MiniMaxAI",
+    "pipeline_tag": "text-to-image",
+    "likes": 2565,
+    "downloads": 1036133,
+    "tags": [
+      "minimax-h3",
+      "diffusers",
+      "safetensors",
+      "text-to-image",
+      "image-to-image",
+      "image-editing",
+      "image-generation",
+      "en",
+      "base_model:MiniMaxAI/MiniMax-H3",
+      "base_model:finetune:MiniMaxAI/MiniMax-H3",
+      "license:other",
+      "region:us"
+    ],
+    "created_at": "2026-11-03T06:34:36.000Z",
+    "source": "hf-text-to-image",
+    "collected_at": "2026-11-26T18:51:29.596022",
+    "display_priority": 108,
     "is_core": true
   },
   {
@@ -3322,7 +3415,7 @@
     "created_at": "2025-11-07T05:17:48.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-18T10:10:25.679474",
-    "display_priority": 106,
+    "display_priority": 109,
     "is_core": true
   },
   {
@@ -3356,53 +3449,51 @@
     "created_at": "2023-11-16T08:19:01.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-24T19:07:31.962378",
-    "display_priority": 107,
+    "display_priority": 110,
     "is_core": true
   },
   {
-    "id": "hf-ByteDance--SDXL-Lightning",
-    "name": "ByteDance/SDXL-Lightning",
-    "display_name": "SDXL-Lightning",
-    "url": "https://huggingface.co/ByteDance/SDXL-Lightning",
-    "author": "ByteDance",
-    "pipeline_tag": "text-to-image",
-    "likes": 2145,
-    "downloads": 208302,
+    "id": "hf-facebook--sam-3d-body-dinov3",
+    "name": "facebook/sam-3d-body-dinov3",
+    "display_name": "sam-3d-body-dinov3",
+    "url": "https://huggingface.co/facebook/sam-3d-body-dinov3",
+    "author": "facebook",
+    "pipeline_tag": "",
+    "likes": 2033,
+    "downloads": 21394,
     "tags": [
-      "diffusers",
-      "text-to-image",
-      "stable-diffusion",
-      "arxiv:2402.13929",
-      "license:openrail++",
-      "region:us"
-    ],
-    "created_at": "2024-02-20T20:03:33.000Z",
-    "source": "hf-text-to-image",
-    "collected_at": "2026-05-02T09:54:07.444875",
-    "display_priority": 108,
-    "is_core": true
-  },
-  {
-    "id": "hf-h94--IP-Adapter-FaceID",
-    "name": "h94/IP-Adapter-FaceID",
-    "display_name": "IP-Adapter-FaceID",
-    "url": "https://huggingface.co/h94/IP-Adapter-FaceID",
-    "author": "h94",
-    "pipeline_tag": "text-to-image",
-    "likes": 1857,
-    "downloads": 222637,
-    "tags": [
-      "diffusers",
-      "text-to-image",
-      "stable-diffusion",
+      "sam-3d-body",
+      "sam-3d",
+      "3d-human-mesh-recovery",
+      "human-pose-estimation",
+      "meta",
       "en",
-      "arxiv:2308.06721",
+      "license:other",
       "region:us"
     ],
-    "created_at": "2023-12-20T03:15:30.000Z",
-    "source": "hf-text-to-image",
-    "collected_at": "2026-05-28T09:51:23.608588",
-    "display_priority": 109,
+    "created_at": "2025-11-17T18:44:24.000Z",
+    "source": "hf-trending",
+    "collected_at": "2026-11-26T18:51:28.157270",
+    "display_priority": 111,
+    "is_core": true
+  },
+  {
+    "id": "hf-Sentinel7--h3",
+    "name": "Sentinel7/h3",
+    "display_name": "h3",
+    "url": "https://huggingface.co/Sentinel7/h3",
+    "author": "Sentinel7",
+    "pipeline_tag": "",
+    "likes": 2054,
+    "downloads": 0,
+    "tags": [
+      "region:us",
+      "not-for-all-audiences"
+    ],
+    "created_at": "2026-08-06T04:13:52.000Z",
+    "source": "hf-trending",
+    "collected_at": "2026-11-26T18:51:28.157270",
+    "display_priority": 112,
     "is_core": true
   },
   {
@@ -3437,7 +3528,7 @@
     "created_at": "2025-04-15T21:31:35.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-04T20:07:21.565554",
-    "display_priority": 110,
+    "display_priority": 113,
     "is_core": true
   },
   {
@@ -3483,7 +3574,7 @@
     "created_at": "2026-03-04T22:28:28.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733935",
-    "display_priority": 111,
+    "display_priority": 114,
     "is_core": true
   },
   {
@@ -3518,7 +3609,7 @@
     "created_at": "2022-03-02T23:29:04.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-01T02:51:02.657412",
-    "display_priority": 112,
+    "display_priority": 115,
     "is_core": true
   },
   {
@@ -3626,7 +3717,7 @@
     "created_at": "2026-03-09T05:48:58.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-02T02:00:10.826987",
-    "display_priority": 113,
+    "display_priority": 116,
     "is_core": true
   },
   {
@@ -3647,7 +3738,29 @@
     "created_at": "2026-01-29T21:17:57.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733929",
-    "display_priority": 114,
+    "display_priority": 117,
+    "is_core": true
+  },
+  {
+    "id": "hf-SulphurAI--Sulphur-3",
+    "name": "SulphurAI/Sulphur-3",
+    "display_name": "Sulphur-3",
+    "url": "https://huggingface.co/SulphurAI/Sulphur-3",
+    "author": "SulphurAI",
+    "pipeline_tag": "",
+    "likes": 1144,
+    "downloads": 189735,
+    "tags": [
+      "minimax-h3",
+      "base_model:MiniMaxAI/MiniMax-H3",
+      "base_model:finetune:MiniMaxAI/MiniMax-H3",
+      "license:other",
+      "region:us"
+    ],
+    "created_at": "2026-10-31T20:31:01.000Z",
+    "source": "hf-trending",
+    "collected_at": "2026-11-26T18:51:28.157270",
+    "display_priority": 118,
     "is_core": true
   },
   {
@@ -3706,7 +3819,32 @@
     "created_at": "2026-04-03T05:25:50.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733871",
-    "display_priority": 115,
+    "display_priority": 119,
+    "is_core": true
+  },
+  {
+    "id": "hf-apple--DepthPro2",
+    "name": "apple/DepthPro2",
+    "display_name": "DepthPro2",
+    "url": "https://huggingface.co/apple/DepthPro2",
+    "author": "apple",
+    "pipeline_tag": "depth-estimation",
+    "likes": 1265,
+    "downloads": 0,
+    "tags": [
+      "depth-pro-2",
+      "depth-estimation",
+      "metric-depth",
+      "monocular-depth",
+      "video-depth",
+      "arxiv:2611.26603",
+      "license:other",
+      "region:us"
+    ],
+    "created_at": "2026-11-03T16:55:03.000Z",
+    "source": "hf-trending",
+    "collected_at": "2026-11-26T18:51:28.157270",
+    "display_priority": 120,
     "is_core": true
   },
   {
@@ -4381,7 +4519,72 @@
     "created_at": "2026-03-30T13:43:33.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733900",
-    "display_priority": 116,
+    "display_priority": 121,
+    "is_core": true
+  },
+  {
+    "id": "hf-higurashi-ai--Haru-4B",
+    "name": "higurashi-ai/Haru-4B",
+    "display_name": "Haru-4B",
+    "url": "https://huggingface.co/higurashi-ai/Haru-4B",
+    "author": "higurashi-ai",
+    "pipeline_tag": "audio-to-audio",
+    "likes": 1036,
+    "downloads": 10026,
+    "tags": [
+      "safetensors",
+      "haru",
+      "speech",
+      "full-duplex",
+      "speech-to-speech",
+      "audio-to-audio",
+      "en",
+      "es",
+      "pt",
+      "de",
+      "fr",
+      "zh",
+      "ja",
+      "ru",
+      "ko",
+      "license:apache-2.0",
+      "region:us"
+    ],
+    "created_at": "2026-11-12T11:05:59.000Z",
+    "source": "hf-trending",
+    "collected_at": "2026-11-26T18:51:28.157270",
+    "display_priority": 122,
+    "is_core": true
+  },
+  {
+    "id": "hf-inworld--voice-isolator",
+    "name": "inworld/voice-isolator",
+    "display_name": "voice-isolator",
+    "url": "https://huggingface.co/inworld/voice-isolator",
+    "author": "inworld",
+    "pipeline_tag": "audio-to-audio",
+    "likes": 918,
+    "downloads": 15244,
+    "tags": [
+      "inworld-voice-isolation",
+      "audio",
+      "speech",
+      "speech-enhancement",
+      "speech-denoising",
+      "noise-suppression",
+      "voice-isolation",
+      "48khz",
+      "full-band",
+      "streaming",
+      "realtime",
+      "audio-to-audio",
+      "license:apache-2.0",
+      "region:us"
+    ],
+    "created_at": "2026-11-14T02:14:35.000Z",
+    "source": "hf-trending",
+    "collected_at": "2026-11-26T18:51:28.157270",
+    "display_priority": 123,
     "is_core": true
   },
   {
@@ -4408,51 +4611,7 @@
     "created_at": "2026-03-30T19:45:54.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733916",
-    "display_priority": 117,
-    "is_core": true
-  },
-  {
-    "id": "hf-Comfy-Org--Qwen-Image-2.1",
-    "name": "Comfy-Org/Qwen-Image-2.1",
-    "display_name": "Qwen-Image-2.1",
-    "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
-    "author": "Comfy-Org",
-    "pipeline_tag": "",
-    "likes": 371,
-    "downloads": 535365,
-    "tags": [
-      "diffusion-single-file",
-      "comfyui",
-      "base_model:Qwen/Qwen-Image-2.1",
-      "base_model:finetune:Qwen/Qwen-Image-2.1",
-      "license:other",
-      "region:us"
-    ],
-    "created_at": "2026-09-15T19:41:09.000Z",
-    "source": "hf-trending",
-    "collected_at": "2026-09-21T11:35:28.476019",
-    "display_priority": 118,
-    "is_core": true
-  },
-  {
-    "id": "hf-Kijai--LTX2.3_comfy",
-    "name": "Kijai/LTX2.3_comfy",
-    "display_name": "LTX2.3_comfy",
-    "url": "https://huggingface.co/Kijai/LTX2.3_comfy",
-    "author": "Kijai",
-    "pipeline_tag": "",
-    "likes": 327,
-    "downloads": 1059440,
-    "tags": [
-      "diffusion-single-file",
-      "comfyui",
-      "license:other",
-      "region:us"
-    ],
-    "created_at": "2026-03-05T15:20:18.000Z",
-    "source": "hf-trending",
-    "collected_at": "2026-05-08T13:15:04.246373",
-    "display_priority": 119,
+    "display_priority": 124,
     "is_core": true
   },
   {
@@ -4486,29 +4645,7 @@
     "created_at": "2026-07-28T10:45:18.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-03T09:29:16.601292",
-    "display_priority": 120,
-    "is_core": true
-  },
-  {
-    "id": "hf-Comfy-Org--MiniMax-H3",
-    "name": "Comfy-Org/MiniMax-H3",
-    "display_name": "MiniMax-H3",
-    "url": "https://huggingface.co/Comfy-Org/MiniMax-H3",
-    "author": "Comfy-Org",
-    "pipeline_tag": "",
-    "likes": 712,
-    "downloads": 2,
-    "tags": [
-      "comfyui",
-      "base_model:MiniMaxAI/MiniMax-H3",
-      "base_model:finetune:MiniMaxAI/MiniMax-H3",
-      "license:other",
-      "region:us"
-    ],
-    "created_at": "2026-07-30T22:36:12.000Z",
-    "source": "hf-trending",
-    "collected_at": "2026-08-05T13:48:53.784995",
-    "display_priority": 121,
+    "display_priority": 125,
     "is_core": true
   },
   {
@@ -4638,7 +4775,31 @@
     "created_at": "2026-06-04T05:37:32.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-03T02:09:18.195273",
-    "display_priority": 122,
+    "display_priority": 126,
+    "is_core": true
+  },
+  {
+    "id": "hf-apple--FastFrames-L",
+    "name": "apple/FastFrames-L",
+    "display_name": "FastFrames-L",
+    "url": "https://huggingface.co/apple/FastFrames-L",
+    "author": "apple",
+    "pipeline_tag": "text-to-video",
+    "likes": 633,
+    "downloads": 0,
+    "tags": [
+      "safetensors",
+      "text-to-video",
+      "arxiv:2611.23226",
+      "base_model:Wan-AI/Wan2.1-T2V-14B",
+      "base_model:finetune:Wan-AI/Wan2.1-T2V-14B",
+      "license:apple-amlr",
+      "region:us"
+    ],
+    "created_at": "2026-11-16T17:21:04.000Z",
+    "source": "hf-trending",
+    "collected_at": "2026-11-26T18:51:28.157270",
+    "display_priority": 127,
     "is_core": true
   },
   {
@@ -4671,7 +4832,7 @@
     "created_at": "2026-08-25T16:39:34.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-11T10:20:32.267373",
-    "display_priority": 123,
+    "display_priority": 128,
     "is_core": true
   },
   {
@@ -4691,7 +4852,7 @@
     "created_at": "2026-04-29T17:08:26.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-17T08:14:02.161538",
-    "display_priority": 124,
+    "display_priority": 129,
     "is_core": true
   },
   {
@@ -4715,7 +4876,7 @@
     "created_at": "2026-03-05T16:04:16.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733940",
-    "display_priority": 125,
+    "display_priority": 130,
     "is_core": true
   },
   {
@@ -4738,7 +4899,69 @@
     "created_at": "2026-06-01T03:04:03.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-17T11:23:27.131949",
-    "display_priority": 126,
+    "display_priority": 131,
+    "is_core": true
+  },
+  {
+    "id": "hf-llamaindex--OCRia-nano-1",
+    "name": "llamaindex/OCRia-nano-1",
+    "display_name": "OCRia-nano-1",
+    "url": "https://huggingface.co/llamaindex/OCRia-nano-1",
+    "author": "llamaindex",
+    "pipeline_tag": "image-to-text",
+    "likes": 247,
+    "downloads": 126,
+    "tags": [
+      "liteparse",
+      "onnx",
+      "ocr",
+      "pdf",
+      "markdown",
+      "document-parsing",
+      "tables",
+      "layout",
+      "cpu",
+      "parsebench",
+      "image-to-text",
+      "multilingual",
+      "license:other",
+      "region:us"
+    ],
+    "created_at": "2026-11-03T21:44:40.000Z",
+    "source": "hf-trending",
+    "collected_at": "2026-11-26T18:51:28.157270",
+    "display_priority": 132,
+    "is_core": true
+  },
+  {
+    "id": "hf-sand-ai--MAGI-2-preview",
+    "name": "sand-ai/MAGI-2-preview",
+    "display_name": "MAGI-2-preview",
+    "url": "https://huggingface.co/sand-ai/MAGI-2-preview",
+    "author": "sand-ai",
+    "pipeline_tag": "image-text-to-video",
+    "likes": 243,
+    "downloads": 0,
+    "tags": [
+      "safetensors",
+      "text-to-video",
+      "image-to-video",
+      "image-text-to-video",
+      "text-to-audio-video",
+      "image-to-audio-video",
+      "image-text-to-audio-video",
+      "audio-video-generation",
+      "multimodal",
+      "synchronized-audio-video",
+      "mixture-of-experts",
+      "magi-2-preview",
+      "license:apache-2.0",
+      "region:us"
+    ],
+    "created_at": "2026-08-03T12:34:20.000Z",
+    "source": "hf-trending",
+    "collected_at": "2026-11-26T18:51:28.157270",
+    "display_priority": 133,
     "is_core": true
   },
   {
@@ -4783,7 +5006,7 @@
     "created_at": "2026-07-23T07:55:24.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-12T01:14:17.744915",
-    "display_priority": 127,
+    "display_priority": 134,
     "is_core": true
   },
   {
@@ -4808,7 +5031,7 @@
     "created_at": "2026-05-08T13:06:04.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-11T02:28:58.864373",
-    "display_priority": 128,
+    "display_priority": 135,
     "is_core": true
   },
   {
@@ -4834,7 +5057,7 @@
     "created_at": "2026-08-07T12:23:29.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-13T18:53:47.354710",
-    "display_priority": 129,
+    "display_priority": 136,
     "is_core": true
   },
   {
@@ -4865,7 +5088,7 @@
     "created_at": "2026-09-21T15:03:21.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-24T10:51:20.540100",
-    "display_priority": 130,
+    "display_priority": 137,
     "is_core": true
   },
   {
@@ -4894,7 +5117,7 @@
     "created_at": "2026-09-21T20:09:04.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-25T02:44:02.300666",
-    "display_priority": 131,
+    "display_priority": 138,
     "is_core": true
   },
   {
@@ -4924,7 +5147,7 @@
     "created_at": "2025-05-11T15:50:35.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-20T10:23:00.969187",
-    "display_priority": 132,
+    "display_priority": 139,
     "is_core": true
   },
   {
@@ -4955,7 +5178,7 @@
     "created_at": "2026-09-16T10:02:50.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-20T10:23:00.969164",
-    "display_priority": 133,
+    "display_priority": 140,
     "is_core": true
   },
   {
@@ -4982,7 +5205,7 @@
     "created_at": "2026-08-05T21:58:56.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-06T08:20:39.616198",
-    "display_priority": 134,
+    "display_priority": 141,
     "is_core": true
   },
   {
@@ -5008,7 +5231,7 @@
     "created_at": "2026-08-11T11:34:34.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-23T18:19:48.140753",
-    "display_priority": 135,
+    "display_priority": 142,
     "is_core": true
   },
   {
@@ -5041,7 +5264,7 @@
     "created_at": "2026-09-10T12:16:21.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-20T15:11:52.566173",
-    "display_priority": 136,
+    "display_priority": 143,
     "is_core": true
   },
   {
@@ -5071,7 +5294,7 @@
     "created_at": "2026-09-11T13:29:48.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-19T10:03:44.960863",
-    "display_priority": 137,
+    "display_priority": 144,
     "is_core": true
   },
   {
@@ -5128,7 +5351,7 @@
     "created_at": "2026-09-18T11:02:15.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-22T20:43:53.889977",
-    "display_priority": 138,
+    "display_priority": 145,
     "is_core": true
   },
   {
@@ -5212,7 +5435,7 @@
     "created_at": "2026-09-19T03:23:34.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-21T17:33:24.367264",
-    "display_priority": 139,
+    "display_priority": 146,
     "is_core": true
   },
   {
@@ -5239,7 +5462,7 @@
     "created_at": "2026-09-20T21:43:20.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-23T15:52:57.835224",
-    "display_priority": 140,
+    "display_priority": 147,
     "is_core": true
   },
   {
@@ -5271,7 +5494,7 @@
     "created_at": "2026-09-18T05:05:55.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-18T20:14:10.514377",
-    "display_priority": 141,
+    "display_priority": 148,
     "is_core": true
   },
   {
@@ -5300,7 +5523,7 @@
     "created_at": "2026-09-18T01:18:02.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-20T20:04:33.301735",
-    "display_priority": 142,
+    "display_priority": 149,
     "is_core": true
   },
   {
@@ -5330,7 +5553,7 @@
     "created_at": "2026-09-16T18:25:10.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-18T10:20:22.605962",
-    "display_priority": 143,
+    "display_priority": 150,
     "is_core": true
   },
   {
@@ -5358,7 +5581,7 @@
     "created_at": "2026-08-07T12:59:07.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-07T18:44:10.992647",
-    "display_priority": 144,
+    "display_priority": 151,
     "is_core": true
   },
   {
@@ -5381,7 +5604,7 @@
     "created_at": "2026-08-05T19:05:53.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-07T18:44:10.992652",
-    "display_priority": 145,
+    "display_priority": 152,
     "is_core": true
   },
   {
@@ -5412,7 +5635,7 @@
     "created_at": "2026-05-25T14:19:58.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-20T08:45:41.795656",
-    "display_priority": 146,
+    "display_priority": 153,
     "is_core": true
   },
   {
@@ -5436,7 +5659,7 @@
     "created_at": "2026-09-02T05:03:41.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-03T10:29:00.787360",
-    "display_priority": 147,
+    "display_priority": 154,
     "is_core": true
   },
   {
@@ -5473,7 +5696,7 @@
     "created_at": "2026-08-10T16:51:40.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-11T12:46:43.921344",
-    "display_priority": 148,
+    "display_priority": 155,
     "is_core": true
   },
   {
@@ -5502,7 +5725,7 @@
     "created_at": "2026-07-18T18:42:07.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-20T19:29:47.924591",
-    "display_priority": 149,
+    "display_priority": 156,
     "is_core": true
   },
   {
@@ -5526,7 +5749,7 @@
     "created_at": "2026-08-26T03:48:27.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-27T06:01:09.143422",
-    "display_priority": 150,
+    "display_priority": 157,
     "is_core": true
   },
   {
@@ -5552,7 +5775,7 @@
     "created_at": "2026-07-28T02:16:04.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-02T02:00:10.826984",
-    "display_priority": 151,
+    "display_priority": 158,
     "is_core": true
   },
   {
@@ -5578,7 +5801,7 @@
     "created_at": "2026-08-09T22:44:55.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-23T12:24:16.856351",
-    "display_priority": 152,
+    "display_priority": 159,
     "is_core": true
   },
   {
@@ -5614,7 +5837,7 @@
     "created_at": "2026-08-14T14:28:43.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-31T07:18:57.028227",
-    "display_priority": 153,
+    "display_priority": 160,
     "is_core": true
   },
   {
@@ -5642,7 +5865,7 @@
     "created_at": "2026-04-14T06:17:20.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733920",
-    "display_priority": 154,
+    "display_priority": 161,
     "is_core": true
   },
   {
@@ -5673,7 +5896,7 @@
     "created_at": "2026-09-05T18:51:01.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-06T19:50:45.271629",
-    "display_priority": 155,
+    "display_priority": 162,
     "is_core": true
   },
   {
@@ -5717,7 +5940,7 @@
     "created_at": "2026-08-06T05:40:36.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-06T13:47:03.306246",
-    "display_priority": 156,
+    "display_priority": 163,
     "is_core": true
   },
   {
@@ -5741,7 +5964,7 @@
     "created_at": "2026-08-04T03:15:02.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-10T07:16:36.956840",
-    "display_priority": 157,
+    "display_priority": 164,
     "is_core": true
   },
   {
@@ -5765,7 +5988,7 @@
     "created_at": "2026-08-24T03:18:07.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-24T18:29:34.453046",
-    "display_priority": 158,
+    "display_priority": 165,
     "is_core": true
   },
   {
@@ -5793,33 +6016,7 @@
     "created_at": "2026-08-31T08:31:49.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-07T02:06:50.642673",
-    "display_priority": 159,
-    "is_core": true
-  },
-  {
-    "id": "hf-NicoLab28--ClipProj-MiniMax-H3",
-    "name": "NicoLab28/ClipProj-MiniMax-H3",
-    "display_name": "ClipProj-MiniMax-H3",
-    "url": "https://huggingface.co/NicoLab28/ClipProj-MiniMax-H3",
-    "author": "NicoLab28",
-    "pipeline_tag": "text-to-video",
-    "likes": 71,
-    "downloads": 0,
-    "tags": [
-      "comfyui",
-      "minimax-h3",
-      "text-to-video",
-      "qwen3-vl",
-      "text-encoder",
-      "base_model:Comfy-Org/MiniMax-H3",
-      "base_model:finetune:Comfy-Org/MiniMax-H3",
-      "license:mit",
-      "region:us"
-    ],
-    "created_at": "2026-08-09T09:41:21.000Z",
-    "source": "hf-trending",
-    "collected_at": "2026-08-11T01:06:48.457027",
-    "display_priority": 160,
+    "display_priority": 166,
     "is_core": true
   },
   {
@@ -5848,7 +6045,7 @@
     "created_at": "2026-07-18T11:47:54.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-20T19:29:47.924873",
-    "display_priority": 161,
+    "display_priority": 167,
     "is_core": true
   },
   {
@@ -5873,7 +6070,7 @@
     "created_at": "2026-05-08T13:09:29.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-11T02:28:58.864415",
-    "display_priority": 162,
+    "display_priority": 168,
     "is_core": true
   },
   {
@@ -5899,7 +6096,7 @@
     "created_at": "2026-08-17T08:38:34.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-25T12:33:11.624900",
-    "display_priority": 163,
+    "display_priority": 169,
     "is_core": true
   },
   {
@@ -5928,7 +6125,7 @@
     "created_at": "2026-06-09T04:03:30.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-17T11:23:27.131921",
-    "display_priority": 164,
+    "display_priority": 170,
     "is_core": true
   },
   {
@@ -5965,7 +6162,7 @@
     "created_at": "2026-05-13T16:23:12.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-20T08:57:46.993970",
-    "display_priority": 165,
+    "display_priority": 171,
     "is_core": true
   },
   {
@@ -5994,7 +6191,7 @@
     "created_at": "2026-07-31T14:09:23.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-05T08:23:38.326371",
-    "display_priority": 166,
+    "display_priority": 172,
     "is_core": true
   },
   {
@@ -6023,7 +6220,7 @@
     "created_at": "2026-09-09T18:30:33.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-10T15:36:12.165611",
-    "display_priority": 167,
+    "display_priority": 173,
     "is_core": true
   },
   {
@@ -6069,7 +6266,7 @@
     "created_at": "2026-07-27T11:48:45.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-29T01:52:33.710492",
-    "display_priority": 168,
+    "display_priority": 174,
     "is_core": true
   },
   {
@@ -6115,7 +6312,7 @@
     "created_at": "2026-07-27T12:18:40.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-29T13:51:31.073678",
-    "display_priority": 169,
+    "display_priority": 175,
     "is_core": true
   },
   {
@@ -6202,7 +6399,7 @@
     "created_at": "2026-04-20T15:16:51.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-02T09:54:05.323888",
-    "display_priority": 170,
+    "display_priority": 176,
     "is_core": true
   },
   {
@@ -6231,7 +6428,7 @@
     "created_at": "2026-07-10T08:41:49.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-14T13:15:50.410293",
-    "display_priority": 171,
+    "display_priority": 177,
     "is_core": true
   },
   {
@@ -6258,7 +6455,7 @@
     "created_at": "2026-07-19T12:55:10.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-22T19:01:50.559428",
-    "display_priority": 172,
+    "display_priority": 178,
     "is_core": true
   },
   {
@@ -6297,7 +6494,7 @@
     "created_at": "2026-04-01T22:06:52.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-15T08:42:52.438323",
-    "display_priority": 173,
+    "display_priority": 179,
     "is_core": true
   },
   {
@@ -6333,7 +6530,33 @@
     "created_at": "2026-05-19T08:19:23.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-09T14:37:44.644627",
-    "display_priority": 174,
+    "display_priority": 180,
+    "is_core": true
+  },
+  {
+    "id": "hf-kandinskylab--Kandinsky-ImageSR-2.0",
+    "name": "kandinskylab/Kandinsky-ImageSR-2.0",
+    "display_name": "Kandinsky-ImageSR-2.0",
+    "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
+    "author": "kandinskylab",
+    "pipeline_tag": "image-to-image",
+    "likes": 56,
+    "downloads": 4,
+    "tags": [
+      "diffusers",
+      "safetensors",
+      "super-resolution",
+      "image-super-resolution",
+      "kandinsky",
+      "image-to-image",
+      "license:mit",
+      "diffusers:KandinskyImageSRPipeline",
+      "region:us"
+    ],
+    "created_at": "2026-11-24T08:51:19.000Z",
+    "source": "hf-trending",
+    "collected_at": "2026-11-26T18:51:28.157270",
+    "display_priority": 181,
     "is_core": true
   },
   {
@@ -6368,7 +6591,7 @@
     "created_at": "2026-04-23T10:09:22.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-12T02:14:25.384156",
-    "display_priority": 175,
+    "display_priority": 182,
     "is_core": true
   },
   {
@@ -6401,7 +6624,7 @@
     "created_at": "2026-06-29T20:09:50.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-03T19:07:08.423518",
-    "display_priority": 176,
+    "display_priority": 183,
     "is_core": true
   },
   {
@@ -6436,7 +6659,7 @@
     "created_at": "2026-07-14T06:35:39.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-15T07:54:46.789061",
-    "display_priority": 177,
+    "display_priority": 184,
     "is_core": true
   },
   {
@@ -6464,7 +6687,7 @@
     "created_at": "2026-06-17T11:28:29.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-20T13:45:32.097781",
-    "display_priority": 178,
+    "display_priority": 185,
     "is_core": true
   },
   {
@@ -6508,7 +6731,7 @@
     "created_at": "2026-05-20T13:09:50.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-19T03:34:45.896747",
-    "display_priority": 179,
+    "display_priority": 186,
     "is_core": true
   },
   {
@@ -6539,7 +6762,7 @@
     "created_at": "2026-07-15T17:10:36.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-21T01:55:47.412078",
-    "display_priority": 180,
+    "display_priority": 187,
     "is_core": true
   },
   {
@@ -6582,7 +6805,7 @@
     "created_at": "2026-05-05T15:00:16.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-18T20:15:23.806267",
-    "display_priority": 181,
+    "display_priority": 188,
     "is_core": true
   },
   {
@@ -6621,7 +6844,7 @@
     "created_at": "2026-04-29T07:46:41.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-21T02:37:42.027416",
-    "display_priority": 182,
+    "display_priority": 189,
     "is_core": true
   },
   {
@@ -6706,7 +6929,7 @@
     "created_at": "2026-04-20T15:15:55.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-30T13:31:26.989174",
-    "display_priority": 183,
+    "display_priority": 190,
     "is_core": true
   },
   {
@@ -6733,7 +6956,7 @@
     "created_at": "2026-07-03T10:56:01.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-05T13:15:16.976110",
-    "display_priority": 184,
+    "display_priority": 191,
     "is_core": true
   },
   {
@@ -6766,7 +6989,7 @@
     "created_at": "2026-05-09T04:20:48.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-15T13:49:27.928797",
-    "display_priority": 185,
+    "display_priority": 192,
     "is_core": true
   },
   {
@@ -6787,7 +7010,7 @@
     "created_at": "2026-04-30T10:18:49.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-13T14:16:25.219466",
-    "display_priority": 186,
+    "display_priority": 193,
     "is_core": true
   },
   {
@@ -6813,7 +7036,7 @@
     "created_at": "2026-05-13T15:12:13.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-19T02:35:51.388166",
-    "display_priority": 187,
+    "display_priority": 194,
     "is_core": true
   },
   {
@@ -6854,7 +7077,7 @@
     "created_at": "2026-03-10T12:21:20.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-05T13:21:22.339381",
-    "display_priority": 188,
+    "display_priority": 195,
     "is_core": true
   },
   {
@@ -6878,7 +7101,7 @@
     "created_at": "2026-06-30T08:46:20.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-30T09:00:51.850200",
-    "display_priority": 189,
+    "display_priority": 196,
     "is_core": true
   },
   {
@@ -6902,7 +7125,7 @@
     "created_at": "2026-06-30T08:42:01.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-30T09:00:51.850237",
-    "display_priority": 190,
+    "display_priority": 197,
     "is_core": true
   },
   {
@@ -6933,7 +7156,7 @@
     "created_at": "2026-09-14T02:30:01.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-14T02:38:09.033462",
-    "display_priority": 191,
+    "display_priority": 198,
     "is_core": true
   },
   {
@@ -6958,7 +7181,36 @@
     "created_at": "2026-09-14T02:21:43.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-14T02:38:09.033530",
-    "display_priority": 192,
+    "display_priority": 199,
+    "is_core": true
+  },
+  {
+    "id": "hf-WillNuyen228--auramask-marker",
+    "name": "WillNuyen228/auramask-marker",
+    "display_name": "auramask-marker",
+    "url": "https://huggingface.co/WillNuyen228/auramask-marker",
+    "author": "WillNuyen228",
+    "pipeline_tag": "image-to-image",
+    "likes": 1,
+    "downloads": 0,
+    "tags": [
+      "keras",
+      "tflite",
+      "adversarial",
+      "aesthetic",
+      "quality",
+      "filter",
+      "image-to-image",
+      "dataset:logasja/FDF",
+      "base_model:logasja/ArcFace",
+      "base_model:finetune:logasja/ArcFace",
+      "license:gpl-3.0",
+      "region:us"
+    ],
+    "created_at": "2026-06-30T19:41:51.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-06-30T19:46:24.754445",
+    "display_priority": 200,
     "is_core": true
   },
   {
@@ -6996,36 +7248,7 @@
     "created_at": "2026-08-13T18:23:21.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-13T18:53:47.396503",
-    "display_priority": 193,
-    "is_core": true
-  },
-  {
-    "id": "hf-WillNuyen228--auramask-marker",
-    "name": "WillNuyen228/auramask-marker",
-    "display_name": "auramask-marker",
-    "url": "https://huggingface.co/WillNuyen228/auramask-marker",
-    "author": "WillNuyen228",
-    "pipeline_tag": "image-to-image",
-    "likes": 1,
-    "downloads": 0,
-    "tags": [
-      "keras",
-      "tflite",
-      "adversarial",
-      "aesthetic",
-      "quality",
-      "filter",
-      "image-to-image",
-      "dataset:logasja/FDF",
-      "base_model:logasja/ArcFace",
-      "base_model:finetune:logasja/ArcFace",
-      "license:gpl-3.0",
-      "region:us"
-    ],
-    "created_at": "2026-06-30T19:41:51.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-06-30T19:46:24.754445",
-    "display_priority": 194,
+    "display_priority": 201,
     "is_core": true
   },
   {
@@ -7054,7 +7277,7 @@
     "created_at": "2026-09-10T01:58:06.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-10T02:20:43.404884",
-    "display_priority": 195,
+    "display_priority": 202,
     "is_core": true
   },
   {
@@ -7078,7 +7301,7 @@
     "created_at": "2026-05-28T02:08:34.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-28T02:28:34.830474",
-    "display_priority": 196,
+    "display_priority": 203,
     "is_core": true
   },
   {
@@ -7101,7 +7324,7 @@
     "created_at": "2026-07-06T15:04:11.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-06T15:16:59.640951",
-    "display_priority": 197,
+    "display_priority": 204,
     "is_core": true
   },
   {
@@ -7124,7 +7347,7 @@
     "created_at": "2026-07-17T12:53:45.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-17T13:11:12.201794",
-    "display_priority": 198,
+    "display_priority": 205,
     "is_core": true
   },
   {
@@ -7147,7 +7370,7 @@
     "created_at": "2026-09-08T20:32:25.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-08T20:33:49.251448",
-    "display_priority": 199,
+    "display_priority": 206,
     "is_core": true
   },
   {
@@ -7170,7 +7393,7 @@
     "created_at": "2026-09-18T15:21:08.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-18T15:33:24.904050",
-    "display_priority": 200,
+    "display_priority": 207,
     "is_core": true
   },
   {
@@ -7195,7 +7418,7 @@
     "created_at": "2026-04-29T19:02:58.000Z",
     "source": "hf-newest",
     "collected_at": "2026-04-29T19:15:02.966320",
-    "display_priority": 201,
+    "display_priority": 208,
     "is_core": true
   },
   {
@@ -7222,7 +7445,7 @@
     "created_at": "2026-05-15T13:45:54.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-15T13:49:28.031352",
-    "display_priority": 202,
+    "display_priority": 209,
     "is_core": true
   },
   {
@@ -7247,7 +7470,7 @@
     "created_at": "2026-07-03T08:51:14.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-03T08:53:27.956100",
-    "display_priority": 203,
+    "display_priority": 210,
     "is_core": true
   },
   {
@@ -7272,7 +7495,7 @@
     "created_at": "2026-07-03T08:45:15.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-03T08:53:27.956187",
-    "display_priority": 204,
+    "display_priority": 211,
     "is_core": true
   },
   {
@@ -7305,7 +7528,7 @@
     "created_at": "2026-07-06T02:06:34.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-06T02:27:43.318454",
-    "display_priority": 205,
+    "display_priority": 212,
     "is_core": true
   },
   {
@@ -7330,7 +7553,7 @@
     "created_at": "2026-06-20T13:25:45.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-20T13:45:32.150493",
-    "display_priority": 206,
+    "display_priority": 213,
     "is_core": true
   },
   {
@@ -7355,7 +7578,7 @@
     "created_at": "2026-07-06T09:51:15.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-06T10:01:05.444256",
-    "display_priority": 207,
+    "display_priority": 214,
     "is_core": true
   },
   {
@@ -7380,7 +7603,7 @@
     "created_at": "2026-07-18T18:25:41.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-18T18:53:20.006375",
-    "display_priority": 208,
+    "display_priority": 215,
     "is_core": true
   },
   {
@@ -7410,7 +7633,7 @@
     "created_at": "2026-09-11T01:59:21.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-11T02:16:57.036248",
-    "display_priority": 209,
+    "display_priority": 216,
     "is_core": true
   },
   {
@@ -7437,7 +7660,7 @@
     "created_at": "2026-09-13T15:08:32.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-13T15:24:18.026447",
-    "display_priority": 210,
+    "display_priority": 217,
     "is_core": true
   },
   {
@@ -7460,7 +7683,7 @@
     "created_at": "2026-06-20T13:22:52.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-20T13:45:32.150506",
-    "display_priority": 211,
+    "display_priority": 218,
     "is_core": true
   },
   {
@@ -7481,7 +7704,7 @@
     "created_at": "2026-07-28T13:37:39.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-28T13:46:20.321690",
-    "display_priority": 212,
+    "display_priority": 219,
     "is_core": true
   },
   {
@@ -7506,7 +7729,7 @@
     "created_at": "2026-06-22T20:28:20.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-22T20:38:11.031359",
-    "display_priority": 213,
+    "display_priority": 220,
     "is_core": true
   },
   {
@@ -7531,7 +7754,7 @@
     "created_at": "2026-07-14T18:54:45.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-14T19:07:46.321212",
-    "display_priority": 214,
+    "display_priority": 221,
     "is_core": true
   },
   {
@@ -7555,7 +7778,7 @@
     "created_at": "2026-07-17T12:54:38.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-17T13:11:12.201786",
-    "display_priority": 215,
+    "display_priority": 222,
     "is_core": true
   },
   {
@@ -7595,7 +7818,7 @@
     "created_at": "2026-08-10T18:32:16.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-10T18:46:07.170968",
-    "display_priority": 216,
+    "display_priority": 223,
     "is_core": true
   },
   {
@@ -7617,7 +7840,7 @@
     "created_at": "2026-09-13T15:20:05.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-13T15:24:18.026387",
-    "display_priority": 217,
+    "display_priority": 224,
     "is_core": true
   },
   {
@@ -7653,7 +7876,7 @@
     "created_at": "2026-04-28T10:03:57.000Z",
     "source": "hf-newest",
     "collected_at": "2026-04-28T10:16:50.101109",
-    "display_priority": 218,
+    "display_priority": 225,
     "is_core": true
   },
   {
@@ -7693,7 +7916,7 @@
     "created_at": "2026-05-04T08:12:30.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-04T08:22:33.165217",
-    "display_priority": 219,
+    "display_priority": 226,
     "is_core": true
   },
   {
@@ -7727,7 +7950,7 @@
     "created_at": "2026-05-05T07:47:35.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-05T07:59:44.389159",
-    "display_priority": 220,
+    "display_priority": 227,
     "is_core": true
   },
   {
@@ -7760,7 +7983,7 @@
     "created_at": "2026-05-12T08:23:23.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-12T08:31:12.408184",
-    "display_priority": 221,
+    "display_priority": 228,
     "is_core": true
   },
   {
@@ -7788,7 +8011,131 @@
     "created_at": "2026-07-09T09:07:02.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-09T09:25:48.421455",
-    "display_priority": 222,
+    "display_priority": 229,
+    "is_core": true
+  },
+  {
+    "id": "hf-kerasformers--tipsv2-g14-dpt",
+    "name": "kerasformers/tipsv2-g14-dpt",
+    "display_name": "tipsv2-g14-dpt",
+    "url": "https://huggingface.co/kerasformers/tipsv2-g14-dpt",
+    "author": "kerasformers",
+    "pipeline_tag": "depth-estimation",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "kerasformers",
+      "keras",
+      "tipsv2",
+      "dpt",
+      "depth-estimation",
+      "image-segmentation",
+      "arxiv:2604.12012",
+      "pytorch",
+      "jax",
+      "tf",
+      "base_model:google/tipsv2-g14-dpt",
+      "base_model:finetune:google/tipsv2-g14-dpt",
+      "license:apache-2.0",
+      "region:us"
+    ],
+    "created_at": "2026-08-23T00:35:02.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-08-23T00:53:13.910079",
+    "display_priority": 230,
+    "is_core": true
+  },
+  {
+    "id": "hf-kerasformers--tipsv2-so400m14-dpt",
+    "name": "kerasformers/tipsv2-so400m14-dpt",
+    "display_name": "tipsv2-so400m14-dpt",
+    "url": "https://huggingface.co/kerasformers/tipsv2-so400m14-dpt",
+    "author": "kerasformers",
+    "pipeline_tag": "depth-estimation",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "kerasformers",
+      "keras",
+      "tipsv2",
+      "dpt",
+      "depth-estimation",
+      "image-segmentation",
+      "arxiv:2604.12012",
+      "pytorch",
+      "jax",
+      "tf",
+      "base_model:google/tipsv2-so400m14-dpt",
+      "base_model:finetune:google/tipsv2-so400m14-dpt",
+      "license:apache-2.0",
+      "region:us"
+    ],
+    "created_at": "2026-08-23T00:34:24.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-08-23T00:53:13.910088",
+    "display_priority": 231,
+    "is_core": true
+  },
+  {
+    "id": "hf-kerasformers--tipsv2-l14-dpt",
+    "name": "kerasformers/tipsv2-l14-dpt",
+    "display_name": "tipsv2-l14-dpt",
+    "url": "https://huggingface.co/kerasformers/tipsv2-l14-dpt",
+    "author": "kerasformers",
+    "pipeline_tag": "depth-estimation",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "kerasformers",
+      "keras",
+      "tipsv2",
+      "dpt",
+      "depth-estimation",
+      "image-segmentation",
+      "arxiv:2604.12012",
+      "pytorch",
+      "jax",
+      "tf",
+      "base_model:google/tipsv2-l14-dpt",
+      "base_model:finetune:google/tipsv2-l14-dpt",
+      "license:apache-2.0",
+      "region:us"
+    ],
+    "created_at": "2026-08-23T00:34:00.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-08-23T00:53:13.910090",
+    "display_priority": 232,
+    "is_core": true
+  },
+  {
+    "id": "hf-kerasformers--tipsv2-b14-dpt",
+    "name": "kerasformers/tipsv2-b14-dpt",
+    "display_name": "tipsv2-b14-dpt",
+    "url": "https://huggingface.co/kerasformers/tipsv2-b14-dpt",
+    "author": "kerasformers",
+    "pipeline_tag": "depth-estimation",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "kerasformers",
+      "keras",
+      "tipsv2",
+      "dpt",
+      "depth-estimation",
+      "image-segmentation",
+      "arxiv:2604.12012",
+      "pytorch",
+      "jax",
+      "tf",
+      "base_model:google/tipsv2-b14-dpt",
+      "base_model:finetune:google/tipsv2-b14-dpt",
+      "license:apache-2.0",
+      "region:us"
+    ],
+    "created_at": "2026-08-23T00:33:42.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-08-23T00:53:13.910113",
+    "display_priority": 233,
     "is_core": true
   },
   {
@@ -7812,7 +8159,7 @@
     "created_at": "2026-05-20T02:33:05.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-20T02:36:23.493951",
-    "display_priority": 223,
+    "display_priority": 234,
     "is_core": true
   },
   {
@@ -7836,7 +8183,7 @@
     "created_at": "2026-05-20T02:25:05.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-20T02:36:23.494009",
-    "display_priority": 224,
+    "display_priority": 235,
     "is_core": true
   },
   {
@@ -7861,7 +8208,7 @@
     "created_at": "2026-06-19T19:24:55.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-19T19:30:41.092946",
-    "display_priority": 225,
+    "display_priority": 236,
     "is_core": true
   },
   {
@@ -7901,7 +8248,7 @@
     "created_at": "2026-07-26T01:25:58.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-26T02:01:00.355264",
-    "display_priority": 226,
+    "display_priority": 237,
     "is_core": true
   },
   {
@@ -7931,7 +8278,7 @@
     "created_at": "2026-08-23T00:32:31.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-23T00:53:13.910117",
-    "display_priority": 227,
+    "display_priority": 238,
     "is_core": true
   },
   {
@@ -7961,7 +8308,7 @@
     "created_at": "2026-08-23T00:31:46.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-23T00:53:13.910120",
-    "display_priority": 228,
+    "display_priority": 239,
     "is_core": true
   },
   {
@@ -7991,7 +8338,7 @@
     "created_at": "2026-08-23T00:31:20.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-23T00:53:13.910124",
-    "display_priority": 229,
+    "display_priority": 240,
     "is_core": true
   },
   {
@@ -8021,7 +8368,7 @@
     "created_at": "2026-08-23T00:31:01.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-23T00:53:13.910126",
-    "display_priority": 230,
+    "display_priority": 241,
     "is_core": true
   },
   {
@@ -8049,7 +8396,177 @@
     "created_at": "2026-09-16T20:37:57.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-16T20:43:34.824472",
-    "display_priority": 231,
+    "display_priority": 242,
+    "is_core": true
+  },
+  {
+    "id": "hf-tolyho--soundstream-librispeech-16khz",
+    "name": "tolyho/soundstream-librispeech-16khz",
+    "display_name": "soundstream-librispeech-16khz",
+    "url": "https://huggingface.co/tolyho/soundstream-librispeech-16khz",
+    "author": "tolyho",
+    "pipeline_tag": "audio-to-audio",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "pytorch",
+      "audio",
+      "speech",
+      "codec",
+      "soundstream",
+      "rvq",
+      "audio-to-audio",
+      "en",
+      "dataset:librispeech_asr",
+      "license:mit",
+      "region:us"
+    ],
+    "created_at": "2026-05-15T08:28:15.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-05-15T08:42:52.479853",
+    "display_priority": 243,
+    "is_core": true
+  },
+  {
+    "id": "hf-Trpng2voices--Talon-Black_Ops",
+    "name": "Trpng2voices/Talon-Black_Ops",
+    "display_name": "Talon-Black_Ops",
+    "url": "https://huggingface.co/Trpng2voices/Talon-Black_Ops",
+    "author": "Trpng2voices",
+    "pipeline_tag": "audio-to-audio",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "audio-to-audio",
+      "en",
+      "region:us"
+    ],
+    "created_at": "2026-05-27T14:44:18.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-05-27T15:01:21.549237",
+    "display_priority": 244,
+    "is_core": true
+  },
+  {
+    "id": "hf-Trpng2voices--The_Patriarch",
+    "name": "Trpng2voices/The_Patriarch",
+    "display_name": "The_Patriarch",
+    "url": "https://huggingface.co/Trpng2voices/The_Patriarch",
+    "author": "Trpng2voices",
+    "pipeline_tag": "audio-to-audio",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "audio-to-audio",
+      "en",
+      "region:us"
+    ],
+    "created_at": "2026-05-27T14:37:15.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-05-27T15:01:21.549290",
+    "display_priority": 245,
+    "is_core": true
+  },
+  {
+    "id": "hf-tiny-aya-translate--tr-hi-s2st-v0.2",
+    "name": "tiny-aya-translate/tr-hi-s2st-v0.2",
+    "display_name": "tr-hi-s2st-v0.2",
+    "url": "https://huggingface.co/tiny-aya-translate/tr-hi-s2st-v0.2",
+    "author": "tiny-aya-translate",
+    "pipeline_tag": "audio-to-audio",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "peft",
+      "safetensors",
+      "speech-to-speech-translation",
+      "simultaneous-translation",
+      "moshi",
+      "mimi",
+      "lora",
+      "tpu",
+      "turkish",
+      "hindi",
+      "audio-to-audio",
+      "tr",
+      "hi",
+      "dataset:tiny-aya-translate/fleurs-tr-hi-mimi-encoded",
+      "base_model:CohereLabs/tiny-aya-base",
+      "base_model:adapter:CohereLabs/tiny-aya-base",
+      "license:apache-2.0",
+      "region:us"
+    ],
+    "created_at": "2026-06-27T02:20:17.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-06-27T02:31:00.666170",
+    "display_priority": 246,
+    "is_core": true
+  },
+  {
+    "id": "hf-Trepang2-Enjoyer--CSGO_Separatist",
+    "name": "Trepang2-Enjoyer/CSGO_Separatist",
+    "display_name": "CSGO_Separatist",
+    "url": "https://huggingface.co/Trepang2-Enjoyer/CSGO_Separatist",
+    "author": "Trepang2-Enjoyer",
+    "pipeline_tag": "audio-to-audio",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "audio-to-audio",
+      "en",
+      "region:us"
+    ],
+    "created_at": "2026-07-02T13:40:45.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-07-02T13:43:50.803751",
+    "display_priority": 247,
+    "is_core": true
+  },
+  {
+    "id": "hf-ailixiya825--soVits4.1_paimon",
+    "name": "ailixiya825/soVits4.1_paimon",
+    "display_name": "soVits4.1_paimon",
+    "url": "https://huggingface.co/ailixiya825/soVits4.1_paimon",
+    "author": "ailixiya825",
+    "pipeline_tag": "audio-to-audio",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "audio-to-audio",
+      "dataset:umoubuton/paimon",
+      "license:mit",
+      "region:us"
+    ],
+    "created_at": "2026-07-17T13:00:05.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-07-17T13:11:12.201751",
+    "display_priority": 248,
+    "is_core": true
+  },
+  {
+    "id": "hf-t4t2k1m--yt-precount-scnet-tran-onnx",
+    "name": "t4t2k1m/yt-precount-scnet-tran-onnx",
+    "display_name": "yt-precount-scnet-tran-onnx",
+    "url": "https://huggingface.co/t4t2k1m/yt-precount-scnet-tran-onnx",
+    "author": "t4t2k1m",
+    "pipeline_tag": "audio-to-audio",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "onnx",
+      "music-source-separation",
+      "stem-separation",
+      "scnet",
+      "onnxruntime-web",
+      "webgpu",
+      "audio-to-audio",
+      "license:other",
+      "region:us"
+    ],
+    "created_at": "2026-07-28T08:12:51.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-07-28T08:20:22.631738",
+    "display_priority": 249,
     "is_core": true
   },
   {
@@ -8073,7 +8590,7 @@
     "created_at": "2026-04-24T08:15:20.000Z",
     "source": "hf-newest",
     "collected_at": "2026-04-24T08:20:51.403155",
-    "display_priority": 232,
+    "display_priority": 250,
     "is_core": true
   },
   {
@@ -8097,7 +8614,7 @@
     "created_at": "2026-04-28T19:18:16.000Z",
     "source": "hf-newest",
     "collected_at": "2026-04-28T19:29:46.883767",
-    "display_priority": 233,
+    "display_priority": 251,
     "is_core": true
   },
   {
@@ -8124,7 +8641,7 @@
     "created_at": "2026-05-11T02:08:59.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-11T02:28:58.925872",
-    "display_priority": 234,
+    "display_priority": 252,
     "is_core": true
   },
   {
@@ -8148,7 +8665,7 @@
     "created_at": "2026-05-13T14:07:18.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-13T14:16:25.337090",
-    "display_priority": 235,
+    "display_priority": 253,
     "is_core": true
   },
   {
@@ -8175,7 +8692,7 @@
     "created_at": "2026-05-16T01:54:41.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-16T02:11:53.852061",
-    "display_priority": 236,
+    "display_priority": 254,
     "is_core": true
   },
   {
@@ -8202,7 +8719,7 @@
     "created_at": "2026-05-16T18:45:52.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-16T18:54:51.057008",
-    "display_priority": 237,
+    "display_priority": 255,
     "is_core": true
   },
   {
@@ -8226,7 +8743,7 @@
     "created_at": "2026-06-17T11:29:35.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-17T11:40:09.396913",
-    "display_priority": 238,
+    "display_priority": 256,
     "is_core": true
   },
   {
@@ -8248,7 +8765,7 @@
     "created_at": "2026-08-06T08:05:52.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-06T08:20:39.658872",
-    "display_priority": 239,
+    "display_priority": 257,
     "is_core": true
   },
   {
@@ -8281,7 +8798,7 @@
     "created_at": "2026-08-22T06:13:53.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-22T06:26:53.217538",
-    "display_priority": 240,
+    "display_priority": 258,
     "is_core": true
   },
   {
@@ -8303,7 +8820,7 @@
     "created_at": "2026-09-11T02:11:49.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-11T02:16:57.036199",
-    "display_priority": 241,
+    "display_priority": 259,
     "is_core": true
   },
   {
@@ -8328,7 +8845,7 @@
     "created_at": "2026-07-27T09:29:29.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-27T09:36:43.178868",
-    "display_priority": 242,
+    "display_priority": 260,
     "is_core": true
   },
   {
@@ -8363,7 +8880,7 @@
     "created_at": "2026-08-04T13:50:06.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-04T13:53:21.106930",
-    "display_priority": 243,
+    "display_priority": 261,
     "is_core": true
   },
   {
@@ -8398,7 +8915,7 @@
     "created_at": "2026-08-05T19:06:48.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-05T19:19:22.484114",
-    "display_priority": 244,
+    "display_priority": 262,
     "is_core": true
   },
   {
@@ -8433,7 +8950,7 @@
     "created_at": "2026-08-11T06:37:14.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-11T06:54:22.821853",
-    "display_priority": 245,
+    "display_priority": 263,
     "is_core": true
   },
   {
@@ -8468,31 +8985,7 @@
     "created_at": "2026-08-16T12:04:14.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-16T12:23:33.181029",
-    "display_priority": 246,
-    "is_core": true
-  },
-  {
-    "id": "hf-fal--Bernini-R-Aux-FlashPack",
-    "name": "fal/Bernini-R-Aux-FlashPack",
-    "display_name": "Bernini-R-Aux-FlashPack",
-    "url": "https://huggingface.co/fal/Bernini-R-Aux-FlashPack",
-    "author": "fal",
-    "pipeline_tag": "image-text-to-video",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "diffusers",
-      "safetensors",
-      "bernini_renderer",
-      "image-text-to-video",
-      "arxiv:2605.22344",
-      "license:apache-2.0",
-      "region:us"
-    ],
-    "created_at": "2026-08-16T17:57:08.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-08-16T18:18:49.170163",
-    "display_priority": 247,
+    "display_priority": 264,
     "is_core": true
   },
   {
@@ -8519,7 +9012,7 @@
     "created_at": "2026-04-24T01:54:37.000Z",
     "source": "hf-newest",
     "collected_at": "2026-04-24T01:57:38.434958",
-    "display_priority": 248,
+    "display_priority": 265,
     "is_core": true
   },
   {
@@ -8542,7 +9035,7 @@
     "created_at": "2026-05-22T19:19:22.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-22T19:31:36.998028",
-    "display_priority": 249,
+    "display_priority": 266,
     "is_core": true
   },
   {
@@ -8570,7 +9063,7 @@
     "created_at": "2026-05-27T14:42:01.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-27T15:01:21.549250",
-    "display_priority": 250,
+    "display_priority": 267,
     "is_core": true
   },
   {
@@ -8599,53 +9092,215 @@
     "created_at": "2026-05-28T09:48:33.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-28T09:51:23.325604",
-    "display_priority": 251,
+    "display_priority": 268,
     "is_core": true
   },
   {
-    "id": "hf-Leon1000--Flux2-Klein-9B-Consistency",
-    "name": "Leon1000/Flux2-Klein-9B-Consistency",
-    "display_name": "Flux2-Klein-9B-Consistency",
-    "url": "https://huggingface.co/Leon1000/Flux2-Klein-9B-Consistency",
-    "author": "Leon1000",
-    "pipeline_tag": "image-to-image",
+    "id": "hf-bestofallsiam--trocr-base-printed_captcha_ocr",
+    "name": "bestofallsiam/trocr-base-printed_captcha_ocr",
+    "display_name": "trocr-base-printed_captcha_ocr",
+    "url": "https://huggingface.co/bestofallsiam/trocr-base-printed_captcha_ocr",
+    "author": "bestofallsiam",
+    "pipeline_tag": "image-to-text",
     "likes": 0,
     "downloads": 0,
     "tags": [
-      "diffusers",
+      "pytorch",
+      "tensorboard",
+      "vision-encoder-decoder",
+      "generated_from_trainer",
+      "image-to-text",
+      "en",
+      "license:mit",
+      "region:us"
+    ],
+    "created_at": "2026-05-13T14:09:19.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-05-13T14:16:25.337068",
+    "display_priority": 269,
+    "is_core": true
+  },
+  {
+    "id": "hf-AnhDau--siglip2-mbart-envi-vlmt",
+    "name": "AnhDau/siglip2-mbart-envi-vlmt",
+    "display_name": "siglip2-mbart-envi-vlmt",
+    "url": "https://huggingface.co/AnhDau/siglip2-mbart-envi-vlmt",
+    "author": "AnhDau",
+    "pipeline_tag": "image-to-text",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "multimodal-machine-translation",
+      "vision-language",
+      "siglip2",
+      "mbart",
       "lora",
-      "image-to-image",
-      "base_model:black-forest-labs/FLUX.2-klein-9B",
-      "base_model:adapter:black-forest-labs/FLUX.2-klein-9B",
-      "license:apache-2.0",
+      "english-vietnamese",
+      "image-to-text",
+      "en",
+      "vi",
+      "license:mit",
       "region:us"
     ],
-    "created_at": "2026-05-19T14:39:28.000Z",
+    "created_at": "2026-05-28T15:28:29.000Z",
     "source": "hf-newest",
-    "collected_at": "2026-05-19T14:43:29.561461",
-    "display_priority": 252,
+    "collected_at": "2026-05-28T15:34:47.073023",
+    "display_priority": 270,
     "is_core": true
   },
   {
-    "id": "hf-mam33--Glenn-Image-Edit",
-    "name": "mam33/Glenn-Image-Edit",
-    "display_name": "Glenn-Image-Edit",
-    "url": "https://huggingface.co/mam33/Glenn-Image-Edit",
-    "author": "mam33",
-    "pipeline_tag": "image-to-image",
+    "id": "hf-Remidesbois--pp-ocrv6-one-piece-bubble-line-rec",
+    "name": "Remidesbois/pp-ocrv6-one-piece-bubble-line-rec",
+    "display_name": "pp-ocrv6-one-piece-bubble-line-rec",
+    "url": "https://huggingface.co/Remidesbois/pp-ocrv6-one-piece-bubble-line-rec",
+    "author": "Remidesbois",
+    "pipeline_tag": "image-to-text",
     "likes": 0,
     "downloads": 0,
     "tags": [
-      "diffusers",
+      "transformers",
       "safetensors",
+      "pp_ocrv6_small_rec",
+      "paddleocr",
+      "pp-ocrv6",
+      "ocr",
+      "text-recognition",
+      "manga",
+      "french",
+      "one-piece",
+      "image-to-text",
+      "base_model:PaddlePaddle/PP-OCRv6_medium_rec_safetensors",
+      "base_model:finetune:PaddlePaddle/PP-OCRv6_medium_rec_safetensors",
       "license:apache-2.0",
-      "diffusers:QwenImageEditPlusPipeline",
+      "endpoints_compatible",
       "region:us"
     ],
-    "created_at": "2026-05-23T01:51:51.000Z",
+    "created_at": "2026-06-24T19:06:27.000Z",
     "source": "hf-newest",
-    "collected_at": "2026-05-23T02:15:28.734508",
-    "display_priority": 253,
+    "collected_at": "2026-06-24T19:29:37.327364",
+    "display_priority": 271,
+    "is_core": true
+  },
+  {
+    "id": "hf-coreai-community--Unlimited-OCR-CoreAI",
+    "name": "coreai-community/Unlimited-OCR-CoreAI",
+    "display_name": "Unlimited-OCR-CoreAI",
+    "url": "https://huggingface.co/coreai-community/Unlimited-OCR-CoreAI",
+    "author": "coreai-community",
+    "pipeline_tag": "image-to-text",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "coreai",
+      "core-ai",
+      "on-device",
+      "ocr",
+      "document-ai",
+      "vision-language",
+      "apple",
+      "image-to-text",
+      "en",
+      "ja",
+      "multilingual",
+      "base_model:baidu/Unlimited-OCR",
+      "base_model:finetune:baidu/Unlimited-OCR",
+      "license:mit",
+      "region:us"
+    ],
+    "created_at": "2026-07-07T19:41:10.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-07-07T19:45:45.689452",
+    "display_priority": 272,
+    "is_core": true
+  },
+  {
+    "id": "hf-octavigrau--museumscat-trocr-glyph-scorer",
+    "name": "octavigrau/museumscat-trocr-glyph-scorer",
+    "display_name": "museumscat-trocr-glyph-scorer",
+    "url": "https://huggingface.co/octavigrau/museumscat-trocr-glyph-scorer",
+    "author": "octavigrau",
+    "pipeline_tag": "image-to-text",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "vision-encoder-decoder",
+      "image-text-to-text",
+      "trocr",
+      "handwriting-recognition",
+      "historical-documents",
+      "museum-labels",
+      "candidate-scoring",
+      "image-to-text",
+      "da",
+      "sv",
+      "base_model:Riksarkivet/trocr-base-handwritten-hist-swe-2",
+      "base_model:finetune:Riksarkivet/trocr-base-handwritten-hist-swe-2",
+      "license:cc-by-nc-4.0",
+      "endpoints_compatible",
+      "region:us"
+    ],
+    "created_at": "2026-09-04T19:51:36.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-09-04T20:07:21.655136",
+    "display_priority": 273,
+    "is_core": true
+  },
+  {
+    "id": "hf-Bercraft--blip2-flan-t5-xl-coco",
+    "name": "Bercraft/blip2-flan-t5-xl-coco",
+    "display_name": "blip2-flan-t5-xl-coco",
+    "url": "https://huggingface.co/Bercraft/blip2-flan-t5-xl-coco",
+    "author": "Bercraft",
+    "pipeline_tag": "image-to-text",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "pytorch",
+      "safetensors",
+      "blip-2",
+      "vision",
+      "image-to-text",
+      "image-captioning",
+      "visual-question-answering",
+      "en",
+      "arxiv:2301.12597",
+      "arxiv:2210.11416",
+      "license:mit",
+      "region:us"
+    ],
+    "created_at": "2026-09-06T09:52:08.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-09-06T10:00:36.506333",
+    "display_priority": 274,
+    "is_core": true
+  },
+  {
+    "id": "hf-myandev--myanmar-crnn-ocr",
+    "name": "myandev/myanmar-crnn-ocr",
+    "display_name": "myanmar-crnn-ocr",
+    "url": "https://huggingface.co/myandev/myanmar-crnn-ocr",
+    "author": "myandev",
+    "pipeline_tag": "image-to-text",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "onnxruntime",
+      "onnx",
+      "ocr",
+      "crnn",
+      "ctc",
+      "myanmar",
+      "image-to-text",
+      "my",
+      "license:apache-2.0",
+      "region:us"
+    ],
+    "created_at": "2026-09-18T10:07:24.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-09-18T10:20:22.656826",
+    "display_priority": 275,
     "is_core": true
   },
   {
@@ -8674,7 +9329,7 @@
     "created_at": "2026-05-14T02:28:30.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-14T02:31:09.362460",
-    "display_priority": 254,
+    "display_priority": 276,
     "is_core": true
   },
   {
@@ -8703,7 +9358,7 @@
     "created_at": "2026-05-14T02:28:25.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-14T02:31:09.362466",
-    "display_priority": 255,
+    "display_priority": 277,
     "is_core": true
   },
   {
@@ -8732,7 +9387,7 @@
     "created_at": "2026-05-14T02:28:21.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-14T02:31:09.362468",
-    "display_priority": 256,
+    "display_priority": 278,
     "is_core": true
   },
   {
@@ -8753,7 +9408,7 @@
     "created_at": "2026-09-24T02:21:07.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-24T02:27:27.781835",
-    "display_priority": 257,
+    "display_priority": 279,
     "is_core": true
   },
   {
@@ -8774,7 +9429,7 @@
     "created_at": "2026-09-24T02:18:01.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-24T02:27:27.781860",
-    "display_priority": 258,
+    "display_priority": 280,
     "is_core": true
   },
   {
@@ -8795,7 +9450,7 @@
     "created_at": "2026-09-24T02:09:07.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-24T02:27:27.781920",
-    "display_priority": 259,
+    "display_priority": 281,
     "is_core": true
   },
   {
@@ -8826,7 +9481,7 @@
     "created_at": "2026-05-03T18:33:05.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-03T18:48:46.772291",
-    "display_priority": 260,
+    "display_priority": 282,
     "is_core": true
   },
   {
@@ -8856,7 +9511,7 @@
     "created_at": "2026-05-21T14:36:10.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-21T14:52:02.817726",
-    "display_priority": 261,
+    "display_priority": 283,
     "is_core": true
   },
   {
@@ -8883,7 +9538,7 @@
     "created_at": "2026-06-19T19:13:36.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-19T19:30:41.092999",
-    "display_priority": 262,
+    "display_priority": 284,
     "is_core": true
   },
   {
@@ -8912,7 +9567,7 @@
     "created_at": "2026-06-19T19:13:27.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-19T19:30:41.093002",
-    "display_priority": 263,
+    "display_priority": 285,
     "is_core": true
   },
   {
@@ -8939,7 +9594,7 @@
     "created_at": "2026-04-22T18:54:39.000Z",
     "source": "hf-newest",
     "collected_at": "2026-04-22T19:04:20.352623",
-    "display_priority": 264,
+    "display_priority": 286,
     "is_core": true
   },
   {
@@ -8966,7 +9621,7 @@
     "created_at": "2026-04-22T18:53:21.000Z",
     "source": "hf-newest",
     "collected_at": "2026-04-22T19:04:20.352638",
-    "display_priority": 265,
+    "display_priority": 287,
     "is_core": true
   },
   {
@@ -8997,7 +9652,7 @@
     "created_at": "2026-05-03T18:33:22.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-03T18:48:46.772284",
-    "display_priority": 266,
+    "display_priority": 288,
     "is_core": true
   },
   {
@@ -9021,7 +9676,7 @@
     "created_at": "2026-05-04T13:18:43.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-04T13:28:05.628185",
-    "display_priority": 267,
+    "display_priority": 289,
     "is_core": true
   },
   {
@@ -9045,7 +9700,7 @@
     "created_at": "2026-05-07T13:46:49.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-07T13:47:37.660563",
-    "display_priority": 268,
+    "display_priority": 290,
     "is_core": true
   },
   {
@@ -9072,7 +9727,7 @@
     "created_at": "2026-05-08T18:52:58.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-08T19:08:38.094059",
-    "display_priority": 269,
+    "display_priority": 291,
     "is_core": true
   },
   {
@@ -9104,7 +9759,7 @@
     "created_at": "2026-05-12T02:01:31.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-12T02:14:25.437223",
-    "display_priority": 270,
+    "display_priority": 292,
     "is_core": true
   },
   {
@@ -9135,7 +9790,7 @@
     "created_at": "2026-07-11T07:17:34.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-11T07:44:31.744178",
-    "display_priority": 271,
+    "display_priority": 293,
     "is_core": true
   },
   {
@@ -9168,7 +9823,7 @@
     "created_at": "2026-08-02T07:57:47.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-02T08:10:10.233406",
-    "display_priority": 272,
+    "display_priority": 294,
     "is_core": true
   },
   {
@@ -9200,7 +9855,7 @@
     "created_at": "2026-08-20T18:20:32.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-20T18:27:44.575012",
-    "display_priority": 273,
+    "display_priority": 295,
     "is_core": true
   },
   {
@@ -9225,7 +9880,7 @@
     "created_at": "2026-04-21T13:07:19.000Z",
     "source": "hf-newest",
     "collected_at": "2026-04-21T13:07:47.841658",
-    "display_priority": 274,
+    "display_priority": 296,
     "is_core": true
   },
   {
@@ -9248,7 +9903,7 @@
     "created_at": "2026-04-22T13:02:26.000Z",
     "source": "hf-newest",
     "collected_at": "2026-04-22T13:10:24.708326",
-    "display_priority": 275,
+    "display_priority": 297,
     "is_core": true
   },
   {
@@ -9274,7 +9929,7 @@
     "created_at": "2026-04-24T10:04:30.000Z",
     "source": "hf-newest",
     "collected_at": "2026-04-24T10:08:14.524619",
-    "display_priority": 276,
+    "display_priority": 298,
     "is_core": true
   },
   {
@@ -9313,7 +9968,7 @@
     "created_at": "2026-05-24T08:13:45.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-24T08:22:04.330518",
-    "display_priority": 277,
+    "display_priority": 299,
     "is_core": true
   },
   {
@@ -9345,7 +10000,7 @@
     "created_at": "2026-09-12T02:14:39.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-12T02:23:04.045949",
-    "display_priority": 278,
+    "display_priority": 300,
     "is_core": true
   },
   {
@@ -9370,7 +10025,7 @@
     "created_at": "2026-07-17T01:38:16.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-17T01:57:00.537898",
-    "display_priority": 279,
+    "display_priority": 301,
     "is_core": true
   },
   {
@@ -9399,7 +10054,7 @@
     "created_at": "2026-08-03T14:11:20.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-03T14:21:22.912615",
-    "display_priority": 280,
+    "display_priority": 302,
     "is_core": true
   },
   {
@@ -9420,7 +10075,7 @@
     "created_at": "2026-08-17T06:28:25.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-17T06:38:15.687992",
-    "display_priority": 281,
+    "display_priority": 303,
     "is_core": true
   },
   {
@@ -9448,241 +10103,7 @@
     "created_at": "2026-09-07T16:37:49.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-07T16:57:52.996470",
-    "display_priority": 282,
-    "is_core": true
-  },
-  {
-    "id": "hf-bestofallsiam--trocr-base-printed_captcha_ocr",
-    "name": "bestofallsiam/trocr-base-printed_captcha_ocr",
-    "display_name": "trocr-base-printed_captcha_ocr",
-    "url": "https://huggingface.co/bestofallsiam/trocr-base-printed_captcha_ocr",
-    "author": "bestofallsiam",
-    "pipeline_tag": "image-to-text",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "pytorch",
-      "tensorboard",
-      "vision-encoder-decoder",
-      "generated_from_trainer",
-      "image-to-text",
-      "en",
-      "license:mit",
-      "region:us"
-    ],
-    "created_at": "2026-05-13T14:09:19.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-05-13T14:16:25.337068",
-    "display_priority": 283,
-    "is_core": true
-  },
-  {
-    "id": "hf-AnhDau--siglip2-mbart-envi-vlmt",
-    "name": "AnhDau/siglip2-mbart-envi-vlmt",
-    "display_name": "siglip2-mbart-envi-vlmt",
-    "url": "https://huggingface.co/AnhDau/siglip2-mbart-envi-vlmt",
-    "author": "AnhDau",
-    "pipeline_tag": "image-to-text",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "multimodal-machine-translation",
-      "vision-language",
-      "siglip2",
-      "mbart",
-      "lora",
-      "english-vietnamese",
-      "image-to-text",
-      "en",
-      "vi",
-      "license:mit",
-      "region:us"
-    ],
-    "created_at": "2026-05-28T15:28:29.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-05-28T15:34:47.073023",
-    "display_priority": 284,
-    "is_core": true
-  },
-  {
-    "id": "hf-Remidesbois--pp-ocrv6-one-piece-bubble-line-rec",
-    "name": "Remidesbois/pp-ocrv6-one-piece-bubble-line-rec",
-    "display_name": "pp-ocrv6-one-piece-bubble-line-rec",
-    "url": "https://huggingface.co/Remidesbois/pp-ocrv6-one-piece-bubble-line-rec",
-    "author": "Remidesbois",
-    "pipeline_tag": "image-to-text",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "transformers",
-      "safetensors",
-      "pp_ocrv6_small_rec",
-      "paddleocr",
-      "pp-ocrv6",
-      "ocr",
-      "text-recognition",
-      "manga",
-      "french",
-      "one-piece",
-      "image-to-text",
-      "base_model:PaddlePaddle/PP-OCRv6_medium_rec_safetensors",
-      "base_model:finetune:PaddlePaddle/PP-OCRv6_medium_rec_safetensors",
-      "license:apache-2.0",
-      "endpoints_compatible",
-      "region:us"
-    ],
-    "created_at": "2026-06-24T19:06:27.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-06-24T19:29:37.327364",
-    "display_priority": 285,
-    "is_core": true
-  },
-  {
-    "id": "hf-coreai-community--Unlimited-OCR-CoreAI",
-    "name": "coreai-community/Unlimited-OCR-CoreAI",
-    "display_name": "Unlimited-OCR-CoreAI",
-    "url": "https://huggingface.co/coreai-community/Unlimited-OCR-CoreAI",
-    "author": "coreai-community",
-    "pipeline_tag": "image-to-text",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "coreai",
-      "core-ai",
-      "on-device",
-      "ocr",
-      "document-ai",
-      "vision-language",
-      "apple",
-      "image-to-text",
-      "en",
-      "ja",
-      "multilingual",
-      "base_model:baidu/Unlimited-OCR",
-      "base_model:finetune:baidu/Unlimited-OCR",
-      "license:mit",
-      "region:us"
-    ],
-    "created_at": "2026-07-07T19:41:10.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-07-07T19:45:45.689452",
-    "display_priority": 286,
-    "is_core": true
-  },
-  {
-    "id": "hf-octavigrau--museumscat-trocr-glyph-scorer",
-    "name": "octavigrau/museumscat-trocr-glyph-scorer",
-    "display_name": "museumscat-trocr-glyph-scorer",
-    "url": "https://huggingface.co/octavigrau/museumscat-trocr-glyph-scorer",
-    "author": "octavigrau",
-    "pipeline_tag": "image-to-text",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "transformers",
-      "safetensors",
-      "vision-encoder-decoder",
-      "image-text-to-text",
-      "trocr",
-      "handwriting-recognition",
-      "historical-documents",
-      "museum-labels",
-      "candidate-scoring",
-      "image-to-text",
-      "da",
-      "sv",
-      "base_model:Riksarkivet/trocr-base-handwritten-hist-swe-2",
-      "base_model:finetune:Riksarkivet/trocr-base-handwritten-hist-swe-2",
-      "license:cc-by-nc-4.0",
-      "endpoints_compatible",
-      "region:us"
-    ],
-    "created_at": "2026-09-04T19:51:36.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-09-04T20:07:21.655136",
-    "display_priority": 287,
-    "is_core": true
-  },
-  {
-    "id": "hf-Bercraft--blip2-flan-t5-xl-coco",
-    "name": "Bercraft/blip2-flan-t5-xl-coco",
-    "display_name": "blip2-flan-t5-xl-coco",
-    "url": "https://huggingface.co/Bercraft/blip2-flan-t5-xl-coco",
-    "author": "Bercraft",
-    "pipeline_tag": "image-to-text",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "pytorch",
-      "safetensors",
-      "blip-2",
-      "vision",
-      "image-to-text",
-      "image-captioning",
-      "visual-question-answering",
-      "en",
-      "arxiv:2301.12597",
-      "arxiv:2210.11416",
-      "license:mit",
-      "region:us"
-    ],
-    "created_at": "2026-09-06T09:52:08.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-09-06T10:00:36.506333",
-    "display_priority": 288,
-    "is_core": true
-  },
-  {
-    "id": "hf-myandev--myanmar-crnn-ocr",
-    "name": "myandev/myanmar-crnn-ocr",
-    "display_name": "myanmar-crnn-ocr",
-    "url": "https://huggingface.co/myandev/myanmar-crnn-ocr",
-    "author": "myandev",
-    "pipeline_tag": "image-to-text",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "onnxruntime",
-      "onnx",
-      "ocr",
-      "crnn",
-      "ctc",
-      "myanmar",
-      "image-to-text",
-      "my",
-      "license:apache-2.0",
-      "region:us"
-    ],
-    "created_at": "2026-09-18T10:07:24.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-09-18T10:20:22.656826",
-    "display_priority": 289,
-    "is_core": true
-  },
-  {
-    "id": "hf-nomikos-project--coptic-htr-calamari",
-    "name": "nomikos-project/coptic-htr-calamari",
-    "display_name": "coptic-htr-calamari",
-    "url": "https://huggingface.co/nomikos-project/coptic-htr-calamari",
-    "author": "nomikos-project",
-    "pipeline_tag": "image-to-text",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "calamari",
-      "onnx",
-      "handwritten-text-recognition",
-      "ocr",
-      "coptic",
-      "image-to-text",
-      "cop",
-      "model-index",
-      "region:us"
-    ],
-    "created_at": "2026-09-18T15:26:10.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-09-18T15:33:24.904006",
-    "display_priority": 290,
+    "display_priority": 304,
     "is_core": true
   },
   {
@@ -9712,7 +10133,7 @@
     "created_at": "2026-09-18T10:14:42.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-18T10:20:22.656800",
-    "display_priority": 291,
+    "display_priority": 305,
     "is_core": true
   },
   {
@@ -9793,7 +10214,7 @@
     "created_at": "2026-07-06T15:06:52.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-06T15:16:59.640927",
-    "display_priority": 292,
+    "display_priority": 306,
     "is_core": true
   },
   {
@@ -9819,7 +10240,7 @@
     "created_at": "2026-07-14T07:43:26.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-14T07:51:38.527236",
-    "display_priority": 293,
+    "display_priority": 307,
     "is_core": true
   },
   {
@@ -9855,7 +10276,7 @@
     "created_at": "2026-07-15T18:52:08.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-15T18:59:57.033536",
-    "display_priority": 294,
+    "display_priority": 308,
     "is_core": true
   },
   {
@@ -9892,7 +10313,7 @@
     "created_at": "2026-08-13T18:39:14.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-13T18:53:47.396448",
-    "display_priority": 295,
+    "display_priority": 309,
     "is_core": true
   },
   {
@@ -9919,234 +10340,7 @@
     "created_at": "2026-09-18T09:56:47.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-18T10:20:22.656879",
-    "display_priority": 296,
-    "is_core": true
-  },
-  {
-    "id": "hf-tolyho--soundstream-librispeech-16khz",
-    "name": "tolyho/soundstream-librispeech-16khz",
-    "display_name": "soundstream-librispeech-16khz",
-    "url": "https://huggingface.co/tolyho/soundstream-librispeech-16khz",
-    "author": "tolyho",
-    "pipeline_tag": "audio-to-audio",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "pytorch",
-      "audio",
-      "speech",
-      "codec",
-      "soundstream",
-      "rvq",
-      "audio-to-audio",
-      "en",
-      "dataset:librispeech_asr",
-      "license:mit",
-      "region:us"
-    ],
-    "created_at": "2026-05-15T08:28:15.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-05-15T08:42:52.479853",
-    "display_priority": 297,
-    "is_core": true
-  },
-  {
-    "id": "hf-Trpng2voices--Talon-Black_Ops",
-    "name": "Trpng2voices/Talon-Black_Ops",
-    "display_name": "Talon-Black_Ops",
-    "url": "https://huggingface.co/Trpng2voices/Talon-Black_Ops",
-    "author": "Trpng2voices",
-    "pipeline_tag": "audio-to-audio",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "audio-to-audio",
-      "en",
-      "region:us"
-    ],
-    "created_at": "2026-05-27T14:44:18.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-05-27T15:01:21.549237",
-    "display_priority": 298,
-    "is_core": true
-  },
-  {
-    "id": "hf-Trpng2voices--The_Patriarch",
-    "name": "Trpng2voices/The_Patriarch",
-    "display_name": "The_Patriarch",
-    "url": "https://huggingface.co/Trpng2voices/The_Patriarch",
-    "author": "Trpng2voices",
-    "pipeline_tag": "audio-to-audio",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "audio-to-audio",
-      "en",
-      "region:us"
-    ],
-    "created_at": "2026-05-27T14:37:15.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-05-27T15:01:21.549290",
-    "display_priority": 299,
-    "is_core": true
-  },
-  {
-    "id": "hf-tiny-aya-translate--tr-hi-s2st-v0.2",
-    "name": "tiny-aya-translate/tr-hi-s2st-v0.2",
-    "display_name": "tr-hi-s2st-v0.2",
-    "url": "https://huggingface.co/tiny-aya-translate/tr-hi-s2st-v0.2",
-    "author": "tiny-aya-translate",
-    "pipeline_tag": "audio-to-audio",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "peft",
-      "safetensors",
-      "speech-to-speech-translation",
-      "simultaneous-translation",
-      "moshi",
-      "mimi",
-      "lora",
-      "tpu",
-      "turkish",
-      "hindi",
-      "audio-to-audio",
-      "tr",
-      "hi",
-      "dataset:tiny-aya-translate/fleurs-tr-hi-mimi-encoded",
-      "base_model:CohereLabs/tiny-aya-base",
-      "base_model:adapter:CohereLabs/tiny-aya-base",
-      "license:apache-2.0",
-      "region:us"
-    ],
-    "created_at": "2026-06-27T02:20:17.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-06-27T02:31:00.666170",
-    "display_priority": 300,
-    "is_core": true
-  },
-  {
-    "id": "hf-Trepang2-Enjoyer--CSGO_Separatist",
-    "name": "Trepang2-Enjoyer/CSGO_Separatist",
-    "display_name": "CSGO_Separatist",
-    "url": "https://huggingface.co/Trepang2-Enjoyer/CSGO_Separatist",
-    "author": "Trepang2-Enjoyer",
-    "pipeline_tag": "audio-to-audio",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "audio-to-audio",
-      "en",
-      "region:us"
-    ],
-    "created_at": "2026-07-02T13:40:45.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-07-02T13:43:50.803751",
-    "display_priority": 301,
-    "is_core": true
-  },
-  {
-    "id": "hf-ailixiya825--soVits4.1_paimon",
-    "name": "ailixiya825/soVits4.1_paimon",
-    "display_name": "soVits4.1_paimon",
-    "url": "https://huggingface.co/ailixiya825/soVits4.1_paimon",
-    "author": "ailixiya825",
-    "pipeline_tag": "audio-to-audio",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "audio-to-audio",
-      "dataset:umoubuton/paimon",
-      "license:mit",
-      "region:us"
-    ],
-    "created_at": "2026-07-17T13:00:05.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-07-17T13:11:12.201751",
-    "display_priority": 302,
-    "is_core": true
-  },
-  {
-    "id": "hf-t4t2k1m--yt-precount-scnet-tran-onnx",
-    "name": "t4t2k1m/yt-precount-scnet-tran-onnx",
-    "display_name": "yt-precount-scnet-tran-onnx",
-    "url": "https://huggingface.co/t4t2k1m/yt-precount-scnet-tran-onnx",
-    "author": "t4t2k1m",
-    "pipeline_tag": "audio-to-audio",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "onnx",
-      "music-source-separation",
-      "stem-separation",
-      "scnet",
-      "onnxruntime-web",
-      "webgpu",
-      "audio-to-audio",
-      "license:other",
-      "region:us"
-    ],
-    "created_at": "2026-07-28T08:12:51.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-07-28T08:20:22.631738",
-    "display_priority": 303,
-    "is_core": true
-  },
-  {
-    "id": "hf-JustACluelessKidAtSchool--magenta-rt-2-qad-onnx",
-    "name": "JustACluelessKidAtSchool/magenta-rt-2-qad-onnx",
-    "display_name": "magenta-rt-2-qad-onnx",
-    "url": "https://huggingface.co/JustACluelessKidAtSchool/magenta-rt-2-qad-onnx",
-    "author": "JustACluelessKidAtSchool",
-    "pipeline_tag": "audio-to-audio",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "onnx",
-      "audio",
-      "music",
-      "music-generation",
-      "webgpu",
-      "wasm",
-      "magenta-rt",
-      "realtime",
-      "audio-to-audio",
-      "license:apache-2.0",
-      "region:us"
-    ],
-    "created_at": "2026-09-06T02:03:33.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-09-06T02:09:24.304463",
-    "display_priority": 304,
-    "is_core": true
-  },
-  {
-    "id": "hf-giangndm--omniASR-CTC-300M-encoder",
-    "name": "giangndm/omniASR-CTC-300M-encoder",
-    "display_name": "omniASR-CTC-300M-encoder",
-    "url": "https://huggingface.co/giangndm/omniASR-CTC-300M-encoder",
-    "author": "giangndm",
-    "pipeline_tag": "audio-to-audio",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "safetensors",
-      "wav2vec2",
-      "bfloat16",
-      "speech",
-      "conformer",
-      "audio-encoder",
-      "omnilingual",
-      "omniASR",
-      "audio-to-audio",
-      "dataset:facebook/omniASR",
-      "license:cc-by-nc-4.0",
-      "region:us"
-    ],
-    "created_at": "2026-09-06T14:44:11.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-09-06T14:44:39.029521",
-    "display_priority": 305,
+    "display_priority": 310,
     "is_core": true
   },
   {
@@ -10170,7 +10364,7 @@
     "created_at": "2026-05-19T09:15:25.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-19T09:31:04.691221",
-    "display_priority": 306,
+    "display_priority": 311,
     "is_core": true
   },
   {
@@ -10193,7 +10387,7 @@
     "created_at": "2026-06-21T10:37:31.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-21T10:40:41.224603",
-    "display_priority": 307,
+    "display_priority": 312,
     "is_core": true
   },
   {
@@ -10222,7 +10416,7 @@
     "created_at": "2026-06-25T02:22:47.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-25T02:35:42.360026",
-    "display_priority": 308,
+    "display_priority": 313,
     "is_core": true
   },
   {
@@ -10249,7 +10443,7 @@
     "created_at": "2026-07-11T07:32:55.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-11T07:44:31.744093",
-    "display_priority": 309,
+    "display_priority": 314,
     "is_core": true
   },
   {
@@ -10272,7 +10466,7 @@
     "created_at": "2026-07-20T19:23:57.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-20T19:29:48.022235",
-    "display_priority": 310,
+    "display_priority": 315,
     "is_core": true
   },
   {
@@ -10296,7 +10490,7 @@
     "created_at": "2026-07-20T19:23:37.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-20T19:29:48.022238",
-    "display_priority": 311,
+    "display_priority": 316,
     "is_core": true
   },
   {
@@ -10322,7 +10516,7 @@
     "created_at": "2026-07-26T01:36:54.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-26T02:01:00.355251",
-    "display_priority": 312,
+    "display_priority": 317,
     "is_core": true
   },
   {
@@ -10346,7 +10540,7 @@
     "created_at": "2026-07-30T18:52:52.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-30T19:14:21.802760",
-    "display_priority": 313,
+    "display_priority": 318,
     "is_core": true
   },
   {
@@ -10371,7 +10565,7 @@
     "created_at": "2026-05-03T01:53:19.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-03T02:07:03.468722",
-    "display_priority": 314,
+    "display_priority": 319,
     "is_core": true
   },
   {
@@ -10401,7 +10595,7 @@
     "created_at": "2026-06-17T19:43:46.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-17T20:05:03.964152",
-    "display_priority": 315,
+    "display_priority": 320,
     "is_core": true
   },
   {
@@ -10426,7 +10620,7 @@
     "created_at": "2026-06-24T13:55:46.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-24T14:12:24.113177",
-    "display_priority": 316,
+    "display_priority": 321,
     "is_core": true
   },
   {
@@ -10459,7 +10653,7 @@
     "created_at": "2026-06-25T08:43:18.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-25T08:51:52.507336",
-    "display_priority": 317,
+    "display_priority": 322,
     "is_core": true
   },
   {
@@ -10492,7 +10686,7 @@
     "created_at": "2026-06-25T08:39:52.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-25T08:51:52.507355",
-    "display_priority": 318,
+    "display_priority": 323,
     "is_core": true
   },
   {
@@ -10522,7 +10716,7 @@
     "created_at": "2026-08-17T12:15:31.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-17T12:28:02.266964",
-    "display_priority": 319,
+    "display_priority": 324,
     "is_core": true
   },
   {
@@ -10552,7 +10746,7 @@
     "created_at": "2026-08-17T18:22:21.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-17T18:27:55.150093",
-    "display_priority": 320,
+    "display_priority": 325,
     "is_core": true
   },
   {
@@ -10583,7 +10777,7 @@
     "created_at": "2026-08-17T18:21:48.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-17T18:27:55.150095",
-    "display_priority": 321,
+    "display_priority": 326,
     "is_core": true
   },
   {
@@ -10613,7 +10807,7 @@
     "created_at": "2026-08-27T05:52:23.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-27T06:01:09.327963",
-    "display_priority": 322,
+    "display_priority": 327,
     "is_core": true
   },
   {
@@ -10645,7 +10839,7 @@
     "created_at": "2026-06-21T13:38:24.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-21T13:53:12.110140",
-    "display_priority": 323,
+    "display_priority": 328,
     "is_core": true
   },
   {
@@ -10668,7 +10862,7 @@
     "created_at": "2026-07-01T09:29:07.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-01T09:34:10.007676",
-    "display_priority": 324,
+    "display_priority": 329,
     "is_core": true
   },
   {
@@ -10693,7 +10887,7 @@
     "created_at": "2026-07-10T19:11:59.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-10T19:19:39.955660",
-    "display_priority": 325,
+    "display_priority": 330,
     "is_core": true
   },
   {
@@ -10726,7 +10920,7 @@
     "created_at": "2026-07-18T07:07:26.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-18T07:31:32.405269",
-    "display_priority": 326,
+    "display_priority": 331,
     "is_core": true
   },
   {
@@ -10749,7 +10943,7 @@
     "created_at": "2026-07-19T07:53:30.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-19T08:04:23.513240",
-    "display_priority": 327,
+    "display_priority": 332,
     "is_core": true
   },
   {
@@ -10777,7 +10971,7 @@
     "created_at": "2026-07-21T01:39:38.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-21T01:55:47.510758",
-    "display_priority": 328,
+    "display_priority": 333,
     "is_core": true
   },
   {
@@ -10803,7 +10997,7 @@
     "created_at": "2026-07-21T08:09:28.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-21T08:12:55.712282",
-    "display_priority": 329,
+    "display_priority": 334,
     "is_core": true
   },
   {
@@ -10829,7 +11023,7 @@
     "created_at": "2026-07-21T13:06:57.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-21T13:22:46.666197",
-    "display_priority": 330,
+    "display_priority": 335,
     "is_core": true
   },
   {
@@ -10855,7 +11049,7 @@
     "created_at": "2026-07-21T13:05:58.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-21T13:22:46.666206",
-    "display_priority": 331,
+    "display_priority": 336,
     "is_core": true
   },
   {
@@ -10883,7 +11077,7 @@
     "created_at": "2026-04-21T19:00:31.000Z",
     "source": "hf-newest",
     "collected_at": "2026-04-21T19:03:19.043904",
-    "display_priority": 332,
+    "display_priority": 337,
     "is_core": true
   },
   {
@@ -10911,7 +11105,7 @@
     "created_at": "2026-05-02T10:13:58.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-02T10:22:45.281275",
-    "display_priority": 333,
+    "display_priority": 338,
     "is_core": true
   },
   {
@@ -10939,7 +11133,7 @@
     "created_at": "2026-05-02T10:13:41.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-02T10:22:45.281279",
-    "display_priority": 334,
+    "display_priority": 339,
     "is_core": true
   },
   {
@@ -10963,7 +11157,7 @@
     "created_at": "2026-05-06T13:48:34.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-06T13:51:29.641434",
-    "display_priority": 335,
+    "display_priority": 340,
     "is_core": true
   },
   {
@@ -10986,7 +11180,7 @@
     "created_at": "2026-05-07T13:39:53.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-07T13:47:37.660619",
-    "display_priority": 336,
+    "display_priority": 341,
     "is_core": true
   },
   {
@@ -11017,7 +11211,7 @@
     "created_at": "2026-05-12T19:16:36.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-12T19:32:09.712463",
-    "display_priority": 337,
+    "display_priority": 342,
     "is_core": true
   },
   {
@@ -11044,7 +11238,7 @@
     "created_at": "2026-05-19T02:24:41.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-19T02:35:51.440682",
-    "display_priority": 338,
+    "display_priority": 343,
     "is_core": true
   },
   {
@@ -11071,7 +11265,7 @@
     "created_at": "2026-05-19T02:20:25.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-19T02:35:51.440696",
-    "display_priority": 339,
+    "display_priority": 344,
     "is_core": true
   },
   {
@@ -11098,7 +11292,7 @@
     "created_at": "2026-05-19T02:17:55.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-19T02:35:51.440716",
-    "display_priority": 340,
+    "display_priority": 345,
     "is_core": true
   },
   {
@@ -11124,7 +11318,7 @@
     "created_at": "2026-05-12T08:28:25.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-12T08:31:12.408150",
-    "display_priority": 341,
+    "display_priority": 346,
     "is_core": true
   },
   {
@@ -11150,7 +11344,7 @@
     "created_at": "2026-05-12T08:25:26.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-12T08:31:12.408160",
-    "display_priority": 342,
+    "display_priority": 347,
     "is_core": true
   },
   {
@@ -11176,7 +11370,7 @@
     "created_at": "2026-05-12T08:20:24.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-12T08:31:12.408213",
-    "display_priority": 343,
+    "display_priority": 348,
     "is_core": true
   },
   {
@@ -11212,7 +11406,7 @@
     "created_at": "2026-05-16T07:47:31.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-16T07:54:46.633038",
-    "display_priority": 344,
+    "display_priority": 349,
     "is_core": true
   },
   {
@@ -11244,7 +11438,7 @@
     "created_at": "2026-05-18T09:35:29.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-18T09:46:06.128435",
-    "display_priority": 345,
+    "display_priority": 350,
     "is_core": true
   },
   {
@@ -11274,7 +11468,7 @@
     "created_at": "2026-05-22T02:37:39.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-22T02:38:57.192133",
-    "display_priority": 346,
+    "display_priority": 351,
     "is_core": true
   },
   {
@@ -11299,7 +11493,7 @@
     "created_at": "2026-06-23T19:49:28.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-23T19:53:37.486288",
-    "display_priority": 347,
+    "display_priority": 352,
     "is_core": true
   },
   {
@@ -11337,7 +11531,7 @@
     "created_at": "2026-06-24T19:07:50.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-24T19:29:37.327361",
-    "display_priority": 348,
+    "display_priority": 353,
     "is_core": true
   },
   {
@@ -11364,7 +11558,7 @@
     "created_at": "2026-05-07T02:00:39.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-07T02:08:16.316954",
-    "display_priority": 349,
+    "display_priority": 354,
     "is_core": true
   },
   {
@@ -11395,7 +11589,7 @@
     "created_at": "2026-05-18T19:19:39.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-18T19:29:42.689189",
-    "display_priority": 350,
+    "display_priority": 355,
     "is_core": true
   },
   {
@@ -11423,7 +11617,7 @@
     "created_at": "2026-05-19T02:27:20.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-19T02:35:51.440651",
-    "display_priority": 351,
+    "display_priority": 356,
     "is_core": true
   },
   {
@@ -11453,7 +11647,7 @@
     "created_at": "2026-05-24T19:00:56.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-24T19:07:32.087608",
-    "display_priority": 352,
+    "display_priority": 357,
     "is_core": true
   },
   {
@@ -11479,7 +11673,7 @@
     "created_at": "2026-08-11T00:41:04.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-11T01:06:48.499380",
-    "display_priority": 353,
+    "display_priority": 358,
     "is_core": true
   },
   {
@@ -11504,7 +11698,7 @@
     "created_at": "2026-05-12T13:54:39.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-12T14:02:35.800235",
-    "display_priority": 354,
+    "display_priority": 359,
     "is_core": true
   },
   {
@@ -11536,7 +11730,7 @@
     "created_at": "2026-05-19T19:40:24.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-19T19:47:09.469929",
-    "display_priority": 355,
+    "display_priority": 360,
     "is_core": true
   },
   {
@@ -11561,7 +11755,7 @@
     "created_at": "2026-05-22T19:20:43.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-22T19:31:36.998019",
-    "display_priority": 356,
+    "display_priority": 361,
     "is_core": true
   },
   {
@@ -11586,7 +11780,7 @@
     "created_at": "2026-05-27T09:28:09.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-27T09:34:19.222108",
-    "display_priority": 357,
+    "display_priority": 362,
     "is_core": true
   },
   {
@@ -11608,7 +11802,7 @@
     "created_at": "2026-06-26T08:47:15.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-26T08:55:31.927629",
-    "display_priority": 358,
+    "display_priority": 363,
     "is_core": true
   },
   {
@@ -11640,7 +11834,7 @@
     "created_at": "2026-06-30T13:52:32.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-30T14:02:51.394627",
-    "display_priority": 359,
+    "display_priority": 364,
     "is_core": true
   },
   {
@@ -11662,7 +11856,7 @@
     "created_at": "2026-07-03T13:35:20.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-03T13:48:01.179117",
-    "display_priority": 360,
+    "display_priority": 365,
     "is_core": true
   },
   {
@@ -11688,7 +11882,7 @@
     "created_at": "2026-07-12T12:56:29.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-12T13:02:07.498924",
-    "display_priority": 361,
+    "display_priority": 366,
     "is_core": true
   },
   {
@@ -11713,7 +11907,7 @@
     "created_at": "2026-08-14T01:10:51.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-14T01:14:13.653204",
-    "display_priority": 362,
+    "display_priority": 367,
     "is_core": true
   },
   {
@@ -11740,7 +11934,7 @@
     "created_at": "2026-08-16T12:07:21.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-16T12:23:33.181013",
-    "display_priority": 363,
+    "display_priority": 368,
     "is_core": true
   },
   {
@@ -11764,7 +11958,7 @@
     "created_at": "2026-05-26T02:29:06.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-26T02:32:18.544678",
-    "display_priority": 364,
+    "display_priority": 369,
     "is_core": true
   },
   {
@@ -11793,7 +11987,7 @@
     "created_at": "2026-08-25T12:19:22.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-25T12:33:11.720934",
-    "display_priority": 365,
+    "display_priority": 370,
     "is_core": true
   },
   {
@@ -11820,7 +12014,7 @@
     "created_at": "2026-09-03T10:21:41.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-03T10:29:00.829542",
-    "display_priority": 366,
+    "display_priority": 371,
     "is_core": true
   },
   {
@@ -11851,7 +12045,7 @@
     "created_at": "2026-06-23T02:21:15.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-23T02:32:58.759214",
-    "display_priority": 367,
+    "display_priority": 372,
     "is_core": true
   },
   {
@@ -11882,7 +12076,7 @@
     "created_at": "2026-07-07T19:25:33.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-07T19:45:45.689540",
-    "display_priority": 368,
+    "display_priority": 373,
     "is_core": true
   },
   {
@@ -11908,7 +12102,7 @@
     "created_at": "2026-06-24T14:07:55.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-24T14:12:24.113118",
-    "display_priority": 369,
+    "display_priority": 374,
     "is_core": true
   },
   {
@@ -11932,7 +12126,7 @@
     "created_at": "2026-07-12T12:55:55.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-12T13:02:07.498935",
-    "display_priority": 370,
+    "display_priority": 375,
     "is_core": true
   },
   {
@@ -11956,7 +12150,7 @@
     "created_at": "2026-07-19T12:35:01.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-19T13:01:01.903772",
-    "display_priority": 371,
+    "display_priority": 376,
     "is_core": true
   },
   {
@@ -11980,7 +12174,7 @@
     "created_at": "2026-07-25T18:49:09.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-25T18:57:20.922148",
-    "display_priority": 372,
+    "display_priority": 377,
     "is_core": true
   },
   {
@@ -12007,7 +12201,7 @@
     "created_at": "2026-08-02T18:59:35.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-02T19:00:10.857387",
-    "display_priority": 373,
+    "display_priority": 378,
     "is_core": true
   },
   {
@@ -12030,7 +12224,7 @@
     "created_at": "2026-06-26T02:20:40.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-26T02:38:00.461908",
-    "display_priority": 374,
+    "display_priority": 379,
     "is_core": true
   },
   {
@@ -12053,7 +12247,7 @@
     "created_at": "2026-06-26T02:20:34.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-26T02:38:00.461914",
-    "display_priority": 375,
+    "display_priority": 380,
     "is_core": true
   },
   {
@@ -12076,7 +12270,7 @@
     "created_at": "2026-06-26T02:20:25.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-26T02:38:00.461916",
-    "display_priority": 376,
+    "display_priority": 381,
     "is_core": true
   },
   {
@@ -12097,7 +12291,7 @@
     "created_at": "2026-09-12T14:44:26.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-12T14:44:27.626266",
-    "display_priority": 377,
+    "display_priority": 382,
     "is_core": true
   },
   {
@@ -12129,7 +12323,7 @@
     "created_at": "2026-07-13T19:10:29.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-13T19:16:55.912359",
-    "display_priority": 378,
+    "display_priority": 383,
     "is_core": true
   },
   {
@@ -12157,7 +12351,7 @@
     "created_at": "2026-08-21T18:21:20.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-21T18:26:21.834896",
-    "display_priority": 379,
+    "display_priority": 384,
     "is_core": true
   },
   {
@@ -12181,7 +12375,7 @@
     "created_at": "2026-08-23T12:11:33.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-23T12:24:16.901228",
-    "display_priority": 380,
+    "display_priority": 385,
     "is_core": true
   },
   {
@@ -12211,7 +12405,7 @@
     "created_at": "2026-09-09T02:18:50.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-09T02:21:58.222664",
-    "display_priority": 381,
+    "display_priority": 386,
     "is_core": true
   },
   {
@@ -12236,7 +12430,7 @@
     "created_at": "2026-07-15T13:02:44.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-15T13:19:13.746450",
-    "display_priority": 382,
+    "display_priority": 387,
     "is_core": true
   },
   {
@@ -12261,7 +12455,7 @@
     "created_at": "2026-07-15T13:02:11.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-15T13:19:13.746456",
-    "display_priority": 383,
+    "display_priority": 388,
     "is_core": true
   },
   {
@@ -12286,7 +12480,7 @@
     "created_at": "2026-07-16T18:42:56.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-16T19:00:30.938096",
-    "display_priority": 384,
+    "display_priority": 389,
     "is_core": true
   },
   {
@@ -12311,7 +12505,7 @@
     "created_at": "2026-07-31T18:48:02.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-31T19:12:46.726264",
-    "display_priority": 385,
+    "display_priority": 390,
     "is_core": true
   },
   {
@@ -12336,7 +12530,7 @@
     "created_at": "2026-08-04T19:22:55.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-04T19:42:13.032294",
-    "display_priority": 386,
+    "display_priority": 391,
     "is_core": true
   },
   {
@@ -12361,7 +12555,7 @@
     "created_at": "2026-08-07T12:22:05.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-07T12:44:42.769702",
-    "display_priority": 387,
+    "display_priority": 392,
     "is_core": true
   },
   {
@@ -12389,7 +12583,7 @@
     "created_at": "2026-08-18T18:20:51.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-18T18:26:40.080129",
-    "display_priority": 388,
+    "display_priority": 393,
     "is_core": true
   },
   {
@@ -12414,7 +12608,7 @@
     "created_at": "2026-09-12T09:43:12.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-12T09:53:13.357457",
-    "display_priority": 389,
+    "display_priority": 394,
     "is_core": true
   },
   {
@@ -12439,7 +12633,7 @@
     "created_at": "2026-09-18T15:30:06.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-18T15:33:24.903964",
-    "display_priority": 390,
+    "display_priority": 395,
     "is_core": true
   },
   {
@@ -12464,7 +12658,7 @@
     "created_at": "2026-09-19T02:08:26.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-19T02:27:55.700737",
-    "display_priority": 391,
+    "display_priority": 396,
     "is_core": true
   },
   {
@@ -12489,7 +12683,7 @@
     "created_at": "2026-07-19T01:43:24.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-19T01:55:51.911309",
-    "display_priority": 392,
+    "display_priority": 397,
     "is_core": true
   },
   {
@@ -12513,7 +12707,7 @@
     "created_at": "2026-07-26T07:59:00.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-26T08:13:06.394750",
-    "display_priority": 393,
+    "display_priority": 398,
     "is_core": true
   },
   {
@@ -12537,7 +12731,7 @@
     "created_at": "2026-07-26T18:42:44.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-26T19:01:06.925009",
-    "display_priority": 394,
+    "display_priority": 399,
     "is_core": true
   },
   {
@@ -12561,7 +12755,7 @@
     "created_at": "2026-08-04T08:24:48.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-04T08:26:15.728720",
-    "display_priority": 395,
+    "display_priority": 400,
     "is_core": true
   },
   {
@@ -12585,7 +12779,7 @@
     "created_at": "2026-08-10T07:01:31.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-10T07:16:37.044076",
-    "display_priority": 396,
+    "display_priority": 401,
     "is_core": true
   },
   {
@@ -12618,7 +12812,7 @@
     "created_at": "2026-08-16T17:57:11.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-16T18:18:49.170161",
-    "display_priority": 397,
+    "display_priority": 402,
     "is_core": true
   },
   {
@@ -12645,7 +12839,7 @@
     "created_at": "2026-08-18T00:45:57.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-18T00:46:24.715728",
-    "display_priority": 398,
+    "display_priority": 403,
     "is_core": true
   },
   {
@@ -12668,131 +12862,7 @@
     "created_at": "2026-08-31T22:00:24.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-31T22:15:39.011181",
-    "display_priority": 399,
-    "is_core": true
-  },
-  {
-    "id": "hf-kerasformers--tipsv2-g14-dpt",
-    "name": "kerasformers/tipsv2-g14-dpt",
-    "display_name": "tipsv2-g14-dpt",
-    "url": "https://huggingface.co/kerasformers/tipsv2-g14-dpt",
-    "author": "kerasformers",
-    "pipeline_tag": "depth-estimation",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "kerasformers",
-      "keras",
-      "tipsv2",
-      "dpt",
-      "depth-estimation",
-      "image-segmentation",
-      "arxiv:2604.12012",
-      "pytorch",
-      "jax",
-      "tf",
-      "base_model:google/tipsv2-g14-dpt",
-      "base_model:finetune:google/tipsv2-g14-dpt",
-      "license:apache-2.0",
-      "region:us"
-    ],
-    "created_at": "2026-08-23T00:35:02.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-08-23T00:53:13.910079",
-    "display_priority": 400,
-    "is_core": true
-  },
-  {
-    "id": "hf-kerasformers--tipsv2-so400m14-dpt",
-    "name": "kerasformers/tipsv2-so400m14-dpt",
-    "display_name": "tipsv2-so400m14-dpt",
-    "url": "https://huggingface.co/kerasformers/tipsv2-so400m14-dpt",
-    "author": "kerasformers",
-    "pipeline_tag": "depth-estimation",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "kerasformers",
-      "keras",
-      "tipsv2",
-      "dpt",
-      "depth-estimation",
-      "image-segmentation",
-      "arxiv:2604.12012",
-      "pytorch",
-      "jax",
-      "tf",
-      "base_model:google/tipsv2-so400m14-dpt",
-      "base_model:finetune:google/tipsv2-so400m14-dpt",
-      "license:apache-2.0",
-      "region:us"
-    ],
-    "created_at": "2026-08-23T00:34:24.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-08-23T00:53:13.910088",
-    "display_priority": 401,
-    "is_core": true
-  },
-  {
-    "id": "hf-kerasformers--tipsv2-l14-dpt",
-    "name": "kerasformers/tipsv2-l14-dpt",
-    "display_name": "tipsv2-l14-dpt",
-    "url": "https://huggingface.co/kerasformers/tipsv2-l14-dpt",
-    "author": "kerasformers",
-    "pipeline_tag": "depth-estimation",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "kerasformers",
-      "keras",
-      "tipsv2",
-      "dpt",
-      "depth-estimation",
-      "image-segmentation",
-      "arxiv:2604.12012",
-      "pytorch",
-      "jax",
-      "tf",
-      "base_model:google/tipsv2-l14-dpt",
-      "base_model:finetune:google/tipsv2-l14-dpt",
-      "license:apache-2.0",
-      "region:us"
-    ],
-    "created_at": "2026-08-23T00:34:00.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-08-23T00:53:13.910090",
-    "display_priority": 402,
-    "is_core": true
-  },
-  {
-    "id": "hf-kerasformers--tipsv2-b14-dpt",
-    "name": "kerasformers/tipsv2-b14-dpt",
-    "display_name": "tipsv2-b14-dpt",
-    "url": "https://huggingface.co/kerasformers/tipsv2-b14-dpt",
-    "author": "kerasformers",
-    "pipeline_tag": "depth-estimation",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "kerasformers",
-      "keras",
-      "tipsv2",
-      "dpt",
-      "depth-estimation",
-      "image-segmentation",
-      "arxiv:2604.12012",
-      "pytorch",
-      "jax",
-      "tf",
-      "base_model:google/tipsv2-b14-dpt",
-      "base_model:finetune:google/tipsv2-b14-dpt",
-      "license:apache-2.0",
-      "region:us"
-    ],
-    "created_at": "2026-08-23T00:33:42.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-08-23T00:53:13.910113",
-    "display_priority": 403,
+    "display_priority": 404,
     "is_core": true
   },
   {
@@ -12813,7 +12883,7 @@
     "created_at": "2026-09-11T15:32:35.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-11T15:38:04.786656",
-    "display_priority": 404,
+    "display_priority": 405,
     "is_core": true
   },
   {
@@ -12843,7 +12913,7 @@
     "created_at": "2026-09-22T20:24:20.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-22T20:43:53.953274",
-    "display_priority": 405,
+    "display_priority": 406,
     "is_core": true
   },
   {
@@ -12876,7 +12946,7 @@
     "created_at": "2026-09-24T10:40:27.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-24T10:51:20.635572",
-    "display_priority": 406,
+    "display_priority": 407,
     "is_core": true
   },
   {
@@ -12910,7 +12980,7 @@
     "created_at": "2026-09-24T20:54:19.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-24T21:00:27.953377",
-    "display_priority": 407,
+    "display_priority": 408,
     "is_core": true
   }
 ]

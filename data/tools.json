@@ -3775,5 +3775,360 @@
     ],
     "score": 70,
     "icon_url": "https://www.google.com/s2/favicons?domain=ideahunter.today&sz=64"
+  },
+  {
+    "id": "jobemerge",
+    "name": "JobEmerge",
+    "url": "https://www.jobemerge.work",
+    "description": "AI 求职助手，提供职位匹配分析、19 种语言简历翻译和 Markdown 简历编辑",
+    "category": "简历",
+    "pricing": "免费 + 一次性付费",
+    "free_quota": "职位匹配检查和翻译预览免费",
+    "difficulty": 1,
+    "tags": [
+      "#resume",
+      "#career",
+      "#translation"
+    ],
+    "use_cases": "职位匹配分析、多语言简历翻译、简历编辑、求职申请跟踪",
+    "pros": [
+      "支持 19 种预设语言和自定义语言",
+      "支持 PDF、Word、PNG 和 Markdown 导出"
+    ],
+    "cons": [
+      "完整职位匹配报告和完整正文翻译需要 Pro"
+    ],
+    "best_for": [
+      "求职者",
+      "跨语言求职者"
+    ],
+    "alternatives": [
+      "teal",
+      "rezi",
+      "jobscan"
+    ],
+    "score": 70,
+    "icon_url": "https://www.google.com/s2/favicons?domain=jobemerge.work&sz=64"
+  },
+  {
+    "id": "agent-qa",
+    "name": "agent-qa",
+    "url": "https://www.vostride.com",
+    "description": "用自然语言测试 Web、Android 和 iOS，具备持久记忆与经验证的经验复用，提供 CLI、MCP 和 Skills",
+    "category": "编程",
+    "pricing": "本地软件包免费；模型调用按提供方计费",
+    "free_quota": "本地 CLI/MCP 软件包免费开源",
+    "difficulty": 2,
+    "tags": [
+      "#testing",
+      "#agent",
+      "#mcp",
+      "#memory"
+    ],
+    "use_cases": "端到端回归测试、失败证据分析、测试知识复用",
+    "pros": [
+      "持久记忆可复用经验证的测试经验",
+      "同时支持 Web、Android 与 iOS 自动化测试",
+      "原生提供 CLI、MCP 与 Skills 接入"
+    ],
+    "cons": [
+      "需要 Node.js 24+ 与自有模型 API 配置",
+      "移动端测试需提前配置真机或模拟器环境"
+    ],
+    "best_for": [
+      "开发者",
+      "测试工程师",
+      "AI 编程工具使用者"
+    ],
+    "alternatives": [
+      "claude-code",
+      "cursor"
+    ],
+    "score": 70,
+    "icon_url": "https://www.google.com/s2/favicons?domain=vostride.com&sz=64"
+  },
+  {
+    "id": "respawnstack",
+    "name": "RespawnStack",
+    "url": "https://respawnstack.com",
+    "description": "面向游戏开发者的 AI 工具导航站，按美术、代码、音频、叙事与制作流程整理 AI 产品与定价",
+    "category": "效率",
+    "pricing": "免费浏览 + 精选订阅",
+    "free_quota": "目录浏览免费",
+    "difficulty": 1,
+    "tags": [
+      "#gamedev",
+      "#directory",
+      "#ai-tools"
+    ],
+    "use_cases": "查找游戏开发 AI 工具、对比定价与许可、按美术/代码/音频/叙事筛选方案",
+    "pros": [
+      "聚焦游戏开发垂直场景",
+      "按品类与定价整理，便于快速选型"
+    ],
+    "cons": [
+      "偏英文产品与社区语境",
+      "以公开信息整理为主，需自行核验最新价格"
+    ],
+    "best_for": [
+      "独立游戏开发者",
+      "游戏工作室",
+      "技术美术"
+    ],
+    "alternatives": [
+      "ideahunter",
+      "falcoscan"
+    ],
+    "score": 70,
+    "icon_url": "https://www.google.com/s2/favicons?domain=respawnstack.com&sz=64"
+  },
+  {
+    "id": "falcoscan",
+    "name": "FalcoScan",
+    "url": "https://falcoscan.com",
+    "description": "追踪 7,000+ AI 产品与 29 个细分赛道的市场情报导航平台，内置 AI 停服/收购产品墓地与 MCP",
+    "category": "效率",
+    "pricing": "免费浏览 + 付费数据方案",
+    "free_quota": "基础目录与市场浏览免费",
+    "difficulty": 1,
+    "tags": [
+      "#directory",
+      "#market-tracker",
+      "#mcp"
+    ],
+    "use_cases": "AI 竞品调研、赛道拥挤度分析、追踪停服或被收购的 AI 产品",
+    "pros": [
+      "收录规模大且按细分赛道划分",
+      "提供 AI Graveyard 记录停服与并购历史",
+      "支持 API 与 MCP 接入"
+    ],
+    "cons": [
+      "英文界面为主",
+      "深度数据功能需付费订阅"
+    ],
+    "best_for": [
+      "独立开发者",
+      "产品经理",
+      "投资与市场研究人员"
+    ],
+    "alternatives": [
+      "ideahunter",
+      "respawnstack"
+    ],
+    "score": 70,
+    "icon_url": "https://www.google.com/s2/favicons?domain=falcoscan.com&sz=64"
+  },
+  {
+    "id": "orbi",
+    "name": "Orbi",
+    "url": "https://orbi.build/zh/",
+    "description": "开源 AI 交付工具：给 GitHub Issue 打标签后在沙箱内自动写代码、开 PR、独立评审、合并与发版",
+    "category": "编程",
+    "pricing": "自托管开源免费；托管版 Solo $29/月、Pro $79/月",
+    "free_quota": "自托管完全免费；托管版免绑卡试用 3 次合并",
+    "difficulty": 2,
+    "tags": [
+      "#coding",
+      "#github",
+      "#agent",
+      "#open-source"
+    ],
+    "use_cases": "GitHub Issue 自动化交付、自动提 PR 与评审、自动打 tag 发版",
+    "pros": [
+      "AGPL-3.0 开源支持自托管与中文界面",
+      "兼容任意 OpenAI 协议接口与本地 llama.cpp",
+      "托管版支持支付宝/微信一次性付费不自动续费"
+    ],
+    "cons": [
+      "项目较新，生产仓库建议开启分支保护人工审批"
+    ],
+    "best_for": [
+      "个人开发者",
+      "Issue 积压较多的小团队"
+    ],
+    "alternatives": [
+      "claude-code",
+      "codex-cli",
+      "devin"
+    ],
+    "score": 70,
+    "icon_url": "https://www.google.com/s2/favicons?domain=orbi.build&sz=64"
+  },
+  {
+    "id": "vocalremove-studio",
+    "name": "VocalRemove Studio",
+    "url": "https://www.echoseq.com/zh",
+    "description": "网页版 AI 人声分离和音频处理工具，支持人声伴奏分离、降噪、多轨拆分及浏览器本地剪辑转码",
+    "category": "音乐",
+    "pricing": "免费 + 会员（包月 / 包季 / 终身）",
+    "free_quota": "裁剪、拼接、格式转换与视频提音频免注册免费；AI 功能按会员每日次数计",
+    "difficulty": 1,
+    "tags": [
+      "#audio",
+      "#vocal-remover",
+      "#music"
+    ],
+    "use_cases": "翻唱伴奏提取、清唱人声分离、播客降噪、视频提取音频与本地剪辑",
+    "pros": [
+      "人声分离、降噪与多轨拆分一站完成",
+      "常规剪辑与格式转换在浏览器本地运行不上传文件",
+      "提供中文在内的 6 种语言界面"
+    ],
+    "cons": [
+      "AI 分离与降噪功能需邮箱注册登录",
+      "高频使用 AI 功能受每日次数限制"
+    ],
+    "best_for": [
+      "翻唱与 K 歌用户",
+      "播客与视频创作者",
+      "音乐练习者"
+    ],
+    "alternatives": [
+      "suno",
+      "udio"
+    ],
+    "score": 70,
+    "icon_url": "https://www.google.com/s2/favicons?domain=echoseq.com&sz=64"
+  },
+  {
+    "id": "aident-loadout",
+    "name": "Aident Loadout",
+    "url": "https://aident.ai",
+    "description": "面向 Claude Code、Codex、Cursor 等 AI Agent 的统一 MCP 能力层，连接一次外部应用后多端共用",
+    "category": "Agent",
+    "pricing": "免费注册按量付费；Pro $9.9/月、Team $59/月",
+    "free_quota": "免费注册接入，按实际调用计费",
+    "difficulty": 2,
+    "tags": [
+      "#agent",
+      "#mcp",
+      "#skills",
+      "#automation"
+    ],
+    "use_cases": "让编程 Agent 直接调用 Gmail/Slack/GitHub/Notion、跨 Agent 复用账号授权与 Skills",
+    "pros": [
+      "凭证托管在 Vault，Agent 不直接接触原始 API Key",
+      "内置 400+ 预置 Skills，且支持调用费用预览与审计日志"
+    ],
+    "cons": [
+      "属于托管服务需注册账号",
+      "界面与文档目前以英文为主"
+    ],
+    "best_for": [
+      "Claude Code / Codex / Cursor 用户",
+      "需要跨应用自动化的开发者与小团队"
+    ],
+    "alternatives": [
+      "n8n",
+      "dify"
+    ],
+    "score": 60,
+    "icon_url": "https://www.google.com/s2/favicons?domain=aident.ai&sz=64"
+  },
+  {
+    "id": "bluedoai",
+    "name": "小蓝助手 Blue（BlueDoAI）",
+    "url": "https://www.bluedoai.com/tools/",
+    "description": "Windows 桌面智能体，授权后可处理本地文档与图片、编写运行脚本并完成跨应用多步骤任务",
+    "category": "Agent",
+    "pricing": "本体免费；可选托管模型按量计费",
+    "free_quota": "客户端本体免费，支持接入自有 API 或本地模型",
+    "difficulty": 1,
+    "tags": [
+      "#agent",
+      "#windows",
+      "#desktop",
+      "#automation"
+    ],
+    "use_cases": "Windows 本地文档图片批量处理、脚本自动编写执行、跨桌面应用流程自动化",
+    "pros": [
+      "原生面向 Windows 桌面操作与本地文件场景",
+      "支持自带 API Key 或兼容本地模型服务"
+    ],
+    "cons": [
+      "目前仅面向 Windows 桌面环境",
+      "托管模型费用需以官网实时目录为准"
+    ],
+    "best_for": [
+      "Windows 办公用户",
+      "希望用自然语言自动化本地任务的个人用户"
+    ],
+    "alternatives": [
+      "openclaw",
+      "skillhub-tanco"
+    ],
+    "score": 70,
+    "icon_url": "https://www.google.com/s2/favicons?domain=bluedoai.com&sz=64"
+  },
+  {
+    "id": "placecall",
+    "name": "PlaceCall",
+    "url": "https://voygr.tech/placecall/",
+    "description": "让 AI Agent 通过 MCP、API 或 Skill 给美国商家拨打真实电话（订位、预约、询价），并返回文字记录与录音",
+    "category": "Agent",
+    "pricing": "新 API Key 含 250 次免费通话，超出后按结果付费",
+    "free_quota": "每个新 API Key 赠送 250 次免费通话",
+    "difficulty": 2,
+    "tags": [
+      "#agent",
+      "#mcp",
+      "#voice",
+      "#phone"
+    ],
+    "use_cases": "让 Claude Code/Cursor/Codex 代打美国餐厅订位、营业时间咨询与商家询价电话",
+    "pros": [
+      "自动应对语音导航菜单与转接，遇关键决策可回传给用户",
+      "通话后提供结构化结果、完整文字记录与录音",
+      "Skill 与插件 MIT 开源，赠送额度慷慨"
+    ],
+    "cons": [
+      "仅支持美国号码（且不含部分限制州）",
+      "界面与文档仅提供英文，底层通话为闭源托管服务"
+    ],
+    "best_for": [
+      "有美国本地电话沟通需求的个人用户",
+      "开发现实世界行动型 Agent 的开发者"
+    ],
+    "alternatives": [
+      "aident-loadout"
+    ],
+    "score": 70,
+    "icon_url": "https://www.google.com/s2/favicons?domain=voygr.tech&sz=64"
+  },
+  {
+    "id": "flashdata-mcp",
+    "name": "FlashData Google & YouTube MCP",
+    "url": "https://flashdata.dev/mcp",
+    "description": "为 AI 助手和开发者提供 Google 六类搜索与 YouTube 九类数据读取能力的 API、MCP/CLI 与任务 Skills",
+    "category": "编程",
+    "pricing": "MCP/CLI 客户端 MIT 开源；数据 API 需付费 Credits",
+    "free_quota": "客户端开源免费；数据 API 无免费额度",
+    "difficulty": 2,
+    "tags": [
+      "#mcp",
+      "#search",
+      "#youtube",
+      "#cli"
+    ],
+    "use_cases": "AI Agent 网页与新闻检索、YouTube 频道与元数据抓取、视频已有字幕与转录读取",
+    "pros": [
+      "覆盖 Google 网页/新闻/图片/购物/视频/地点六类搜索",
+      "支持读取 YouTube 元数据、上传者字幕与已有转录文本",
+      "MCP/CLI 客户端开源透明"
+    ],
+    "cons": [
+      "数据 API 无免费试用额度，需付费 Credits",
+      "不提供语音识别或字幕翻译能力"
+    ],
+    "best_for": [
+      "需要联网检索与视频资料核对的 Agent 开发者",
+      "内容调研自动化工作流搭建者"
+    ],
+    "alternatives": [
+      "perplexity",
+      "aident-loadout"
+    ],
+    "score": 70,
+    "icon_url": "https://www.google.com/s2/favicons?domain=flashdata.dev&sz=64"
   }
 ]

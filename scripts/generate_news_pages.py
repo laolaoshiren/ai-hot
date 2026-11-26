@@ -308,15 +308,20 @@ def generate_news_pages():
         active_paths.add(path.resolve())
         generated += 1
 
-    # 永久保留所有新闻页面，不再删除
+    # 清理超出滚动保留窗口的旧自动生成新闻页（绝不删除 _index.md 或手工页面）
+    removed = 0
     sanitized = 0
     for path in CONTENT_DIR.glob('*.md'):
-        if path.resolve() in active_paths:
+        if path.name == '_index.md' or path.resolve() in active_paths:
             continue
-        if sanitize_legacy_english_page(path):
+        text = path.read_text(encoding='utf-8', errors='ignore')
+        if GENERATED_MARKER.rstrip() in text:
+            path.unlink()
+            removed += 1
+        elif sanitize_legacy_english_page(path):
             sanitized += 1
 
-    return f'生成 {generated} 个站内新闻页，修复 {sanitized} 个历史英文页'
+    return f'生成 {generated} 个站内新闻页，清理 {removed} 个过期页，修复 {sanitized} 个历史英文页'
 
 
 if __name__ == '__main__':

@@ -3,8 +3,7 @@ import hashlib
 import json, sys
 import re
 from pathlib import Path
-from datetime import datetime
-from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -288,7 +287,7 @@ def main():
 
     briefing=json.loads((DATA/'briefing.json').read_text(encoding='utf-8'))
     meta=json.loads((DATA/'meta.json').read_text(encoding='utf-8'))
-    tz=ZoneInfo('Asia/Shanghai')
+    tz=timezone(timedelta(hours=8))
     last_update_raw=str(meta.get('last_update') or '').strip()
     try:
         last_update=datetime.strptime(last_update_raw, '%Y-%m-%d %H:%M:%S').replace(tzinfo=tz)

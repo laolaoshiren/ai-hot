@@ -3,10 +3,10 @@
 
 import os
 import json
-from datetime import datetime
-from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta, timezone
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
+SH_TZ = timezone(timedelta(hours=8))
 
 
 def summarize_news():
@@ -35,7 +35,7 @@ def summarize_news():
 
 
 def generate_daily_briefing():
-    """生成每日 AI 快报"""
+    """基于最新一批真实新闻动态生成每日快报，不再使用写死文案。"""
     news_path = os.path.join(DATA_DIR, "news.json")
     briefing_path = os.path.join(DATA_DIR, "briefing.json")
 
@@ -53,26 +53,58 @@ def generate_daily_briefing():
     def is_good_item(item):
         title = clean_text(item.get("title_zh") or item.get("title") or "")
         summary = clean_text(item.get("ai_summary") or item.get("summary_zh") or item.get("summary") or "")
-        if not title or not summary:
+        if not title or len(title) < 6:
             return False
         if summary in {"点击查看原文>", "点击查看原文", "阅读全文", "Read more"}:
             return False
-        if summary == title:
-            return False
         return True
 
-    picked = [item for item in news[:30] if is_good_item(item)]
+    picked = [item for item in news[:40] if is_good_item(item)]
+    sample = picked[:20] if picked else news[:20]
+
     sources = {}
-    for item in picked[:20]:
+    for item in sample:
         source = item.get("source", "未知")
         sources[source] = sources.get(source, 0) + 1
 
-    summary_line = "今天 AI 的主线已经很清楚：行业竞争正在从“模型更强”转向“谁更能真正落地”——一边是药物、金融、云基础设施这些高价值场景继续被 AI 渗透，另一边是 Kimi、百灵这类产品把重点放在 Agent 承接能力、成本效率和系统级交付上。"
+    top_sources = [src for src, _ in sorted(sources.items(), key=lambda kv: kv[1], reverse=True)[:3]]
+    highlights = []
+    seen_sources = set()
+    noise_words = ("报名", "大会", "峰会", "论坛", "研讨会", "招聘", "实习生", "开幕")
+    for item in sample:
+        src = item.get("source", "")
+        title = clean_text(item.get("title_zh") or item.get("title") or "")
+        if not title or any(w in title for w in noise_words):
+            continue
+        # 优先挑不同来源的高信息量中文标题作为本期焦点
+        zh_chars = sum("\u4e00" <= ch <= "\u9fff" for ch in title)
+        if zh_chars < 4:
+            continue
+        if src in seen_sources and len(highlights) < 3:
+            continue
+        seen_sources.add(src)
+        short_title = title[:36].rstrip("，。；：、 ") + ("…" if len(title) > 36 else "")
+        highlights.append(f"「{short_title}」")
+        if len(highlights) >= 3:
+            break
+
+    if not highlights:
+        for item in sample[:3]:
+            title = clean_text(item.get("title_zh") or item.get("title") or "")
+            if title:
+                short_title = title[:36].rstrip("，。；：、 ") + ("…" if len(title) > 36 else "")
+                highlights.append(f"「{short_title}」")
+
+    src_text = "、".join(top_sources) if top_sources else "多源科技媒体"
+    if highlights:
+        summary_line = f"本期汇总近 {len(sample)} 条最新 AI 动态（主要来自 {src_text}），关注焦点包括：{'、'.join(highlights)}。"
+    else:
+        summary_line = f"本期汇总 {len(sample)} 条最新 AI 动态（主要来自 {src_text}），涵盖模型发布、开源项目与行业进展。"
 
     briefing = {
-        "date": datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y-%m-%d"),
+        "date": datetime.now(SH_TZ).strftime("%Y-%m-%d"),
         "content": summary_line,
-        "news_count": min(len(news), 20),
+        "news_count": len(sample),
         "sources": sources,
         "emoji": "⚡",
     }
@@ -80,7 +112,7 @@ def generate_daily_briefing():
     with open(briefing_path, "w", encoding="utf-8") as f:
         json.dump(briefing, f, ensure_ascii=False, indent=2)
 
-    return "生成每日快报（1 条精简总结）"
+    return f"生成每日快报（基于 {len(sample)} 条真实动态）"
 
 
 def score_tools():

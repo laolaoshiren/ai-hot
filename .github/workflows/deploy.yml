@@ -53,13 +53,15 @@ jobs:
           PY
 
       - name: Sync data to Hugo
-        # site/data 不入库（见 .gitignore），构建前从 data/ 同步；目录可能不存在，先创建
+        # site/data 与 site/content/news/*.md 不入库（见 .gitignore），构建前从 data/ 动态同步与生成
         run: |
           mkdir -p site/data
           cp -r data/* site/data/
+          python3 scripts/generate_news_pages.py
+          python3 scripts/generate_tool_pages.py
 
       - name: Verify no secrets before build
-        run: python scripts/sanitize_secrets.py --check
+        run: python3 scripts/sanitize_secrets.py --check
 
       - name: Build
         working-directory: site

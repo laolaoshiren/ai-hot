@@ -2,8 +2,9 @@
 import json
 import re
 from pathlib import Path
-from datetime import datetime
-from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta, timezone
+
+SH_TZ = timezone(timedelta(hours=8))
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / 'data'
@@ -75,7 +76,7 @@ def update_readme_links():
     items = hot.get('items') or hot.get('top_20') or hot.get('hot_list') or []
 
     meta = json.loads(META.read_text(encoding='utf-8')) if META.exists() else {}
-    last_update = meta.get('last_update') or datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y-%m-%d %H:%M:%S")
+    last_update = meta.get('last_update') or datetime.now(SH_TZ).strftime("%Y-%m-%d %H:%M:%S")
     text = re.sub(r'🕐 \*\*最近更新\*\*：.*', f'🕐 **最近更新**：{last_update}', text)
     text = _sync_counts(text)
 
@@ -101,17 +102,16 @@ def update_readme_links():
     news_count = briefing.get('news_count', '')
     briefing_block = f'''## 🤖 AI 简报\n\n> {emoji} {summary}\n\n`基于 {news_count} 条新闻 · {date}`\n\n👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)'''
 
-    text = re.sub(r'## 🤖 每日 AI 快报[\s\S]*?👉 \[去网站看完整 AI 日报与更多快报 →\]\(https://aihot.bt199.com/news/\)', briefing_block, text)
+    text = re.sub(r'## 🤖 (?:每日 AI 快报|AI 简报)[\s\S]*?(?=\n## )', briefing_block + '\n\n', text, count=1)
 
     rising_items = rising.get('items') or []
     rising_lines = []
     for item in rising_items[:5]:
         rising_lines.append(f"- [{item.get('name','未命名')}]({item.get('url','https://aihot.bt199.com/')})：{item.get('reason','最近值得关注')}")
-    rising_window = rising.get('window_days', 7)
-    rising_block = f"## 📈 热度飙升\n\n" + "\n".join(rising_lines) + f"\n\n👉 [去网站看完整热度飙升榜单 →](https://aihot.bt199.com/)"
-    text = re.sub(r'## 📈 热度飙升[\s\S]*?👉 \[去网站看完整热度飙升榜单 →\]\(https://aihot.bt199.com/tools/\)', rising_block, text)
+    rising_block = "## 📈 热度飙升\n\n" + "\n".join(rising_lines) + "\n\n👉 [去网站看完整热度飙升榜单 →](https://aihot.bt199.com/)"
+    text = re.sub(r'## 📈 热度飙升[\s\S]*?(?=\n## )', rising_block + '\n\n', text, count=1)
 
-    README.write_text(text + "\n", encoding='utf-8')
+    README.write_text(text.rstrip() + "\n", encoding='utf-8')
     return 'README 热点链接、AI 简报与热度飙升已刷新'
 
 

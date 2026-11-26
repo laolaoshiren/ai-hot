@@ -439,6 +439,7 @@ def build_rising_candidates(
                 stars = int(row.get("stars") or 0)
                 if stars < MIN_GITHUB_STARS:
                     continue
+                created = str(row.get("created_at") or "")
                 pool.append({
                     "id": row.get("id"),
                     "name": row.get("display_name") or row.get("name"),
@@ -446,11 +447,15 @@ def build_rising_candidates(
                     "description": row.get("description") or "",
                     "type": "project",
                     "stars": stars,
+                    "created_at": created,
                     "score": stars,
                     "window_days": active_window,
                 })
-            pool.sort(key=lambda x: x.get("score", 0), reverse=True)
-            return pool[0] if pool else None
+            # 兜底时优先展示近年新建的热门开源项目，避免 2015 年的 tensorflow 长期占榜
+            recent_pool = [p for p in pool if p.get("created_at", "") >= "2025-01-01"]
+            target_pool = recent_pool or pool
+            target_pool.sort(key=lambda x: (x.get("created_at", "")[:7], x.get("score", 0)), reverse=True)
+            return target_pool[0] if target_pool else None
         return None
 
     final_items = []

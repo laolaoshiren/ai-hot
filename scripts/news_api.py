@@ -6,7 +6,7 @@ import json
 from datetime import datetime
 
 
-from news_rss import strip_html, is_ai_related
+from news_rss import strip_html, is_ai_related, prune_old_news
 
 try:
     import requests
@@ -161,7 +161,8 @@ def collect_api_news():
         item["published"] = normalize_published(item.get("published") or "")
 
     combined.sort(key=sort_key, reverse=True)
-    # 永久保留所有新闻，不再限制数量
+    # 滚动保留最近 30 天新闻，防止仓库体积无限膨胀
+    combined = prune_old_news(combined)
 
     with open(news_path, "w", encoding="utf-8") as f:
         json.dump(combined, f, ensure_ascii=False, indent=2)
