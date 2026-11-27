@@ -1,38 +1,38 @@
 {
-  "updated_at": "2026-11-26T21:13:12.610350",
-  "date": "2026-11-26",
+  "updated_at": "2026-11-27T07:35:08.839475",
+  "date": "2026-11-27",
   "spotlight": {
-    "name": "Goose",
-    "url": "https://github.com/aaif-goose/goose",
+    "name": "Plandex",
+    "url": "https://github.com/plandex-ai/plandex",
     "type": "agent",
-    "description": "开源可扩展AI编码Agent，安装执行编辑测试，支持任意LLM",
-    "pricing": "开源免费",
+    "description": "面向大型项目的开源AI编码Agent，终端内全自主开发",
+    "pricing": "开源 + API费用",
     "category": "编程 Agent"
   },
   "alternates": [
     {
-      "name": "Awesome Openclaw Skills",
-      "url": "https://github.com/VoltAgent/awesome-openclaw-skills",
+      "name": "Vibetest Use",
+      "url": "https://github.com/browser-use/vibetest-use",
       "type": "agent",
-      "description": "OpenClaw 技能合集，从官方技能库中筛选并分类数千个可复用 Agent 技能。",
+      "description": "基于 Browser-Use Agent 的自动化 QA 测试工具，通过 MCP 帮助 AI 自动执行网页测试。",
       "pricing": "开源免费",
-      "category": "助手 Agent"
+      "category": "自动化 Agent"
     },
     {
-      "id": "pika",
-      "name": "Pika",
-      "url": "https://pika.art",
+      "id": "sora",
+      "name": "Sora",
+      "url": "https://sora.com",
       "type": "tool",
-      "description": "AI 视频生成工具，简单易用",
-      "pricing": "免费 + 付费",
+      "description": "OpenAI 视频生成模型，效果惊人",
+      "pricing": "ChatGPT Pro $200/月",
       "category": "视频"
     },
     {
-      "name": "BabyAGI",
-      "url": "https://github.com/yoheinakajima/babyagi",
+      "name": "AgentGPT",
+      "url": "https://agentgpt.reworkd.ai",
       "type": "agent",
-      "description": "轻量级自主AI Agent框架",
-      "pricing": "开源免费",
+      "description": "浏览器内直接使用的AI Agent平台",
+      "pricing": "免费 + Pro",
       "category": "自动化 Agent"
     }
   ]
