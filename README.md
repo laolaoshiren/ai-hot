@@ -2,11 +2,11 @@
 
 > GitHub 只放首页摘要，**完整版请直接去网站看**：热点更全、搜索更强、导航更完整。
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-409-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-136-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-410-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-150-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-11-28 15:03:57
+🕐 **最近更新**：2026-11-29 03:47:56
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,13 +16,13 @@
 
 ## 🔥 今日热点
 
-1. [英伟达暂停向东南亚供应芯片](https://aihot.bt199.com/news/4c9ff179b519/)
-   - 随着美国加大力度阻止人工智能芯片进入中国，英伟达已通知制造合作伙伴暂停向马来西亚、新加坡、泰国和印度尼西亚出口服务器
-   - `TechCrunch AI · 2026-11-26`
+1. [OpenAI 的新反诉指控苹果“非法向供应商施压”](https://aihot.bt199.com/news/e4d613bdad90/)
+   - 今年夏天苹果起诉 OpenAI 后，OpenAI 也发起反诉予以回击
+   - `TechCrunch AI · 2026-11-28`
 
-2. [Grand Theft Auto VI 证明了为什么效率不是一种美德](https://aihot.bt199.com/news/ed1460477a26/)
-   - 在 Anthropic 进入公开市场的同一天，一款精心设计的人类视频游戏成为有史以来最成功的娱乐产品之一
-   - `TechCrunch AI · 2026-11-26`
+2. [Sakana AI 首席执行官表示，其本土模型不仅仅关乎日本国家安全](https://aihot.bt199.com/news/d3778604bcc7/)
+   - Sakana AI 旨在通过本土人工智能模型增强日本的产业竞争力
+   - `TechCrunch AI · 2026-11-28`
 
 3. [Android 的 DIY 小部件带有一点氛围编码的乐趣](https://aihot.bt199.com/news/87888e326313/)
    - 除了处理我的日历之外，我还想让人工智能做一件事：告诉我我是否会错过公共汽车。我需要的是一个小部件。它需要告诉我我家附近公…
@@ -47,9 +47,9 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 V2EX、量子位、MIT Tech Review），关注焦点包括：「有了 AI 之后，开发越来越容易，推广却越来越难？」、「人形机器人开发者集合！众擎开放大小脑，10亿产业级生态支持计划也来了」、「Android 的 DIY 小部件带有一点氛围编码的乐趣」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 V2EX、量子位、TechCrunch AI），关注焦点包括：「OpenAI 的新反诉指控苹果“非法向供应商施压”」、「200亿美元…史上最贵AI自媒体」、「买了 gemini pro 年会员，我后悔了」。
 
-`基于 20 条新闻 · 2026-11-28`
+`基于 20 条新闻 · 2026-11-29`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
@@ -85,9 +85,9 @@
 ## 📂 分类入口
 
 - [🛠️ AI工具（185）](https://aihot.bt199.com/tools/)
-- [🧠 AI模型（409）](https://aihot.bt199.com/models/)
+- [🧠 AI模型（410）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
-- [📰 AI新闻（136）](https://aihot.bt199.com/news/)
+- [📰 AI新闻（150）](https://aihot.bt199.com/news/)
 - [🏢 AI提供商（64）](https://aihot.bt199.com/providers/)
 - [⚔️ 工具对比](https://aihot.bt199.com/compare/)
 - [🔍 全站搜索](https://aihot.bt199.com/search/)
