@@ -1,38 +1,38 @@
 {
-  "updated_at": "2026-11-27T20:57:11.426577",
-  "date": "2026-11-27",
+  "updated_at": "2026-11-28T07:03:19.940717",
+  "date": "2026-11-28",
   "spotlight": {
-    "name": "Plandex",
-    "url": "https://github.com/plandex-ai/plandex",
+    "name": "PydanticAI",
+    "url": "https://github.com/pydantic/pydantic-ai",
     "type": "agent",
-    "description": "面向大型项目的开源AI编码Agent，终端内全自主开发",
-    "pricing": "开源 + API费用",
+    "description": "Pydantic 团队出品的 AI Agent 框架，类型安全、依赖注入，Python 开发者首选",
+    "pricing": "开源免费",
     "category": "编程 Agent"
   },
   "alternates": [
     {
-      "name": "Vibetest Use",
-      "url": "https://github.com/browser-use/vibetest-use",
+      "name": "Bua",
+      "url": "https://github.com/nottelabs/bua",
       "type": "agent",
-      "description": "基于 Browser-Use Agent 的自动化 QA 测试工具，通过 MCP 帮助 AI 自动执行网页测试。",
+      "description": "让 AI Agent 操作浏览器环境的项目，适合做网页导航、自动点击和浏览器任务执行。",
       "pricing": "开源免费",
-      "category": "自动化 Agent"
+      "category": "浏览器 Agent"
     },
     {
-      "id": "sora",
-      "name": "Sora",
-      "url": "https://sora.com",
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "url": "https://chat.openai.com",
       "type": "tool",
-      "description": "OpenAI 视频生成模型，效果惊人",
-      "pricing": "ChatGPT Pro $200/月",
-      "category": "视频"
+      "description": "最流行的 AI 对话工具，OpenAI 出品",
+      "pricing": "免费 + Plus $20/月",
+      "category": "对话"
     },
     {
-      "name": "AgentGPT",
-      "url": "https://agentgpt.reworkd.ai",
+      "name": "SuperAGI",
+      "url": "https://github.com/TransformerOptimus/SuperAGI",
       "type": "agent",
-      "description": "浏览器内直接使用的AI Agent平台",
-      "pricing": "免费 + Pro",
+      "description": "开发者优先的开源自主AI Agent框架",
+      "pricing": "开源免费",
       "category": "自动化 Agent"
     }
   ]
