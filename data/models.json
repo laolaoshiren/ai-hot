@@ -2836,6 +2836,48 @@
     "is_core": true
   },
   {
+    "id": "hf-tencent--OmniEVIE-4B",
+    "name": "tencent/OmniEVIE-4B",
+    "display_name": "OmniEVIE-4B",
+    "url": "https://huggingface.co/tencent/OmniEVIE-4B",
+    "author": "tencent",
+    "pipeline_tag": "feature-extraction",
+    "likes": 55,
+    "downloads": 975,
+    "tags": [
+      "sentence-transformers",
+      "safetensors",
+      "qwen3_5",
+      "omnievie",
+      "evie",
+      "multimodal",
+      "retrieval",
+      "late-interaction",
+      "multi-vector",
+      "colbert",
+      "matryoshka",
+      "video-retrieval",
+      "visual-document-retrieval",
+      "image-retrieval",
+      "text-retrieval",
+      "token-compression",
+      "feature-extraction",
+      "dataset:TIGER-Lab/MMEB-V2",
+      "dataset:vidore/vidore_benchmark_v3",
+      "arxiv:2611.32203",
+      "base_model:Qwen/Qwen3.5-4B",
+      "base_model:finetune:Qwen/Qwen3.5-4B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us"
+    ],
+    "created_at": "2026-11-24T03:16:57.000Z",
+    "source": "hf-trending",
+    "collected_at": "2026-11-29T20:12:35.985931",
+    "display_priority": 89,
+    "is_core": true
+  },
+  {
     "id": "hf-microsoft--Mage-Flow-Turbo",
     "name": "microsoft/Mage-Flow-Turbo",
     "display_name": "Mage-Flow-Turbo",
@@ -2861,7 +2903,7 @@
     "created_at": "2026-07-21T11:00:22.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-25T07:54:46.200692",
-    "display_priority": 89,
+    "display_priority": 90,
     "is_core": true
   },
   {
@@ -2895,7 +2937,7 @@
     "created_at": "2026-07-01T20:55:41.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-28T01:50:08.675790",
-    "display_priority": 90,
+    "display_priority": 91,
     "is_core": true
   },
   {
@@ -2920,7 +2962,7 @@
     "created_at": "2026-05-15T06:06:39.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-23T02:15:28.689275",
-    "display_priority": 91,
+    "display_priority": 92,
     "is_core": true
   },
   {
@@ -2949,7 +2991,7 @@
     "created_at": "2026-04-28T00:41:46.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-25T19:19:18.889401",
-    "display_priority": 92,
+    "display_priority": 93,
     "is_core": true
   },
   {
@@ -2978,7 +3020,7 @@
     "created_at": "2026-07-21T11:03:55.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-23T19:03:48.499417",
-    "display_priority": 93,
+    "display_priority": 94,
     "is_core": true
   },
   {
@@ -3003,7 +3045,7 @@
     "created_at": "2026-05-15T01:53:50.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-23T13:08:00.366385",
-    "display_priority": 94,
+    "display_priority": 95,
     "is_core": true
   },
   {
@@ -3025,7 +3067,7 @@
     "created_at": "2026-07-01T16:43:19.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-04T02:07:16.720911",
-    "display_priority": 95,
+    "display_priority": 96,
     "is_core": true
   },
   {
@@ -3054,7 +3096,7 @@
     "created_at": "2026-05-17T01:51:33.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-25T14:40:25.249680",
-    "display_priority": 96,
+    "display_priority": 97,
     "is_core": true
   },
   {
@@ -3079,7 +3121,7 @@
     "created_at": "2026-04-23T18:55:29.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-05T19:09:56.013992",
-    "display_priority": 97,
+    "display_priority": 98,
     "is_core": true
   },
   {
@@ -3104,7 +3146,7 @@
     "created_at": "2026-04-23T20:16:46.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-06T02:05:39.564036",
-    "display_priority": 98,
+    "display_priority": 99,
     "is_core": true
   },
   {
@@ -3134,7 +3176,7 @@
     "created_at": "2026-05-17T01:50:14.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-21T14:52:02.705505",
-    "display_priority": 99,
+    "display_priority": 100,
     "is_core": true
   },
   {
@@ -3159,7 +3201,7 @@
     "created_at": "2026-04-23T18:35:40.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-08T13:15:04.246378",
-    "display_priority": 100,
+    "display_priority": 101,
     "is_core": true
   },
   {
@@ -3184,7 +3226,7 @@
     "created_at": "2026-04-23T18:44:33.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-06T19:28:23.277963",
-    "display_priority": 101,
+    "display_priority": 102,
     "is_core": true
   },
   {
@@ -3240,7 +3282,7 @@
     "created_at": "2026-06-26T08:39:00.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-26T08:55:31.927675",
-    "display_priority": 102,
+    "display_priority": 103,
     "is_core": true
   },
   {
@@ -3259,7 +3301,7 @@
     "created_at": "2026-09-16T10:18:58.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-16T10:35:17.169885",
-    "display_priority": 103,
+    "display_priority": 104,
     "is_core": true
   },
   {
@@ -3295,7 +3337,7 @@
     "created_at": "2026-06-26T08:42:01.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-26T08:55:31.927662",
-    "display_priority": 104,
+    "display_priority": 105,
     "is_core": true
   },
   {
@@ -3326,7 +3368,7 @@
     "created_at": "2022-08-20T13:26:13.000Z",
     "source": "hf-text-to-image",
     "collected_at": "2026-05-02T10:22:45.432065",
-    "display_priority": 105,
+    "display_priority": 106,
     "is_core": true
   },
   {
@@ -3352,7 +3394,7 @@
     "created_at": "2024-12-26T00:20:08.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-18T20:15:23.806270",
-    "display_priority": 106,
+    "display_priority": 107,
     "is_core": true
   },
   {
@@ -3380,7 +3422,7 @@
     "created_at": "2025-11-25T15:09:48.000Z",
     "source": "hf-text-to-image",
     "collected_at": "2026-04-21T13:07:48.062853",
-    "display_priority": 107,
+    "display_priority": 108,
     "is_core": true
   },
   {
@@ -3410,7 +3452,7 @@
     "created_at": "2025-08-06T06:19:51.000Z",
     "source": "hf-trending",
     "collected_at": "2026-11-28T19:46:18.740470",
-    "display_priority": 108,
+    "display_priority": 109,
     "is_core": true
   },
   {
@@ -3433,7 +3475,7 @@
     "created_at": "2026-07-30T22:36:12.000Z",
     "source": "hf-trending",
     "collected_at": "2026-11-26T21:12:28.889039",
-    "display_priority": 109,
+    "display_priority": 110,
     "is_core": true
   },
   {
@@ -3462,7 +3504,7 @@
     "created_at": "2026-11-03T06:34:36.000Z",
     "source": "hf-text-to-image",
     "collected_at": "2026-11-26T18:51:29.596022",
-    "display_priority": 110,
+    "display_priority": 111,
     "is_core": true
   },
   {
@@ -3491,7 +3533,7 @@
     "created_at": "2025-11-07T05:17:48.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-18T10:10:25.679474",
-    "display_priority": 111,
+    "display_priority": 112,
     "is_core": true
   },
   {
@@ -3525,7 +3567,7 @@
     "created_at": "2023-11-16T08:19:01.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-24T19:07:31.962378",
-    "display_priority": 112,
+    "display_priority": 113,
     "is_core": true
   },
   {
@@ -3550,7 +3592,7 @@
     "created_at": "2025-11-17T18:44:24.000Z",
     "source": "hf-trending",
     "collected_at": "2026-11-26T18:51:28.157270",
-    "display_priority": 113,
+    "display_priority": 114,
     "is_core": true
   },
   {
@@ -3569,7 +3611,7 @@
     "created_at": "2026-08-06T04:13:52.000Z",
     "source": "hf-trending",
     "collected_at": "2026-11-26T18:51:28.157270",
-    "display_priority": 114,
+    "display_priority": 115,
     "is_core": true
   },
   {
@@ -3604,7 +3646,7 @@
     "created_at": "2025-04-15T21:31:35.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-04T20:07:21.565554",
-    "display_priority": 115,
+    "display_priority": 116,
     "is_core": true
   },
   {
@@ -3626,7 +3668,7 @@
     "created_at": "2026-10-31T20:31:01.000Z",
     "source": "hf-trending",
     "collected_at": "2026-11-27T20:56:27.213282",
-    "display_priority": 116,
+    "display_priority": 117,
     "is_core": true
   },
   {
@@ -3672,7 +3714,7 @@
     "created_at": "2026-03-04T22:28:28.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733935",
-    "display_priority": 117,
+    "display_priority": 118,
     "is_core": true
   },
   {
@@ -3707,7 +3749,7 @@
     "created_at": "2022-03-02T23:29:04.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-01T02:51:02.657412",
-    "display_priority": 118,
+    "display_priority": 119,
     "is_core": true
   },
   {
@@ -3815,7 +3857,7 @@
     "created_at": "2026-03-09T05:48:58.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-02T02:00:10.826987",
-    "display_priority": 119,
+    "display_priority": 120,
     "is_core": true
   },
   {
@@ -3874,7 +3916,7 @@
     "created_at": "2026-04-03T05:25:50.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733871",
-    "display_priority": 120,
+    "display_priority": 121,
     "is_core": true
   },
   {
@@ -3899,7 +3941,7 @@
     "created_at": "2026-11-03T16:55:03.000Z",
     "source": "hf-trending",
     "collected_at": "2026-11-26T18:51:28.157270",
-    "display_priority": 121,
+    "display_priority": 122,
     "is_core": true
   },
   {
@@ -4574,7 +4616,7 @@
     "created_at": "2026-03-30T13:43:33.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733900",
-    "display_priority": 122,
+    "display_priority": 123,
     "is_core": true
   },
   {
@@ -4608,7 +4650,7 @@
     "created_at": "2026-11-12T11:05:59.000Z",
     "source": "hf-trending",
     "collected_at": "2026-11-26T18:51:28.157270",
-    "display_priority": 123,
+    "display_priority": 124,
     "is_core": true
   },
   {
@@ -4639,7 +4681,7 @@
     "created_at": "2026-11-14T02:14:35.000Z",
     "source": "hf-trending",
     "collected_at": "2026-11-26T18:51:28.157270",
-    "display_priority": 124,
+    "display_priority": 125,
     "is_core": true
   },
   {
@@ -4666,7 +4708,7 @@
     "created_at": "2026-03-30T19:45:54.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733916",
-    "display_priority": 125,
+    "display_priority": 126,
     "is_core": true
   },
   {
@@ -4700,7 +4742,7 @@
     "created_at": "2026-07-28T10:45:18.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-03T09:29:16.601292",
-    "display_priority": 126,
+    "display_priority": 127,
     "is_core": true
   },
   {
@@ -4830,7 +4872,7 @@
     "created_at": "2026-06-04T05:37:32.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-03T02:09:18.195273",
-    "display_priority": 127,
+    "display_priority": 128,
     "is_core": true
   },
   {
@@ -4854,7 +4896,7 @@
     "created_at": "2026-11-16T17:21:04.000Z",
     "source": "hf-trending",
     "collected_at": "2026-11-26T18:51:28.157270",
-    "display_priority": 128,
+    "display_priority": 129,
     "is_core": true
   },
   {
@@ -4887,7 +4929,7 @@
     "created_at": "2026-08-25T16:39:34.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-11T10:20:32.267373",
-    "display_priority": 129,
+    "display_priority": 130,
     "is_core": true
   },
   {
@@ -4907,7 +4949,7 @@
     "created_at": "2026-04-29T17:08:26.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-17T08:14:02.161538",
-    "display_priority": 130,
+    "display_priority": 131,
     "is_core": true
   },
   {
@@ -4931,7 +4973,7 @@
     "created_at": "2026-03-05T16:04:16.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733940",
-    "display_priority": 131,
+    "display_priority": 132,
     "is_core": true
   },
   {
@@ -4954,7 +4996,7 @@
     "created_at": "2026-06-01T03:04:03.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-17T11:23:27.131949",
-    "display_priority": 132,
+    "display_priority": 133,
     "is_core": true
   },
   {
@@ -4985,7 +5027,7 @@
     "created_at": "2026-11-03T21:44:40.000Z",
     "source": "hf-trending",
     "collected_at": "2026-11-26T18:51:28.157270",
-    "display_priority": 133,
+    "display_priority": 134,
     "is_core": true
   },
   {
@@ -5016,7 +5058,7 @@
     "created_at": "2026-08-03T12:34:20.000Z",
     "source": "hf-trending",
     "collected_at": "2026-11-26T18:51:28.157270",
-    "display_priority": 134,
+    "display_priority": 135,
     "is_core": true
   },
   {
@@ -5061,7 +5103,7 @@
     "created_at": "2026-07-23T07:55:24.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-12T01:14:17.744915",
-    "display_priority": 135,
+    "display_priority": 136,
     "is_core": true
   },
   {
@@ -5086,7 +5128,7 @@
     "created_at": "2026-05-08T13:06:04.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-11T02:28:58.864373",
-    "display_priority": 136,
+    "display_priority": 137,
     "is_core": true
   },
   {
@@ -5112,7 +5154,7 @@
     "created_at": "2026-08-07T12:23:29.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-13T18:53:47.354710",
-    "display_priority": 137,
+    "display_priority": 138,
     "is_core": true
   },
   {
@@ -5143,7 +5185,7 @@
     "created_at": "2026-09-21T15:03:21.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-24T10:51:20.540100",
-    "display_priority": 138,
+    "display_priority": 139,
     "is_core": true
   },
   {
@@ -5172,7 +5214,7 @@
     "created_at": "2026-09-21T20:09:04.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-25T02:44:02.300666",
-    "display_priority": 139,
+    "display_priority": 140,
     "is_core": true
   },
   {
@@ -5202,7 +5244,7 @@
     "created_at": "2025-05-11T15:50:35.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-20T10:23:00.969187",
-    "display_priority": 140,
+    "display_priority": 141,
     "is_core": true
   },
   {
@@ -5233,7 +5275,7 @@
     "created_at": "2026-09-16T10:02:50.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-20T10:23:00.969164",
-    "display_priority": 141,
+    "display_priority": 142,
     "is_core": true
   },
   {
@@ -5260,7 +5302,7 @@
     "created_at": "2026-08-05T21:58:56.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-06T08:20:39.616198",
-    "display_priority": 142,
+    "display_priority": 143,
     "is_core": true
   },
   {
@@ -5286,7 +5328,7 @@
     "created_at": "2026-08-11T11:34:34.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-23T18:19:48.140753",
-    "display_priority": 143,
+    "display_priority": 144,
     "is_core": true
   },
   {
@@ -5319,7 +5361,7 @@
     "created_at": "2026-09-10T12:16:21.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-20T15:11:52.566173",
-    "display_priority": 144,
+    "display_priority": 145,
     "is_core": true
   },
   {
@@ -5349,7 +5391,7 @@
     "created_at": "2026-09-11T13:29:48.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-19T10:03:44.960863",
-    "display_priority": 145,
+    "display_priority": 146,
     "is_core": true
   },
   {
@@ -5406,7 +5448,7 @@
     "created_at": "2026-09-18T11:02:15.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-22T20:43:53.889977",
-    "display_priority": 146,
+    "display_priority": 147,
     "is_core": true
   },
   {
@@ -5490,7 +5532,7 @@
     "created_at": "2026-09-19T03:23:34.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-21T17:33:24.367264",
-    "display_priority": 147,
+    "display_priority": 148,
     "is_core": true
   },
   {
@@ -5517,7 +5559,7 @@
     "created_at": "2026-09-20T21:43:20.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-23T15:52:57.835224",
-    "display_priority": 148,
+    "display_priority": 149,
     "is_core": true
   },
   {
@@ -5549,7 +5591,7 @@
     "created_at": "2026-09-18T05:05:55.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-18T20:14:10.514377",
-    "display_priority": 149,
+    "display_priority": 150,
     "is_core": true
   },
   {
@@ -5578,7 +5620,7 @@
     "created_at": "2026-09-18T01:18:02.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-20T20:04:33.301735",
-    "display_priority": 150,
+    "display_priority": 151,
     "is_core": true
   },
   {
@@ -5608,7 +5650,7 @@
     "created_at": "2026-09-16T18:25:10.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-18T10:20:22.605962",
-    "display_priority": 151,
+    "display_priority": 152,
     "is_core": true
   },
   {
@@ -5636,7 +5678,7 @@
     "created_at": "2026-08-07T12:59:07.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-07T18:44:10.992647",
-    "display_priority": 152,
+    "display_priority": 153,
     "is_core": true
   },
   {
@@ -5659,7 +5701,7 @@
     "created_at": "2026-08-05T19:05:53.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-07T18:44:10.992652",
-    "display_priority": 153,
+    "display_priority": 154,
     "is_core": true
   },
   {
@@ -5690,7 +5732,7 @@
     "created_at": "2026-05-25T14:19:58.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-20T08:45:41.795656",
-    "display_priority": 154,
+    "display_priority": 155,
     "is_core": true
   },
   {
@@ -5714,7 +5756,7 @@
     "created_at": "2026-09-02T05:03:41.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-03T10:29:00.787360",
-    "display_priority": 155,
+    "display_priority": 156,
     "is_core": true
   },
   {
@@ -5751,7 +5793,7 @@
     "created_at": "2026-08-10T16:51:40.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-11T12:46:43.921344",
-    "display_priority": 156,
+    "display_priority": 157,
     "is_core": true
   },
   {
@@ -5780,7 +5822,7 @@
     "created_at": "2026-07-18T18:42:07.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-20T19:29:47.924591",
-    "display_priority": 157,
+    "display_priority": 158,
     "is_core": true
   },
   {
@@ -5804,7 +5846,7 @@
     "created_at": "2026-08-26T03:48:27.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-27T06:01:09.143422",
-    "display_priority": 158,
+    "display_priority": 159,
     "is_core": true
   },
   {
@@ -5830,7 +5872,7 @@
     "created_at": "2026-07-28T02:16:04.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-02T02:00:10.826984",
-    "display_priority": 159,
+    "display_priority": 160,
     "is_core": true
   },
   {
@@ -5856,7 +5898,7 @@
     "created_at": "2026-08-09T22:44:55.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-23T12:24:16.856351",
-    "display_priority": 160,
+    "display_priority": 161,
     "is_core": true
   },
   {
@@ -5892,7 +5934,7 @@
     "created_at": "2026-08-14T14:28:43.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-31T07:18:57.028227",
-    "display_priority": 161,
+    "display_priority": 162,
     "is_core": true
   },
   {
@@ -5920,7 +5962,7 @@
     "created_at": "2026-04-14T06:17:20.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733920",
-    "display_priority": 162,
+    "display_priority": 163,
     "is_core": true
   },
   {
@@ -5951,7 +5993,7 @@
     "created_at": "2026-09-05T18:51:01.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-06T19:50:45.271629",
-    "display_priority": 163,
+    "display_priority": 164,
     "is_core": true
   },
   {
@@ -5995,7 +6037,7 @@
     "created_at": "2026-08-06T05:40:36.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-06T13:47:03.306246",
-    "display_priority": 164,
+    "display_priority": 165,
     "is_core": true
   },
   {
@@ -6019,7 +6061,7 @@
     "created_at": "2026-08-04T03:15:02.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-10T07:16:36.956840",
-    "display_priority": 165,
+    "display_priority": 166,
     "is_core": true
   },
   {
@@ -6043,7 +6085,7 @@
     "created_at": "2026-08-24T03:18:07.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-24T18:29:34.453046",
-    "display_priority": 166,
+    "display_priority": 167,
     "is_core": true
   },
   {
@@ -6071,7 +6113,7 @@
     "created_at": "2026-08-31T08:31:49.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-07T02:06:50.642673",
-    "display_priority": 167,
+    "display_priority": 168,
     "is_core": true
   },
   {
@@ -6100,7 +6142,7 @@
     "created_at": "2026-07-18T11:47:54.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-20T19:29:47.924873",
-    "display_priority": 168,
+    "display_priority": 169,
     "is_core": true
   },
   {
@@ -6125,7 +6167,7 @@
     "created_at": "2026-05-08T13:09:29.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-11T02:28:58.864415",
-    "display_priority": 169,
+    "display_priority": 170,
     "is_core": true
   },
   {
@@ -6151,7 +6193,7 @@
     "created_at": "2026-08-17T08:38:34.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-25T12:33:11.624900",
-    "display_priority": 170,
+    "display_priority": 171,
     "is_core": true
   },
   {
@@ -6180,7 +6222,7 @@
     "created_at": "2026-06-09T04:03:30.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-17T11:23:27.131921",
-    "display_priority": 171,
+    "display_priority": 172,
     "is_core": true
   },
   {
@@ -6217,7 +6259,7 @@
     "created_at": "2026-05-13T16:23:12.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-20T08:57:46.993970",
-    "display_priority": 172,
+    "display_priority": 173,
     "is_core": true
   },
   {
@@ -6246,7 +6288,7 @@
     "created_at": "2026-07-31T14:09:23.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-05T08:23:38.326371",
-    "display_priority": 173,
+    "display_priority": 174,
     "is_core": true
   },
   {
@@ -6275,7 +6317,7 @@
     "created_at": "2026-09-09T18:30:33.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-10T15:36:12.165611",
-    "display_priority": 174,
+    "display_priority": 175,
     "is_core": true
   },
   {
@@ -6321,7 +6363,7 @@
     "created_at": "2026-07-27T11:48:45.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-29T01:52:33.710492",
-    "display_priority": 175,
+    "display_priority": 176,
     "is_core": true
   },
   {
@@ -6367,7 +6409,7 @@
     "created_at": "2026-07-27T12:18:40.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-29T13:51:31.073678",
-    "display_priority": 176,
+    "display_priority": 177,
     "is_core": true
   },
   {
@@ -6454,7 +6496,7 @@
     "created_at": "2026-04-20T15:16:51.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-02T09:54:05.323888",
-    "display_priority": 177,
+    "display_priority": 178,
     "is_core": true
   },
   {
@@ -6483,7 +6525,7 @@
     "created_at": "2026-07-10T08:41:49.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-14T13:15:50.410293",
-    "display_priority": 178,
+    "display_priority": 179,
     "is_core": true
   },
   {
@@ -6510,7 +6552,7 @@
     "created_at": "2026-07-19T12:55:10.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-22T19:01:50.559428",
-    "display_priority": 179,
+    "display_priority": 180,
     "is_core": true
   },
   {
@@ -6549,7 +6591,7 @@
     "created_at": "2026-04-01T22:06:52.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-15T08:42:52.438323",
-    "display_priority": 180,
+    "display_priority": 181,
     "is_core": true
   },
   {
@@ -6585,7 +6627,7 @@
     "created_at": "2026-05-19T08:19:23.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-09T14:37:44.644627",
-    "display_priority": 181,
+    "display_priority": 182,
     "is_core": true
   },
   {
@@ -6611,7 +6653,7 @@
     "created_at": "2026-11-24T08:51:19.000Z",
     "source": "hf-trending",
     "collected_at": "2026-11-26T18:51:28.157270",
-    "display_priority": 182,
+    "display_priority": 183,
     "is_core": true
   },
   {
@@ -6646,7 +6688,7 @@
     "created_at": "2026-04-23T10:09:22.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-12T02:14:25.384156",
-    "display_priority": 183,
+    "display_priority": 184,
     "is_core": true
   },
   {
@@ -6679,7 +6721,7 @@
     "created_at": "2026-06-29T20:09:50.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-03T19:07:08.423518",
-    "display_priority": 184,
+    "display_priority": 185,
     "is_core": true
   },
   {
@@ -6714,7 +6756,7 @@
     "created_at": "2026-07-14T06:35:39.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-15T07:54:46.789061",
-    "display_priority": 185,
+    "display_priority": 186,
     "is_core": true
   },
   {
@@ -6742,7 +6784,7 @@
     "created_at": "2026-06-17T11:28:29.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-20T13:45:32.097781",
-    "display_priority": 186,
+    "display_priority": 187,
     "is_core": true
   },
   {
@@ -6786,7 +6828,7 @@
     "created_at": "2026-05-20T13:09:50.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-19T03:34:45.896747",
-    "display_priority": 187,
+    "display_priority": 188,
     "is_core": true
   },
   {
@@ -6817,7 +6859,7 @@
     "created_at": "2026-07-15T17:10:36.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-21T01:55:47.412078",
-    "display_priority": 188,
+    "display_priority": 189,
     "is_core": true
   },
   {
@@ -6860,7 +6902,7 @@
     "created_at": "2026-05-05T15:00:16.000Z",
     "source": "hf-trending",
     "collected_at": "2026-06-18T20:15:23.806267",
-    "display_priority": 189,
+    "display_priority": 190,
     "is_core": true
   },
   {
@@ -6899,7 +6941,7 @@
     "created_at": "2026-04-29T07:46:41.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-21T02:37:42.027416",
-    "display_priority": 190,
+    "display_priority": 191,
     "is_core": true
   },
   {
@@ -6984,7 +7026,7 @@
     "created_at": "2026-04-20T15:15:55.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-30T13:31:26.989174",
-    "display_priority": 191,
+    "display_priority": 192,
     "is_core": true
   },
   {
@@ -7011,7 +7053,7 @@
     "created_at": "2026-07-03T10:56:01.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-05T13:15:16.976110",
-    "display_priority": 192,
+    "display_priority": 193,
     "is_core": true
   },
   {
@@ -7044,7 +7086,7 @@
     "created_at": "2026-05-09T04:20:48.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-15T13:49:27.928797",
-    "display_priority": 193,
+    "display_priority": 194,
     "is_core": true
   },
   {
@@ -7065,7 +7107,7 @@
     "created_at": "2026-04-30T10:18:49.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-13T14:16:25.219466",
-    "display_priority": 194,
+    "display_priority": 195,
     "is_core": true
   },
   {
@@ -7091,7 +7133,7 @@
     "created_at": "2026-05-13T15:12:13.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-19T02:35:51.388166",
-    "display_priority": 195,
+    "display_priority": 196,
     "is_core": true
   },
   {
@@ -7132,7 +7174,7 @@
     "created_at": "2026-03-10T12:21:20.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-05T13:21:22.339381",
-    "display_priority": 196,
+    "display_priority": 197,
     "is_core": true
   },
   {
@@ -7156,30 +7198,6 @@
     "created_at": "2026-06-30T08:46:20.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-30T09:00:51.850200",
-    "display_priority": 197,
-    "is_core": true
-  },
-  {
-    "id": "hf-tooldev--MyAwesomeModel-TestRepo",
-    "name": "tooldev/MyAwesomeModel-TestRepo",
-    "display_name": "MyAwesomeModel-TestRepo",
-    "url": "https://huggingface.co/tooldev/MyAwesomeModel-TestRepo",
-    "author": "tooldev",
-    "pipeline_tag": "feature-extraction",
-    "likes": 0,
-    "downloads": 3473,
-    "tags": [
-      "transformers",
-      "pytorch",
-      "bert",
-      "feature-extraction",
-      "license:mit",
-      "endpoints_compatible",
-      "region:us"
-    ],
-    "created_at": "2026-06-30T08:42:01.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-06-30T09:00:51.850237",
     "display_priority": 198,
     "is_core": true
   },
