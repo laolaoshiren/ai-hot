@@ -1,39 +1,39 @@
 {
-  "updated_at": "2026-11-28T19:47:07.775306",
-  "date": "2026-11-28",
+  "updated_at": "2026-11-29T06:32:31.643549",
+  "date": "2026-11-29",
   "spotlight": {
-    "name": "PydanticAI",
-    "url": "https://github.com/pydantic/pydantic-ai",
+    "name": "VoltAgent",
+    "url": "https://github.com/VoltAgent/voltagent",
     "type": "agent",
-    "description": "Pydantic 团队出品的 AI Agent 框架，类型安全、依赖注入，Python 开发者首选",
+    "description": "开源 TypeScript AI Agent 工程平台，支持多 Agent 编排和可视化工作流",
     "pricing": "开源免费",
     "category": "编程 Agent"
   },
   "alternates": [
     {
-      "name": "Bua",
-      "url": "https://github.com/nottelabs/bua",
+      "name": "Langgraph Browser Use",
+      "url": "https://github.com/luckystarufo/langgraph_browser_use",
       "type": "agent",
-      "description": "让 AI Agent 操作浏览器环境的项目，适合做网页导航、自动点击和浏览器任务执行。",
+      "description": "把 browser-use Agent 重构到 LangGraph 框架下，方便用图结构编排浏览器自动化流程。",
       "pricing": "开源免费",
       "category": "浏览器 Agent"
     },
     {
-      "id": "chatgpt",
-      "name": "ChatGPT",
-      "url": "https://chat.openai.com",
+      "id": "claude",
+      "name": "Claude",
+      "url": "https://claude.ai",
       "type": "tool",
-      "description": "最流行的 AI 对话工具，OpenAI 出品",
-      "pricing": "免费 + Plus $20/月",
+      "description": "Anthropic 出品的 AI 对话工具，长文本能力强",
+      "pricing": "免费 + Pro $20/月",
       "category": "对话"
     },
     {
-      "name": "SuperAGI",
-      "url": "https://github.com/TransformerOptimus/SuperAGI",
+      "name": "CrewAI",
+      "url": "https://github.com/crewAIInc/crewAI",
       "type": "agent",
-      "description": "开发者优先的开源自主AI Agent框架",
-      "pricing": "开源免费",
-      "category": "自动化 Agent"
+      "description": "角色扮演式多Agent协作框架，Agent可分工合作",
+      "pricing": "开源 + Pro",
+      "category": "多 Agent"
     }
   ]
 }
