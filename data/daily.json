@@ -1,38 +1,38 @@
 {
-  "updated_at": "2026-11-29T20:13:14.047147",
-  "date": "2026-11-29",
+  "updated_at": "2026-11-30T07:12:36.763385",
+  "date": "2026-11-30",
   "spotlight": {
-    "name": "VoltAgent",
-    "url": "https://github.com/VoltAgent/voltagent",
+    "name": "Tabby",
+    "url": "https://github.com/TabbyML/tabby",
     "type": "agent",
-    "description": "开源 TypeScript AI Agent 工程平台，支持多 Agent 编排和可视化工作流",
+    "description": "自托管 AI 代码助手，支持代码补全、问答，数据不出服务器，企业友好",
     "pricing": "开源免费",
     "category": "编程 Agent"
   },
   "alternates": [
     {
-      "name": "Langgraph Browser Use",
-      "url": "https://github.com/luckystarufo/langgraph_browser_use",
+      "name": "Browser Use Agent",
+      "url": "https://github.com/vikas434/browser-use-agent",
       "type": "agent",
-      "description": "把 browser-use Agent 重构到 LangGraph 框架下，方便用图结构编排浏览器自动化流程。",
+      "description": "Browser Use Agent 示例合集，展示 AI 控制浏览器后可完成的多种自动化场景。",
       "pricing": "开源免费",
       "category": "浏览器 Agent"
     },
     {
-      "id": "claude",
-      "name": "Claude",
-      "url": "https://claude.ai",
+      "id": "gemini",
+      "name": "Gemini",
+      "url": "https://gemini.google.com",
       "type": "tool",
-      "description": "Anthropic 出品的 AI 对话工具，长文本能力强",
-      "pricing": "免费 + Pro $20/月",
+      "description": "Google 出品的 AI 对话工具，多模态能力强",
+      "pricing": "免费 + Advanced $20/月",
       "category": "对话"
     },
     {
-      "name": "CrewAI",
-      "url": "https://github.com/crewAIInc/crewAI",
+      "name": "MetaGPT",
+      "url": "https://github.com/geekan/MetaGPT",
       "type": "agent",
-      "description": "角色扮演式多Agent协作框架，Agent可分工合作",
-      "pricing": "开源 + Pro",
+      "description": "多Agent软件公司模拟，一个Agent扮演不同角色",
+      "pricing": "开源免费",
       "category": "多 Agent"
     }
   ]

@@ -2,11 +2,11 @@
 
 > GitHub 只放首页摘要，**完整版请直接去网站看**：热点更全、搜索更强、导航更完整。
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-410-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-179-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-410-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-196-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-11-30 04:14:06
+🕐 **最近更新**：2026-11-30 15:13:26
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,25 +16,25 @@
 
 ## 🔥 今日热点
 
-1. [人类否认克劳德“受过破坏工作的训练”](https://aihot.bt199.com/news/68423e5cf564/)
+1. [无论你用人工智能做什么，都不要用它来秘密记录你的日期](https://aihot.bt199.com/news/865ce5501845/)
+   - 一位对冲基金经理如此痴迷于优化他对浪漫的追求，以至于他秘密地记录了他的约会
+   - `TechCrunch AI · 2026-11-29`
+
+2. [人类否认克劳德“受过破坏工作的训练”](https://aihot.bt199.com/news/68423e5cf564/)
    - Anthropic 一直在努力解决有关该公司聊天机器人 Claude 破坏某些类型工作的指控
    - `TechCrunch AI · 2026-11-28`
 
-2. [OpenAI 的新反诉指控苹果“非法向供应商施压”](https://aihot.bt199.com/news/e4d613bdad90/)
-   - 今年夏天苹果起诉 OpenAI 后，OpenAI 也发起反诉予以回击
-   - `TechCrunch AI · 2026-11-28`
+3. [黄仁勋定于本周在国会作证](https://aihot.bt199.com/news/36ef7cd8486e/)
+   - 英伟达时断时续的首席执行官定于本周在国会两院作证。 Nvidia 总法律顾问蒂姆·泰特 (Tim Teter) 还将在周…
+   - `The Verge AI · 2026-11-29`
 
-3. [Android 的 DIY 小部件带有一点氛围编码的乐趣](https://aihot.bt199.com/news/87888e326313/)
+4. [Android 的 DIY 小部件带有一点氛围编码的乐趣](https://aihot.bt199.com/news/87888e326313/)
    - 除了处理我的日历之外，我还想让人工智能做一件事：告诉我我是否会错过公共汽车。我需要的是一个小部件。它需要告诉我我家附近公…
    - `The Verge AI · 2026-11-27`
 
-4. [尖端假肢如何帮助探索人类思维](https://aihot.bt199.com/news/fdc03894c819/)
+5. [尖端假肢如何帮助探索人类思维](https://aihot.bt199.com/news/fdc03894c819/)
    - 在过去的几周里，我一直在与亚历山大（阿维）戴维森交谈。 Avi 有很多值得注意的事情。他在青少年时期受了一次可怕的伤害…
    - `MIT Tech Review · 2026-11-27`
-
-5. [42 个州的 AG 正试图阻止 Character.AI 出售用户的聊天内容](https://aihot.bt199.com/news/2b77243de9e1/)
-   - 由 42 名州总检察长组成的联盟正试图阻止 Character.AI 在根据美国破产法第 11 章进行破产程序时出售用户…
-   - `The Verge AI · 2026-11-26`
 
 6. [Backblaze 解释了为何与广告商共享客户信息](https://aihot.bt199.com/news/346cdde741e1/)
    - Backblaze 告诉 Ars，它不会与广告商共享用户的备份、存储文件
@@ -47,7 +47,7 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、V2EX、TechCrunch AI），关注焦点包括：「o1之父劝优秀学生抓紧辍学，“等毕业再来搞AI就晚了！”」、「想知道现在大学软件工程专业还教编程吗」、「人类否认克劳德“受过破坏工作的训练”」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、V2EX、The Verge AI），关注焦点包括：「物理智能进入Scaling时间！物原科技发布物理世界模拟器TensorO…」、「个人观点：黎曼猜想的解决预示着，大模型战争的第一阶段以西大胜利而结束」、「黄仁勋定于本周在国会作证」。
 
 `基于 20 条新闻 · 2026-11-30`
 
@@ -87,7 +87,7 @@
 - [🛠️ AI工具（185）](https://aihot.bt199.com/tools/)
 - [🧠 AI模型（410）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
-- [📰 AI新闻（179）](https://aihot.bt199.com/news/)
+- [📰 AI新闻（196）](https://aihot.bt199.com/news/)
 - [🏢 AI提供商（64）](https://aihot.bt199.com/providers/)
 - [⚔️ 工具对比](https://aihot.bt199.com/compare/)
 - [🔍 全站搜索](https://aihot.bt199.com/search/)
