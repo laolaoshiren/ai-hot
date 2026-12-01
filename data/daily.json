@@ -1,37 +1,37 @@
 {
-  "updated_at": "2026-11-30T07:12:36.763385",
-  "date": "2026-11-30",
+  "updated_at": "2026-12-01T01:33:12.849473",
+  "date": "2026-12-01",
   "spotlight": {
-    "name": "Tabby",
-    "url": "https://github.com/TabbyML/tabby",
+    "name": "OpenCLI",
+    "url": "https://github.com/jackwener/OpenCLI",
     "type": "agent",
-    "description": "自托管 AI 代码助手，支持代码补全、问答，数据不出服务器，企业友好",
-    "pricing": "开源免费",
-    "category": "编程 Agent"
+    "description": "通用 CLI 中心和 AI 原生运行时，将任何网站和工具变成你的命令行",
+    "pricing": "免费开源",
+    "category": "自动化 Agent"
   },
   "alternates": [
     {
-      "name": "Browser Use Agent",
-      "url": "https://github.com/vikas434/browser-use-agent",
+      "name": "Agent Sdk Golang",
+      "url": "https://github.com/timwhitez/agent-sdk-golang",
       "type": "agent",
-      "description": "Browser Use Agent 示例合集，展示 AI 控制浏览器后可完成的多种自动化场景。",
+      "description": "Go 实现的极简 Agent SDK，提供工具调用循环，适合在 Go 项目里快速嵌入智能体能力。",
       "pricing": "开源免费",
       "category": "浏览器 Agent"
     },
     {
-      "id": "gemini",
-      "name": "Gemini",
-      "url": "https://gemini.google.com",
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "url": "https://chat.deepseek.com",
       "type": "tool",
-      "description": "Google 出品的 AI 对话工具，多模态能力强",
-      "pricing": "免费 + Advanced $20/月",
+      "description": "深度求索出品，国产最强开源大模型对话工具",
+      "pricing": "免费 + API 按量",
       "category": "对话"
     },
     {
-      "name": "MetaGPT",
-      "url": "https://github.com/geekan/MetaGPT",
+      "name": "ChatDev",
+      "url": "https://github.com/OpenBMB/ChatDev",
       "type": "agent",
-      "description": "多Agent软件公司模拟，一个Agent扮演不同角色",
+      "description": "清华出品，模拟软件开发公司的多Agent框架",
       "pricing": "开源免费",
       "category": "多 Agent"
     }

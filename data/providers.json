@@ -75,12 +75,12 @@
       "Claude Fable 5.2 (batch)",
       "Claude Haiku 5.5"
     ],
-    "model_count": 32,
+    "model_count": 31,
     "last_updated": "2026-11-09",
     "modalities": [
       "多模态"
     ],
-    "live_summary": "OpenRouter 已收录 32 个该作者/厂商相关模型，最近更新为 Claude Fable 5.2",
+    "live_summary": "OpenRouter 已收录 31 个该作者/厂商相关模型，最近更新为 Claude Fable 5.2",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=anthropic.com&sz=64"
   },
@@ -291,13 +291,13 @@
       "GLM 5.3 Prime",
       "GLM 5.3 FlashX"
     ],
-    "model_count": 20,
+    "model_count": 19,
     "last_updated": "2026-11-02",
     "modalities": [
       "视频",
       "文本"
     ],
-    "live_summary": "OpenRouter 已收录 20 个该作者/厂商相关模型，最近更新为 GLM 5.3 FlashX Legal",
+    "live_summary": "OpenRouter 已收录 19 个该作者/厂商相关模型，最近更新为 GLM 5.3 FlashX Legal",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=z.ai&sz=64"
   },
@@ -1607,5 +1607,31 @@
     "last_updated": "",
     "modalities": [],
     "live_summary": "站内手工维护，待补充实时模型索引"
+  },
+  {
+    "id": "~moonshotai",
+    "name": "MoonshotAI",
+    "url": "https://openrouter.ai/~moonshotai",
+    "logo": "🆕",
+    "icon_url": "https://www.google.com/s2/favicons?domain=~moonshotai.com&sz=64",
+    "models": [
+      "Kimi Pro Latest",
+      "Kimi Latest"
+    ],
+    "type": "国际",
+    "pricing": "按量计费",
+    "api": true,
+    "provider_kind": "manual",
+    "source": "openrouter",
+    "latest_models": [
+      "Kimi Pro Latest",
+      "Kimi Latest"
+    ],
+    "model_count": 2,
+    "last_updated": "2026-11-30",
+    "modalities": [
+      "视频"
+    ],
+    "live_summary": "OpenRouter 已收录 2 个该作者/厂商相关模型，最近更新为 Kimi Pro Latest"
   }
 ]
