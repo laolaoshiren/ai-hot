@@ -5289,6 +5289,33 @@
     "is_core": true
   },
   {
+    "id": "hf-ai-sage--GigaAM-v4",
+    "name": "ai-sage/GigaAM-v4",
+    "display_name": "GigaAM-v4",
+    "url": "https://huggingface.co/ai-sage/GigaAM-v4",
+    "author": "ai-sage",
+    "pipeline_tag": "automatic-speech-recognition",
+    "likes": 180,
+    "downloads": 6168,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "gigaam",
+      "feature-extraction",
+      "automatic-speech-recognition",
+      "custom_code",
+      "ru",
+      "en",
+      "license:mit",
+      "region:us"
+    ],
+    "created_at": "2026-11-26T23:28:13.000Z",
+    "source": "hf-trending",
+    "collected_at": "2026-12-02T01:45:28.861770",
+    "display_priority": 140,
+    "is_core": true
+  },
+  {
     "id": "hf-MiniMaxAI--MiniMax-Music3",
     "name": "MiniMaxAI/MiniMax-Music3",
     "display_name": "MiniMax-Music3",
@@ -5311,7 +5338,7 @@
     "created_at": "2026-08-07T12:23:29.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-13T18:53:47.354710",
-    "display_priority": 140,
+    "display_priority": 141,
     "is_core": true
   },
   {
@@ -5342,7 +5369,7 @@
     "created_at": "2026-09-21T15:03:21.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-24T10:51:20.540100",
-    "display_priority": 141,
+    "display_priority": 142,
     "is_core": true
   },
   {
@@ -5371,7 +5398,7 @@
     "created_at": "2026-09-21T20:09:04.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-25T02:44:02.300666",
-    "display_priority": 142,
+    "display_priority": 143,
     "is_core": true
   },
   {
@@ -5401,7 +5428,7 @@
     "created_at": "2025-05-11T15:50:35.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-20T10:23:00.969187",
-    "display_priority": 143,
+    "display_priority": 144,
     "is_core": true
   },
   {
@@ -5432,7 +5459,7 @@
     "created_at": "2026-09-16T10:02:50.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-20T10:23:00.969164",
-    "display_priority": 144,
+    "display_priority": 145,
     "is_core": true
   },
   {
@@ -5459,7 +5486,7 @@
     "created_at": "2026-08-05T21:58:56.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-06T08:20:39.616198",
-    "display_priority": 145,
+    "display_priority": 146,
     "is_core": true
   },
   {
@@ -5485,7 +5512,7 @@
     "created_at": "2026-08-11T11:34:34.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-23T18:19:48.140753",
-    "display_priority": 146,
+    "display_priority": 147,
     "is_core": true
   },
   {
@@ -5518,7 +5545,7 @@
     "created_at": "2026-09-10T12:16:21.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-20T15:11:52.566173",
-    "display_priority": 147,
+    "display_priority": 148,
     "is_core": true
   },
   {
@@ -5548,63 +5575,6 @@
     "created_at": "2026-09-11T13:29:48.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-19T10:03:44.960863",
-    "display_priority": 148,
-    "is_core": true
-  },
-  {
-    "id": "hf-moondream--parakeet-redux",
-    "name": "moondream/parakeet-redux",
-    "display_name": "parakeet-redux",
-    "url": "https://huggingface.co/moondream/parakeet-redux",
-    "author": "moondream",
-    "pipeline_tag": "automatic-speech-recognition",
-    "likes": 119,
-    "downloads": 317,
-    "tags": [
-      "safetensors",
-      "parakeet_tdt",
-      "ternary",
-      "parakeet",
-      "tdt",
-      "speech-recognition",
-      "cpu",
-      "apple-silicon",
-      "automatic-speech-recognition",
-      "en",
-      "de",
-      "fr",
-      "es",
-      "it",
-      "pt",
-      "ru",
-      "uk",
-      "hr",
-      "sl",
-      "lv",
-      "lt",
-      "et",
-      "fi",
-      "sv",
-      "da",
-      "nl",
-      "pl",
-      "cs",
-      "sk",
-      "hu",
-      "ro",
-      "bg",
-      "el",
-      "mt",
-      "base_model:nvidia/parakeet-tdt-0.6b-v3",
-      "base_model:finetune:nvidia/parakeet-tdt-0.6b-v3",
-      "license:cc-by-4.0",
-      "eval-results",
-      "8-bit",
-      "region:us"
-    ],
-    "created_at": "2026-09-18T11:02:15.000Z",
-    "source": "hf-trending",
-    "collected_at": "2026-09-22T20:43:53.889977",
     "display_priority": 149,
     "is_core": true
   },
@@ -9191,6 +9161,64 @@
     "is_core": true
   },
   {
+    "id": "hf-WindstormLabs--translate-en-kqn",
+    "name": "WindstormLabs/translate-en-kqn",
+    "display_name": "translate-en-kqn",
+    "url": "https://huggingface.co/WindstormLabs/translate-en-kqn",
+    "author": "WindstormLabs",
+    "pipeline_tag": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "translation",
+      "marian",
+      "windyword",
+      "english",
+      "kaonde",
+      "en",
+      "kqn",
+      "license:cc-by-4.0",
+      "endpoints_compatible",
+      "region:us"
+    ],
+    "created_at": "2026-05-14T02:28:30.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-05-14T02:31:09.362460",
+    "display_priority": 267,
+    "is_core": true
+  },
+  {
+    "id": "hf-WindstormLabs--translate-en-kj",
+    "name": "WindstormLabs/translate-en-kj",
+    "display_name": "translate-en-kj",
+    "url": "https://huggingface.co/WindstormLabs/translate-en-kj",
+    "author": "WindstormLabs",
+    "pipeline_tag": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "translation",
+      "marian",
+      "windyword",
+      "english",
+      "kuanyama",
+      "en",
+      "kj",
+      "license:cc-by-4.0",
+      "endpoints_compatible",
+      "region:us"
+    ],
+    "created_at": "2026-05-14T02:28:25.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-05-14T02:31:09.362466",
+    "display_priority": 268,
+    "is_core": true
+  },
+  {
     "id": "hf-Ghost1651--FlashVSR",
     "name": "Ghost1651/FlashVSR",
     "display_name": "FlashVSR",
@@ -9209,7 +9237,7 @@
     "created_at": "2026-08-06T08:05:52.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-06T08:20:39.658872",
-    "display_priority": 267,
+    "display_priority": 269,
     "is_core": true
   },
   {
@@ -9242,7 +9270,7 @@
     "created_at": "2026-08-22T06:13:53.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-22T06:26:53.217538",
-    "display_priority": 268,
+    "display_priority": 270,
     "is_core": true
   },
   {
@@ -9264,64 +9292,6 @@
     "created_at": "2026-09-11T02:11:49.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-11T02:16:57.036199",
-    "display_priority": 269,
-    "is_core": true
-  },
-  {
-    "id": "hf-WindstormLabs--translate-en-kqn",
-    "name": "WindstormLabs/translate-en-kqn",
-    "display_name": "translate-en-kqn",
-    "url": "https://huggingface.co/WindstormLabs/translate-en-kqn",
-    "author": "WindstormLabs",
-    "pipeline_tag": "translation",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "transformers",
-      "safetensors",
-      "translation",
-      "marian",
-      "windyword",
-      "english",
-      "kaonde",
-      "en",
-      "kqn",
-      "license:cc-by-4.0",
-      "endpoints_compatible",
-      "region:us"
-    ],
-    "created_at": "2026-05-14T02:28:30.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-05-14T02:31:09.362460",
-    "display_priority": 270,
-    "is_core": true
-  },
-  {
-    "id": "hf-WindstormLabs--translate-en-kj",
-    "name": "WindstormLabs/translate-en-kj",
-    "display_name": "translate-en-kj",
-    "url": "https://huggingface.co/WindstormLabs/translate-en-kj",
-    "author": "WindstormLabs",
-    "pipeline_tag": "translation",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "transformers",
-      "safetensors",
-      "translation",
-      "marian",
-      "windyword",
-      "english",
-      "kuanyama",
-      "en",
-      "kj",
-      "license:cc-by-4.0",
-      "endpoints_compatible",
-      "region:us"
-    ],
-    "created_at": "2026-05-14T02:28:25.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-05-14T02:31:09.362466",
     "display_priority": 271,
     "is_core": true
   },

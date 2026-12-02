@@ -47,12 +47,12 @@
       "GPT-6.2 Astra Pro (batch)",
       "GPT-6.2 Astra"
     ],
-    "model_count": 106,
+    "model_count": 105,
     "last_updated": "2026-11-17",
     "modalities": [
       "多模态"
     ],
-    "live_summary": "OpenRouter 已收录 106 个该作者/厂商相关模型，最近更新为 GPT-6.2 Astra Pro",
+    "live_summary": "OpenRouter 已收录 105 个该作者/厂商相关模型，最近更新为 GPT-6.2 Astra Pro",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64"
   },
@@ -102,12 +102,12 @@
       "Gemini 4 Neon (batch)",
       "Gemini 4 Hydrogen"
     ],
-    "model_count": 49,
+    "model_count": 47,
     "last_updated": "2026-11-18",
     "modalities": [
       "视频"
     ],
-    "live_summary": "OpenRouter 已收录 49 个该作者/厂商相关模型，最近更新为 Gemini 4 Neon",
+    "live_summary": "OpenRouter 已收录 47 个该作者/厂商相关模型，最近更新为 Gemini 4 Neon",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=google.com&sz=64"
   },
@@ -1622,16 +1622,14 @@
     "pricing": "按量计费",
     "api": true,
     "provider_kind": "manual",
-    "source": "openrouter",
+    "source": "manual",
     "latest_models": [
       "Kimi Pro Latest",
       "Kimi Latest"
     ],
-    "model_count": 2,
-    "last_updated": "2026-11-30",
-    "modalities": [
-      "视频"
-    ],
-    "live_summary": "OpenRouter 已收录 2 个该作者/厂商相关模型，最近更新为 Kimi Pro Latest"
+    "model_count": 0,
+    "last_updated": "",
+    "modalities": [],
+    "live_summary": "站内手工维护，待补充实时模型索引"
   }
 ]

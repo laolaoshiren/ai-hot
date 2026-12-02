@@ -2,11 +2,11 @@
 
 > GitHub 只放首页摘要，**完整版请直接去网站看**：热点更全、搜索更强、导航更完整。
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-410-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-230-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-410-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-272-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-01 09:34:00
+🕐 **最近更新**：2026-12-02 09:50:45
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,40 +16,40 @@
 
 ## 🔥 今日热点
 
-1. [OpenAI 的最新模型破解了一个历史谜团。这是对未来的警告。](https://aihot.bt199.com/news/acd6906d6a9a/)
-   - OpenAI 的最新模型发现了一本 1808 年匿名素描本背后的默默无闻的法国贵族
-   - `TechCrunch AI · 2026-11-30`
+1. [正在展开的黄仁勋丑闻：时间表](https://aihot.bt199.com/news/ae7a00631119/)
+   - 我们更新了自 Nvidia 联合创始人兼首席执行官黄仁勋辞职和复职以来所发生事件的时间表
+   - `TechCrunch AI · 2026-12-01`
 
-2. [Anthropic 表示其人工智能并未违反当前的加密标准](https://aihot.bt199.com/news/b4efd43d1264/)
-   - 周日清晨（或周六深夜），Anthropic 软件工程师 Steve Weis 在 X 上发布了一条神秘消息：“密码学事件…
-   - `The Verge AI · 2026-11-30`
+2. [您现在可以通过与 Apple Watch 通话来使用 Claude](https://aihot.bt199.com/news/76e1742b8cf8/)
+   - Apple Watch 专用的全新 Claude 应用程序意味着用户可以通过简单的口头命令与聊天机器人建立联系
+   - `TechCrunch AI · 2026-12-01`
 
-3. [美国大学理事会表示 SAT 考生数据在人工智能的帮助下被泄露](https://aihot.bt199.com/news/0b7d301be1d8/)
-   - 据 NPR 早些时候报道，美国大学理事会表示，它遭受了一次数据泄露，泄露了与 SAT 和先修课程考试相关的学生和专业人士…
-   - `The Verge AI · 2026-11-30`
+3. [谷歌将允许你选择退出人工智能培训而不会丢失你的搜索历史记录](https://aihot.bt199.com/news/d938a9563059/)
+   - 据 TechCrunch 早些时候报道，谷歌正在推出一项新设置，让你可以阻止其人工智能模型对你的活动进行训练，而无需关闭…
+   - `The Verge AI · 2026-12-01`
 
-4. [人工智能帮助解决了数学中的第一个问题。现在怎么办？](https://aihot.bt199.com/news/da7d7209858f/)
-   - 这个故事最初出现在我们关于人工智能的每周通讯《算法》中。要首先在您的收件箱中收到此类故事，请在此处注册。上周在英国议会大…
-   - `MIT Tech Review · 2026-11-30`
+4. [Anthropic 似乎准备结束隐私——然后它的研究就放弃了](https://aihot.bt199.com/news/2efc86aff7b2/)
+   - 几天来，人工智能世界的谣言一直猖獗——不是关于所谓的中国间谍或大规模首次公开募股，而是关于我们所知的互联网加密的终结。备…
+   - `The Verge AI · 2026-12-01`
 
-5. [以下是您需要了解的有关人工智能对加密的潜在威胁的信息](https://aihot.bt199.com/news/131a2d558afc/)
-   - 麻省理工科技评论解释：让我们的作者解开复杂、混乱的科学技术世界，帮助您了解接下来会发生什么。您可以在此处阅读该系列的更多…
-   - `MIT Tech Review · 2026-11-30`
+5. [通过人工智能检测和响应保护企业安全](https://aihot.bt199.com/news/a2ed34448d00/)
+   - 销售经理要求AI Agent准备客户简报。它搜索内部文件、客户关系管理 (CRM) 系统和电子邮件线程，然后调用生产力工…
+   - `MIT Tech Review · 2026-12-01`
 
 6. [亚马逊再次尝试生产力软件，这次是AI Agent](https://aihot.bt199.com/news/73ffbd7264b7/)
    - AI Agent可以对文档、电子表格、演示文稿进行编辑、留下评论
    - `Ars Technica AI · 2026-11-30`
 
-7. [Backblaze 解释了为何与广告商共享客户信息](https://aihot.bt199.com/news/346cdde741e1/)
-   - Backblaze 告诉 Ars，它不会与广告商共享用户的备份、存储文件
-   - `Ars Technica AI · 2026-11-25`
+7. [忘记夸张吧。这就是 Anthropic 加密论文的真正含义。](https://aihot.bt199.com/news/acebe2062714/)
+   - 新算法非常不切实际。无论如何，这就是为什么它很重要
+   - `Ars Technica AI · 2026-12-01`
 
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、MIT Tech Review），关注焦点包括：「Anthropic 表示其人工智能并未违反当前的加密标准」、「OpenAI 响应了 Anthropic 加快人工智能步伐的号召，但省略…」、「亚马逊再次尝试生产力软件，这次是AI Agent」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、量子位），关注焦点包括：「黄仁勋缺席GTC，英伟达照样放开源大招：旗舰开源模型更新，主攻Codin…」、「正在展开的黄仁勋丑闻：时间表」、「谷歌将允许你选择退出人工智能培训而不会丢失你的搜索历史记录」。
 
-`基于 20 条新闻 · 2026-12-01`
+`基于 20 条新闻 · 2026-12-02`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
@@ -87,7 +87,7 @@
 - [🛠️ AI工具（185）](https://aihot.bt199.com/tools/)
 - [🧠 AI模型（410）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
-- [📰 AI新闻（230）](https://aihot.bt199.com/news/)
+- [📰 AI新闻（272）](https://aihot.bt199.com/news/)
 - [🏢 AI提供商（65）](https://aihot.bt199.com/providers/)
 - [⚔️ 工具对比](https://aihot.bt199.com/compare/)
 - [🔍 全站搜索](https://aihot.bt199.com/search/)
