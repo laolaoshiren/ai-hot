@@ -2,11 +2,11 @@
 
 > GitHub 只放首页摘要，**完整版请直接去网站看**：热点更全、搜索更强、导航更完整。
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-410-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-272-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-410-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-310-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-02 09:50:45
+🕐 **最近更新**：2026-12-03 14:44:10
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,25 +16,25 @@
 
 ## 🔥 今日热点
 
-1. [正在展开的黄仁勋丑闻：时间表](https://aihot.bt199.com/news/ae7a00631119/)
-   - 我们更新了自 Nvidia 联合创始人兼首席执行官黄仁勋辞职和复职以来所发生事件的时间表
-   - `TechCrunch AI · 2026-12-01`
+1. [OpenAI 与 SpaceX 达成新协议后扭转了 Cursor 中断的局面](https://aihot.bt199.com/news/7dabbf044855/)
+   - 尽管这两家公司的领导者经历了漫长而坎坷的历史，但 OpenAI 终究还是决定不放弃 Cursor
+   - `TechCrunch AI · 2026-12-03`
 
-2. [您现在可以通过与 Apple Watch 通话来使用 Claude](https://aihot.bt199.com/news/76e1742b8cf8/)
-   - Apple Watch 专用的全新 Claude 应用程序意味着用户可以通过简单的口头命令与聊天机器人建立联系
-   - `TechCrunch AI · 2026-12-01`
+2. [伯尼·桑德斯宣布人工智能进入“国家紧急状态”，并呼吁国会“防止人类灾难”](https://aihot.bt199.com/news/83f7513e7436/)
+   - 这位参议员发出警告之际，人工智能已成为国会山的首要议题，英伟达首席执行官黄仁勋在多位立法者面前作证
+   - `TechCrunch AI · 2026-12-02`
 
-3. [谷歌将允许你选择退出人工智能培训而不会丢失你的搜索历史记录](https://aihot.bt199.com/news/d938a9563059/)
-   - 据 TechCrunch 早些时候报道，谷歌正在推出一项新设置，让你可以阻止其人工智能模型对你的活动进行训练，而无需关闭…
-   - `The Verge AI · 2026-12-01`
+3. [谷歌表示，其新的 Gemini 4 语音模型速度更快，并且可以在你说话之前说话](https://aihot.bt199.com/news/3ef4e0d80cd9/)
+   - 谷歌正在推出 Gemini 4 Live，这是其语音人工智能模型的最新版本，该公司称其响应速度比上一代快三倍。作为此更新…
+   - `The Verge AI · 2026-12-02`
 
-4. [Anthropic 似乎准备结束隐私——然后它的研究就放弃了](https://aihot.bt199.com/news/2efc86aff7b2/)
-   - 几天来，人工智能世界的谣言一直猖獗——不是关于所谓的中国间谍或大规模首次公开募股，而是关于我们所知的互联网加密的终结。备…
-   - `The Verge AI · 2026-12-01`
+4. [Instagram 禁止推荐“未标记的真实人工智能内容”](https://aihot.bt199.com/news/db682fa5a93b/)
+   - Meta 正在引入新规则，以帮助 Instagram 和 Facebook 用户避免在他们的 feed 中看到尚未明确标…
+   - `The Verge AI · 2026-12-02`
 
-5. [通过人工智能检测和响应保护企业安全](https://aihot.bt199.com/news/a2ed34448d00/)
-   - 销售经理要求AI Agent准备客户简报。它搜索内部文件、客户关系管理 (CRM) 系统和电子邮件线程，然后调用生产力工…
-   - `MIT Tech Review · 2026-12-01`
+5. [圆桌会议：什么是有效的、什么是变化的、2027 年的下一步是什么](https://aihot.bt199.com/news/26298168607d/)
+   - 2026 年 12 月 10 日，星期四 随着 2026 年即将结束，人工智能和气候技术领域发生的最大故事情节是什么？…
+   - `MIT Tech Review · 2026-12-02`
 
 6. [亚马逊再次尝试生产力软件，这次是AI Agent](https://aihot.bt199.com/news/73ffbd7264b7/)
    - AI Agent可以对文档、电子表格、演示文稿进行编辑、留下评论
@@ -47,9 +47,9 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、量子位），关注焦点包括：「黄仁勋缺席GTC，英伟达照样放开源大招：旗舰开源模型更新，主攻Codin…」、「正在展开的黄仁勋丑闻：时间表」、「谷歌将允许你选择退出人工智能培训而不会丢失你的搜索历史记录」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、V2EX），关注焦点包括：「OpenAI 与 SpaceX 达成新协议后扭转了 Cursor 中断的…」、「🎉 新站正式上线｜[阿姆斯特 AI] 今日注册可领体验金」、「谷歌表示，其新的 Gemini 4 语音模型速度更快，并且可以在你说话之…」。
 
-`基于 20 条新闻 · 2026-12-02`
+`基于 20 条新闻 · 2026-12-03`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
@@ -66,7 +66,6 @@
 
 - [waifu2x-image-upscaler-windows](https://github.com/Red2076-arch/waifu2x-image-upscaler-windows)：最近值得点开的开源 AI 项目
 - [OpenClaw](https://github.com/openclaw/openclaw)：你的个人AI助手，跨平台、全功能。Any OS, Any Platform
-- [mianstack](https://github.com/didilili/mianstack)：面栈 MianStack｜程序员面试题库天花板！Java、Python、数据库、算…
 
 👉 [去网站看完整热度飙升榜单 →](https://aihot.bt199.com/)
 
@@ -87,7 +86,7 @@
 - [🛠️ AI工具（185）](https://aihot.bt199.com/tools/)
 - [🧠 AI模型（410）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
-- [📰 AI新闻（272）](https://aihot.bt199.com/news/)
+- [📰 AI新闻（310）](https://aihot.bt199.com/news/)
 - [🏢 AI提供商（65）](https://aihot.bt199.com/providers/)
 - [⚔️ 工具对比](https://aihot.bt199.com/compare/)
 - [🔍 全站搜索](https://aihot.bt199.com/search/)

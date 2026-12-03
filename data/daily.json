@@ -1,37 +1,37 @@
 {
-  "updated_at": "2026-12-02T01:49:58.615247",
-  "date": "2026-12-02",
+  "updated_at": "2026-12-03T06:43:08.594630",
+  "date": "2026-12-03",
   "spotlight": {
-    "name": "Inkos",
-    "url": "https://github.com/Narcooo/inkos",
+    "name": "OpenMontage",
+    "url": "https://github.com/calesthio/OpenMontage",
     "type": "agent",
-    "description": "自主小说写作 AI Agent，多个 Agent 协作写作、审核和修改长篇小说",
+    "description": "全球首个开源 Agent 视频制作系统，12 条流水线 52 个工具覆盖全流程",
     "pricing": "免费开源",
     "category": "创作 Agent"
   },
   "alternates": [
     {
-      "name": "Autodidact",
-      "url": "https://github.com/dCaples/AutoDidact",
+      "name": "Research Agent Llm",
+      "url": "https://github.com/zhuangzhen17cs/research-agent-llm",
       "type": "agent",
-      "description": "用强化学习和自验证机制自动训练研究型 Agent LLM，适合探索自我学习智能体。",
+      "description": "研究型 LLM Agent 项目，用于自动检索资料、组织信息并辅助生成研究结论。",
       "pricing": "开源免费",
       "category": "研究 Agent"
     },
     {
-      "id": "kimi",
-      "name": "Kimi",
-      "url": "https://kimi.moonshot.cn",
+      "id": "豆包",
+      "name": "豆包",
+      "url": "https://www.doubao.com",
       "type": "tool",
-      "description": "月之暗面出品，超长上下文 AI 助手",
-      "pricing": "免费 + 会员",
+      "description": "字节跳动出品的 AI 助手，功能全面",
+      "pricing": "免费",
       "category": "对话"
     },
     {
-      "name": "AutoGen",
-      "url": "https://github.com/microsoft/autogen",
+      "name": "LangGraph",
+      "url": "https://github.com/langchain-ai/langgraph",
       "type": "agent",
-      "description": "微软多Agent对话框架，支持复杂任务协作",
+      "description": "LangChain出品的有状态Agent编排框架",
       "pricing": "开源免费",
       "category": "多 Agent"
     }

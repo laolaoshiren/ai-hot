@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T01:49:58.511309",
+  "updated_at": "2026-12-03T06:43:08.498946",
   "total": 33,
   "categories": [
     {
@@ -83,15 +83,18 @@
     {
       "category": "top",
       "source": "OpenRouter",
-      "name": "GLM 5.3",
+      "name": "GLM 5.4",
       "provider": "Z.ai",
-      "url": "https://openrouter.ai/z-ai/glm-5.3",
-      "freshness": "2026-08-18",
+      "url": "https://openrouter.ai/z-ai/glm-5.4",
+      "freshness": "2026-12-02",
       "badge": "国产主力",
       "why": "智谱当前一代通用模型，2026-08-18 发布，编程能力较 5.2 明显提升",
       "meta": "1.0M 上下文",
       "tags": [
-        "文本"
+        "多模态",
+        "文本",
+        "图像",
+        "视频"
       ],
       "icon_url": "https://www.google.com/s2/favicons?domain=z.ai&sz=64"
     },

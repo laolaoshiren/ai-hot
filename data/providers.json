@@ -47,12 +47,12 @@
       "GPT-6.2 Astra Pro (batch)",
       "GPT-6.2 Astra"
     ],
-    "model_count": 105,
+    "model_count": 101,
     "last_updated": "2026-11-17",
     "modalities": [
       "多模态"
     ],
-    "live_summary": "OpenRouter 已收录 105 个该作者/厂商相关模型，最近更新为 GPT-6.2 Astra Pro",
+    "live_summary": "OpenRouter 已收录 101 个该作者/厂商相关模型，最近更新为 GPT-6.2 Astra Pro",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64"
   },
@@ -127,15 +127,15 @@
     "latest_models": [
       "DeepSeek V4.1 Flash 1017",
       "DeepSeek V4.1 Flash 1017 (batch)",
-      "DeepSeek V4.1 Flash"
+      "DeepSeek V4.1 Flash 1017 (TEE)"
     ],
-    "model_count": 17,
+    "model_count": 18,
     "last_updated": "2026-10-17",
     "modalities": [
       "多模态",
       "文本"
     ],
-    "live_summary": "OpenRouter 已收录 17 个该作者/厂商相关模型，最近更新为 DeepSeek V4.1 Flash 1017",
+    "live_summary": "OpenRouter 已收录 18 个该作者/厂商相关模型，最近更新为 DeepSeek V4.1 Flash 1017",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=deepseek.com&sz=64"
   },
@@ -262,14 +262,13 @@
       "Kimi K3.1 Pro (batch)",
       "Kimi K3"
     ],
-    "model_count": 8,
+    "model_count": 7,
     "last_updated": "2026-10-23",
     "modalities": [
       "视频",
-      "多模态",
-      "文本"
+      "多模态"
     ],
-    "live_summary": "OpenRouter 已收录 8 个该作者/厂商相关模型，最近更新为 Kimi K3.1 Pro",
+    "live_summary": "OpenRouter 已收录 7 个该作者/厂商相关模型，最近更新为 Kimi K3.1 Pro",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=moonshot.cn&sz=64"
   },
@@ -287,17 +286,17 @@
     "api": true,
     "source": "openrouter",
     "latest_models": [
+      "GLM 5.4",
       "GLM 5.3 FlashX Legal",
-      "GLM 5.3 Prime",
-      "GLM 5.3 FlashX"
+      "GLM 5.3 Prime"
     ],
-    "model_count": 19,
-    "last_updated": "2026-11-02",
+    "model_count": 21,
+    "last_updated": "2026-12-02",
     "modalities": [
       "视频",
       "文本"
     ],
-    "live_summary": "OpenRouter 已收录 19 个该作者/厂商相关模型，最近更新为 GLM 5.3 FlashX Legal",
+    "live_summary": "OpenRouter 已收录 21 个该作者/厂商相关模型，最近更新为 GLM 5.4",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=z.ai&sz=64"
   },
