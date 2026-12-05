@@ -2,11 +2,11 @@
 
 > GitHub 只放首页摘要，**完整版请直接去网站看**：热点更全、搜索更强、导航更完整。
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-410-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-310-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-410-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-370-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-03 14:44:10
+🕐 **最近更新**：2026-12-05 15:07:49
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,29 +16,29 @@
 
 ## 🔥 今日热点
 
-1. [OpenAI 与 SpaceX 达成新协议后扭转了 Cursor 中断的局面](https://aihot.bt199.com/news/7dabbf044855/)
-   - 尽管这两家公司的领导者经历了漫长而坎坷的历史，但 OpenAI 终究还是决定不放弃 Cursor
-   - `TechCrunch AI · 2026-12-03`
+1. [据报道 OpenAI 年化收入徘徊在 $50B](https://aihot.bt199.com/news/17f3daa48d3c/)
+   - 据报道，该季度收入停滞不前，但该公司表示，其两款新的前沿模型也存在计费问题，广告收入可能正在改善
+   - `TechCrunch AI · 2026-12-05`
 
-2. [伯尼·桑德斯宣布人工智能进入“国家紧急状态”，并呼吁国会“防止人类灾难”](https://aihot.bt199.com/news/83f7513e7436/)
-   - 这位参议员发出警告之际，人工智能已成为国会山的首要议题，英伟达首席执行官黄仁勋在多位立法者面前作证
-   - `TechCrunch AI · 2026-12-02`
+2. [特朗普对黄仁勋态度反复无常——真的是这样吗？](https://aihot.bt199.com/news/1f2266d645ac/)
+   - 唐纳德·特朗普总统暂时支持陷入困境的英伟达首席执行官黄仁勋。周五早上，在黄在参议院银行委员会进行了为期两天的质询后，特朗…
+   - `The Verge AI · 2026-12-04`
 
-3. [谷歌表示，其新的 Gemini 4 语音模型速度更快，并且可以在你说话之前说话](https://aihot.bt199.com/news/3ef4e0d80cd9/)
-   - 谷歌正在推出 Gemini 4 Live，这是其语音人工智能模型的最新版本，该公司称其响应速度比上一代快三倍。作为此更新…
-   - `The Verge AI · 2026-12-02`
+3. [DoorDash 系统被“自动化人工智能工具”攻击](https://aihot.bt199.com/news/277f68ff6d6f/)
+   - DoorDash 披露了一起数据泄露事件，该事件在 11 月遭受网络攻击后暴露了其用户的地址和联系信息。根据 DoorD…
+   - `The Verge AI · 2026-12-04`
 
-4. [Instagram 禁止推荐“未标记的真实人工智能内容”](https://aihot.bt199.com/news/db682fa5a93b/)
-   - Meta 正在引入新规则，以帮助 Instagram 和 Facebook 用户避免在他们的 feed 中看到尚未明确标…
-   - `The Verge AI · 2026-12-02`
+4. [人工智能如何从内部劫持制药行业](https://aihot.bt199.com/news/f4c0202f860a/)
+   - 在汤姆·汉克斯主演的电影《菲利普斯船长》中，一位饥饿的海盗登上了一艘货船，说出了令人难忘且充满威胁的台词：“我现在是船长…
+   - `MIT Tech Review · 2026-12-04`
 
-5. [圆桌会议：什么是有效的、什么是变化的、2027 年的下一步是什么](https://aihot.bt199.com/news/26298168607d/)
-   - 2026 年 12 月 10 日，星期四 随着 2026 年即将结束，人工智能和气候技术领域发生的最大故事情节是什么？…
-   - `MIT Tech Review · 2026-12-02`
-
-6. [亚马逊再次尝试生产力软件，这次是AI Agent](https://aihot.bt199.com/news/73ffbd7264b7/)
+5. [亚马逊再次尝试生产力软件，这次是AI Agent](https://aihot.bt199.com/news/73ffbd7264b7/)
    - AI Agent可以对文档、电子表格、演示文稿进行编辑、留下评论
    - `Ars Technica AI · 2026-11-30`
+
+6. [在新的 SEC 文件中，随着黄的调查继续进行，英伟达指责自己的老板](https://aihot.bt199.com/news/6fe36d491058/)
+   - 在解释其季度报告为何迟到时，该公司指出了“高层基调”的问题
+   - `TechCrunch AI · 2026-12-05`
 
 7. [忘记夸张吧。这就是 Anthropic 加密论文的真正含义。](https://aihot.bt199.com/news/acebe2062714/)
    - 新算法非常不切实际。无论如何，这就是为什么它很重要
@@ -47,9 +47,9 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、V2EX），关注焦点包括：「OpenAI 与 SpaceX 达成新协议后扭转了 Cursor 中断的…」、「🎉 新站正式上线｜[阿姆斯特 AI] 今日注册可领体验金」、「谷歌表示，其新的 Gemini 4 语音模型速度更快，并且可以在你说话之…」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、V2EX、The Verge AI），关注焦点包括：「在新的 SEC 文件中，随着黄的调查继续进行，英伟达指责自己的老板」、「这是被封了吗？You can find the next step in…」、「特朗普对黄仁勋态度反复无常——真的是这样吗？」。
 
-`基于 20 条新闻 · 2026-12-03`
+`基于 20 条新闻 · 2026-12-05`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
@@ -86,7 +86,7 @@
 - [🛠️ AI工具（185）](https://aihot.bt199.com/tools/)
 - [🧠 AI模型（410）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
-- [📰 AI新闻（310）](https://aihot.bt199.com/news/)
+- [📰 AI新闻（370）](https://aihot.bt199.com/news/)
 - [🏢 AI提供商（65）](https://aihot.bt199.com/providers/)
 - [⚔️ 工具对比](https://aihot.bt199.com/compare/)
 - [🔍 全站搜索](https://aihot.bt199.com/search/)

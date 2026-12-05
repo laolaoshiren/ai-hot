@@ -1,39 +1,39 @@
 {
-  "updated_at": "2026-12-03T06:43:08.594630",
-  "date": "2026-12-03",
+  "updated_at": "2026-12-05T07:06:54.425097",
+  "date": "2026-12-05",
   "spotlight": {
-    "name": "OpenMontage",
-    "url": "https://github.com/calesthio/OpenMontage",
+    "name": "OneCLI",
+    "url": "https://github.com/onecli/onecli",
     "type": "agent",
-    "description": "全球首个开源 Agent 视频制作系统，12 条流水线 52 个工具覆盖全流程",
+    "description": "开源凭证保险库，让 AI Agent 安全访问各类服务，无需暴露 API 密钥",
     "pricing": "免费开源",
-    "category": "创作 Agent"
+    "category": "安全 Agent"
   },
   "alternates": [
     {
-      "name": "Research Agent Llm",
-      "url": "https://github.com/zhuangzhen17cs/research-agent-llm",
+      "name": "Cherry Studio",
+      "url": "https://github.com/CherryHQ/cherry-studio",
       "type": "agent",
-      "description": "研究型 LLM Agent 项目，用于自动检索资料、组织信息并辅助生成研究结论。",
+      "description": "AI 效率工作台，集成智能聊天、自主 Agent 和大量助手，统一接入多种模型服务。",
       "pricing": "开源免费",
-      "category": "研究 Agent"
+      "category": "自动化 Agent"
     },
     {
-      "id": "豆包",
-      "name": "豆包",
-      "url": "https://www.doubao.com",
+      "id": "文心一言",
+      "name": "文心一言",
+      "url": "https://yiyan.baidu.com",
       "type": "tool",
-      "description": "字节跳动出品的 AI 助手，功能全面",
-      "pricing": "免费",
+      "description": "百度出品的 AI 助手",
+      "pricing": "免费 + API 按量",
       "category": "对话"
     },
     {
-      "name": "LangGraph",
-      "url": "https://github.com/langchain-ai/langgraph",
+      "name": "WebVoyager",
+      "url": "https://github.com/MinorJerry/WebVoyager",
       "type": "agent",
-      "description": "LangChain出品的有状态Agent编排框架",
+      "description": "基于视觉大模型的网页浏览Agent，视觉理解网页内容",
       "pricing": "开源免费",
-      "category": "多 Agent"
+      "category": "浏览器 Agent"
     }
   ]
 }
