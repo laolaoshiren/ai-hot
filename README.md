@@ -2,11 +2,11 @@
 
 > GitHub 只放首页摘要，**完整版请直接去网站看**：热点更全、搜索更强、导航更完整。
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-410-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-370-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-410-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-382-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-05 15:07:49
+🕐 **最近更新**：2026-12-06 04:09:55
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,40 +16,36 @@
 
 ## 🔥 今日热点
 
-1. [据报道 OpenAI 年化收入徘徊在 $50B](https://aihot.bt199.com/news/17f3daa48d3c/)
-   - 据报道，该季度收入停滞不前，但该公司表示，其两款新的前沿模型也存在计费问题，广告收入可能正在改善
+1. [黄仁勋不记得了](https://aihot.bt199.com/news/435db3f7d382/)
+   - 英伟达首席执行官黄仁勋在闭门国会作证时说“我不记得”138次，“我不知道”122次
    - `TechCrunch AI · 2026-12-05`
 
-2. [特朗普对黄仁勋态度反复无常——真的是这样吗？](https://aihot.bt199.com/news/1f2266d645ac/)
-   - 唐纳德·特朗普总统暂时支持陷入困境的英伟达首席执行官黄仁勋。周五早上，在黄在参议院银行委员会进行了为期两天的质询后，特朗…
-   - `The Verge AI · 2026-12-04`
+2. [OpenAI 和 Anthropic 发现互联网密码学的“弱点”](https://aihot.bt199.com/news/e4bb45878045/)
+   - OpenAI 和 Anthropic 发布了一份联合声明，称他们已经分别发现了构成互联网安全基础的密码学的弱点。这些缺陷…
+   - `The Verge AI · 2026-12-05`
 
-3. [DoorDash 系统被“自动化人工智能工具”攻击](https://aihot.bt199.com/news/277f68ff6d6f/)
-   - DoorDash 披露了一起数据泄露事件，该事件在 11 月遭受网络攻击后暴露了其用户的地址和联系信息。根据 DoorD…
-   - `The Verge AI · 2026-12-04`
-
-4. [人工智能如何从内部劫持制药行业](https://aihot.bt199.com/news/f4c0202f860a/)
+3. [人工智能如何从内部劫持制药行业](https://aihot.bt199.com/news/f4c0202f860a/)
    - 在汤姆·汉克斯主演的电影《菲利普斯船长》中，一位饥饿的海盗登上了一艘货船，说出了令人难忘且充满威胁的台词：“我现在是船长…
    - `MIT Tech Review · 2026-12-04`
 
-5. [亚马逊再次尝试生产力软件，这次是AI Agent](https://aihot.bt199.com/news/73ffbd7264b7/)
+4. [亚马逊再次尝试生产力软件，这次是AI Agent](https://aihot.bt199.com/news/73ffbd7264b7/)
    - AI Agent可以对文档、电子表格、演示文稿进行编辑、留下评论
    - `Ars Technica AI · 2026-11-30`
 
-6. [在新的 SEC 文件中，随着黄的调查继续进行，英伟达指责自己的老板](https://aihot.bt199.com/news/6fe36d491058/)
-   - 在解释其季度报告为何迟到时，该公司指出了“高层基调”的问题
+5. [YouTube 表示将取消订阅付费中的“全人工智能”曲目](https://aihot.bt199.com/news/3a1adfac57c7/)
+   - YouTube 没有删除或完全取消人工智能生成的音乐
    - `TechCrunch AI · 2026-12-05`
 
-7. [忘记夸张吧。这就是 Anthropic 加密论文的真正含义。](https://aihot.bt199.com/news/acebe2062714/)
+6. [忘记夸张吧。这就是 Anthropic 加密论文的真正含义。](https://aihot.bt199.com/news/acebe2062714/)
    - 新算法非常不切实际。无论如何，这就是为什么它很重要
    - `Ars Technica AI · 2026-12-01`
 
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、V2EX、The Verge AI），关注焦点包括：「在新的 SEC 文件中，随着黄的调查继续进行，英伟达指责自己的老板」、「这是被封了吗？You can find the next step in…」、「特朗普对黄仁勋态度反复无常——真的是这样吗？」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、TechCrunch AI、The Verge AI），关注焦点包括：「OpenAI 和 Anthropic 发现互联网密码学的“弱点”」、「YouTube 表示将取消订阅付费中的“全人工智能”曲目」、「DeepSeek爆改成循环Transformer！4张GPU就能循环8轮」。
 
-`基于 20 条新闻 · 2026-12-05`
+`基于 20 条新闻 · 2026-12-06`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
@@ -64,8 +60,9 @@
 
 ## 📈 热度飙升
 
-- [waifu2x-image-upscaler-windows](https://github.com/Red2076-arch/waifu2x-image-upscaler-windows)：最近值得点开的开源 AI 项目
+- [mit-institute-free-ai-api](https://github.com/rinbayconra1977/mit-institute-free-ai-api)：最近值得点开的开源 AI 项目
 - [OpenClaw](https://github.com/openclaw/openclaw)：你的个人AI助手，跨平台、全功能。Any OS, Any Platform
+- [waifu2x-image-upscaler-windows](https://github.com/Red2076-arch/waifu2x-image-upscaler-windows)：最近值得点开的开源 AI 项目
 
 👉 [去网站看完整热度飙升榜单 →](https://aihot.bt199.com/)
 
@@ -86,7 +83,7 @@
 - [🛠️ AI工具（185）](https://aihot.bt199.com/tools/)
 - [🧠 AI模型（410）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
-- [📰 AI新闻（370）](https://aihot.bt199.com/news/)
+- [📰 AI新闻（382）](https://aihot.bt199.com/news/)
 - [🏢 AI提供商（65）](https://aihot.bt199.com/providers/)
 - [⚔️ 工具对比](https://aihot.bt199.com/compare/)
 - [🔍 全站搜索](https://aihot.bt199.com/search/)
