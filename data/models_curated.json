@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T06:43:08.498946",
+  "updated_at": "2026-12-05T15:02:49.329157",
   "total": 33,
   "categories": [
     {
@@ -88,7 +88,7 @@
       "url": "https://openrouter.ai/z-ai/glm-5.4",
       "freshness": "2026-12-02",
       "badge": "国产主力",
-      "why": "智谱当前一代通用模型，2026-08-18 发布，编程能力较 5.2 明显提升",
+      "why": "智谱当前一代通用旗舰模型，通用与编程能力兼顾",
       "meta": "1.0M 上下文",
       "tags": [
         "多模态",
@@ -118,13 +118,13 @@
     {
       "category": "top",
       "source": "OpenRouter",
-      "name": "MiniMax M3",
+      "name": "MiniMax M4",
       "provider": "MiniMax",
-      "url": "https://openrouter.ai/minimax/minimax-m3",
-      "freshness": "2026-05-31",
+      "url": "https://openrouter.ai/minimax/minimax-m4",
+      "freshness": "2026-12-03",
       "badge": "国产长上下文主力",
-      "why": "MiniMax 最新 M3，2026-05-31 发布，国产一线主力",
-      "meta": "1.0M 上下文",
+      "why": "MiniMax 当前旗舰通用线，国产长上下文一线主力",
+      "meta": "1M 上下文",
       "tags": [
         "多模态",
         "文本",
@@ -527,7 +527,7 @@
       "freshness": "2026-08-11",
       "badge": "NVIDIA 新动向",
       "why": "NVIDIA 最新开源线，2026-08-11 发布，面向常驻 Agent 场景",
-      "meta": "1.0M 上下文",
+      "meta": "262K 上下文",
       "tags": [
         "文本"
       ],

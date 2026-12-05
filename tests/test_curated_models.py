@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from scripts import generate_curated_models as gcm
+from scripts.quality_gate import REQUIRED_MODEL_FAMILIES
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -90,8 +91,11 @@ class CuratedOutputRegressionTests(unittest.TestCase):
 
     def test_models_required_by_quality_gate_present(self):
         blobs = [f"{i['name']} {i['url']}".lower() for i in self._items()]
-        for key in ('gpt-5', 'glm-5.3', 'minimax-m3', 'qwen3.8'):
-            self.assertTrue(any(key in b for b in blobs), f'缺少 required 模型: {key}')
+        for family_label, pattern in REQUIRED_MODEL_FAMILIES:
+            self.assertTrue(
+                any(re.search(pattern, b) for b in blobs),
+                f'缺少 required 模型家族: {family_label}',
+            )
 
 
 class FindSupersededItemsTests(unittest.TestCase):
@@ -133,6 +137,17 @@ class FindSupersededItemsTests(unittest.TestCase):
     def test_ignores_non_openrouter_items(self):
         items = [{'name': 'Qwen3.8-27B', 'url': 'https://huggingface.co/Qwen/Qwen3.8-27B'}]
         self.assertEqual(gcm.find_superseded_items(items, {}), [])
+
+    def test_upgrade_superseded_openrouter_specs_upgrades_and_skips_variants(self):
+        openrouter_map = {
+            'minimax/minimax-m3': {'id': 'minimax/minimax-m3', 'name': 'MiniMax: MiniMax M3', 'created': 100},
+            'minimax/minimax-m4': {'id': 'minimax/minimax-m4', 'name': 'MiniMax: MiniMax M4', 'created': 200},
+            'minimax/minimax-m4:batch': {'id': 'minimax/minimax-m4:batch', 'name': 'MiniMax: MiniMax M4 (batch)', 'created': 300},
+            'minimax/minimax-m4:tee': {'id': 'minimax/minimax-m4:tee', 'name': 'MiniMax: MiniMax M4 (tee)', 'created': 400},
+        }
+        specs = [{'category': 'top', 'source': 'openrouter', 'id': 'minimax/minimax-m3'}]
+        upgraded = gcm.upgrade_superseded_openrouter_specs(specs, openrouter_map)
+        self.assertEqual(upgraded[0]['id'], 'minimax/minimax-m4')
 
     def test_current_shipped_list_has_no_superseded_entries(self):
         """守住已发布的榜单：不应再有同产品线的新版本可用。"""

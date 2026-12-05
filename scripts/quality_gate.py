@@ -152,6 +152,17 @@ def check_icon_url_records(errors, filename, *, allow_openrouter=False):
     return records
 
 
+# 按主流模型家族做存在性校验，避免模型自动换代（如 minimax-m3 -> minimax-m4）时误杀定时 CI
+REQUIRED_MODEL_FAMILIES = (
+    ('openai-gpt', r'\bgpt-\d'),
+    ('z-ai-glm', r'\bglm-\d'),
+    ('minimax', r'\bminimax-m\d'),
+    ('qwen', r'\bqwen\d'),
+    ('deepseek', r'\bdeepseek-v\d'),
+    ('anthropic-claude', r'\bclaude-'),
+)
+
+
 def check_models_curated(errors):
     path = DATA / 'models_curated.json'
     if not path.exists():
@@ -162,11 +173,9 @@ def check_models_curated(errors):
     names = [str(x.get('name') or '') for x in items]
     urls = [str(x.get('url') or '') for x in items]
     blobs = [f"{n} {u}".lower() for n, u in zip(names, urls)]
-    # 与精选榜同步的「必须存在」关键字，精选榜换代时一起改
-    required = ['gpt-5', 'glm-5.3', 'minimax-m3', 'qwen3.8']
-    for key in required:
-        if not any(key in b for b in blobs):
-            errors.append(f'models missing required hot model: {key}')
+    for family_label, pattern in REQUIRED_MODEL_FAMILIES:
+        if not any(re.search(pattern, b) for b in blobs):
+            errors.append(f'models missing required model family: {family_label}')
 
     stale_patterns = [r'deepseek-v3\.2', r'qwen3\.5', r'qwen3\.7', r'mimo-32b', r'claude-opus-4']
     stale_hits = []

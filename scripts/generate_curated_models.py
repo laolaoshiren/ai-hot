@@ -31,9 +31,9 @@ CURATED_ITEMS = [
     # 顶级通用
     {'category': 'top', 'source': 'openrouter-latest', 'provider_prefix': 'openai', 'family': 'gpt', 'variant': 'base', 'label': '综合王者', 'why': 'OpenAI 最新一线通用主力，推理、写作、执行力都很强'},
     {'category': 'top', 'source': 'openrouter', 'id': 'anthropic/claude-fable-5.2', 'label': '长文与复杂任务', 'why': 'Anthropic 当前旗舰线，复杂任务稳定性强，长上下文和专业写作很能打'},
-    {'category': 'top', 'source': 'openrouter', 'id': 'z-ai/glm-5.3', 'label': '国产主力', 'why': '智谱当前一代通用模型，2026-08-18 发布，编程能力较 5.2 明显提升'},
+    {'category': 'top', 'source': 'openrouter', 'id': 'z-ai/glm-5.4', 'label': '国产主力', 'why': '智谱当前一代通用旗舰模型，通用与编程能力兼顾'},
     {'category': 'top', 'source': 'openrouter', 'id': 'deepseek/deepseek-v4.1-flash', 'label': '国产旗舰', 'why': 'DeepSeek 当前主力：官方已把 V4-Pro 的请求全部路由到 V4.1-Flash，速度与性价比更优'},
-    {'category': 'top', 'source': 'openrouter', 'id': 'minimax/minimax-m3', 'label': '国产长上下文主力', 'why': 'MiniMax 最新 M3，2026-05-31 发布，国产一线主力'},
+    {'category': 'top', 'source': 'openrouter', 'id': 'minimax/minimax-m4', 'label': '国产长上下文主力', 'why': 'MiniMax 当前旗舰通用线，国产长上下文一线主力'},
     {'category': 'top', 'source': 'openrouter', 'id': 'qwen/qwen3.8-max-0902', 'label': '国产编码主力', 'why': '通义千问当前旗舰，2026-09-03 的 3.8 Max 快照，1M 上下文，代码与通用兼顾'},
     {'category': 'top', 'source': 'openrouter', 'id': 'google/gemini-3.8-flash', 'label': '谷歌新锐', 'why': 'Google 当前最新 Flash 线，2026-09-02 发布，速度快、单价低'},
 
@@ -173,7 +173,7 @@ STALE_VARIANT_KEYWORDS = ['mini', 'nano', 'chat', 'audio', 'codex', 'flash']
 # OpenRouter 用 ":batch" 表示批量 API 变体（离线批处理、单价更低），它不是独立
 # 模型。这些变体的 created 时间常常不晚于标准版，按时间倒序会被误当成「最新
 # 模型」选进榜单，所以任何槽位都要提前排除。
-NON_MODEL_VARIANT_KEYWORDS = [':batch', '(batch)']
+NON_MODEL_VARIANT_KEYWORDS = [':batch', '(batch)', ':tee', ':nitro', ':floor', ':exacto']
 
 
 def openrouter_created(model):
@@ -494,8 +494,8 @@ def generate_curated_models():
     hf_map = load_local_models()
 
     base_specs = materialize_latest_specs(CURATED_ITEMS, openrouter_map)
-    base_specs = upgrade_superseded_openrouter_specs(base_specs, openrouter_map)
     curated_specs = merge_curated_items(base_specs, build_auto_discovery_specs(openrouter_map))
+    curated_specs = upgrade_superseded_openrouter_specs(curated_specs, openrouter_map)
     curated_specs = archive_superseded_openrouter_specs(curated_specs, openrouter_map)
 
     items = []

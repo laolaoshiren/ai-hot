@@ -44,8 +44,8 @@ class IconAndQualityGuardTests(unittest.TestCase):
                 {'id': 'qwen/qwen3.8-max-0902', 'name': 'Qwen: Qwen3.8 Max (0902)', 'created': 930, 'context_length': 1000000, 'architecture': {'input_modalities': ['text'], 'output_modalities': ['text']}},
                 {'id': 'xiaomi/mimo-32b', 'name': 'Xiaomi: MiMo 32B', 'created': 300, 'context_length': 128000, 'architecture': {'input_modalities': ['text'], 'output_modalities': ['text']}},
                 {'id': 'xiaomi/mimo-v2.5-pro', 'name': 'Xiaomi: MiMo V2.5 Pro', 'created': 500, 'context_length': 128000, 'architecture': {'input_modalities': ['text'], 'output_modalities': ['text']}},
-                {'id': 'minimax/minimax-m3', 'name': 'MiniMax: MiniMax M3', 'created': 400, 'context_length': 1000000, 'architecture': {'input_modalities': ['text'], 'output_modalities': ['text']}},
-                {'id': 'z-ai/glm-5.3', 'name': 'Z.ai: GLM 5.3', 'created': 940, 'context_length': 1000000, 'architecture': {'input_modalities': ['text'], 'output_modalities': ['text']}},
+                {'id': 'minimax/minimax-m4', 'name': 'MiniMax: MiniMax M4', 'created': 400, 'context_length': 1000000, 'architecture': {'input_modalities': ['text'], 'output_modalities': ['text']}},
+                {'id': 'z-ai/glm-5.4', 'name': 'Z.ai: GLM 5.4', 'created': 940, 'context_length': 1000000, 'architecture': {'input_modalities': ['text'], 'output_modalities': ['text']}},
                 {'id': 'z-ai/glm-5.3-flashx', 'name': 'Z.ai: GLM 5.3 FlashX', 'created': 950, 'context_length': 1000000, 'architecture': {'input_modalities': ['text'], 'output_modalities': ['text']}},
                 {'id': 'z-ai/glm-5v-turbo', 'name': 'Z.ai: GLM 5V Turbo', 'created': 600, 'context_length': 1000000, 'architecture': {'input_modalities': ['text', 'image'], 'output_modalities': ['text']}},
                 {'id': 'google/gemini-3.8-flash', 'name': 'Google: Gemini 3.8 Flash', 'created': 960, 'context_length': 1000000, 'architecture': {'input_modalities': ['text', 'image'], 'output_modalities': ['text']}},
@@ -88,7 +88,7 @@ class IconAndQualityGuardTests(unittest.TestCase):
             data = json.loads(output_path.read_text(encoding='utf-8'))
 
         names = [x['name'] for x in data['items']]
-        self.assertTrue(any('GLM 5.3' in name for name in names))
+        self.assertTrue(any('GLM 5.4' in name for name in names))
         self.assertIn('DeepSeek V4.1 Flash', names)
         self.assertNotIn('DeepSeek V3.2', names)
         self.assertNotIn('MiMo 32B', names)
