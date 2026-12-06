@@ -1,39 +1,39 @@
 {
-  "updated_at": "2026-12-05T20:09:11.466155",
-  "date": "2026-12-05",
+  "updated_at": "2026-12-06T06:41:51.218588",
+  "date": "2026-12-06",
   "spotlight": {
-    "name": "OneCLI",
-    "url": "https://github.com/onecli/onecli",
+    "name": "Gemini CLI",
+    "url": "https://github.com/google-gemini/gemini-cli",
     "type": "agent",
-    "description": "开源凭证保险库，让 AI Agent 安全访问各类服务，无需暴露 API 密钥",
-    "pricing": "免费开源",
-    "category": "安全 Agent"
+    "description": "Google 开源的终端 AI Agent，直接在命令行调用 Gemini 模型完成编码、文件操作等任务",
+    "pricing": "免费",
+    "category": "编程 Agent"
   },
   "alternates": [
     {
-      "name": "Cherry Studio",
-      "url": "https://github.com/CherryHQ/cherry-studio",
+      "name": "Openshell",
+      "url": "https://github.com/ai-openshell/openshell",
       "type": "agent",
-      "description": "AI 效率工作台，集成智能聊天、自主 Agent 和大量助手，统一接入多种模型服务。",
+      "description": "GitHub 开源 自动化 Agent 项目，提供自动化智能体能力与可扩展工作流支持",
       "pricing": "开源免费",
       "category": "自动化 Agent"
     },
     {
-      "id": "文心一言",
-      "name": "文心一言",
-      "url": "https://yiyan.baidu.com",
+      "id": "perplexity",
+      "name": "Perplexity",
+      "url": "https://perplexity.ai",
       "type": "tool",
-      "description": "百度出品的 AI 助手",
-      "pricing": "免费 + API 按量",
-      "category": "对话"
+      "description": "AI 搜索引擎，实时联网回答问题",
+      "pricing": "免费 + Pro $20/月",
+      "category": "搜索"
     },
     {
-      "name": "WebVoyager",
-      "url": "https://github.com/MinorJerry/WebVoyager",
+      "name": "Fabric",
+      "url": "https://github.com/danielmiessler/fabric",
       "type": "agent",
-      "description": "基于视觉大模型的网页浏览Agent，视觉理解网页内容",
+      "description": "AI增强人类能力的框架，内置海量Prompt模板",
       "pricing": "开源免费",
-      "category": "浏览器 Agent"
+      "category": "效率 Agent"
     }
   ]
 }

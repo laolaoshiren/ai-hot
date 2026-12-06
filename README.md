@@ -2,11 +2,11 @@
 
 > GitHub 只放首页摘要，**完整版请直接去网站看**：热点更全、搜索更强、导航更完整。
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-410-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-382-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-410-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-407-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-06 04:09:55
+🕐 **最近更新**：2026-12-06 14:42:39
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,34 +16,38 @@
 
 ## 🔥 今日热点
 
-1. [黄仁勋不记得了](https://aihot.bt199.com/news/435db3f7d382/)
-   - 英伟达首席执行官黄仁勋在闭门国会作证时说“我不记得”138次，“我不知道”122次
+1. [OpenAI 和 Anthropic 表示新发现的加密漏洞“并不是直接威胁”](https://aihot.bt199.com/news/00333832e983/)
+   - OpenAI 和 Anthropic 发布了一份联合声明，讨论了最近的研究，这些研究显然引起了联邦安全机构的警惕
    - `TechCrunch AI · 2026-12-05`
 
-2. [OpenAI 和 Anthropic 发现互联网密码学的“弱点”](https://aihot.bt199.com/news/e4bb45878045/)
+2. [布鲁克林艺术空间在举办 Palantir 假日派对后面临强烈反对](https://aihot.bt199.com/news/bb6b2ee2f412/)
+   - Pioneer Works 是布鲁克林雷德胡克的一家非营利性艺术场所，在举办 Palantir 假日派对后面临强烈反对…
+   - `The Verge AI · 2026-12-05`
+
+3. [OpenAI 和 Anthropic 发现互联网密码学的“弱点”](https://aihot.bt199.com/news/e4bb45878045/)
    - OpenAI 和 Anthropic 发布了一份联合声明，称他们已经分别发现了构成互联网安全基础的密码学的弱点。这些缺陷…
    - `The Verge AI · 2026-12-05`
 
-3. [人工智能如何从内部劫持制药行业](https://aihot.bt199.com/news/f4c0202f860a/)
+4. [人工智能如何从内部劫持制药行业](https://aihot.bt199.com/news/f4c0202f860a/)
    - 在汤姆·汉克斯主演的电影《菲利普斯船长》中，一位饥饿的海盗登上了一艘货船，说出了令人难忘且充满威胁的台词：“我现在是船长…
    - `MIT Tech Review · 2026-12-04`
 
-4. [亚马逊再次尝试生产力软件，这次是AI Agent](https://aihot.bt199.com/news/73ffbd7264b7/)
+5. [亚马逊再次尝试生产力软件，这次是AI Agent](https://aihot.bt199.com/news/73ffbd7264b7/)
    - AI Agent可以对文档、电子表格、演示文稿进行编辑、留下评论
    - `Ars Technica AI · 2026-11-30`
 
-5. [YouTube 表示将取消订阅付费中的“全人工智能”曲目](https://aihot.bt199.com/news/3a1adfac57c7/)
+6. [YouTube 表示将取消订阅付费中的“全人工智能”曲目](https://aihot.bt199.com/news/3a1adfac57c7/)
    - YouTube 没有删除或完全取消人工智能生成的音乐
    - `TechCrunch AI · 2026-12-05`
 
-6. [忘记夸张吧。这就是 Anthropic 加密论文的真正含义。](https://aihot.bt199.com/news/acebe2062714/)
+7. [忘记夸张吧。这就是 Anthropic 加密论文的真正含义。](https://aihot.bt199.com/news/acebe2062714/)
    - 新算法非常不切实际。无论如何，这就是为什么它很重要
    - `Ars Technica AI · 2026-12-01`
 
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、TechCrunch AI、The Verge AI），关注焦点包括：「OpenAI 和 Anthropic 发现互联网密码学的“弱点”」、「YouTube 表示将取消订阅付费中的“全人工智能”曲目」、「DeepSeek爆改成循环Transformer！4张GPU就能循环8轮」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、V2EX、TechCrunch AI），关注焦点包括：「MSRA全新开源Agent框架，一个bash跑赢御三家官方Harness」、「没想到我这个对苹果软件无感的人，居然买了两台二手的苹果电脑」、「布鲁克林艺术空间在举办 Palantir 假日派对后面临强烈反对」。
 
 `基于 20 条新闻 · 2026-12-06`
 
@@ -83,7 +87,7 @@
 - [🛠️ AI工具（185）](https://aihot.bt199.com/tools/)
 - [🧠 AI模型（410）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
-- [📰 AI新闻（382）](https://aihot.bt199.com/news/)
+- [📰 AI新闻（407）](https://aihot.bt199.com/news/)
 - [🏢 AI提供商（65）](https://aihot.bt199.com/providers/)
 - [⚔️ 工具对比](https://aihot.bt199.com/compare/)
 - [🔍 全站搜索](https://aihot.bt199.com/search/)
