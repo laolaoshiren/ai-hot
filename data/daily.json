@@ -1,39 +1,39 @@
 {
-  "updated_at": "2026-12-06T20:22:31.977792",
-  "date": "2026-12-06",
+  "updated_at": "2026-12-07T07:11:22.370798",
+  "date": "2026-12-07",
   "spotlight": {
-    "name": "Gemini CLI",
-    "url": "https://github.com/google-gemini/gemini-cli",
+    "name": "MemPalace",
+    "url": "https://github.com/MemPalace/mempalace",
     "type": "agent",
-    "description": "Google 开源的终端 AI Agent，直接在命令行调用 Gemini 模型完成编码、文件操作等任务",
+    "description": "最强开源 AI 记忆系统，号称性能超越 Mem0 等方案，且完全免费开源",
     "pricing": "免费",
-    "category": "编程 Agent"
+    "category": "平台 Agent"
   },
   "alternates": [
     {
-      "name": "Openshell",
-      "url": "https://github.com/ai-openshell/openshell",
+      "name": "Multica",
+      "url": "https://github.com/multica-ai/multica",
       "type": "agent",
-      "description": "GitHub 开源 自动化 Agent 项目，提供自动化智能体能力与可扩展工作流支持",
+      "description": "GitHub 开源 编程 Agent 项目，提供自动化智能体能力与可扩展工作流支持",
       "pricing": "开源免费",
-      "category": "自动化 Agent"
+      "category": "编程 Agent"
     },
     {
-      "id": "perplexity",
-      "name": "Perplexity",
-      "url": "https://perplexity.ai",
+      "id": "秘塔搜索",
+      "name": "秘塔 AI 搜索",
+      "url": "https://metaso.cn",
       "type": "tool",
-      "description": "AI 搜索引擎，实时联网回答问题",
-      "pricing": "免费 + Pro $20/月",
+      "description": "国产 AI 搜索引擎，中文体验优秀",
+      "pricing": "免费",
       "category": "搜索"
     },
     {
-      "name": "Fabric",
-      "url": "https://github.com/danielmiessler/fabric",
+      "name": "Aider",
+      "url": "https://github.com/Aider-AI/aider",
       "type": "agent",
-      "description": "AI增强人类能力的框架，内置海量Prompt模板",
+      "description": "终端AI结对编程工具，支持多模型",
       "pricing": "开源免费",
-      "category": "效率 Agent"
+      "category": "编程 Agent"
     }
   ]
 }
