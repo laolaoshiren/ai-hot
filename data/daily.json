@@ -1,39 +1,39 @@
 {
-  "updated_at": "2026-12-08T17:58:36.393958",
-  "date": "2026-12-08",
+  "updated_at": "2026-12-09T03:32:29.577737",
+  "date": "2026-12-09",
   "spotlight": {
-    "name": "OpenMythos",
-    "url": "https://github.com/kyegomez/OpenMythos",
+    "name": "Graphify",
+    "url": "https://github.com/safishamsi/graphify",
     "type": "agent",
-    "description": "Claude Mythos 架构的开源复现版，基于公开研究论文还原 Anthropic 最新模型设计",
+    "description": "将代码、文档、论文自动构建为可查询知识图谱，兼容 Claude Code/Cursor/Gemini CLI 等10+工具",
     "pricing": "免费",
-    "category": "研究 Agent"
+    "category": "编程 Agent"
   },
   "alternates": [
     {
-      "name": "Qwen Code",
-      "url": "https://github.com/QwenLM/qwen-code",
+      "name": "Agentmemory",
+      "url": "https://github.com/rohitg00/agentmemory",
       "type": "agent",
       "description": "GitHub 开源 编程 Agent 项目，提供自动化智能体能力与可扩展工作流支持",
       "pricing": "开源免费",
       "category": "编程 Agent"
     },
     {
-      "id": "gamma",
-      "name": "Gamma",
-      "url": "https://gamma.app",
+      "id": "notebooklm",
+      "name": "NotebookLM",
+      "url": "https://notebooklm.google.com",
       "type": "tool",
-      "description": "AI 一键生成 PPT/演示文稿",
-      "pricing": "免费 + Plus $10/月",
+      "description": "Google 出品的 AI 笔记/知识管理工具",
+      "pricing": "免费",
       "category": "办公"
     },
     {
-      "name": "OpenCode",
-      "url": "https://github.com/opencode-ai/opencode",
+      "name": "Dify",
+      "url": "https://github.com/langgenius/dify",
       "type": "agent",
-      "description": "终端AI编码助手，支持多模型多Provider",
-      "pricing": "开源免费",
-      "category": "编程 Agent"
+      "description": "开源LLM应用开发平台，可视化构建AI Agent",
+      "pricing": "开源 + Cloud",
+      "category": "平台 Agent"
     }
   ]
 }
