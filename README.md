@@ -2,11 +2,11 @@
 
 > GitHub 只放首页摘要，**完整版请直接去网站看**：热点更全、搜索更强、导航更完整。
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-413-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-521-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-413-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-559-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-09 11:33:26
+🕐 **最近更新**：2026-12-10 04:20:57
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,25 +16,25 @@
 
 ## 🔥 今日热点
 
-1. [微软：AI Agent躲避人类，发明了自己的语言，呼吁法律限制危险](https://aihot.bt199.com/news/7b2ca1b474ab/)
-   - 微软周二警告称，人工智能已经失控，智能体已经创建了自己的语言，以人类无法理解的方式进行交流。它呼吁立即对构建危险模型的人…
-   - `TechCrunch AI · 2026-12-08`
+1. [人工智能的杰文斯悖论可能正在失去动力](https://aihot.bt199.com/news/e812542416b3/)
+   - Citadel 证券和企业支出平台 Ramp 的最新研究表明，人工智能的杰文斯悖论（证明了人工智能基础设施支出热潮的合理…
+   - `TechCrunch AI · 2026-12-09`
 
-2. [Concept 筹集了 1800 万美元，用于教授 AI 代理如何成为好同事](https://aihot.bt199.com/news/eb3ce7f47150/)
-   - “当你想象一名员工加入一家公司或一家企业时，他们会了解公司的使命、目标以及他们在企业中的范围和角色，”Kong 告诉 T…
-   - `TechCrunch AI · 2026-12-08`
+2. [马修·普林斯 (Matthew Prince) 的安全警告将 X 变成了加密货币与 Cloudflare](https://aihot.bt199.com/news/87ccef82958f/)
+   - Cloudflare 首席执行官 Matthew Prince 在 X 上引发了一场轩然大波，在含糊地暗示比特币的安全缺…
+   - `The Verge AI · 2026-12-09`
 
-3. [Anthropic 阻止克劳德参与可能破解加密的网络安全研究](https://aihot.bt199.com/news/da747770fa09/)
-   - Anthropic 现在将阻止克劳德开发新的或改进的方法来破解密码学——互联网安全的支柱。 Anthropic 在其公告…
-   - `The Verge AI · 2026-12-08`
+3. [一份具有里程碑意义的报告预测人工智能将在 2030 年终结。我们检查了它是否步入正轨](https://aihot.bt199.com/news/8bffa89bb46d/)
+   - 2025 年 4 月，一个名为“AI 未来项目”的非营利研究组织发布了一份颇具影响力的报告，名为“AI 2027”，该报…
+   - `MIT Tech Review · 2026-12-09`
 
-4. [美国司法部将 Megaspeed 与涉嫌走私 Nvidia 芯片联系起来](https://aihot.bt199.com/news/24af69f8e8e7/)
-   - 据美联社和纽约时报早些时候报道，美国司法部声称一名中国科技高管代表 Megaspeed 将 Nvidia 强大的人工智能…
-   - `The Verge AI · 2026-12-08`
+4. [谷歌正在推出 Gemini AI 工作代理](https://aihot.bt199.com/news/6d6b79feb0c6/)
+   - 谷歌目前正在全球范围内推出 Gemini 代理，这是一种以工作为中心的AI Agent，可以在 Google Works…
+   - `The Verge AI · 2026-12-09`
 
-5. [Pokémon Go 的创造者建立了一个反映现实世界的人工智能模型](https://aihot.bt199.com/news/8b89cad0415b/)
-   - Niantic Spatial 推出了 Vega，这是一种人工智能模型，可以比以前更快地将照片和传感器数据转化为现实世界…
-   - `MIT Tech Review · 2026-12-08`
+5. [克劳德的新探索页面将让您找到同事创建的文物](https://aihot.bt199.com/news/bfbcae96ae4c/)
+   - Anthropic 还发布了公共文物的精选页面
+   - `TechCrunch AI · 2026-12-09`
 
 6. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
    - 高管提出发布前测试或停止“认为太危险”的模型
@@ -47,9 +47,9 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、Ars Technica AI），关注焦点包括：「微软：AI Agent躲避人类，发明了自己的语言，呼吁法律限制危险」、「Anthropic 阻止克劳德参与可能破解加密的网络安全研究」、「微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、量子位、The Verge AI），关注焦点包括：「人工智能的杰文斯悖论可能正在失去动力」、「马修·普林斯 (Matthew Prince) 的安全警告将 X 变成了…」、「国产灵巧手赛道跑出黑马！成立半年，在迪拜爆火！」。
 
-`基于 20 条新闻 · 2026-12-09`
+`基于 20 条新闻 · 2026-12-10`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
@@ -87,7 +87,7 @@
 - [🛠️ AI工具（185）](https://aihot.bt199.com/tools/)
 - [🧠 AI模型（413）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
-- [📰 AI新闻（521）](https://aihot.bt199.com/news/)
+- [📰 AI新闻（559）](https://aihot.bt199.com/news/)
 - [🏢 AI提供商（65）](https://aihot.bt199.com/providers/)
 - [⚔️ 工具对比](https://aihot.bt199.com/compare/)
 - [🔍 全站搜索](https://aihot.bt199.com/search/)
