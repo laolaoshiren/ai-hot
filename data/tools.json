@@ -4130,5 +4130,42 @@
     ],
     "score": 70,
     "icon_url": "https://www.google.com/s2/favicons?domain=flashdata.dev&sz=64"
+  },
+  {
+    "id": "ai-christmas",
+    "name": "AI Christmas",
+    "url": "https://aichristmas.io/",
+    "description": "上传 1–6 张家人或宠物单人照片合成一张真实感圣诞全家福，支持在线互动贺卡、5x7 300dpi 打印高清图与 10 秒圣诞短视频生成",
+    "category": "绘画",
+    "pricing": "免费预览 + 按次积分包 $4.99 起（无订阅）",
+    "free_quota": "首张免费无注册预览（可免费重试 1 次）",
+    "difficulty": 1,
+    "tags": [
+      "#image",
+      "#portrait",
+      "#holiday-card",
+      "#family-photo"
+    ],
+    "use_cases": "异地亲友合成圣诞全家福、带宠物与儿童合拍节日照、5x7 实体圣诞贺卡打印、10 秒动态音乐祝福视频",
+    "pros": [
+      "无需注册绑卡即可免费预览效果",
+      "支持 1–6 张单人或宠物日常照自然拼合且保留五官特征",
+      "支持 5x7 300dpi 印刷级导出与在线互动贺卡链接",
+      "上传照片与生成文件 7 天内自动删除且不用于训练模型"
+    ],
+    "cons": [
+      "单张合照最多支持 6 位人物或宠物（视频最多 4 位）",
+      "高清无水印大图与 10 秒视频需消耗一次性积分"
+    ],
+    "best_for": [
+      "异地家庭",
+      "养宠家庭",
+      "节日贺卡制作者"
+    ],
+    "alternatives": [
+      "midjourney",
+      "dalle3"
+    ],
+    "icon_url": "https://www.google.com/s2/favicons?domain=aichristmas.io&sz=64"
   }
 ]
