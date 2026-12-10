@@ -4130,5 +4130,36 @@
     ],
     "score": 70,
     "icon_url": "https://www.google.com/s2/favicons?domain=flashdata.dev&sz=64"
+  },
+  {
+    "id": "framesprite",
+    "name": "帧灵 FrameSprite",
+    "url": "https://cn.framesprite.com/",
+    "description": "面向 2D 游戏与动画开发者的 AI 序列帧与 Sprite Sheet 生成及编辑工具，支持透明背景 PNG、GIF 与 Sprite Sheet 导出",
+    "category": "绘画",
+    "pricing": "新用户注册赠送 30 积分；按需充值 ¥9.99 起",
+    "free_quota": "新用户注册赠送 30 积分 + 免费在线序列帧与 Tilemap 工具",
+    "difficulty": 1,
+    "tags": [
+      "#sprite",
+      "#gamedev",
+      "#pixelart",
+      "#animation"
+    ],
+    "use_cases": "2D 游戏角色序列帧动作生成、透明背景抠图与溢色清理、GIF/Sprite Sheet 导出、Tilemap 地图拼接",
+    "pros": [
+      "专为 2D 游戏角色序列帧与 Sprite Sheet 优化，支持 Unity/Godot/Cocos",
+      "内置绿幕抠图与 Alpha 溢色清理，直接输出透明 PNG 与 GIF",
+      "提供免费在线序列帧裁剪、帧预览与 Tilemap 构建等实用工具"
+    ],
+    "cons": [
+      "AI 生成功能按积分消耗，注册赠送额度用完后需按需购买",
+      "聚焦 2D 序列帧与游戏美术工作流，不适用于 3D 模型生成"
+    ],
+    "best_for": [
+      "独立游戏开发者",
+      "2D 像素与游戏美术师"
+    ],
+    "icon_url": "https://www.google.com/s2/favicons?domain=cn.framesprite.com&sz=64"
   }
 ]
