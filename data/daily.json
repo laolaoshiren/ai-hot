@@ -1,38 +1,38 @@
 {
-  "updated_at": "2026-12-10T13:50:47.355798",
-  "date": "2026-12-10",
+  "updated_at": "2026-12-11T09:04:35.848935",
+  "date": "2026-12-11",
   "spotlight": {
-    "name": "Browser Harness",
-    "url": "https://github.com/browser-use/browser-harness",
+    "name": "Autoresearch",
+    "url": "https://github.com/karpathy/autoresearch",
     "type": "agent",
-    "description": "browser-use 团队发布的自愈式浏览器代理，LLM 可自动修复浏览器执行错误",
-    "pricing": "免费",
-    "category": "浏览器 Agent"
+    "description": "Karpathy 出品的自动研究 Agent，在单 GPU 上自动进行 nanochat 训练研究，自动化 AI 实验流程",
+    "pricing": "免费开源",
+    "category": "研究 Agent"
   },
   "alternates": [
     {
-      "name": "Paper Orchestra",
-      "url": "https://github.com/google-research/paper-orchestra",
+      "name": "Cowagent",
+      "url": "https://github.com/zhayujie/CowAgent",
       "type": "agent",
-      "description": "GitHub 开源 研究 Agent 项目，提供自动化智能体能力与可扩展工作流支持",
+      "description": "GitHub 开源 助手 Agent 项目，提供自动化智能体能力与可扩展工作流支持",
       "pricing": "开源免费",
-      "category": "研究 Agent"
+      "category": "助手 Agent"
     },
     {
-      "id": "dify",
-      "name": "Dify",
-      "url": "https://dify.ai",
+      "id": "coze",
+      "name": "Coze",
+      "url": "https://www.coze.com",
       "type": "tool",
-      "description": "开源 LLM 应用开发平台，可视化搭建 AI 应用",
-      "pricing": "开源 + 云服务",
+      "description": "字节跳动出品的 AI Bot 搭建平台",
+      "pricing": "免费",
       "category": "Agent"
     },
     {
-      "name": "Coze",
-      "url": "https://www.coze.com",
+      "name": "n8n",
+      "url": "https://n8n.io",
       "type": "agent",
-      "description": "字节跳动AI Bot构建平台，无代码创建Agent",
-      "pricing": "免费 + Pro",
+      "description": "工作流自动化平台，集成AI Agent能力",
+      "pricing": "开源 + Cloud",
       "category": "平台 Agent"
     }
   ]

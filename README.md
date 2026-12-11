@@ -2,11 +2,11 @@
 
 > GitHub 只放首页摘要，**完整版请直接去网站看**：热点更全、搜索更强、导航更完整。
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-413-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-581-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-413-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-600-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-10 21:51:55
+🕐 **最近更新**：2026-12-11 17:05:30
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,40 +16,32 @@
 
 ## 🔥 今日热点
 
-1. [Palantir 校友押注人工智能编码工具错过了什么，估值达到 1.35B 美元](https://aihot.bt199.com/news/ad2b6a1baae9/)
-   - 随着投资者加倍投资人工智能驱动的企业软件现代化，Conduct 的估值在不到六个月的时间里上涨了 4.5 倍
-   - `TechCrunch AI · 2026-12-10`
+1. [英伟达的股价完全回吐了黄涨的涨幅](https://aihot.bt199.com/news/4d2695f2692d/)
+   - 11 月 23 日，黄仁勋受到了英雄式的欢迎。不到三周后，英伟达的股价几乎回吐了随之而来的所有涨幅
+   - `TechCrunch AI · 2026-12-11`
 
-2. [Carl Pei 表示，没有什么比成为人工智能可穿戴设备领域的挑战者更重要的了](https://aihot.bt199.com/news/7c2b46d40cd5/)
-   - Pei 表示，Nothing 在其流程中还不是一家人工智能本土公司，他希望它能更快地发展
-   - `TechCrunch AI · 2026-12-10`
+2. [黄仁勋表示，英伟达将“保留人工智能云系统的所有权”，以打击芯片走私](https://aihot.bt199.com/news/a6a7cf0b69cc/)
+   - 英伟达首席执行官黄仁勋表示，该公司将采取新的合规政策，以应对芯片走私的担忧。在为美国众议院情报委员会闭门听证会准备的讲话…
+   - `The Verge AI · 2026-12-10`
 
 3. [电动汽车转型即将到来。加油站会发生什么？](https://aihot.bt199.com/news/1385b8c1e990/)
    - 想象一下，未来大多数司机都改用电动汽车，而只有少数汽油驱动的落后者在你的城市中行驶。这些坚持不懈的人仍然需要加油，但他们…
    - `MIT Tech Review · 2026-12-10`
 
-4. [OpenAI 表示 ChatGPT 针对涉及他人“暴力风险”的对话采取了新的干预措施](https://aihot.bt199.com/news/0f99115488d4/)
-   - OpenAI 详细介绍了 ChatGPT 中的新保障措施，以干预“表现出持续且令人担忧的暴力兴趣”的对话，包括自动聊天警…
-   - `The Verge AI · 2026-12-09`
-
-5. [马修·普林斯 (Matthew Prince) 的安全警告将 X 变成了加密货币与 Cloudflare](https://aihot.bt199.com/news/87ccef82958f/)
-   - Cloudflare 首席执行官 Matthew Prince 在 X 上引发了一场轩然大波，在含糊地暗示比特币的安全缺…
-   - `The Verge AI · 2026-12-09`
-
-6. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
+4. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
    - 高管提出发布前测试或停止“认为太危险”的模型
    - `Ars Technica AI · 2026-12-08`
 
-7. [忘记夸张吧。这就是 Anthropic 加密论文的真正含义。](https://aihot.bt199.com/news/acebe2062714/)
+5. [忘记夸张吧。这就是 Anthropic 加密论文的真正含义。](https://aihot.bt199.com/news/acebe2062714/)
    - 新算法非常不切实际。无论如何，这就是为什么它很重要
    - `Ars Technica AI · 2026-12-01`
 
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、MIT Tech Review、The Verge AI），关注焦点包括：「下载：人工智能世界末日预测和加油站的终结」、「Palantir 校友押注人工智能编码工具错过了什么，估值达到 1.35…」、「你们公司有这样的人吗」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、V2EX），关注焦点包括：「AI 代理 Instinct 在 WhatsApp 下架之前推出了自己的…」、「Anthropic CEO 达里奥表明反对的是 CCP，非中国大陆公民」、「HomeView 的首次重大更新可让您与 ChatGPT 和 Claud…」。
 
-`基于 20 条新闻 · 2026-12-10`
+`基于 20 条新闻 · 2026-12-11`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
@@ -87,7 +79,7 @@
 - [🛠️ AI工具（185）](https://aihot.bt199.com/tools/)
 - [🧠 AI模型（413）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
-- [📰 AI新闻（581）](https://aihot.bt199.com/news/)
+- [📰 AI新闻（600）](https://aihot.bt199.com/news/)
 - [🏢 AI提供商（65）](https://aihot.bt199.com/providers/)
 - [⚔️ 工具对比](https://aihot.bt199.com/compare/)
 - [🔍 全站搜索](https://aihot.bt199.com/search/)
