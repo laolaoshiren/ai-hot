@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-11 17:05:30
+🕐 **最近更新**：2026-12-12 13:34:50
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,32 +16,40 @@
 
 ## 🔥 今日热点
 
-1. [英伟达的股价完全回吐了黄涨的涨幅](https://aihot.bt199.com/news/4d2695f2692d/)
-   - 11 月 23 日，黄仁勋受到了英雄式的欢迎。不到三周后，英伟达的股价几乎回吐了随之而来的所有涨幅
+1. [SpaceX 正在其数据中心周围建造一堵 64 英尺高的墙。会停止投诉吗？](https://aihot.bt199.com/news/57545ea791bb/)
+   - SpaceX 的 Colossus 数据中心一直是诉讼的目标，声称它们存在噪音滋扰。也许一堵墙就能解决问题？
    - `TechCrunch AI · 2026-12-11`
 
-2. [黄仁勋表示，英伟达将“保留人工智能云系统的所有权”，以打击芯片走私](https://aihot.bt199.com/news/a6a7cf0b69cc/)
-   - 英伟达首席执行官黄仁勋表示，该公司将采取新的合规政策，以应对芯片走私的担忧。在为美国众议院情报委员会闭门听证会准备的讲话…
-   - `The Verge AI · 2026-12-10`
+2. [受 SpaceX 启发的热泵初创公司筹集了 3.2 亿美元来冷却数据中心](https://aihot.bt199.com/news/741d6d55d773/)
+   - Karman 声称其 HPU 可以输送 10 兆瓦的热量，可以取代 5 台传统冷水机，同时能耗减少 10%
+   - `TechCrunch AI · 2026-12-11`
 
-3. [电动汽车转型即将到来。加油站会发生什么？](https://aihot.bt199.com/news/1385b8c1e990/)
-   - 想象一下，未来大多数司机都改用电动汽车，而只有少数汽油驱动的落后者在你的城市中行驶。这些坚持不懈的人仍然需要加油，但他们…
-   - `MIT Tech Review · 2026-12-10`
+3. [Google 的 SynthID 检测器现在正在检查 C2PA 元数据](https://aihot.bt199.com/news/b95cf340273c/)
+   - 现在，Google 的 SynthID 检测器还可以发现 C2PA 内容凭据，以标记更多 AI 生成或 AI 编辑的媒体…
+   - `The Verge AI · 2026-12-11`
 
-4. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
+4. [OpenAI 表示 GPT-6.3 Astra 现在可以原生理解视频和音频](https://aihot.bt199.com/news/cb6f5cba8658/)
+   - OpenAI 正在推出 GPT-6.3 Astra，这是其新的、更高效的旗舰 AI 模型，该公司表示该模型首次可以本地感…
+   - `The Verge AI · 2026-12-11`
+
+5. [人工智能正在渗透IVF。我们不知道它是否真的有帮助。](https://aihot.bt199.com/news/752b5aac0e8b/)
+   - 人工智能正在迅速渗透到医学领域。人工智能工具被用来记录医生预约、对患者进行分类和分析扫描结果。他们甚至可以帮助人们生孩子…
+   - `MIT Tech Review · 2026-12-11`
+
+6. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
    - 高管提出发布前测试或停止“认为太危险”的模型
    - `Ars Technica AI · 2026-12-08`
 
-5. [忘记夸张吧。这就是 Anthropic 加密论文的真正含义。](https://aihot.bt199.com/news/acebe2062714/)
+7. [忘记夸张吧。这就是 Anthropic 加密论文的真正含义。](https://aihot.bt199.com/news/acebe2062714/)
    - 新算法非常不切实际。无论如何，这就是为什么它很重要
    - `Ars Technica AI · 2026-12-01`
 
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、V2EX），关注焦点包括：「AI 代理 Instinct 在 WhatsApp 下架之前推出了自己的…」、「Anthropic CEO 达里奥表明反对的是 CCP，非中国大陆公民」、「HomeView 的首次重大更新可让您与 ChatGPT 和 Claud…」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 Hacker News AI、The Verge AI、TechCrunch AI），关注焦点包括：「Google 的 SynthID 检测器现在正在检查 C2PA 元数据」、「GPT-6.3 Astra 落后 Claude Fable 5.2 1…」、「SpaceX 正在其数据中心周围建造一堵 64 英尺高的墙。会停止投诉吗…」。
 
-`基于 20 条新闻 · 2026-12-11`
+`基于 20 条新闻 · 2026-12-12`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
@@ -58,6 +66,7 @@
 
 - [mit-institute-free-ai-api](https://github.com/rinbayconra1977/mit-institute-free-ai-api)：最近值得点开的开源 AI 项目
 - [OpenClaw](https://github.com/openclaw/openclaw)：你的个人AI助手，跨平台、全功能。Any OS, Any Platform
+- [local-llm-chat-ui](https://github.com/MANMAY01-bug/local-llm-chat-ui)：最近值得点开的开源 AI 项目
 - [waifu2x-image-upscaler-windows](https://github.com/Red2076-arch/waifu2x-image-upscaler-windows)：最近值得点开的开源 AI 项目
 
 👉 [去网站看完整热度飙升榜单 →](https://aihot.bt199.com/)

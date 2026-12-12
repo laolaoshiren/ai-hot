@@ -1,39 +1,39 @@
 {
-  "updated_at": "2026-12-11T09:04:35.848935",
-  "date": "2026-12-11",
+  "updated_at": "2026-12-12T05:33:39.329894",
+  "date": "2026-12-12",
   "spotlight": {
-    "name": "Autoresearch",
-    "url": "https://github.com/karpathy/autoresearch",
+    "name": "Crucix",
+    "url": "https://github.com/calesthio/Crucix",
     "type": "agent",
-    "description": "Karpathy 出品的自动研究 Agent，在单 GPU 上自动进行 nanochat 训练研究，自动化 AI 实验流程",
+    "description": "个人情报 Agent，持续监控多数据源并在发生变化时主动通知你，自动化信息追踪",
     "pricing": "免费开源",
-    "category": "研究 Agent"
+    "category": "自动化 Agent"
   },
   "alternates": [
     {
-      "name": "Cowagent",
-      "url": "https://github.com/zhayujie/CowAgent",
+      "name": "Lotti",
+      "url": "https://github.com/matthiasn/lotti",
       "type": "agent",
-      "description": "GitHub 开源 助手 Agent 项目，提供自动化智能体能力与可扩展工作流支持",
+      "description": "GitHub 开源 编程 Agent 项目，提供自动化智能体能力与可扩展工作流支持",
       "pricing": "开源免费",
-      "category": "助手 Agent"
+      "category": "编程 Agent"
     },
     {
-      "id": "coze",
-      "name": "Coze",
-      "url": "https://www.coze.com",
+      "id": "langchain",
+      "name": "LangChain",
+      "url": "https://langchain.com",
       "type": "tool",
-      "description": "字节跳动出品的 AI Bot 搭建平台",
-      "pricing": "免费",
+      "description": "最流行的 LLM 应用开发框架",
+      "pricing": "开源免费",
       "category": "Agent"
     },
     {
-      "name": "n8n",
-      "url": "https://n8n.io",
+      "name": "Manus",
+      "url": "https://manus.im",
       "type": "agent",
-      "description": "工作流自动化平台，集成AI Agent能力",
-      "pricing": "开源 + Cloud",
-      "category": "平台 Agent"
+      "description": "通用AI Agent，能自主完成复杂任务链",
+      "pricing": "免费试用",
+      "category": "通用 Agent"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T09:04:35.749356",
+  "updated_at": "2026-12-12T05:33:39.235520",
   "total": 33,
   "categories": [
     {
@@ -49,17 +49,18 @@
     {
       "category": "top",
       "source": "OpenRouter",
-      "name": "GPT-6.2 Astra",
+      "name": "GPT-6.3 Astra",
       "provider": "OpenAI",
-      "url": "https://openrouter.ai/openai/gpt-6.2-astra",
-      "freshness": "2026-11-17",
+      "url": "https://openrouter.ai/openai/gpt-6.3-astra",
+      "freshness": "2026-12-11",
       "badge": "综合王者",
       "why": "OpenAI 最新一线通用主力，推理、写作、执行力都很强",
       "meta": "1.1M 上下文",
       "tags": [
         "多模态",
         "文本",
-        "图像"
+        "图像",
+        "音频"
       ],
       "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64"
     },

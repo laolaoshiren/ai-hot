@@ -43,16 +43,17 @@
     "api": true,
     "source": "openrouter",
     "latest_models": [
-      "GPT-6.2 Astra Pro",
-      "GPT-6.2 Astra Pro (batch)",
-      "GPT-6.2 Astra"
+      "GPT-6.3 Astra",
+      "GPT-6.3 Astra (batch)",
+      "GPT-6.2 Astra Pro"
     ],
-    "model_count": 99,
-    "last_updated": "2026-11-17",
+    "model_count": 92,
+    "last_updated": "2026-12-11",
     "modalities": [
+      "音频",
       "多模态"
     ],
-    "live_summary": "OpenRouter 已收录 99 个该作者/厂商相关模型，最近更新为 GPT-6.2 Astra Pro",
+    "live_summary": "OpenRouter 已收录 92 个该作者/厂商相关模型，最近更新为 GPT-6.3 Astra",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64"
   },

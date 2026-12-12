@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-11T09:04:35.765631+00:00",
-  "window_days": 14,
-  "candidate_count": 2,
+  "updated_at": "2026-12-12T05:33:39.253846+00:00",
+  "window_days": 30,
+  "candidate_count": 3,
   "items": [
     {
       "id": "github-1483645702",
@@ -11,8 +11,8 @@
       "type": "project",
       "stars": 829,
       "created_at": "2026-12-04T15:01:52Z",
-      "window_days": 7,
-      "score": 481.20065813093885,
+      "window_days": 14,
+      "score": 607.3963990433942,
       "reason": "最近值得点开的开源 AI 项目"
     },
     {
@@ -23,8 +23,20 @@
       "type": "agent",
       "stars": 362093,
       "score": 362093,
-      "window_days": 14,
+      "window_days": 30,
       "reason": "你的个人AI助手，跨平台、全功能。Any OS, Any Platform"
+    },
+    {
+      "id": "github-1493090724",
+      "name": "local-llm-chat-ui",
+      "url": "https://github.com/MANMAY01-bug/local-llm-chat-ui",
+      "description": "Portable Windows exe for chatting with local GGUF models - just run it, pick a .gguf file, get a browser chat UI over localhost. No install, no cloud, no API keys.",
+      "type": "project",
+      "stars": 223,
+      "created_at": "2026-12-11T19:20:08Z",
+      "window_days": 7,
+      "score": 317.18504613343805,
+      "reason": "最近值得点开的开源 AI 项目"
     },
     {
       "id": "github-1474588528",
@@ -34,8 +46,8 @@
       "type": "project",
       "stars": 237,
       "created_at": "2026-11-27T15:17:56Z",
-      "window_days": 14,
-      "score": 205.86796442228268,
+      "window_days": 30,
+      "score": 289.5404751697472,
       "reason": "最近值得点开的开源 AI 项目"
     }
   ]
