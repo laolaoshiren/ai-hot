@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-12 13:34:50
+🕐 **最近更新**：2026-12-13 05:54:13
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,25 +16,25 @@
 
 ## 🔥 今日热点
 
-1. [SpaceX 正在其数据中心周围建造一堵 64 英尺高的墙。会停止投诉吗？](https://aihot.bt199.com/news/57545ea791bb/)
-   - SpaceX 的 Colossus 数据中心一直是诉讼的目标，声称它们存在噪音滋扰。也许一堵墙就能解决问题？
-   - `TechCrunch AI · 2026-12-11`
+1. [前 OpenAI 和 Anthropic 安全内部人士请求立法者约束前雇主](https://aihot.bt199.com/news/63ba25e1d0dd/)
+   - 前 OpenAI 和 Anthropic 安全员工正在推动立法以减缓前沿人工智能的发展，理由是担心实验室内部的竞争压力削…
+   - `TechCrunch AI · 2026-12-12`
 
-2. [受 SpaceX 启发的热泵初创公司筹集了 3.2 亿美元来冷却数据中心](https://aihot.bt199.com/news/741d6d55d773/)
-   - Karman 声称其 HPU 可以输送 10 兆瓦的热量，可以取代 5 台传统冷水机，同时能耗减少 10%
-   - `TechCrunch AI · 2026-12-11`
+2. [研究人员通过视频游戏阻止人工智能网络攻击](https://aihot.bt199.com/news/0d5232781e70/)
+   - 安全公司 Tracebit 证明，在某些情况下，视频游戏可能会分散负责执行网络攻击的AI Agent的注意力。在实验环境…
+   - `The Verge AI · 2026-12-12`
 
-3. [Google 的 SynthID 检测器现在正在检查 C2PA 元数据](https://aihot.bt199.com/news/b95cf340273c/)
-   - 现在，Google 的 SynthID 检测器还可以发现 C2PA 内容凭据，以标记更多 AI 生成或 AI 编辑的媒体…
-   - `The Verge AI · 2026-12-11`
+3. [OpenAI 的新水和电力数据缺乏大局观](https://aihot.bt199.com/news/12e1c9afd6cf/)
+   - OpenAI 用芝麻籽和看电视的时间来衡量其对环境的影响，而不是数据中心在社区中实际产生的费用。在本周发布的一份新技术报…
+   - `The Verge AI · 2026-12-12`
 
-4. [OpenAI 表示 GPT-6.3 Astra 现在可以原生理解视频和音频](https://aihot.bt199.com/news/cb6f5cba8658/)
-   - OpenAI 正在推出 GPT-6.3 Astra，这是其新的、更高效的旗舰 AI 模型，该公司表示该模型首次可以本地感…
-   - `The Verge AI · 2026-12-11`
-
-5. [人工智能正在渗透IVF。我们不知道它是否真的有帮助。](https://aihot.bt199.com/news/752b5aac0e8b/)
+4. [人工智能正在渗透IVF。我们不知道它是否真的有帮助。](https://aihot.bt199.com/news/752b5aac0e8b/)
    - 人工智能正在迅速渗透到医学领域。人工智能工具被用来记录医生预约、对患者进行分类和分析扫描结果。他们甚至可以帮助人们生孩子…
    - `MIT Tech Review · 2026-12-11`
+
+5. [据报道 OpenAI 收入大幅放缓](https://aihot.bt199.com/news/2b52324bc70f/)
+   - 据报道，OpenAI 未能实现 11 月份的大部分收入目标
+   - `TechCrunch AI · 2026-12-12`
 
 6. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
    - 高管提出发布前测试或停止“认为太危险”的模型
@@ -47,9 +47,9 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 Hacker News AI、The Verge AI、TechCrunch AI），关注焦点包括：「Google 的 SynthID 检测器现在正在检查 C2PA 元数据」、「GPT-6.3 Astra 落后 Claude Fable 5.2 1…」、「SpaceX 正在其数据中心周围建造一堵 64 英尺高的墙。会停止投诉吗…」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 The Verge AI、TechCrunch AI、V2EX），关注焦点包括：「研究人员通过视频游戏阻止人工智能网络攻击」、「前 OpenAI 和 Anthropic 安全内部人士请求立法者约束前雇…」、「GPT-6.3 Astra 这一波 直接真正拉开了与国模的差距」。
 
-`基于 20 条新闻 · 2026-12-12`
+`基于 20 条新闻 · 2026-12-13`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
