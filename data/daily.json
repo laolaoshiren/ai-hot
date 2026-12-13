@@ -1,39 +1,39 @@
 {
-  "updated_at": "2026-12-12T21:53:34.107635",
-  "date": "2026-12-12",
+  "updated_at": "2026-12-13T12:33:37.064271",
+  "date": "2026-12-13",
   "spotlight": {
-    "name": "Crucix",
-    "url": "https://github.com/calesthio/Crucix",
+    "name": "Agency Agents 中文版",
+    "url": "https://github.com/jnMetaCode/agency-agents-zh",
     "type": "agent",
-    "description": "个人情报 Agent，持续监控多数据源并在发生变化时主动通知你，自动化信息追踪",
+    "description": "211 个即插即用的 AI 专家角色，支持 16 种工具（Hermes/Claude Code/Cursor/Copilot 等），覆盖 18 个部门，含 46 个中国市场原创智能体",
     "pricing": "免费开源",
-    "category": "自动化 Agent"
+    "category": "平台 Agent"
   },
   "alternates": [
     {
-      "name": "Lotti",
-      "url": "https://github.com/matthiasn/lotti",
+      "name": "Ai Assistant Agent",
+      "url": "https://github.com/shivam-jha-89/AI-assistant-agent",
       "type": "agent",
-      "description": "GitHub 开源 编程 Agent 项目，提供自动化智能体能力与可扩展工作流支持",
+      "description": "GitHub 开源 助手 Agent 项目，提供自动化智能体能力与可扩展工作流支持",
       "pricing": "开源免费",
-      "category": "编程 Agent"
+      "category": "助手 Agent"
     },
     {
-      "id": "langchain",
-      "name": "LangChain",
-      "url": "https://langchain.com",
+      "id": "autogen",
+      "name": "AutoGen",
+      "url": "https://github.com/microsoft/autogen",
       "type": "tool",
-      "description": "最流行的 LLM 应用开发框架",
+      "description": "微软出品的多 Agent 协作框架",
       "pricing": "开源免费",
       "category": "Agent"
     },
     {
-      "name": "Manus",
-      "url": "https://manus.im",
+      "name": "Genspark",
+      "url": "https://www.genspark.ai",
       "type": "agent",
-      "description": "通用AI Agent，能自主完成复杂任务链",
-      "pricing": "免费试用",
-      "category": "通用 Agent"
+      "description": "AI搜索引擎+Agent，自动搜索分析执行任务",
+      "pricing": "免费",
+      "category": "研究 Agent"
     }
   ]
 }

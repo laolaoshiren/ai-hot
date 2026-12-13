@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-13 05:54:13
+🕐 **最近更新**：2026-12-13 20:34:23
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -47,7 +47,7 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 The Verge AI、TechCrunch AI、V2EX），关注焦点包括：「研究人员通过视频游戏阻止人工智能网络攻击」、「前 OpenAI 和 Anthropic 安全内部人士请求立法者约束前雇…」、「GPT-6.3 Astra 这一波 直接真正拉开了与国模的差距」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 V2EX、The Verge AI、量子位），关注焦点包括：「年初我还在嘲笑用 ai 剪辑视频的人」、「研究人员通过视频游戏阻止人工智能网络攻击」、「前 OpenAI 和 Anthropic 安全内部人士请求立法者约束前雇…」。
 
 `基于 20 条新闻 · 2026-12-13`
 
