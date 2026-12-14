@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-13 20:34:23
+🕐 **最近更新**：2026-12-14 15:35:20
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,40 +16,36 @@
 
 ## 🔥 今日热点
 
-1. [前 OpenAI 和 Anthropic 安全内部人士请求立法者约束前雇主](https://aihot.bt199.com/news/63ba25e1d0dd/)
-   - 前 OpenAI 和 Anthropic 安全员工正在推动立法以减缓前沿人工智能的发展，理由是担心实验室内部的竞争压力削…
-   - `TechCrunch AI · 2026-12-12`
-
-2. [研究人员通过视频游戏阻止人工智能网络攻击](https://aihot.bt199.com/news/0d5232781e70/)
+1. [研究人员通过视频游戏阻止人工智能网络攻击](https://aihot.bt199.com/news/0d5232781e70/)
    - 安全公司 Tracebit 证明，在某些情况下，视频游戏可能会分散负责执行网络攻击的AI Agent的注意力。在实验环境…
    - `The Verge AI · 2026-12-12`
 
-3. [OpenAI 的新水和电力数据缺乏大局观](https://aihot.bt199.com/news/12e1c9afd6cf/)
+2. [OpenAI 的新水和电力数据缺乏大局观](https://aihot.bt199.com/news/12e1c9afd6cf/)
    - OpenAI 用芝麻籽和看电视的时间来衡量其对环境的影响，而不是数据中心在社区中实际产生的费用。在本周发布的一份新技术报…
    - `The Verge AI · 2026-12-12`
 
-4. [人工智能正在渗透IVF。我们不知道它是否真的有帮助。](https://aihot.bt199.com/news/752b5aac0e8b/)
+3. [人工智能正在渗透IVF。我们不知道它是否真的有帮助。](https://aihot.bt199.com/news/752b5aac0e8b/)
    - 人工智能正在迅速渗透到医学领域。人工智能工具被用来记录医生预约、对患者进行分类和分析扫描结果。他们甚至可以帮助人们生孩子…
    - `MIT Tech Review · 2026-12-11`
 
-5. [据报道 OpenAI 收入大幅放缓](https://aihot.bt199.com/news/2b52324bc70f/)
-   - 据报道，OpenAI 未能实现 11 月份的大部分收入目标
-   - `TechCrunch AI · 2026-12-12`
+4. [互联网上流传的人工智能维京废液还有更多内容](https://aihot.bt199.com/news/5d30da70d85e/)
+   - 这些视频呼应了维京人风格的图像，这些图像萦绕在极右政治运动中
+   - `TechCrunch AI · 2026-12-13`
 
-6. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
+5. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
    - 高管提出发布前测试或停止“认为太危险”的模型
    - `Ars Technica AI · 2026-12-08`
 
-7. [忘记夸张吧。这就是 Anthropic 加密论文的真正含义。](https://aihot.bt199.com/news/acebe2062714/)
+6. [忘记夸张吧。这就是 Anthropic 加密论文的真正含义。](https://aihot.bt199.com/news/acebe2062714/)
    - 新算法非常不切实际。无论如何，这就是为什么它很重要
    - `Ars Technica AI · 2026-12-01`
 
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 V2EX、The Verge AI、量子位），关注焦点包括：「年初我还在嘲笑用 ai 剪辑视频的人」、「研究人员通过视频游戏阻止人工智能网络攻击」、「前 OpenAI 和 Anthropic 安全内部人士请求立法者约束前雇…」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 V2EX、量子位、TechCrunch AI），关注焦点包括：「随想：迈入共产主义的物理条件或许已经具备，但永远无法实现」、「Claude用户最大的诉求是AI安全」、「2026年度AI十大趋势发布｜量子位智库」。
 
-`基于 20 条新闻 · 2026-12-13`
+`基于 20 条新闻 · 2026-12-14`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 

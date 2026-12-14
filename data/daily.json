@@ -1,39 +1,39 @@
 {
-  "updated_at": "2026-12-13T12:33:37.064271",
-  "date": "2026-12-13",
+  "updated_at": "2026-12-14T07:34:32.032852",
+  "date": "2026-12-14",
   "spotlight": {
-    "name": "Agency Agents 中文版",
-    "url": "https://github.com/jnMetaCode/agency-agents-zh",
+    "name": "Hyperframes",
+    "url": "https://github.com/heygen-com/hyperframes",
     "type": "agent",
-    "description": "211 个即插即用的 AI 专家角色，支持 16 种工具（Hermes/Claude Code/Cursor/Copilot 等），覆盖 18 个部门，含 46 个中国市场原创智能体",
+    "description": "HeyGen 开源的 HTML 渲染视频框架，专为 AI Agent 设计，用 HTML 写代码直接生成视频内容",
     "pricing": "免费开源",
-    "category": "平台 Agent"
+    "category": "自动化 Agent"
   },
   "alternates": [
     {
-      "name": "Ai Assistant Agent",
-      "url": "https://github.com/shivam-jha-89/AI-assistant-agent",
+      "name": "Claude Mem",
+      "url": "https://github.com/thedotmack/claude-mem",
       "type": "agent",
-      "description": "GitHub 开源 助手 Agent 项目，提供自动化智能体能力与可扩展工作流支持",
+      "description": "GitHub 开源 编程 Agent 项目，提供自动化智能体能力与可扩展工作流支持",
       "pricing": "开源免费",
-      "category": "助手 Agent"
+      "category": "编程 Agent"
     },
     {
-      "id": "autogen",
-      "name": "AutoGen",
-      "url": "https://github.com/microsoft/autogen",
+      "id": "crewai",
+      "name": "CrewAI",
+      "url": "https://crewai.com",
       "type": "tool",
-      "description": "微软出品的多 Agent 协作框架",
-      "pricing": "开源免费",
+      "description": "多 Agent 协作框架，简单易用",
+      "pricing": "开源 + 企业版",
       "category": "Agent"
     },
     {
-      "name": "Genspark",
-      "url": "https://www.genspark.ai",
+      "name": "Flowise",
+      "url": "https://github.com/FlowiseAI/Flowise",
       "type": "agent",
-      "description": "AI搜索引擎+Agent，自动搜索分析执行任务",
-      "pricing": "免费",
-      "category": "研究 Agent"
+      "description": "拖拽式AI Agent构建平台，可视化编排LLM工作流",
+      "pricing": "开源 + Cloud",
+      "category": "平台 Agent"
     }
   ]
 }
