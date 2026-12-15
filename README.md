@@ -2,11 +2,11 @@
 
 > GitHub 只放首页摘要，**完整版请直接去网站看**：热点更全、搜索更强、导航更完整。
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-413-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-600-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-414-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-600-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-14 15:35:20
+🕐 **最近更新**：2026-12-15 17:52:12
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,21 +16,21 @@
 
 ## 🔥 今日热点
 
-1. [研究人员通过视频游戏阻止人工智能网络攻击](https://aihot.bt199.com/news/0d5232781e70/)
-   - 安全公司 Tracebit 证明，在某些情况下，视频游戏可能会分散负责执行网络攻击的AI Agent的注意力。在实验环境…
-   - `The Verge AI · 2026-12-12`
+1. [甲骨文对人工智能熊嗤之以鼻，表示到 2030 年其人工智能建设的“资金充足”](https://aihot.bt199.com/news/64baf9e8b6ca/)
+   - 尽管如此，甲骨文的剩余履约义务仍然说明了资本支出与收入之间的差距
+   - `TechCrunch AI · 2026-12-15`
 
-2. [OpenAI 的新水和电力数据缺乏大局观](https://aihot.bt199.com/news/12e1c9afd6cf/)
-   - OpenAI 用芝麻籽和看电视的时间来衡量其对环境的影响，而不是数据中心在社区中实际产生的费用。在本周发布的一份新技术报…
-   - `The Verge AI · 2026-12-12`
+2. [人工智能教会机器人思考。现在他们需要学习移动。](https://aihot.bt199.com/news/3a2d72ea4c34/)
+   - 今天的机器人非常擅长规划，但它们无法可靠或足够快地执行这些计划。再多的语义理解、互联网数据或人们执行任务的视频都无法解决…
+   - `MIT Tech Review · 2026-12-15`
 
-3. [人工智能正在渗透IVF。我们不知道它是否真的有帮助。](https://aihot.bt199.com/news/752b5aac0e8b/)
-   - 人工智能正在迅速渗透到医学领域。人工智能工具被用来记录医生预约、对患者进行分类和分析扫描结果。他们甚至可以帮助人们生孩子…
-   - `MIT Tech Review · 2026-12-11`
+3. [OpenAI 声称 ChatGPT 将比 Skydive 更快地使用您的计算机](https://aihot.bt199.com/news/4bd5e1425426/)
+   - OpenAI 正在对 ChatGPT 的 macOS 桌面应用程序进行重大升级，称它现在可以控制你的计算机“只需要人类所…
+   - `The Verge AI · 2026-12-14`
 
-4. [互联网上流传的人工智能维京废液还有更多内容](https://aihot.bt199.com/news/5d30da70d85e/)
-   - 这些视频呼应了维京人风格的图像，这些图像萦绕在极右政治运动中
-   - `TechCrunch AI · 2026-12-13`
+4. [AI克隆经济](https://aihot.bt199.com/news/462d659d4dc2/)
+   - 这个故事最初出现在我们关于人工智能的每周通讯《算法》中。要首先在您的收件箱中收到此类故事，请在此处注册。十月，我在纽约的…
+   - `MIT Tech Review · 2026-12-14`
 
 5. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
    - 高管提出发布前测试或停止“认为太危险”的模型
@@ -43,9 +43,9 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 V2EX、量子位、TechCrunch AI），关注焦点包括：「随想：迈入共产主义的物理条件或许已经具备，但永远无法实现」、「Claude用户最大的诉求是AI安全」、「2026年度AI十大趋势发布｜量子位智库」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、MIT Tech Review），关注焦点包括：「人工智能教会机器人思考。现在他们需要学习移动」、「上架 deepseek-v4.1-flash-1214，送 ¥10 测试…」、「甲骨文对人工智能熊嗤之以鼻，表示到 2030 年其人工智能建设的“资金充…」。
 
-`基于 20 条新闻 · 2026-12-14`
+`基于 20 条新闻 · 2026-12-15`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
@@ -82,7 +82,7 @@
 ## 📂 分类入口
 
 - [🛠️ AI工具（185）](https://aihot.bt199.com/tools/)
-- [🧠 AI模型（413）](https://aihot.bt199.com/models/)
+- [🧠 AI模型（414）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
 - [📰 AI新闻（600）](https://aihot.bt199.com/news/)
 - [🏢 AI提供商（65）](https://aihot.bt199.com/providers/)
