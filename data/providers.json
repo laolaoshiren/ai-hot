@@ -99,17 +99,18 @@
     "api": true,
     "source": "openrouter",
     "latest_models": [
+      "Lyria 4",
       "Nano Banana 3",
-      "Gemini 4 Neon",
-      "Gemini 4 Neon (batch)"
+      "Gemini 4 Neon"
     ],
-    "model_count": 52,
-    "last_updated": "2026-12-08",
+    "model_count": 53,
+    "last_updated": "2026-12-15",
     "modalities": [
+      "音频",
       "多模态",
       "视频"
     ],
-    "live_summary": "OpenRouter 已收录 52 个该作者/厂商相关模型，最近更新为 Nano Banana 3",
+    "live_summary": "OpenRouter 已收录 53 个该作者/厂商相关模型，最近更新为 Lyria 4",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=google.com&sz=64"
   },
@@ -154,16 +155,16 @@
     "api": true,
     "source": "openrouter",
     "latest_models": [
+      "Qwen3.8 Flash Next",
       "Qwen4 35B A3B",
-      "Qwen4 35B A3B (TEE)",
-      "Qwen4 Max"
+      "Qwen4 35B A3B (TEE)"
     ],
-    "model_count": 47,
-    "last_updated": "2026-12-04",
+    "model_count": 48,
+    "last_updated": "2026-12-15",
     "modalities": [
       "视频"
     ],
-    "live_summary": "OpenRouter 已收录 47 个该作者/厂商相关模型，最近更新为 Qwen4 35B A3B",
+    "live_summary": "OpenRouter 已收录 48 个该作者/厂商相关模型，最近更新为 Qwen3.8 Flash Next",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=alibabacloud.com&sz=64"
   },

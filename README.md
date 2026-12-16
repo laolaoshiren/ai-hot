@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-15 17:52:12
+🕐 **最近更新**：2026-12-16 13:48:00
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,21 +16,21 @@
 
 ## 🔥 今日热点
 
-1. [甲骨文对人工智能熊嗤之以鼻，表示到 2030 年其人工智能建设的“资金充足”](https://aihot.bt199.com/news/64baf9e8b6ca/)
-   - 尽管如此，甲骨文的剩余履约义务仍然说明了资本支出与收入之间的差距
+1. [Allstate 最终承认大规模技术中断是由人工智能驱动的网络攻击造成的](https://aihot.bt199.com/news/8c5b946b8242/)
+   - 这家保险巨头表示，仍在调查该事件的范围和影响，但坚称预计不会产生重大财务影响
    - `TechCrunch AI · 2026-12-15`
 
-2. [人工智能教会机器人思考。现在他们需要学习移动。](https://aihot.bt199.com/news/3a2d72ea4c34/)
+2. [Gemini 的电脑现在在 Mac 上免费使用](https://aihot.bt199.com/news/738af882bb5a/)
+   - 谷歌表示，既然 macOS Gemini 应用程序中可以免费使用计算机，那么您可以让 Gemini 在桌面上处理繁琐或重…
+   - `The Verge AI · 2026-12-15`
+
+3. [《纽约时报》与谷歌达成人工智能许可协议](https://aihot.bt199.com/news/dca0137ef91c/)
+   - 出版商周二宣布，《纽约时报》已与谷歌达成人工智能内容许可协议。据 TheWrap 称，根据这项多年协议，谷歌可以根据《纽…
+   - `The Verge AI · 2026-12-15`
+
+4. [人工智能教会机器人思考。现在他们需要学习移动。](https://aihot.bt199.com/news/3a2d72ea4c34/)
    - 今天的机器人非常擅长规划，但它们无法可靠或足够快地执行这些计划。再多的语义理解、互联网数据或人们执行任务的视频都无法解决…
    - `MIT Tech Review · 2026-12-15`
-
-3. [OpenAI 声称 ChatGPT 将比 Skydive 更快地使用您的计算机](https://aihot.bt199.com/news/4bd5e1425426/)
-   - OpenAI 正在对 ChatGPT 的 macOS 桌面应用程序进行重大升级，称它现在可以控制你的计算机“只需要人类所…
-   - `The Verge AI · 2026-12-14`
-
-4. [AI克隆经济](https://aihot.bt199.com/news/462d659d4dc2/)
-   - 这个故事最初出现在我们关于人工智能的每周通讯《算法》中。要首先在您的收件箱中收到此类故事，请在此处注册。十月，我在纽约的…
-   - `MIT Tech Review · 2026-12-14`
 
 5. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
    - 高管提出发布前测试或停止“认为太危险”的模型
@@ -43,9 +43,9 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、MIT Tech Review），关注焦点包括：「人工智能教会机器人思考。现在他们需要学习移动」、「上架 deepseek-v4.1-flash-1214，送 ¥10 测试…」、「甲骨文对人工智能熊嗤之以鼻，表示到 2030 年其人工智能建设的“资金充…」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、MIT Tech Review），关注焦点包括：「迫使 Instinct 退出 WhatsApp 后，Meta 将 Mus…」、「Gemini 的电脑现在在 Mac 上免费使用」、「下载：教机器人移动和人工智能克隆经济」。
 
-`基于 20 条新闻 · 2026-12-15`
+`基于 20 条新闻 · 2026-12-16`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
