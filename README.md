@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-17 00:58:43
+🕐 **最近更新**：2026-12-17 07:56:30
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,30 +16,38 @@
 
 ## 🔥 今日热点
 
-1. [Ramp 估值在六个月内几乎翻倍，融资 3B 美元](https://aihot.bt199.com/news/63e7626a4728/)
-   - Ramp 将以 780 亿美元的估值筹集 30 亿美元，这是今年的第三次融资，以扩大其金融运营平台和不断增长的人工智能工…
+1. [各州总检察长表示，他们不需要新的法律来控制前沿人工智能](https://aihot.bt199.com/news/8af16e2ba82b/)
+   - 四名州总检察长正在援引长期存在的疏忽、公害和其他法律来阻止潜在危险的前沿人工智能开发，而不是等待立法者通过新的安全立法
    - `TechCrunch AI · 2026-12-16`
 
-2. [实现人工智能企业基础设施现代化](https://aihot.bt199.com/news/2d1e65c598c2/)
+2. [正在展开的黄仁勋丑闻：时间表](https://aihot.bt199.com/news/2f8a35045f86/)
+   - 我们更新了自 Nvidia 联合创始人兼首席执行官黄仁勋辞职和复职以来所发生事件的时间表
+   - `TechCrunch AI · 2026-12-16`
+
+3. [现在你可以通过 Meta 的 AI 智能眼镜与 Muse 对话](https://aihot.bt199.com/news/74e06cd9b80d/)
+   - Meta 开始在美国的 AI 智能眼镜上推出 Muse，作为测试版功能，用户可以用 Muse 的名字唤醒眼镜。 Meta…
+   - `The Verge AI · 2026-12-16`
+
+4. [谷歌放弃了强迫学校允许人工智能摘要使用搜索的计划](https://aihot.bt199.com/news/392f9472171d/)
+   - 在与联邦贸易委员会 (FTC) 达成的和解协议中，谷歌改变了要求在面向学校的产品中提供人工智能概述和其他功能的政策。周三…
+   - `The Verge AI · 2026-12-16`
+
+5. [实现人工智能企业基础设施现代化](https://aihot.bt199.com/news/2d1e65c598c2/)
    - 15 年来，云优先一直是企业 IT 的主流方法。假设是新的工作负载属于云，除非有令人信服的例外。但如今，IT 领导者正在…
    - `MIT Tech Review · 2026-12-16`
 
-3. [各国起诉人工智能巨头，要求其停止“超危险”人工智能开发](https://aihot.bt199.com/news/8a06617f51dc/)
-   - 四个州正在起诉一些世界上最大的人工智能公司，包括 OpenAI、Anthropic、谷歌、Meta 和 SpaceX，试…
-   - `The Verge AI · 2026-12-16`
-
-4. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
+6. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
    - 高管提出发布前测试或停止“认为太危险”的模型
    - `Ars Technica AI · 2026-12-08`
 
-5. [忘记夸张吧。这就是 Anthropic 加密论文的真正含义。](https://aihot.bt199.com/news/acebe2062714/)
+7. [忘记夸张吧。这就是 Anthropic 加密论文的真正含义。](https://aihot.bt199.com/news/acebe2062714/)
    - 新算法非常不切实际。无论如何，这就是为什么它很重要
    - `Ars Technica AI · 2026-12-01`
 
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、Hacker News AI、The Verge AI），关注焦点包括：「谷歌支付 10 亿美元，让学校在 FTC 和解中选择退出人工智能模式」、「Ramp 估值在六个月内几乎翻倍，融资 3B 美元」、「Photoshop 和 Lightroom 将允许您禁用生成式 AI」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、Hacker News AI、The Verge AI），关注焦点包括：「各州总检察长表示，他们不需要新的法律来控制前沿人工智能」、「现在你可以通过 Meta 的 AI 智能眼镜与 Muse 对话」、「问 HN：为什么人工智能包容人类如此令人高兴？」。
 
 `基于 20 条新闻 · 2026-12-17`
 
@@ -58,8 +66,8 @@
 
 - [mit-institute-free-ai-api](https://github.com/rinbayconra1977/mit-institute-free-ai-api)：最近值得点开的开源 AI 项目
 - [OpenClaw](https://github.com/openclaw/openclaw)：你的个人AI助手，跨平台、全功能。Any OS, Any Platform
-- [local-llm-chat-ui](https://github.com/MANMAY01-bug/local-llm-chat-ui)：最近值得点开的开源 AI 项目
 - [waifu2x-image-upscaler-windows](https://github.com/Red2076-arch/waifu2x-image-upscaler-windows)：最近值得点开的开源 AI 项目
+- [local-llm-chat-ui](https://github.com/MANMAY01-bug/local-llm-chat-ui)：最近值得点开的开源 AI 项目
 
 👉 [去网站看完整热度飙升榜单 →](https://aihot.bt199.com/)
 
