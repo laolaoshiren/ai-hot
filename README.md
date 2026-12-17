@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-17 20:43:54
+🕐 **最近更新**：2026-12-18 05:58:02
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,40 +16,36 @@
 
 ## 🔥 今日热点
 
-1. [Higgsfield 如何围绕 AI 视频建立快速增长的业务](https://aihot.bt199.com/news/6548855c1680/)
-   - Higgsfield 的联合创始人解释了是什么推动了这家人工智能视频初创公司的快速增长，以及它如何保持领先于竞争对手的目…
+1. [Mercor 承认客户在安全事件后暂停了项目](https://aihot.bt199.com/news/ea513bf8890b/)
+   - 在一个自称为竞争对手工作的匿名账户撤回其指控后，美科首席执行官回应了对该初创公司中国业务的指控
    - `TechCrunch AI · 2026-12-17`
 
-2. [Meta 的 Muse 现在可以制作图像和视频，因此请做好迎接假期 AI 衰退的准备](https://aihot.bt199.com/news/bb86d3d2955f/)
-   - Meta 的 Muse 代理的用户现在可以生成图像和视频，并在社交媒体巨头的各种应用程序之间共享它们
+2. [卢特尼克支持陷入困境的英伟达首席执行官黄仁勋](https://aihot.bt199.com/news/f06ee808a040/)
+   - “你知道这有多疯狂，”一位参议员对商务部长霍华德·卢特尼克说道，此前卢特尼克表示他不知道 Nvidia Jensen H…
    - `TechCrunch AI · 2026-12-17`
 
-3. [为什么世界如此担心中国对稀土的控制？](https://aihot.bt199.com/news/f1164db38a17/)
+3. [人们正在病毒般地将 GPT-6.3 Astra 变成监控机器](https://aihot.bt199.com/news/8876cc607310/)
+   - 从猜测 PIN 码和读唇语，到重建撕碎的文档，再到通过钢笔的移动破译笔迹，OpenAI 的最新旗舰模型似乎具有不可思议的…
+   - `The Verge AI · 2026-12-17`
+
+4. [您现在可以使用 Claude 在其他应用程序和网站中听写文本](https://aihot.bt199.com/news/c0926e8e0083/)
+   - Claude 桌面应用程序中的一项新的快速写入测试版功能可让您在 Windows、Mac 和 Linux 上的其他应用程…
+   - `The Verge AI · 2026-12-17`
+
+5. [为什么世界如此担心中国对稀土的控制？](https://aihot.bt199.com/news/f1164db38a17/)
    - 来自世界最大经济体的领导人本周在 G20 峰会上举行会议，讨论了乌克兰战争以及如何治理人工智能等重大话题。也提上日程了吗…
    - `MIT Tech Review · 2026-12-17`
 
-4. [这 10 张图表展示了 2026 年人工智能的变化](https://aihot.bt199.com/news/f72073fbb012/)
-   - 对于人工智能来说，这是疯狂的一年。 该技术被用来在世界各地发起大规模网络攻击，解决一些最困难的数学问题，甚至改进自身…
-   - `MIT Tech Review · 2026-12-17`
-
-5. [现在你可以通过 Meta 的 AI 智能眼镜与 Muse 对话](https://aihot.bt199.com/news/74e06cd9b80d/)
-   - Meta 开始在美国的 AI 智能眼镜上推出 Muse，作为测试版功能，用户可以用 Muse 的名字唤醒眼镜。 Meta…
-   - `The Verge AI · 2026-12-16`
-
-6. [谷歌放弃了强迫学校允许人工智能摘要使用搜索的计划](https://aihot.bt199.com/news/392f9472171d/)
-   - 在与联邦贸易委员会 (FTC) 达成的和解协议中，谷歌改变了要求在面向学校的产品中提供人工智能概述和其他功能的政策。周三…
-   - `The Verge AI · 2026-12-16`
-
-7. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
+6. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
    - 高管提出发布前测试或停止“认为太危险”的模型
    - `Ars Technica AI · 2026-12-08`
 
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、V2EX、Hacker News AI），关注焦点包括：「为什么世界如此担心中国对稀土的控制？」、「全民 AI 时代，为什么大厂反而裁员少了？」、「Higgsfield 如何围绕 AI 视频建立快速增长的业务」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、MIT Tech Review），关注焦点包括：「Mercor 承认客户在安全事件后暂停了项目」、「人们正在病毒般地将 GPT-6.3 Astra 变成监控机器」、「下载：人工智能的10年图表和中国对稀土的控制」。
 
-`基于 20 条新闻 · 2026-12-17`
+`基于 20 条新闻 · 2026-12-18`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 

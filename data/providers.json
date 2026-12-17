@@ -343,16 +343,16 @@
     "api": true,
     "source": "openrouter",
     "latest_models": [
-      "Pixtral Large 2502",
-      "Mistral Large 4",
-      "Mistral Medium 3.5"
+      "Mistral 5 Flash",
+      "Mistral 5 Nano",
+      "Pixtral Large 2502"
     ],
-    "model_count": 19,
-    "last_updated": "2026-11-20",
+    "model_count": 21,
+    "last_updated": "2026-12-17",
     "modalities": [
       "多模态"
     ],
-    "live_summary": "OpenRouter 已收录 19 个该作者/厂商相关模型，最近更新为 Pixtral Large 2502",
+    "live_summary": "OpenRouter 已收录 21 个该作者/厂商相关模型，最近更新为 Mistral 5 Flash",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=mistral.ai&sz=64"
   },
