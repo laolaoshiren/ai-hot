@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-17 07:56:30
+🕐 **最近更新**：2026-12-17 13:16:08
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,13 +16,13 @@
 
 ## 🔥 今日热点
 
-1. [各州总检察长表示，他们不需要新的法律来控制前沿人工智能](https://aihot.bt199.com/news/8af16e2ba82b/)
-   - 四名州总检察长正在援引长期存在的疏忽、公害和其他法律来阻止潜在危险的前沿人工智能开发，而不是等待立法者通过新的安全立法
-   - `TechCrunch AI · 2026-12-16`
+1. [Higgsfield 如何围绕 AI 视频建立快速增长的业务](https://aihot.bt199.com/news/6548855c1680/)
+   - Higgsfield 的联合创始人解释了是什么推动了这家人工智能视频初创公司的快速增长，以及它如何保持领先于竞争对手的目…
+   - `TechCrunch AI · 2026-12-17`
 
-2. [正在展开的黄仁勋丑闻：时间表](https://aihot.bt199.com/news/2f8a35045f86/)
-   - 我们更新了自 Nvidia 联合创始人兼首席执行官黄仁勋辞职和复职以来所发生事件的时间表
-   - `TechCrunch AI · 2026-12-16`
+2. [Meta 的 Muse 现在可以制作图像和视频，因此请做好迎接假期 AI 衰退的准备](https://aihot.bt199.com/news/bb86d3d2955f/)
+   - Meta 的 Muse 代理的用户现在可以生成图像和视频，并在社交媒体巨头的各种应用程序之间共享它们
+   - `TechCrunch AI · 2026-12-17`
 
 3. [现在你可以通过 Meta 的 AI 智能眼镜与 Muse 对话](https://aihot.bt199.com/news/74e06cd9b80d/)
    - Meta 开始在美国的 AI 智能眼镜上推出 Muse，作为测试版功能，用户可以用 Muse 的名字唤醒眼镜。 Meta…
@@ -47,7 +47,7 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、Hacker News AI、The Verge AI），关注焦点包括：「各州总检察长表示，他们不需要新的法律来控制前沿人工智能」、「现在你可以通过 Meta 的 AI 智能眼镜与 Muse 对话」、「问 HN：为什么人工智能包容人类如此令人高兴？」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、Hacker News AI、The Verge AI），关注焦点包括：「Higgsfield 如何围绕 AI 视频建立快速增长的业务」、「想知道以前古法编程大家在公司是怎么写代码的？」、「告诉 HN：加拿大刚刚通过了破坏隐私的 C-22 法案，公司正在离开」。
 
 `基于 20 条新闻 · 2026-12-17`
 
