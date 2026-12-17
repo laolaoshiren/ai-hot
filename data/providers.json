@@ -155,16 +155,16 @@
     "api": true,
     "source": "openrouter",
     "latest_models": [
-      "Qwen3.8 Flash Next",
       "Qwen4 35B A3B",
-      "Qwen4 35B A3B (TEE)"
+      "Qwen4 35B A3B (TEE)",
+      "Qwen4 Max"
     ],
-    "model_count": 48,
-    "last_updated": "2026-12-15",
+    "model_count": 47,
+    "last_updated": "2026-12-04",
     "modalities": [
       "视频"
     ],
-    "live_summary": "OpenRouter 已收录 48 个该作者/厂商相关模型，最近更新为 Qwen3.8 Flash Next",
+    "live_summary": "OpenRouter 已收录 47 个该作者/厂商相关模型，最近更新为 Qwen4 35B A3B",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=alibabacloud.com&sz=64"
   },

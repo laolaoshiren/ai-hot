@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-17 13:16:08
+🕐 **最近更新**：2026-12-17 20:43:54
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -24,30 +24,30 @@
    - Meta 的 Muse 代理的用户现在可以生成图像和视频，并在社交媒体巨头的各种应用程序之间共享它们
    - `TechCrunch AI · 2026-12-17`
 
-3. [现在你可以通过 Meta 的 AI 智能眼镜与 Muse 对话](https://aihot.bt199.com/news/74e06cd9b80d/)
+3. [为什么世界如此担心中国对稀土的控制？](https://aihot.bt199.com/news/f1164db38a17/)
+   - 来自世界最大经济体的领导人本周在 G20 峰会上举行会议，讨论了乌克兰战争以及如何治理人工智能等重大话题。也提上日程了吗…
+   - `MIT Tech Review · 2026-12-17`
+
+4. [这 10 张图表展示了 2026 年人工智能的变化](https://aihot.bt199.com/news/f72073fbb012/)
+   - 对于人工智能来说，这是疯狂的一年。 该技术被用来在世界各地发起大规模网络攻击，解决一些最困难的数学问题，甚至改进自身…
+   - `MIT Tech Review · 2026-12-17`
+
+5. [现在你可以通过 Meta 的 AI 智能眼镜与 Muse 对话](https://aihot.bt199.com/news/74e06cd9b80d/)
    - Meta 开始在美国的 AI 智能眼镜上推出 Muse，作为测试版功能，用户可以用 Muse 的名字唤醒眼镜。 Meta…
    - `The Verge AI · 2026-12-16`
 
-4. [谷歌放弃了强迫学校允许人工智能摘要使用搜索的计划](https://aihot.bt199.com/news/392f9472171d/)
+6. [谷歌放弃了强迫学校允许人工智能摘要使用搜索的计划](https://aihot.bt199.com/news/392f9472171d/)
    - 在与联邦贸易委员会 (FTC) 达成的和解协议中，谷歌改变了要求在面向学校的产品中提供人工智能概述和其他功能的政策。周三…
    - `The Verge AI · 2026-12-16`
 
-5. [实现人工智能企业基础设施现代化](https://aihot.bt199.com/news/2d1e65c598c2/)
-   - 15 年来，云优先一直是企业 IT 的主流方法。假设是新的工作负载属于云，除非有令人信服的例外。但如今，IT 领导者正在…
-   - `MIT Tech Review · 2026-12-16`
-
-6. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
+7. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
    - 高管提出发布前测试或停止“认为太危险”的模型
    - `Ars Technica AI · 2026-12-08`
-
-7. [忘记夸张吧。这就是 Anthropic 加密论文的真正含义。](https://aihot.bt199.com/news/acebe2062714/)
-   - 新算法非常不切实际。无论如何，这就是为什么它很重要
-   - `Ars Technica AI · 2026-12-01`
 
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、Hacker News AI、The Verge AI），关注焦点包括：「Higgsfield 如何围绕 AI 视频建立快速增长的业务」、「想知道以前古法编程大家在公司是怎么写代码的？」、「告诉 HN：加拿大刚刚通过了破坏隐私的 C-22 法案，公司正在离开」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、V2EX、Hacker News AI），关注焦点包括：「为什么世界如此担心中国对稀土的控制？」、「全民 AI 时代，为什么大厂反而裁员少了？」、「Higgsfield 如何围绕 AI 视频建立快速增长的业务」。
 
 `基于 20 条新闻 · 2026-12-17`
 
