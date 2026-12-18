@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-18 12:42:36
+🕐 **最近更新**：2026-12-18 20:20:10
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -24,26 +24,30 @@
    - Copperhead 的融资困境正值 2026 年获得首笔投资的印度深度科技初创公司数量下降 53% 之际
    - `TechCrunch AI · 2026-12-18`
 
-3. [Meta 的大型人工智能数据中心正在考验国会的新许可法](https://aihot.bt199.com/news/9a38f7538f22/)
+3. [为什么人们并不总是参与长寿研究](https://aihot.bt199.com/news/b30a1dcf6f44/)
+   - 想象一下场景：一位女性敏锐地意识到衰老对她的身体造成的损害。她因此失去了工作。她想找到一种方法来减缓或可能逆转一些身体影…
+   - `MIT Tech Review · 2026-12-18`
+
+4. [数据中心繁荣的令人震惊的甲烷数学](https://aihot.bt199.com/news/e6e7798541f4/)
+   - 在争夺人工智能计算能力的竞赛中，一些最大的科技公司正在依赖一种能够大幅增加甲烷（一种强大的温室气体）排放量的发动机。正在…
+   - `MIT Tech Review · 2026-12-18`
+
+5. [Meta 的大型人工智能数据中心正在考验国会的新许可法](https://aihot.bt199.com/news/9a38f7538f22/)
    - 为了为 Meta 在路易斯安那州农村地区规划的数据中心供电，当地公用事业公司 Entergy 希望建造七座新的燃气发电厂…
    - `The Verge AI · 2026-12-18`
 
-4. [国会发现了一个比黄仁勋更让他们生气的人](https://aihot.bt199.com/news/771c21f49109/)
+6. [国会发现了一个比黄仁勋更让他们生气的人](https://aihot.bt199.com/news/771c21f49109/)
    - 商务部长霍华德·卢特尼克以“LFG”能量面对持怀疑态度且常常公开表示轻蔑的两党参议员小组。但在三个多小时内，他试图将英伟…
    - `The Verge AI · 2026-12-17`
 
-5. [为什么世界如此担心中国对稀土的控制？](https://aihot.bt199.com/news/f1164db38a17/)
-   - 来自世界最大经济体的领导人本周在 G20 峰会上举行会议，讨论了乌克兰战争以及如何治理人工智能等重大话题。也提上日程了吗…
-   - `MIT Tech Review · 2026-12-17`
-
-6. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
+7. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
    - 高管提出发布前测试或停止“认为太危险”的模型
    - `Ars Technica AI · 2026-12-08`
 
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、Hacker News AI），关注焦点包括：「Meta 的大型人工智能数据中心正在考验国会的新许可法」、「Thinking Machines 在首次展示大约七个月后推出了其实时人…」、「人工智能公司大声说出安静的部分」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、MIT Tech Review），关注焦点包括：「为什么人们并不总是参与长寿研究」、「谎言、该死的谎言和人工智能基准」、「野心勃勃的计划，我要做一个全新的移动端操作系统，做华为也没做到的事」。
 
 `基于 20 条新闻 · 2026-12-18`
 
@@ -60,8 +64,9 @@
 
 ## 📈 热度飙升
 
-- [mit-institute-free-ai-api](https://github.com/rinbayconra1977/mit-institute-free-ai-api)：最近值得点开的开源 AI 项目
+- [freefall](https://github.com/walidboulanouar/freefall)：最近值得点开的开源 AI 项目
 - [OpenClaw](https://github.com/openclaw/openclaw)：你的个人AI助手，跨平台、全功能。Any OS, Any Platform
+- [mit-institute-free-ai-api](https://github.com/rinbayconra1977/mit-institute-free-ai-api)：最近值得点开的开源 AI 项目
 - [waifu2x-image-upscaler-windows](https://github.com/Red2076-arch/waifu2x-image-upscaler-windows)：最近值得点开的开源 AI 项目
 - [local-llm-chat-ui](https://github.com/MANMAY01-bug/local-llm-chat-ui)：最近值得点开的开源 AI 项目
 
