@@ -99,18 +99,18 @@
     "api": true,
     "source": "openrouter",
     "latest_models": [
-      "Lyria 4",
-      "Nano Banana 3",
-      "Gemini 4 Neon"
+      "Gemini Helium",
+      "Gemini Helium (batch)",
+      "Lyria 4"
     ],
-    "model_count": 53,
-    "last_updated": "2026-12-15",
+    "model_count": 55,
+    "last_updated": "2026-12-18",
     "modalities": [
+      "视频",
       "音频",
-      "多模态",
-      "视频"
+      "多模态"
     ],
-    "live_summary": "OpenRouter 已收录 53 个该作者/厂商相关模型，最近更新为 Lyria 4",
+    "live_summary": "OpenRouter 已收录 55 个该作者/厂商相关模型，最近更新为 Gemini Helium",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=google.com&sz=64"
   },
@@ -264,13 +264,13 @@
       "Kimi K3.1 Pro (batch)",
       "Kimi K3"
     ],
-    "model_count": 7,
+    "model_count": 8,
     "last_updated": "2026-10-23",
     "modalities": [
       "视频",
       "多模态"
     ],
-    "live_summary": "OpenRouter 已收录 7 个该作者/厂商相关模型，最近更新为 Kimi K3.1 Pro",
+    "live_summary": "OpenRouter 已收录 8 个该作者/厂商相关模型，最近更新为 Kimi K3.1 Pro",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=moonshot.cn&sz=64"
   },

@@ -1,10 +1,269 @@
 {
   "data": [
     {
-      "id": "mistralai/mistral-5-flash",
-      "canonical_slug": "mistralai/mistral-5-flash-20261217",
+      "id": "~google/gemini-helium-latest",
+      "canonical_slug": "~google/gemini-helium-latest",
+      "alias_target": {
+        "slug": "google/gemini-helium",
+        "name": "Google: Gemini Helium"
+      },
       "hugging_face_id": null,
       "is_open_weight": false,
+      "name": "Google: Gemini Helium Latest",
+      "created": 1797612338,
+      "description": "This model always redirects to the latest model in the Gemini Helium family.",
+      "context_length": 1048576,
+      "architecture": {
+        "modality": "text+image+file+audio+video->text",
+        "input_modalities": [
+          "audio",
+          "file",
+          "image",
+          "text",
+          "video"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Router",
+        "instruct_type": null
+      },
+      "pricing": {
+        "prompt": "0.0000015",
+        "completion": "0.0000075",
+        "image": "0.0000015",
+        "audio": "0.0000015",
+        "input_audio_cache": "0.000000075",
+        "web_search": "0.014",
+        "internal_reasoning": "0.0000075",
+        "input_cache_read": "0.000000075"
+      },
+      "top_provider": {
+        "context_length": 1048576,
+        "max_completion_tokens": 65536,
+        "is_moderated": false
+      },
+      "per_request_limits": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ],
+      "default_parameters": {
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "repetition_penalty": null
+      },
+      "supported_voices": null,
+      "knowledge_cutoff": null,
+      "expiration_date": null,
+      "links": {
+        "details": "/api/v1/models/~google/gemini-helium-latest/endpoints"
+      },
+      "endpoints": [
+        "/api/v1/chat/completions",
+        "/api/v1/completions",
+        "/api/v1/messages",
+        "/api/v1/responses"
+      ],
+      "reasoning": {
+        "mandatory": true,
+        "supported_efforts": [
+          "xhigh",
+          "high",
+          "medium",
+          "low",
+          "minimal"
+        ],
+        "default_effort": "medium"
+      }
+    },
+    {
+      "id": "google/gemini-helium",
+      "canonical_slug": "google/gemini-helium-20261218",
+      "hugging_face_id": null,
+      "is_open_weight": false,
+      "name": "Google: Gemini Helium",
+      "created": 1797612338,
+      "description": "Gemini Helium is Google’s successor to Gemini Hydrogen. It accepts text, images, audio, PDFs and video and generates text. It supports reasoning, function calling, JSON Schema outputs and Google Search.",
+      "context_length": 1048576,
+      "architecture": {
+        "modality": "text+image+file+audio+video->text",
+        "input_modalities": [
+          "audio",
+          "file",
+          "image",
+          "text",
+          "video"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Gemini",
+        "instruct_type": null
+      },
+      "pricing": {
+        "prompt": "0.0000015",
+        "completion": "0.0000075",
+        "image": "0.0000015",
+        "audio": "0.0000015",
+        "input_audio_cache": "0.000000075",
+        "web_search": "0.014",
+        "internal_reasoning": "0.0000075",
+        "input_cache_read": "0.000000075"
+      },
+      "top_provider": {
+        "context_length": 1048576,
+        "max_completion_tokens": 65536,
+        "is_moderated": false
+      },
+      "per_request_limits": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ],
+      "default_parameters": {
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "repetition_penalty": null
+      },
+      "supported_voices": null,
+      "knowledge_cutoff": null,
+      "expiration_date": null,
+      "links": {
+        "details": "/api/v1/models/google/gemini-helium-20261218/endpoints"
+      },
+      "endpoints": [
+        "/api/v1/chat/completions",
+        "/api/v1/completions",
+        "/api/v1/messages",
+        "/api/v1/responses"
+      ],
+      "reasoning": {
+        "mandatory": true,
+        "supported_efforts": [
+          "xhigh",
+          "high",
+          "medium",
+          "low",
+          "minimal"
+        ],
+        "default_effort": "medium"
+      }
+    },
+    {
+      "id": "google/gemini-helium:batch",
+      "canonical_slug": "google/gemini-helium-20261218",
+      "hugging_face_id": null,
+      "is_open_weight": false,
+      "name": "Google: Gemini Helium (batch)",
+      "created": 1797612338,
+      "description": "Gemini Helium is Google’s successor to Gemini Hydrogen. It accepts text, images, audio, PDFs and video and generates text. It supports reasoning, function calling, JSON Schema outputs and Google Search.",
+      "context_length": 1048576,
+      "architecture": {
+        "modality": "text+image+file+audio+video->text",
+        "input_modalities": [
+          "audio",
+          "file",
+          "image",
+          "text",
+          "video"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Gemini",
+        "instruct_type": null
+      },
+      "pricing": {
+        "prompt": "0.00000075",
+        "completion": "0.00000375",
+        "image": "0.00000075",
+        "audio": "0.00000075",
+        "input_audio_cache": "0.0000000375",
+        "web_search": "0.014",
+        "internal_reasoning": "0.00000375",
+        "input_cache_read": "0.0000000375"
+      },
+      "top_provider": {
+        "context_length": 1048576,
+        "max_completion_tokens": 65536,
+        "is_moderated": false
+      },
+      "per_request_limits": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ],
+      "default_parameters": {
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "repetition_penalty": null
+      },
+      "supported_voices": null,
+      "knowledge_cutoff": null,
+      "expiration_date": null,
+      "links": {
+        "details": "/api/v1/models/google/gemini-helium-20261218/endpoints"
+      },
+      "endpoints": [
+        "/api/v1/batches"
+      ],
+      "reasoning": {
+        "mandatory": true,
+        "supported_efforts": [
+          "xhigh",
+          "high",
+          "medium",
+          "low",
+          "minimal"
+        ],
+        "default_effort": "medium"
+      }
+    },
+    {
+      "id": "mistralai/mistral-5-flash",
+      "canonical_slug": "mistralai/mistral-5-flash-20261217",
+      "hugging_face_id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "is_open_weight": true,
       "name": "Mistral: Mistral 5 Flash",
       "created": 1797522689,
       "description": "Mistral 5 Flash aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads. It offers a 1M-token context window...",
@@ -95,8 +354,8 @@
     {
       "id": "mistralai/mistral-5-nano",
       "canonical_slug": "mistralai/mistral-5-nano-20261217",
-      "hugging_face_id": null,
-      "is_open_weight": false,
+      "hugging_face_id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "is_open_weight": true,
       "name": "Mistral: Mistral 5 Nano",
       "created": 1797522689,
       "description": "Mistral 5 Nano aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads in latency-sensitive scenarios. It offers a...",
@@ -182,6 +441,73 @@
           "low"
         ],
         "default_effort": "high"
+      }
+    },
+    {
+      "id": "nex-agi/nex-ic",
+      "canonical_slug": "nex-agi/nex-ic-20261217",
+      "hugging_face_id": "nex-agi/Nex-IC",
+      "is_open_weight": true,
+      "name": "Nex AGI: Nex-IC",
+      "created": 1797504610,
+      "description": "Nex-IC is a multimodal agentic model from Nex-AGI, built on [DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) for the semiconductor industry. Engineered to drive circuit simulators and EDA tools in long-horizon workflows, it supports analog circuit...",
+      "context_length": 262144,
+      "architecture": {
+        "modality": "text+image->text",
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Other",
+        "instruct_type": null
+      },
+      "pricing": {
+        "prompt": "0.0000006",
+        "completion": "0.0000024",
+        "input_cache_read": "0.000000012"
+      },
+      "top_provider": {
+        "context_length": 262144,
+        "max_completion_tokens": 235929,
+        "is_moderated": false
+      },
+      "per_request_limits": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logprobs",
+        "max_tokens",
+        "presence_penalty",
+        "reasoning",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "default_parameters": {},
+      "supported_voices": null,
+      "knowledge_cutoff": null,
+      "expiration_date": null,
+      "links": {
+        "details": "/api/v1/models/nex-agi/nex-ic-20261217/endpoints"
+      },
+      "endpoints": [
+        "/api/v1/chat/completions",
+        "/api/v1/completions",
+        "/api/v1/messages",
+        "/api/v1/responses"
+      ],
+      "reasoning": {
+        "mandatory": false
       }
     },
     {
@@ -355,12 +681,12 @@
       },
       "pricing": {
         "prompt": "0.000000034",
-        "completion": "0.0000005",
-        "input_cache_read": "0.000000011"
+        "completion": "0.0000006",
+        "input_cache_read": "0.0000000165"
       },
       "top_provider": {
         "context_length": 1048576,
-        "max_completion_tokens": 393216,
+        "max_completion_tokens": 943718,
         "is_moderated": false
       },
       "per_request_limits": null,
@@ -500,6 +826,7 @@
         "logit_bias",
         "max_tokens",
         "min_p",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "reasoning_effort",
@@ -602,27 +929,35 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.0000006",
-        "completion": "0.00000145",
-        "input_cache_read": "0.00000001"
+        "prompt": "0.00000055",
+        "completion": "0.0000014",
+        "input_cache_read": "0.000000077"
       },
       "top_provider": {
         "context_length": 1048576,
-        "max_completion_tokens": 943718,
+        "max_completion_tokens": 393216,
         "is_moderated": false
       },
       "per_request_limits": null,
       "supported_parameters": [
+        "frequency_penalty",
         "include_reasoning",
         "logprobs",
         "max_tokens",
+        "presence_penalty",
         "reasoning",
         "reasoning_effort",
+        "repetition_penalty",
         "response_format",
+        "seed",
+        "stop",
         "structured_outputs",
+        "temperature",
         "tool_choice",
         "tools",
-        "top_logprobs"
+        "top_k",
+        "top_logprobs",
+        "top_p"
       ],
       "default_parameters": {},
       "supported_voices": null,
@@ -2099,96 +2434,6 @@
       ]
     },
     {
-      "id": "~google/gemini-hydrogen-latest",
-      "canonical_slug": "~google/gemini-hydrogen-latest",
-      "alias_target": {
-        "slug": "google/gemini-4-hydrogen",
-        "name": "Google: Gemini 4 Hydrogen"
-      },
-      "hugging_face_id": null,
-      "is_open_weight": false,
-      "name": "Google: Gemini Hydrogen Latest",
-      "created": 1796076157,
-      "description": "This model always redirects to the latest model in the Gemini Hydrogen family.",
-      "context_length": 1048576,
-      "architecture": {
-        "modality": "text+image+file+audio+video->text",
-        "input_modalities": [
-          "audio",
-          "file",
-          "image",
-          "text",
-          "video"
-        ],
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "Router",
-        "instruct_type": null
-      },
-      "pricing": {
-        "prompt": "0.0000015",
-        "completion": "0.0000075",
-        "image": "0.0000015",
-        "audio": "0.0000015",
-        "input_audio_cache": "0.000000075",
-        "web_search": "0.014",
-        "internal_reasoning": "0.0000075",
-        "input_cache_read": "0.000000075",
-        "input_cache_write": "0.0000000833333333333333"
-      },
-      "top_provider": {
-        "context_length": 1048576,
-        "max_completion_tokens": 943718,
-        "is_moderated": false
-      },
-      "per_request_limits": null,
-      "supported_parameters": [
-        "include_reasoning",
-        "max_tokens",
-        "reasoning",
-        "reasoning_effort",
-        "response_format",
-        "seed",
-        "stop",
-        "structured_outputs",
-        "temperature",
-        "tool_choice",
-        "tools",
-        "top_p"
-      ],
-      "default_parameters": {
-        "temperature": null,
-        "top_p": null,
-        "top_k": null,
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null
-      },
-      "supported_voices": null,
-      "knowledge_cutoff": null,
-      "expiration_date": null,
-      "links": {
-        "details": "/api/v1/models/~google/gemini-hydrogen-latest/endpoints"
-      },
-      "endpoints": [
-        "/api/v1/chat/completions",
-        "/api/v1/completions",
-        "/api/v1/messages",
-        "/api/v1/responses"
-      ],
-      "reasoning": {
-        "mandatory": true,
-        "supported_efforts": [
-          "xhigh",
-          "high",
-          "medium",
-          "low"
-        ],
-        "default_effort": "medium"
-      }
-    },
-    {
       "id": "~google/gemini-carbon-latest",
       "canonical_slug": "~google/gemini-carbon-latest",
       "alias_target": {
@@ -2224,8 +2469,7 @@
         "input_audio_cache": "0.0000002",
         "web_search": "0.014",
         "internal_reasoning": "0.00002",
-        "input_cache_read": "0.0000002",
-        "input_cache_write": "0.000000375"
+        "input_cache_read": "0.0000002"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -2313,8 +2557,7 @@
         "input_audio_cache": "0.00000015",
         "web_search": "0.014",
         "internal_reasoning": "0.000015",
-        "input_cache_read": "0.00000015",
-        "input_cache_write": "0.0000000833333333333333"
+        "input_cache_read": "0.00000015"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -3377,8 +3620,7 @@
         "input_audio_cache": "0.00000015",
         "web_search": "0.014",
         "internal_reasoning": "0.000015",
-        "input_cache_read": "0.00000015",
-        "input_cache_write": "0.0000000833333333333333"
+        "input_cache_read": "0.00000015"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -3581,8 +3823,7 @@
         "input_audio_cache": "0.000000075",
         "web_search": "0.014",
         "internal_reasoning": "0.0000075",
-        "input_cache_read": "0.000000075",
-        "input_cache_write": "0.0000000833333333333333"
+        "input_cache_read": "0.000000075"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -4818,8 +5059,7 @@
         "input_audio_cache": "0.000000075",
         "web_search": "0.014",
         "internal_reasoning": "0.0000075",
-        "input_cache_read": "0.000000075",
-        "input_cache_write": "0.0000000833333333333333"
+        "input_cache_read": "0.000000075"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -5008,8 +5248,7 @@
         "input_audio_cache": "0.0000000375",
         "web_search": "0.014",
         "internal_reasoning": "0.00000375",
-        "input_cache_read": "0.0000000375",
-        "input_cache_write": "0.0000000833333333333333"
+        "input_cache_read": "0.0000000375"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -5372,8 +5611,7 @@
         "input_audio_cache": "0.0000002",
         "web_search": "0.014",
         "internal_reasoning": "0.00002",
-        "input_cache_read": "0.0000002",
-        "input_cache_write": "0.000000375"
+        "input_cache_read": "0.0000002"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -5568,8 +5806,7 @@
         "input_audio_cache": "0.0000001",
         "web_search": "0.014",
         "internal_reasoning": "0.00001",
-        "input_cache_read": "0.0000001",
-        "input_cache_write": "0.000000375"
+        "input_cache_read": "0.0000001"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -8200,6 +8437,7 @@
         "logit_bias",
         "max_tokens",
         "min_p",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "reasoning_effort",
@@ -8393,9 +8631,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000015",
-        "completion": "0.0000006",
-        "input_cache_read": "0.000000015",
+        "prompt": "0.000000075",
+        "completion": "0.0000003",
+        "input_cache_read": "0.0000000075",
         "overrides": [
           {
             "utc_start": 1500,
@@ -9933,8 +10171,7 @@
         "input_audio_cache": "0.0000002",
         "web_search": "0.014",
         "internal_reasoning": "0.00002",
-        "input_cache_read": "0.0000002",
-        "input_cache_write": "0.000000375"
+        "input_cache_read": "0.0000002"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -10143,8 +10380,7 @@
         "input_audio_cache": "0.0000001",
         "web_search": "0.014",
         "internal_reasoning": "0.00001",
-        "input_cache_read": "0.0000001",
-        "input_cache_write": "0.000000375"
+        "input_cache_read": "0.0000001"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -15223,12 +15459,12 @@
       },
       "pricing": {
         "prompt": "0.000000034",
-        "completion": "0.0000005",
-        "input_cache_read": "0.000000011"
+        "completion": "0.0000006",
+        "input_cache_read": "0.0000000165"
       },
       "top_provider": {
         "context_length": 1048576,
-        "max_completion_tokens": 393216,
+        "max_completion_tokens": 943718,
         "is_moderated": false
       },
       "per_request_limits": null,
@@ -15308,27 +15544,35 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.0000006",
-        "completion": "0.00000145",
-        "input_cache_read": "0.00000001"
+        "prompt": "0.00000055",
+        "completion": "0.0000014",
+        "input_cache_read": "0.000000077"
       },
       "top_provider": {
         "context_length": 1048576,
-        "max_completion_tokens": 943718,
+        "max_completion_tokens": 393216,
         "is_moderated": false
       },
       "per_request_limits": null,
       "supported_parameters": [
+        "frequency_penalty",
         "include_reasoning",
         "logprobs",
         "max_tokens",
+        "presence_penalty",
         "reasoning",
         "reasoning_effort",
+        "repetition_penalty",
         "response_format",
+        "seed",
+        "stop",
         "structured_outputs",
+        "temperature",
         "tool_choice",
         "tools",
-        "top_logprobs"
+        "top_k",
+        "top_logprobs",
+        "top_p"
       ],
       "default_parameters": {},
       "supported_voices": null,
@@ -21185,7 +21429,7 @@
       "name": "NVIDIA: Nemotron 3.5 Lightning",
       "created": 1786452751,
       "description": "NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-throughput agentic workloads and specialized tasks that...",
-      "context_length": 1048576,
+      "context_length": 262144,
       "architecture": {
         "modality": "text->text",
         "input_modalities": [
@@ -21198,13 +21442,13 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000003",
-        "completion": "0.00000015",
-        "input_cache_read": "0.000000006"
+        "prompt": "0.00000002",
+        "completion": "0.000000096",
+        "input_cache_read": "0.00000001"
       },
       "top_provider": {
-        "context_length": 1048576,
-        "max_completion_tokens": 943718,
+        "context_length": 262144,
+        "max_completion_tokens": 65536,
         "is_moderated": false
       },
       "per_request_limits": null,
@@ -21576,13 +21820,13 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000013",
-        "completion": "0.0000009",
-        "input_cache_read": "0.00000002"
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
+        "input_cache_read": "0.00000004"
       },
       "top_provider": {
         "context_length": 131072,
-        "max_completion_tokens": 117964,
+        "max_completion_tokens": 16384,
         "is_moderated": false
       },
       "per_request_limits": null,
@@ -24453,6 +24697,250 @@
       },
       "endpoints": [
         "/api/v1/batches"
+      ],
+      "benchmarks": {
+        "design_arena": [
+          {
+            "arena": "agents",
+            "category": "agenticgamedev",
+            "elo": 1201,
+            "win_rate": 53.9,
+            "rank": 4
+          },
+          {
+            "arena": "agents",
+            "category": "androidnative",
+            "elo": 1225,
+            "win_rate": 56.1,
+            "rank": 11
+          },
+          {
+            "arena": "agents",
+            "category": "blender3d",
+            "elo": 1102,
+            "win_rate": 39.9,
+            "rank": 11
+          },
+          {
+            "arena": "agents",
+            "category": "codetovideo",
+            "elo": 1232,
+            "win_rate": 59.7,
+            "rank": 10
+          },
+          {
+            "arena": "agents",
+            "category": "fullstack",
+            "elo": 1361,
+            "win_rate": 60.7,
+            "rank": 8
+          },
+          {
+            "arena": "agents",
+            "category": "godotgamedev",
+            "elo": 1190,
+            "win_rate": 49,
+            "rank": 13
+          },
+          {
+            "arena": "agents",
+            "category": "htmlslides",
+            "elo": 1160,
+            "win_rate": 55.7,
+            "rank": 5
+          },
+          {
+            "arena": "agents",
+            "category": "mobileapps",
+            "elo": 1241,
+            "win_rate": 56.2,
+            "rank": 13
+          },
+          {
+            "arena": "agents",
+            "category": "pdf",
+            "elo": 1257,
+            "win_rate": 61.3,
+            "rank": 11
+          },
+          {
+            "arena": "agents",
+            "category": "python-pptxslides",
+            "elo": 1210,
+            "win_rate": 52.9,
+            "rank": 10
+          },
+          {
+            "arena": "agents",
+            "category": "spreadsheet",
+            "elo": 1054,
+            "win_rate": 28.5,
+            "rank": 34
+          },
+          {
+            "arena": "agents",
+            "category": "webapps",
+            "elo": 1260,
+            "win_rate": 58,
+            "rank": 14
+          },
+          {
+            "arena": "models",
+            "category": "3d",
+            "elo": 1337,
+            "win_rate": 63.2,
+            "rank": 16
+          },
+          {
+            "arena": "models",
+            "category": "asciiart",
+            "elo": 1350,
+            "win_rate": 69.5,
+            "rank": 4
+          },
+          {
+            "arena": "models",
+            "category": "codecategories",
+            "elo": 1411,
+            "win_rate": 59.8,
+            "rank": 10
+          },
+          {
+            "arena": "models",
+            "category": "dataviz",
+            "elo": 1345,
+            "win_rate": 63.5,
+            "rank": 4
+          },
+          {
+            "arena": "models",
+            "category": "gamedev",
+            "elo": 1325,
+            "win_rate": 55.3,
+            "rank": 13
+          },
+          {
+            "arena": "models",
+            "category": "svg",
+            "elo": 1349,
+            "win_rate": 59.1,
+            "rank": 11
+          },
+          {
+            "arena": "models",
+            "category": "uicomponent",
+            "elo": 1332,
+            "win_rate": 60.5,
+            "rank": 10
+          },
+          {
+            "arena": "models",
+            "category": "website",
+            "elo": 1396,
+            "win_rate": 59.5,
+            "rank": 5
+          }
+        ],
+        "artificial_analysis": {
+          "intelligence_index": 17,
+          "coding_index": null,
+          "agentic_index": null,
+          "finance_and_accounting_index": 28,
+          "strategy_and_ops_index": 37,
+          "legal_index": 28,
+          "healthcare_and_medical_index": 29,
+          "engineering_index": 23,
+          "economics_index": 28,
+          "cyber_index": 41,
+          "openness_index": 39,
+          "multilingual_index": null,
+          "decision_index": null,
+          "coding_agent_index": null
+        }
+      },
+      "reasoning": {
+        "mandatory": false,
+        "default_enabled": true,
+        "supported_efforts": [
+          "max",
+          "high",
+          "low",
+          "none"
+        ],
+        "default_effort": "max"
+      }
+    },
+    {
+      "id": "moonshotai/kimi-k3:tee",
+      "canonical_slug": "moonshotai/kimi-k3-20260715",
+      "hugging_face_id": "moonshotai/Kimi-K3",
+      "is_open_weight": true,
+      "name": "MoonshotAI: Kimi K3 (TEE)",
+      "created": 1784215858,
+      "description": "Kimi K3 is a 2.8T parameter open-weight multimodal reasoning model from Moonshot AI. It is suited for complex coding, knowledge work, and long-horizon agentic workflows, and is particularly strong at...",
+      "context_length": 1048576,
+      "architecture": {
+        "modality": "text+image+video->text",
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Other",
+        "instruct_type": null
+      },
+      "pricing": {
+        "prompt": "0.00000185",
+        "completion": "0.0000095",
+        "input_cache_read": "0.000000140045"
+      },
+      "top_provider": {
+        "context_length": 1048576,
+        "max_completion_tokens": 65535,
+        "is_moderated": false
+      },
+      "per_request_limits": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logprobs",
+        "max_tokens",
+        "presence_penalty",
+        "reasoning",
+        "reasoning_effort",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "default_parameters": {
+        "temperature": null,
+        "top_p": 0.95,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "repetition_penalty": null
+      },
+      "supported_voices": null,
+      "knowledge_cutoff": null,
+      "expiration_date": null,
+      "links": {
+        "details": "/api/v1/models/moonshotai/kimi-k3-20260715/endpoints"
+      },
+      "endpoints": [
+        "/api/v1/chat/completions",
+        "/api/v1/completions",
+        "/api/v1/messages",
+        "/api/v1/responses"
       ],
       "benchmarks": {
         "design_arena": [
@@ -32020,8 +32508,7 @@
         "input_audio_cache": "0.0000002",
         "web_search": "0.014",
         "internal_reasoning": "0.00002",
-        "input_cache_read": "0.0000002",
-        "input_cache_write": "0.000000375"
+        "input_cache_read": "0.0000002"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -32166,11 +32653,99 @@
       }
     },
     {
+      "id": "~moonshotai/kimi-latest:tee",
+      "canonical_slug": "~moonshotai/kimi-latest",
+      "alias_target": {
+        "slug": "moonshotai/kimi-k3",
+        "name": "MoonshotAI: Kimi K3"
+      },
+      "hugging_face_id": null,
+      "is_open_weight": false,
+      "name": "MoonshotAI: Kimi Latest (TEE)",
+      "created": 1777318428,
+      "description": "This model always redirects to the latest model in the Kimi family.",
+      "context_length": 1048576,
+      "architecture": {
+        "modality": "text+image+video->text",
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Router",
+        "instruct_type": null
+      },
+      "pricing": {
+        "prompt": "0.00000185",
+        "completion": "0.0000095",
+        "input_cache_read": "0.000000140045"
+      },
+      "top_provider": {
+        "context_length": 1048576,
+        "max_completion_tokens": 65535,
+        "is_moderated": false
+      },
+      "per_request_limits": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logprobs",
+        "max_tokens",
+        "presence_penalty",
+        "reasoning",
+        "reasoning_effort",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "default_parameters": {
+        "temperature": null,
+        "top_p": 0.95,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "repetition_penalty": null
+      },
+      "supported_voices": null,
+      "knowledge_cutoff": null,
+      "expiration_date": null,
+      "links": {
+        "details": "/api/v1/models/~moonshotai/kimi-latest/endpoints"
+      },
+      "endpoints": [
+        "/api/v1/chat/completions",
+        "/api/v1/completions",
+        "/api/v1/messages",
+        "/api/v1/responses"
+      ],
+      "reasoning": {
+        "mandatory": false,
+        "default_enabled": true,
+        "supported_efforts": [
+          "max",
+          "high",
+          "low",
+          "none"
+        ],
+        "default_effort": "max"
+      }
+    },
+    {
       "id": "~google/gemini-flash-latest",
       "canonical_slug": "~google/gemini-flash-latest",
       "alias_target": {
-        "slug": "google/gemini-4-hydrogen",
-        "name": "Google: Gemini 4 Hydrogen"
+        "slug": "google/gemini-helium",
+        "name": "Google: Gemini Helium"
       },
       "hugging_face_id": null,
       "is_open_weight": false,
@@ -32201,12 +32776,11 @@
         "input_audio_cache": "0.000000075",
         "web_search": "0.014",
         "internal_reasoning": "0.0000075",
-        "input_cache_read": "0.000000075",
-        "input_cache_write": "0.0000000833333333333333"
+        "input_cache_read": "0.000000075"
       },
       "top_provider": {
         "context_length": 1048576,
-        "max_completion_tokens": 943718,
+        "max_completion_tokens": 65536,
         "is_moderated": false
       },
       "per_request_limits": null,
@@ -32250,7 +32824,8 @@
           "xhigh",
           "high",
           "medium",
-          "low"
+          "low",
+          "minimal"
         ],
         "default_effort": "medium"
       }
@@ -33431,7 +34006,7 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000888188",
+        "prompt": "0.000000881228",
         "completion": "0.0000015082",
         "input_cache_read": "0.0000002"
       },
@@ -35018,14 +35593,14 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000004",
-        "completion": "0.000000146",
-        "input_cache_read": "0.0000000108"
+        "prompt": "0.000000032",
+        "completion": "0.000000117",
+        "input_cache_read": "0.00000000864"
       },
       "top_provider": {
         "context_length": 262144,
-        "max_completion_tokens": 65536,
-        "is_moderated": false
+        "max_completion_tokens": 235929,
+        "is_moderated": true
       },
       "per_request_limits": null,
       "supported_parameters": [
@@ -37292,9 +37867,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000074",
-        "completion": "0.000000109",
-        "input_cache_read": "0.000000067"
+        "prompt": "0.000000085",
+        "completion": "0.000000125",
+        "input_cache_read": "0.0000000765"
       },
       "top_provider": {
         "context_length": 262144,
@@ -52279,12 +52854,12 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000032",
-        "completion": "0.00000089"
+        "prompt": "0.0000002574",
+        "completion": "0.0000010287"
       },
       "top_provider": {
-        "context_length": 163840,
-        "max_completion_tokens": 16384,
+        "context_length": 128000,
+        "max_completion_tokens": 16000,
         "is_moderated": false
       },
       "per_request_limits": null,
@@ -54102,7 +54677,7 @@
       },
       "top_provider": {
         "context_length": null,
-        "max_completion_tokens": 128000,
+        "max_completion_tokens": 65536,
         "is_moderated": false
       },
       "per_request_limits": null,
@@ -54177,7 +54752,7 @@
       },
       "top_provider": {
         "context_length": null,
-        "max_completion_tokens": 128000,
+        "max_completion_tokens": 65536,
         "is_moderated": false
       },
       "per_request_limits": null,
@@ -54251,7 +54826,7 @@
       },
       "top_provider": {
         "context_length": null,
-        "max_completion_tokens": 128000,
+        "max_completion_tokens": 65536,
         "is_moderated": false
       },
       "per_request_limits": null,
@@ -54371,7 +54946,7 @@
       },
       "top_provider": {
         "context_length": null,
-        "max_completion_tokens": 128000,
+        "max_completion_tokens": 65536,
         "is_moderated": false
       },
       "per_request_limits": null,
@@ -54664,5 +55239,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-18T12:19:26.282208+00:00"
+  "updated_at": "2026-12-18T21:46:48.165619+00:00"
 }
