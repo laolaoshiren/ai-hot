@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-18 05:58:02
+🕐 **最近更新**：2026-12-18 12:42:36
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,20 +16,20 @@
 
 ## 🔥 今日热点
 
-1. [Mercor 承认客户在安全事件后暂停了项目](https://aihot.bt199.com/news/ea513bf8890b/)
-   - 在一个自称为竞争对手工作的匿名账户撤回其指控后，美科首席执行官回应了对该初创公司中国业务的指控
-   - `TechCrunch AI · 2026-12-17`
+1. [Thinking Machines 在首次展示大约七个月后推出了其实时人工智能模型的有限预览版](https://aihot.bt199.com/news/aa114080021a/)
+   - 经过坎坷的一年后，Murati 的 Thinking Machines 取得了一场小而实实在在的胜利——据称即将推出的实…
+   - `TechCrunch AI · 2026-12-18`
 
-2. [卢特尼克支持陷入困境的英伟达首席执行官黄仁勋](https://aihot.bt199.com/news/f06ee808a040/)
-   - “你知道这有多疯狂，”一位参议员对商务部长霍华德·卢特尼克说道，此前卢特尼克表示他不知道 Nvidia Jensen H…
-   - `TechCrunch AI · 2026-12-17`
+2. [印度深层次的科技野心与其风险投资公司的风险偏好相冲突](https://aihot.bt199.com/news/e4e38903430f/)
+   - Copperhead 的融资困境正值 2026 年获得首笔投资的印度深度科技初创公司数量下降 53% 之际
+   - `TechCrunch AI · 2026-12-18`
 
-3. [人们正在病毒般地将 GPT-6.3 Astra 变成监控机器](https://aihot.bt199.com/news/8876cc607310/)
-   - 从猜测 PIN 码和读唇语，到重建撕碎的文档，再到通过钢笔的移动破译笔迹，OpenAI 的最新旗舰模型似乎具有不可思议的…
-   - `The Verge AI · 2026-12-17`
+3. [Meta 的大型人工智能数据中心正在考验国会的新许可法](https://aihot.bt199.com/news/9a38f7538f22/)
+   - 为了为 Meta 在路易斯安那州农村地区规划的数据中心供电，当地公用事业公司 Entergy 希望建造七座新的燃气发电厂…
+   - `The Verge AI · 2026-12-18`
 
-4. [您现在可以使用 Claude 在其他应用程序和网站中听写文本](https://aihot.bt199.com/news/c0926e8e0083/)
-   - Claude 桌面应用程序中的一项新的快速写入测试版功能可让您在 Windows、Mac 和 Linux 上的其他应用程…
+4. [国会发现了一个比黄仁勋更让他们生气的人](https://aihot.bt199.com/news/771c21f49109/)
+   - 商务部长霍华德·卢特尼克以“LFG”能量面对持怀疑态度且常常公开表示轻蔑的两党参议员小组。但在三个多小时内，他试图将英伟…
    - `The Verge AI · 2026-12-17`
 
 5. [为什么世界如此担心中国对稀土的控制？](https://aihot.bt199.com/news/f1164db38a17/)
@@ -43,7 +43,7 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、MIT Tech Review），关注焦点包括：「Mercor 承认客户在安全事件后暂停了项目」、「人们正在病毒般地将 GPT-6.3 Astra 变成监控机器」、「下载：人工智能的10年图表和中国对稀土的控制」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、Hacker News AI），关注焦点包括：「Meta 的大型人工智能数据中心正在考验国会的新许可法」、「Thinking Machines 在首次展示大约七个月后推出了其实时人…」、「人工智能公司大声说出安静的部分」。
 
 `基于 20 条新闻 · 2026-12-18`
 

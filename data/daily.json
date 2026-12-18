@@ -1,37 +1,37 @@
 {
-  "updated_at": "2026-12-17T21:57:25.760528",
-  "date": "2026-12-17",
+  "updated_at": "2026-12-18T04:41:56.894091",
+  "date": "2026-12-18",
   "spotlight": {
-    "name": "agentUniverse",
-    "url": "https://github.com/agentuniverse-ai/agentUniverse",
+    "name": "Ralph",
+    "url": "https://github.com/snarktank/ralph",
     "type": "agent",
-    "description": "蚂蚁集团开源的LLM多智能体框架，支持快速构建多Agent应用，集成丰富工具和知识库",
+    "description": "自主循环式 AI Agent，会围绕产品需求反复执行任务，直到需求清单里的事项完成。",
     "pricing": "开源免费",
-    "category": "多 Agent"
+    "category": "自动化 Agent"
   },
   "alternates": [
     {
-      "name": "Virtual Card Usdt Browser Agent Applepay Vcc Sandbox",
-      "url": "https://github.com/MarchelloBruckman875170/virtual-card-usdt-browser-agent-applepay-vcc-sandbox",
+      "name": "Agent Benchmark",
+      "url": "https://github.com/reflex-dev/agent-benchmark",
       "type": "agent",
       "description": "GitHub 开源 自动化 Agent 项目，提供自动化智能体能力与可扩展工作流支持",
       "pricing": "开源免费",
       "category": "自动化 Agent"
     },
     {
-      "id": "vllm",
-      "name": "vLLM",
-      "url": "https://github.com/vllm-project/vllm",
+      "id": "whisper",
+      "name": "Whisper",
+      "url": "https://github.com/openai/whisper",
       "type": "tool",
-      "description": "高性能 LLM 推理引擎，PagedAttention",
+      "description": "OpenAI 开源语音识别模型",
       "pricing": "开源免费",
-      "category": "推理引擎"
+      "category": "语音"
     },
     {
-      "name": "PydanticAI",
-      "url": "https://github.com/pydantic/pydantic-ai",
+      "name": "VoltAgent",
+      "url": "https://github.com/VoltAgent/voltagent",
       "type": "agent",
-      "description": "Pydantic 团队出品的 AI Agent 框架，类型安全、依赖注入，Python 开发者首选",
+      "description": "开源 TypeScript AI Agent 工程平台，支持多 Agent 编排和可视化工作流",
       "pricing": "开源免费",
       "category": "编程 Agent"
     }
