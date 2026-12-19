@@ -1,37 +1,38 @@
 {
-  "updated_at": "2026-12-18T21:46:48.356709",
-  "date": "2026-12-18",
+  "updated_at": "2026-12-19T04:34:15.509863",
+  "date": "2026-12-19",
   "spotlight": {
-    "name": "Ralph",
-    "url": "https://github.com/snarktank/ralph",
+    "name": "Pentagi",
+    "url": "https://github.com/vxcontrol/pentagi",
     "type": "agent",
-    "description": "自主循环式 AI Agent，会围绕产品需求反复执行任务，直到需求清单里的事项完成。",
+    "description": "面向渗透测试的自主 AI Agent 系统，可自动拆解安全测试任务并执行复杂攻防流程。",
     "pricing": "开源免费",
     "category": "自动化 Agent"
   },
   "alternates": [
     {
-      "name": "Agent Benchmark",
-      "url": "https://github.com/reflex-dev/agent-benchmark",
-      "type": "agent",
-      "description": "GitHub 开源 自动化 Agent 项目，提供自动化智能体能力与可扩展工作流支持",
-      "pricing": "开源免费",
-      "category": "自动化 Agent"
+      "id": "cursor",
+      "name": "Cursor",
+      "url": "https://cursor.sh",
+      "type": "tool",
+      "description": "AI-first 代码编辑器，基于 VS Code 深度集成 AI 能力",
+      "pricing": "免费 + Pro $20/月",
+      "category": "编程"
     },
     {
-      "id": "whisper",
-      "name": "Whisper",
-      "url": "https://github.com/openai/whisper",
+      "id": "fish-speech",
+      "name": "Fish Speech",
+      "url": "https://github.com/fishaudio/fish-speech",
       "type": "tool",
-      "description": "OpenAI 开源语音识别模型",
+      "description": "开源 TTS 语音合成模型，中文效果好",
       "pricing": "开源免费",
       "category": "语音"
     },
     {
-      "name": "VoltAgent",
-      "url": "https://github.com/VoltAgent/voltagent",
+      "name": "Tabby",
+      "url": "https://github.com/TabbyML/tabby",
       "type": "agent",
-      "description": "开源 TypeScript AI Agent 工程平台，支持多 Agent 编排和可视化工作流",
+      "description": "自托管 AI 代码助手，支持代码补全、问答，数据不出服务器，企业友好",
       "pricing": "开源免费",
       "category": "编程 Agent"
     }

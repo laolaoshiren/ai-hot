@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-19 05:47:28
+🕐 **最近更新**：2026-12-19 12:34:53
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,34 +16,18 @@
 
 ## 🔥 今日热点
 
-1. [Anthropic 希望加快人工智能的发展步伐。华尔街押注于加速发展。](https://aihot.bt199.com/news/0e0621b8ee3c/)
-   - 华尔街预计 Anthropic 将获得数万亿美元的收入，尽管这家人工智能公司、安全研究人员和立法者正在努力限制日益强大的…
-   - `TechCrunch AI · 2026-12-18`
-
-2. [OpenAI 向 ChatGPT 添加实时视频聊天](https://aihot.bt199.com/news/036af853acab/)
-   - 这意味着用户可以通过手机摄像头向 ChatGPT 展示他们周围的情况，以便根据他们所看到的内容获得答案
-   - `TechCrunch AI · 2026-12-18`
-
-3. [Anthropic 希望科学家测试克劳德的数千项生物学“发现”](https://aihot.bt199.com/news/a76f35cf4431/)
-   - Anthropic 表示，其 Claude AI 代理已经在生物学领域产生了“数以万计”的潜在发现。现在，该公司需要人类…
-   - `The Verge AI · 2026-12-18`
-
-4. [为什么人们并不总是参与长寿研究](https://aihot.bt199.com/news/b30a1dcf6f44/)
+1. [为什么人们并不总是参与长寿研究](https://aihot.bt199.com/news/b30a1dcf6f44/)
    - 想象一下场景：一位女性敏锐地意识到衰老对她的身体造成的损害。她因此失去了工作。她想找到一种方法来减缓或可能逆转一些身体影…
    - `MIT Tech Review · 2026-12-18`
 
-5. [Meta 的大型人工智能数据中心正在考验国会的新许可法](https://aihot.bt199.com/news/9a38f7538f22/)
-   - 为了为 Meta 在路易斯安那州农村地区规划的数据中心供电，当地公用事业公司 Entergy 希望建造七座新的燃气发电厂…
-   - `The Verge AI · 2026-12-18`
-
-6. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
+2. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
    - 高管提出发布前测试或停止“认为太危险”的模型
    - `Ars Technica AI · 2026-12-08`
 
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、量子位、Hacker News AI），关注焦点包括：「Anthropic 希望加快人工智能的发展步伐。华尔街押注于加速发展」、「我今天从谷歌辞职了。我管理 AI 可解释性团队 3 年」、「刚刚，MiniMax发布金融AI「终极考卷」，40位专家联手共创」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 Hacker News AI、TechCrunch AI、The Verge AI），关注焦点包括：「Anthropic 希望加快人工智能的发展步伐。华尔街押注于加速发展」、「我今天从谷歌辞职了。我管理 AI 可解释性团队 3 年」、「刚刚，MiniMax发布金融AI「终极考卷」，40位专家联手共创」。
 
 `基于 20 条新闻 · 2026-12-19`
 
@@ -86,7 +70,7 @@
 - [🧠 AI模型（414）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
 - [📰 AI新闻（600）](https://aihot.bt199.com/news/)
-- [🏢 AI提供商（65）](https://aihot.bt199.com/providers/)
+- [🏢 AI提供商（66）](https://aihot.bt199.com/providers/)
 - [⚔️ 工具对比](https://aihot.bt199.com/compare/)
 - [🔍 全站搜索](https://aihot.bt199.com/search/)
 

@@ -292,13 +292,13 @@
       "GLM 5.3 FlashX Legal",
       "GLM 5.3 Prime"
     ],
-    "model_count": 23,
+    "model_count": 20,
     "last_updated": "2026-12-02",
     "modalities": [
       "视频",
       "文本"
     ],
-    "live_summary": "OpenRouter 已收录 23 个该作者/厂商相关模型，最近更新为 GLM 5.4",
+    "live_summary": "OpenRouter 已收录 20 个该作者/厂商相关模型，最近更新为 GLM 5.4",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=z.ai&sz=64"
   },
@@ -1631,5 +1631,31 @@
     "last_updated": "",
     "modalities": [],
     "live_summary": "站内手工维护，待补充实时模型索引"
+  },
+  {
+    "id": "prime-intellect",
+    "name": "Prime Intellect",
+    "url": "https://openrouter.ai/prime-intellect",
+    "logo": "🆕",
+    "icon_url": "https://www.google.com/s2/favicons?domain=prime-intellect.com&sz=64",
+    "models": [
+      "Prime Intellect: INTELLECT-4",
+      "Prime Intellect: INTELLECT-4 (free)"
+    ],
+    "type": "国际",
+    "pricing": "按量计费",
+    "api": true,
+    "provider_kind": "manual",
+    "source": "openrouter",
+    "latest_models": [
+      "Prime Intellect: INTELLECT-4",
+      "Prime Intellect: INTELLECT-4 (free)"
+    ],
+    "model_count": 2,
+    "last_updated": "2026-12-19",
+    "modalities": [
+      "文本"
+    ],
+    "live_summary": "OpenRouter 已收录 2 个该作者/厂商相关模型，最近更新为 Prime Intellect: INTELLECT-4"
   }
 ]
