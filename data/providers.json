@@ -156,15 +156,15 @@
     "source": "openrouter",
     "latest_models": [
       "Qwen4 35B A3B",
-      "Qwen4 35B A3B (TEE)",
-      "Qwen4 Max"
+      "Qwen4 35B A3B (batch)",
+      "Qwen4 35B A3B (TEE)"
     ],
-    "model_count": 47,
+    "model_count": 48,
     "last_updated": "2026-12-04",
     "modalities": [
       "视频"
     ],
-    "live_summary": "OpenRouter 已收录 47 个该作者/厂商相关模型，最近更新为 Qwen4 35B A3B",
+    "live_summary": "OpenRouter 已收录 48 个该作者/厂商相关模型，最近更新为 Qwen4 35B A3B",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=alibabacloud.com&sz=64"
   },
@@ -1646,16 +1646,14 @@
     "pricing": "按量计费",
     "api": true,
     "provider_kind": "manual",
-    "source": "openrouter",
+    "source": "manual",
     "latest_models": [
       "Prime Intellect: INTELLECT-4",
       "Prime Intellect: INTELLECT-4 (free)"
     ],
-    "model_count": 2,
-    "last_updated": "2026-12-19",
-    "modalities": [
-      "文本"
-    ],
-    "live_summary": "OpenRouter 已收录 2 个该作者/厂商相关模型，最近更新为 Prime Intellect: INTELLECT-4"
+    "model_count": 0,
+    "last_updated": "",
+    "modalities": [],
+    "live_summary": "站内手工维护，待补充实时模型索引"
   }
 ]
