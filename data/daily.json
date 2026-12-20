@@ -1,40 +1,40 @@
 {
-  "updated_at": "2026-12-19T21:03:15.057135",
-  "date": "2026-12-19",
+  "updated_at": "2026-12-20T04:20:19.408375",
+  "date": "2026-12-20",
   "spotlight": {
-    "name": "Pentagi",
-    "url": "https://github.com/vxcontrol/pentagi",
+    "name": "Agent Skills",
+    "url": "https://github.com/addyosmani/agent-skills",
     "type": "agent",
-    "description": "面向渗透测试的自主 AI Agent 系统，可自动拆解安全测试任务并执行复杂攻防流程。",
+    "description": "为 AI 编程 Agent 准备的工程技能库，沉淀可复用的开发、调试和交付流程。",
     "pricing": "开源免费",
-    "category": "自动化 Agent"
+    "category": "编程 Agent"
   },
   "alternates": [
     {
-      "id": "cursor",
-      "name": "Cursor",
-      "url": "https://cursor.sh",
+      "id": "github-copilot",
+      "name": "GitHub Copilot",
+      "url": "https://github.com/features/copilot",
       "type": "tool",
-      "description": "AI-first 代码编辑器，基于 VS Code 深度集成 AI 能力",
-      "pricing": "免费 + Pro $20/月",
+      "description": "GitHub 官方 AI 编程助手，深度集成 VS Code/JetBrains",
+      "pricing": "$10/月 个人 / $19/月 企业",
       "category": "编程"
     },
     {
-      "id": "fish-speech",
-      "name": "Fish Speech",
-      "url": "https://github.com/fishaudio/fish-speech",
+      "id": "suno",
+      "name": "Suno",
+      "url": "https://suno.com",
       "type": "tool",
-      "description": "开源 TTS 语音合成模型，中文效果好",
-      "pricing": "开源免费",
-      "category": "语音"
+      "description": "AI 音乐生成工具，输入文字生成歌曲",
+      "pricing": "免费 + Pro $10/月",
+      "category": "音乐"
     },
     {
-      "name": "Tabby",
-      "url": "https://github.com/TabbyML/tabby",
+      "name": "OpenCLI",
+      "url": "https://github.com/jackwener/OpenCLI",
       "type": "agent",
-      "description": "自托管 AI 代码助手，支持代码补全、问答，数据不出服务器，企业友好",
-      "pricing": "开源免费",
-      "category": "编程 Agent"
+      "description": "通用 CLI 中心和 AI 原生运行时，将任何网站和工具变成你的命令行",
+      "pricing": "免费开源",
+      "category": "自动化 Agent"
     }
   ]
 }
