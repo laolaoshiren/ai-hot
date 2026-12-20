@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-20 12:20:59
+🕐 **最近更新**：2026-12-20 19:53:06
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -43,7 +43,7 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 V2EX、量子位、The Verge AI），关注焦点包括：「取消克劳德并保持人工智能研究开放」、「美国联邦航空局举报人称人工智能的推出让空中交通管制员“感到困惑和沮丧”」、「绷，GPT-6.3 Astra学会汽修了，听声就能修」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 V2EX、量子位、The Verge AI），关注焦点包括：「Anthropic 一出事，站里都静悄悄？」、「取消克劳德并保持人工智能研究开放」、「美国联邦航空局举报人称人工智能的推出让空中交通管制员“感到困惑和沮丧”」。
 
 `基于 20 条新闻 · 2026-12-20`
 
