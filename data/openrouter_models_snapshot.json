@@ -180,6 +180,7 @@
         "frequency_penalty",
         "include_reasoning",
         "logit_bias",
+        "logprobs",
         "max_tokens",
         "min_p",
         "presence_penalty",
@@ -194,6 +195,7 @@
         "tool_choice",
         "tools",
         "top_k",
+        "top_logprobs",
         "top_p"
       ],
       "default_parameters": {
@@ -1116,7 +1118,7 @@
       },
       "pricing": {
         "prompt": "0.000000045",
-        "completion": "0.0000002",
+        "completion": "0.0000001",
         "input_cache_read": "0.000000002"
       },
       "top_provider": {
@@ -33396,9 +33398,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000117",
-        "completion": "0.000000878",
-        "input_cache_read": "0.000000105"
+        "prompt": "0.000000111",
+        "completion": "0.000000835",
+        "input_cache_read": "0.0000001"
       },
       "top_provider": {
         "context_length": 262144,
@@ -55180,5 +55182,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-20T17:04:27.331361+00:00"
+  "updated_at": "2026-12-20T21:19:37.032668+00:00"
 }

@@ -2,11 +2,11 @@
 
 > GitHub 只放首页摘要，**完整版请直接去网站看**：热点更全、搜索更强、导航更完整。
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-415-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-600-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-416-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-600-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-21 01:04:56
+🕐 **最近更新**：2026-12-21 05:20:13
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,13 +16,13 @@
 
 ## 🔥 今日热点
 
-1. [a16z 的 Martin Casado 在人工智能领域非常成功，他正在打造自己的西部世界](https://aihot.bt199.com/news/1ff1f6219ebb/)
-   - 马丁·卡萨多 (Martin Casado) 如此全心投入人工智能，以至于他正在构建一个受《西部世界》启发的持久世界，他…
+1. [Timothée Chalamet 因呼吁人工智能护栏而关闭 SNL](https://aihot.bt199.com/news/adaeaf42616b/)
+   - Timothée Chalamet 以一句脏话和对人工智能行业的呼吁结束了他第四次主持《周六夜现场》
    - `TechCrunch AI · 2026-12-20`
 
-2. [美国联邦航空局举报人称人工智能的推出让空中交通管制员“感到困惑和沮丧”](https://aihot.bt199.com/news/d833a9899808/)
-   - 美国联邦航空管理局的一名空中交通管制员表示，一种名为 SMART 系统的人工智能工具的“仓促整合”让他的同事们“感到困惑…
-   - `TechCrunch AI · 2026-12-19`
+2. [a16z 的 Martin Casado 在人工智能领域非常成功，他正在打造自己的西部世界](https://aihot.bt199.com/news/1ff1f6219ebb/)
+   - 马丁·卡萨多 (Martin Casado) 如此全心投入人工智能，以至于他正在构建一个受《西部世界》启发的持久世界，他…
+   - `TechCrunch AI · 2026-12-20`
 
 3. [OpenAI 声称已经解决了另一个享有盛誉的数学千年奖问题](https://aihot.bt199.com/news/e3c49bf4f529/)
    - OpenAI 表示，它已经解决了数学中最棘手的开放问题之一，克服了几十年来世界上一些最优秀的数学家一直未能解决的挑战。如…
@@ -43,7 +43,7 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 V2EX、The Verge AI、TechCrunch AI），关注焦点包括：「a16z 的 Martin Casado 在人工智能领域非常成功，他正在…」、「OpenAI 声称已经解决了另一个享有盛誉的数学千年奖问题」、「做 FDE 精力消耗过大太疲劳怎么缓解？」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、V2EX、TechCrunch AI），关注焦点包括：「Timothée Chalamet 因呼吁人工智能护栏而关闭 SNL」、「端侧AI“撞线前夜”已至 | 面壁姚远@MEET2027」、「OpenAI 声称已经解决了另一个享有盛誉的数学千年奖问题」。
 
 `基于 20 条新闻 · 2026-12-21`
 
@@ -83,7 +83,7 @@
 ## 📂 分类入口
 
 - [🛠️ AI工具（185）](https://aihot.bt199.com/tools/)
-- [🧠 AI模型（415）](https://aihot.bt199.com/models/)
+- [🧠 AI模型（416）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
 - [📰 AI新闻（600）](https://aihot.bt199.com/news/)
 - [🏢 AI提供商（66）](https://aihot.bt199.com/providers/)
