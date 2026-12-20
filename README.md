@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-20 19:53:06
+🕐 **最近更新**：2026-12-21 01:04:56
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,25 +16,25 @@
 
 ## 🔥 今日热点
 
-1. [美国联邦航空局举报人称人工智能的推出让空中交通管制员“感到困惑和沮丧”](https://aihot.bt199.com/news/d833a9899808/)
+1. [a16z 的 Martin Casado 在人工智能领域非常成功，他正在打造自己的西部世界](https://aihot.bt199.com/news/1ff1f6219ebb/)
+   - 马丁·卡萨多 (Martin Casado) 如此全心投入人工智能，以至于他正在构建一个受《西部世界》启发的持久世界，他…
+   - `TechCrunch AI · 2026-12-20`
+
+2. [美国联邦航空局举报人称人工智能的推出让空中交通管制员“感到困惑和沮丧”](https://aihot.bt199.com/news/d833a9899808/)
    - 美国联邦航空管理局的一名空中交通管制员表示，一种名为 SMART 系统的人工智能工具的“仓促整合”让他的同事们“感到困惑…
    - `TechCrunch AI · 2026-12-19`
 
-2. [这一年人工智能变得更好，但反对声音却变得更严重](https://aihot.bt199.com/news/7266f9ca1ce3/)
+3. [OpenAI 声称已经解决了另一个享有盛誉的数学千年奖问题](https://aihot.bt199.com/news/e3c49bf4f529/)
+   - OpenAI 表示，它已经解决了数学中最棘手的开放问题之一，克服了几十年来世界上一些最优秀的数学家一直未能解决的挑战。如…
+   - `The Verge AI · 2026-12-20`
+
+4. [这一年人工智能变得更好，但反对声音却变得更严重](https://aihot.bt199.com/news/7266f9ca1ce3/)
    - 今天，Verge 高级人工智能记者 Hayden Field 回来参加我们的年终人工智能回顾，我们将深入探讨您对人工智能…
    - `The Verge AI · 2026-12-19`
 
-3. [当然AI无法制作GTA VI](https://aihot.bt199.com/news/d66321bf5f66/)
-   - 今年最大、最具影响力的文化之所以引人注目，很大程度上是因为它是由人创造的。 《侠盗猎车手 VI》是美国有史以来发行量最大…
-   - `The Verge AI · 2026-12-19`
-
-4. [为什么人们并不总是参与长寿研究](https://aihot.bt199.com/news/b30a1dcf6f44/)
+5. [为什么人们并不总是参与长寿研究](https://aihot.bt199.com/news/b30a1dcf6f44/)
    - 想象一下场景：一位女性敏锐地意识到衰老对她的身体造成的损害。她因此失去了工作。她想找到一种方法来减缓或可能逆转一些身体影…
    - `MIT Tech Review · 2026-12-18`
-
-5. [Anthropic 限制人工智能研究是为了安全，还是为了“压制”其竞争对手？](https://aihot.bt199.com/news/80b55bc7f09f/)
-   - Anthropic 表示，“我们预计这种方法不会受欢迎。”
-   - `TechCrunch AI · 2026-12-19`
 
 6. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
    - 高管提出发布前测试或停止“认为太危险”的模型
@@ -43,9 +43,9 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 V2EX、量子位、The Verge AI），关注焦点包括：「Anthropic 一出事，站里都静悄悄？」、「取消克劳德并保持人工智能研究开放」、「美国联邦航空局举报人称人工智能的推出让空中交通管制员“感到困惑和沮丧”」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 V2EX、The Verge AI、TechCrunch AI），关注焦点包括：「a16z 的 Martin Casado 在人工智能领域非常成功，他正在…」、「OpenAI 声称已经解决了另一个享有盛誉的数学千年奖问题」、「做 FDE 精力消耗过大太疲劳怎么缓解？」。
 
-`基于 20 条新闻 · 2026-12-20`
+`基于 20 条新闻 · 2026-12-21`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
