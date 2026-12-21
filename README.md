@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-21 05:20:13
+🕐 **最近更新**：2026-12-21 12:49:02
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,25 +16,25 @@
 
 ## 🔥 今日热点
 
-1. [Timothée Chalamet 因呼吁人工智能护栏而关闭 SNL](https://aihot.bt199.com/news/adaeaf42616b/)
-   - Timothée Chalamet 以一句脏话和对人工智能行业的呼吁结束了他第四次主持《周六夜现场》
-   - `TechCrunch AI · 2026-12-20`
+1. [在印度，在人工智能的推动下，占星应用程序已经超越了约会应用程序](https://aihot.bt199.com/news/7e12dc6a3163/)
+   - 1 月至 11 月期间，印度的占星应用程序下载量同比增长超过 100%，而约会应用程序下载量下降了 15%
+   - `TechCrunch AI · 2026-12-21`
 
-2. [a16z 的 Martin Casado 在人工智能领域非常成功，他正在打造自己的西部世界](https://aihot.bt199.com/news/1ff1f6219ebb/)
-   - 马丁·卡萨多 (Martin Casado) 如此全心投入人工智能，以至于他正在构建一个受《西部世界》启发的持久世界，他…
-   - `TechCrunch AI · 2026-12-20`
+2. [OpenAI 称实验性人工智能模型意外训练了“女儿”并写诗](https://aihot.bt199.com/news/67b217a77e66/)
+   - 在 OpenAI 的一个项目遭到 Hugging Face 等黑客攻击后，OpenAI 改进了测试人工智能模型的安全控制…
+   - `The Verge AI · 2026-12-21`
 
 3. [OpenAI 声称已经解决了另一个享有盛誉的数学千年奖问题](https://aihot.bt199.com/news/e3c49bf4f529/)
    - OpenAI 表示，它已经解决了数学中最棘手的开放问题之一，克服了几十年来世界上一些最优秀的数学家一直未能解决的挑战。如…
    - `The Verge AI · 2026-12-20`
 
-4. [这一年人工智能变得更好，但反对声音却变得更严重](https://aihot.bt199.com/news/7266f9ca1ce3/)
-   - 今天，Verge 高级人工智能记者 Hayden Field 回来参加我们的年终人工智能回顾，我们将深入探讨您对人工智能…
-   - `The Verge AI · 2026-12-19`
-
-5. [为什么人们并不总是参与长寿研究](https://aihot.bt199.com/news/b30a1dcf6f44/)
+4. [为什么人们并不总是参与长寿研究](https://aihot.bt199.com/news/b30a1dcf6f44/)
    - 想象一下场景：一位女性敏锐地意识到衰老对她的身体造成的损害。她因此失去了工作。她想找到一种方法来减缓或可能逆转一些身体影…
    - `MIT Tech Review · 2026-12-18`
+
+5. [《沙丘》导演表示“电影中没有人工智能”](https://aihot.bt199.com/news/6c602677ac5d/)
+   - “如果它取代了人类的创造力，那就有问题了。”
+   - `TechCrunch AI · 2026-12-20`
 
 6. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
    - 高管提出发布前测试或停止“认为太危险”的模型
@@ -43,7 +43,7 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、V2EX、TechCrunch AI），关注焦点包括：「Timothée Chalamet 因呼吁人工智能护栏而关闭 SNL」、「端侧AI“撞线前夜”已至 | 面壁姚远@MEET2027」、「OpenAI 声称已经解决了另一个享有盛誉的数学千年奖问题」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、V2EX、TechCrunch AI），关注焦点包括：「OpenAI 称实验性人工智能模型意外训练了“女儿”并写诗」、「在印度，在人工智能的推动下，占星应用程序已经超越了约会应用程序」、「端侧AI“撞线前夜”已至 | 面壁姚远@MEET2027」。
 
 `基于 20 条新闻 · 2026-12-21`
 

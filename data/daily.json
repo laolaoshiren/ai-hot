@@ -1,40 +1,40 @@
 {
-  "updated_at": "2026-12-20T21:19:37.176859",
-  "date": "2026-12-20",
+  "updated_at": "2026-12-21T04:48:24.599932",
+  "date": "2026-12-21",
   "spotlight": {
-    "name": "Agent Skills",
-    "url": "https://github.com/addyosmani/agent-skills",
+    "name": "Cmux",
+    "url": "https://github.com/manaflow-ai/cmux",
     "type": "agent",
-    "description": "为 AI 编程 Agent 准备的工程技能库，沉淀可复用的开发、调试和交付流程。",
+    "description": "面向 AI 编程工作流的 macOS 终端工具，支持纵向标签页和任务通知，方便同时管理多个 Agent。",
     "pricing": "开源免费",
     "category": "编程 Agent"
   },
   "alternates": [
     {
-      "id": "github-copilot",
-      "name": "GitHub Copilot",
-      "url": "https://github.com/features/copilot",
+      "id": "claude-code",
+      "name": "Claude Code",
+      "url": "https://docs.anthropic.com/en/docs/claude-code",
       "type": "tool",
-      "description": "GitHub 官方 AI 编程助手，深度集成 VS Code/JetBrains",
-      "pricing": "$10/月 个人 / $19/月 企业",
+      "description": "Anthropic 官方 CLI 编程助手，终端内直接 AI 编程",
+      "pricing": "按 API 使用量计费",
       "category": "编程"
     },
     {
-      "id": "suno",
-      "name": "Suno",
-      "url": "https://suno.com",
+      "id": "aider",
+      "name": "Aider",
+      "url": "https://aider.chat",
       "type": "tool",
-      "description": "AI 音乐生成工具，输入文字生成歌曲",
-      "pricing": "免费 + Pro $10/月",
-      "category": "音乐"
+      "description": "终端内的AI结对编程工具，支持多文件编辑",
+      "pricing": "开源免费",
+      "category": "编程"
     },
     {
-      "name": "OpenCLI",
-      "url": "https://github.com/jackwener/OpenCLI",
+      "name": "Inkos",
+      "url": "https://github.com/Narcooo/inkos",
       "type": "agent",
-      "description": "通用 CLI 中心和 AI 原生运行时，将任何网站和工具变成你的命令行",
+      "description": "自主小说写作 AI Agent，多个 Agent 协作写作、审核和修改长篇小说",
       "pricing": "免费开源",
-      "category": "自动化 Agent"
+      "category": "创作 Agent"
     }
   ]
 }
