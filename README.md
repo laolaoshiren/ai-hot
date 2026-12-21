@@ -2,11 +2,11 @@
 
 > GitHub 只放首页摘要，**完整版请直接去网站看**：热点更全、搜索更强、导航更完整。
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-416-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-600-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-418-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-600-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-21 12:49:02
+🕐 **最近更新**：2026-12-21 22:42:58
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,25 +16,25 @@
 
 ## 🔥 今日热点
 
-1. [在印度，在人工智能的推动下，占星应用程序已经超越了约会应用程序](https://aihot.bt199.com/news/7e12dc6a3163/)
+1. [OpenAI 认为“困惑”可能有助于限制人工智能的速度。研究人员发现了一些盲点](https://aihot.bt199.com/news/e3de0364fd2e/)
+   - Perplexity 提供了一种准确衡量前沿人工智能模型能力的方法，但它并不像听起来那么简单
+   - `TechCrunch AI · 2026-12-21`
+
+2. [在印度，在人工智能的推动下，占星应用程序已经超越了约会应用程序](https://aihot.bt199.com/news/7e12dc6a3163/)
    - 1 月至 11 月期间，印度的占星应用程序下载量同比增长超过 100%，而约会应用程序下载量下降了 15%
    - `TechCrunch AI · 2026-12-21`
 
-2. [OpenAI 称实验性人工智能模型意外训练了“女儿”并写诗](https://aihot.bt199.com/news/67b217a77e66/)
-   - 在 OpenAI 的一个项目遭到 Hugging Face 等黑客攻击后，OpenAI 改进了测试人工智能模型的安全控制…
+3. [Instinct 是第一个有权访问亚马逊列表的AI Agent](https://aihot.bt199.com/news/95d293485361/)
+   - Instinct 与亚马逊建立了合作伙伴关系，允许其AI Agent将亚马逊列表纳入产品推荐中。在亚马逊阻止其他代理商在…
    - `The Verge AI · 2026-12-21`
 
-3. [OpenAI 声称已经解决了另一个享有盛誉的数学千年奖问题](https://aihot.bt199.com/news/e3c49bf4f529/)
-   - OpenAI 表示，它已经解决了数学中最棘手的开放问题之一，克服了几十年来世界上一些最优秀的数学家一直未能解决的挑战。如…
-   - `The Verge AI · 2026-12-20`
+4. [当我们看待人工智能时，我们看到的只是我们自己](https://aihot.bt199.com/news/2e8535dcb946/)
+   - 大多数时候，当人们谈论人工智能时，他们唯一看到的就是他们自己。这就是为什么马克·扎克伯格想象他的个人和家庭生活自动化。为…
+   - `The Verge AI · 2026-12-21`
 
-4. [为什么人们并不总是参与长寿研究](https://aihot.bt199.com/news/b30a1dcf6f44/)
-   - 想象一下场景：一位女性敏锐地意识到衰老对她的身体造成的损害。她因此失去了工作。她想找到一种方法来减缓或可能逆转一些身体影…
-   - `MIT Tech Review · 2026-12-18`
-
-5. [《沙丘》导演表示“电影中没有人工智能”](https://aihot.bt199.com/news/6c602677ac5d/)
-   - “如果它取代了人类的创造力，那就有问题了。”
-   - `TechCrunch AI · 2026-12-20`
+5. [2026 年六种最糟糕的技术](https://aihot.bt199.com/news/3077fc109754/)
+   - 大家好，欢迎来到《麻省理工科技评论》列出的 2026 年最严重的技术错误、威胁和失误。我们年度“最糟糕”名单的目的是为了…
+   - `MIT Tech Review · 2026-12-21`
 
 6. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
    - 高管提出发布前测试或停止“认为太危险”的模型
@@ -43,7 +43,7 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、V2EX、TechCrunch AI），关注焦点包括：「OpenAI 称实验性人工智能模型意外训练了“女儿”并写诗」、「在印度，在人工智能的推动下，占星应用程序已经超越了约会应用程序」、「端侧AI“撞线前夜”已至 | 面壁姚远@MEET2027」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、量子位、The Verge AI），关注焦点包括：「OpenAI 认为“困惑”可能有助于限制人工智能的速度。研究人员发现了一…」、「Instinct 是第一个有权访问亚马逊列表的AI Agent」、「下载：人工智能隐藏的甲烷问题以及我们对年轻创新者的追寻」。
 
 `基于 20 条新闻 · 2026-12-21`
 
@@ -83,7 +83,7 @@
 ## 📂 分类入口
 
 - [🛠️ AI工具（185）](https://aihot.bt199.com/tools/)
-- [🧠 AI模型（416）](https://aihot.bt199.com/models/)
+- [🧠 AI模型（418）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
 - [📰 AI新闻（600）](https://aihot.bt199.com/news/)
 - [🏢 AI提供商（66）](https://aihot.bt199.com/providers/)
