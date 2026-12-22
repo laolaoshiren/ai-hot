@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T14:42:12.228714",
+  "updated_at": "2026-12-22T00:16:42.800429",
   "total": 33,
   "categories": [
     {
@@ -49,18 +49,15 @@
     {
       "category": "top",
       "source": "OpenRouter",
-      "name": "GPT-6.3 Astra",
+      "name": "GPT-6.2 Cyber",
       "provider": "OpenAI",
-      "url": "https://openrouter.ai/openai/gpt-6.3-astra",
-      "freshness": "2026-12-11",
+      "url": "https://openrouter.ai/openai/gpt-6.2-cyber",
+      "freshness": "2026-12-21",
       "badge": "综合王者",
       "why": "OpenAI 最新一线通用主力，推理、写作、执行力都很强",
       "meta": "1.1M 上下文",
       "tags": [
-        "多模态",
-        "文本",
-        "图像",
-        "音频"
+        "文本"
       ],
       "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64"
     },
@@ -190,10 +187,10 @@
     {
       "category": "coding",
       "source": "OpenRouter",
-      "name": "Claude Sonnet 5.5",
+      "name": "Claude Sonnet 5.6",
       "provider": "Anthropic",
-      "url": "https://openrouter.ai/anthropic/claude-sonnet-5.5",
-      "freshness": "2026-09-28",
+      "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6",
+      "freshness": "2026-12-21",
       "badge": "开发者高频",
       "why": "Claude Code 生态当前主力底座，真实工程开发采用广",
       "meta": "1M 上下文",
