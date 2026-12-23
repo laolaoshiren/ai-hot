@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-23 06:55:12
+🕐 **最近更新**：2026-12-23 13:28:11
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -24,12 +24,12 @@
    - AI Agent最终是由数学组成的，没有感情——但当他们试图说服我们不这样做时，肯定会令人不安
    - `TechCrunch AI · 2026-12-22`
 
-3. [数学家挑战 OpenAI 展示其收益](https://aihot.bt199.com/news/5dc85070648b/)
-   - OpenAI 和 Anthropic 声称已经解决了世界上一些最大的数学问题。但他们似乎不愿意遵循该领域的基本规则——“…
+3. [Grammarly 和解了作者对其人工智能“专家审阅”功能的诉讼](https://aihot.bt199.com/news/06f560d75ba3/)
+   - Grammarly 母公司 Super human 已同意支付 300 万至 350 万美元，以了结其“专家审查”人工智…
    - `The Verge AI · 2026-12-22`
 
-4. [谷歌承认人工智能搜索正在使“更少的人”访问网站](https://aihot.bt199.com/news/3218bf9a8cc5/)
-   - 谷歌承认，人工智能搜索功能正在积极减少他们从中获取信息的出版商和网站的流量。在 12 月 15 日发布、搜索引擎圆桌会议…
+4. [数学家挑战 OpenAI 展示其收益](https://aihot.bt199.com/news/5dc85070648b/)
+   - OpenAI 和 Anthropic 声称已经解决了世界上一些最大的数学问题。但他们似乎不愿意遵循该领域的基本规则——“…
    - `The Verge AI · 2026-12-22`
 
 5. [人工智能在科学中的应用：5 个存在主义问题的解答](https://aihot.bt199.com/news/bee654405a56/)
@@ -43,7 +43,7 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、Hacker News AI、量子位），关注焦点包括：「朋友的人工智能挂件现在可以办事——每月费用高达 999 美元」、「人工智能对气候的影响比之前已知的更严重」、「数学家挑战 OpenAI 展示其收益」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、量子位、The Verge AI），关注焦点包括：「你们真的分得清 ai 的强弱吗?」、「奇点已至！刚刚，Claude Code之父发表长文：人类只剩想象力」、「Grammarly 和解了作者对其人工智能“专家审阅”功能的诉讼」。
 
 `基于 20 条新闻 · 2026-12-23`
 
