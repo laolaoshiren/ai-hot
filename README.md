@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-23 13:28:11
+🕐 **最近更新**：2026-12-23 21:27:23
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -24,26 +24,22 @@
    - AI Agent最终是由数学组成的，没有感情——但当他们试图说服我们不这样做时，肯定会令人不安
    - `TechCrunch AI · 2026-12-22`
 
-3. [Grammarly 和解了作者对其人工智能“专家审阅”功能的诉讼](https://aihot.bt199.com/news/06f560d75ba3/)
-   - Grammarly 母公司 Super human 已同意支付 300 万至 350 万美元，以了结其“专家审查”人工智…
-   - `The Verge AI · 2026-12-22`
+3. [Meta 为我讲解智能眼镜的隐私问题](https://aihot.bt199.com/news/e27b5ad02846/)
+   - 上个月，我收到一封来自 Meta 的奇怪电子邮件。发言人托马斯·理查兹 (Thomas Richards) 主动告诉我…
+   - `The Verge AI · 2026-12-23`
 
-4. [数学家挑战 OpenAI 展示其收益](https://aihot.bt199.com/news/5dc85070648b/)
-   - OpenAI 和 Anthropic 声称已经解决了世界上一些最大的数学问题。但他们似乎不愿意遵循该领域的基本规则——“…
-   - `The Verge AI · 2026-12-22`
+4. [循环中没有人](https://aihot.bt199.com/news/80842a345d8b/)
+   - Timeback 是“迄今为止我在四十年里打造过的最好的产品”。 - Joe Liemandt，2025 年 8 月接受…
+   - `The Verge AI · 2026-12-23`
 
-5. [人工智能在科学中的应用：5 个存在主义问题的解答](https://aihot.bt199.com/news/bee654405a56/)
-   - 第一个设计用于完全独立进行科学研究的机器人叫做 Adam。它并不完全是一个带有遮羞布的机器人，它拥有三个机械臂、一台离心…
-   - `MIT Tech Review · 2026-12-22`
-
-6. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
+5. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
    - 高管提出发布前测试或停止“认为太危险”的模型
    - `Ars Technica AI · 2026-12-08`
 
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、量子位、The Verge AI），关注焦点包括：「你们真的分得清 ai 的强弱吗?」、「奇点已至！刚刚，Claude Code之父发表长文：人类只剩想象力」、「Grammarly 和解了作者对其人工智能“专家审阅”功能的诉讼」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 The Verge AI、量子位、V2EX），关注焦点包括：「下载：科学的生存人工智能危机和知情权」、「Meta 为我讲解智能眼镜的隐私问题」、「物原科技发布 TensorAxiom，推动工业仿真迈入通用物理基础模型时…」。
 
 `基于 20 条新闻 · 2026-12-23`
 
