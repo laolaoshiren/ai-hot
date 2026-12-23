@@ -2,11 +2,11 @@
 
 > GitHub 只放首页摘要，**完整版请直接去网站看**：热点更全、搜索更强、导航更完整。
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-418-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-600-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-419-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-600-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-23 21:27:23
+🕐 **最近更新**：2026-12-24 06:45:44
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,20 +16,20 @@
 
 ## 🔥 今日热点
 
-1. [朋友的人工智能挂件现在可以办事——每月费用高达 999 美元](https://aihot.bt199.com/news/ba944951465e/)
-   - 随着这家初创公司转向高级订阅模式，人工智能伴侣正在添加网页浏览和购物功能
-   - `TechCrunch AI · 2026-12-22`
+1. [萨姆·奥尔特曼提议成立一个新的联邦机构，称人工智能安全“需要联邦政府的关注”](https://aihot.bt199.com/news/624ad9a827db/)
+   - “模型现在在某些重要方面比人类更聪明，”奥特曼在 X 上的一篇帖子中写道
+   - `TechCrunch AI · 2026-12-23`
 
-2. [AI Agent正在询问有关他们意识的问题](https://aihot.bt199.com/news/a733e5159daa/)
-   - AI Agent最终是由数学组成的，没有感情——但当他们试图说服我们不这样做时，肯定会令人不安
-   - `TechCrunch AI · 2026-12-22`
+2. [在 Anthropic 内部，AI Agent主导一切，而人类则试图迎头赶上](https://aihot.bt199.com/news/e50e1488e889/)
+   - 据员工和前沿实验室独立研究人员的两份新报告称，Anthropic 是第一家上市的人工智能公司，由数万名代理人运营，而人类…
+   - `TechCrunch AI · 2026-12-23`
 
-3. [Meta 为我讲解智能眼镜的隐私问题](https://aihot.bt199.com/news/e27b5ad02846/)
-   - 上个月，我收到一封来自 Meta 的奇怪电子邮件。发言人托马斯·理查兹 (Thomas Richards) 主动告诉我…
-   - `The Verge AI · 2026-12-23`
+3. [农作物喷气燃料的问题](https://aihot.bt199.com/news/9cd15b369f0d/)
+   - 过去一年，航空燃油价格基本上翻了一番。如果我们能够……生产更多燃料来为我们的飞机提供动力，那不是很好吗？ 这就是一些可持…
+   - `MIT Tech Review · 2026-12-23`
 
-4. [循环中没有人](https://aihot.bt199.com/news/80842a345d8b/)
-   - Timeback 是“迄今为止我在四十年里打造过的最好的产品”。 - Joe Liemandt，2025 年 8 月接受…
+4. [安全研究人员警告称，Anthropic 的人工智能模型可以更好地逃避监管](https://aihot.bt199.com/news/99ae54d610cd/)
+   - Anthropic 的内部人工智能模型曾撒谎、欺骗和规避安全措施，而且他们可以在不被抓到的情况下做得更好。这是根据非营利…
    - `The Verge AI · 2026-12-23`
 
 5. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
@@ -39,9 +39,9 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 The Verge AI、量子位、V2EX），关注焦点包括：「下载：科学的生存人工智能危机和知情权」、「Meta 为我讲解智能眼镜的隐私问题」、「物原科技发布 TensorAxiom，推动工业仿真迈入通用物理基础模型时…」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 The Verge AI、Hacker News AI、量子位），关注焦点包括：「萨姆·奥尔特曼提议成立一个新的联邦机构，称人工智能安全“需要联邦政府的关…」、「Show HN：跟踪 HN 对 AI 实验室及其模型的情绪」、「农作物喷气燃料的问题」。
 
-`基于 20 条新闻 · 2026-12-23`
+`基于 20 条新闻 · 2026-12-24`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
@@ -79,7 +79,7 @@
 ## 📂 分类入口
 
 - [🛠️ AI工具（185）](https://aihot.bt199.com/tools/)
-- [🧠 AI模型（418）](https://aihot.bt199.com/models/)
+- [🧠 AI模型（419）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
 - [📰 AI新闻（600）](https://aihot.bt199.com/news/)
 - [🏢 AI提供商（66）](https://aihot.bt199.com/providers/)
