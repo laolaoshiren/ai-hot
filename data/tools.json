@@ -4130,5 +4130,40 @@
     ],
     "score": 70,
     "icon_url": "https://www.google.com/s2/favicons?domain=flashdata.dev&sz=64"
+  },
+  {
+    "id": "health-vietnam",
+    "name": "Health Vietnam",
+    "url": "https://healthvietnam.com/zh/",
+    "description": "面向中文及东南亚多语言用户的循证健康参考平台，提供 60 个浏览器本地隐私计算临床计算器、52 套循证健康自测与零鉴权只读 MCP 服务（仅作健康教育参考，Zero-PHI）",
+    "category": "健康",
+    "pricing": "免费",
+    "free_quota": "网页计算器、自测问卷、8 种语言医疗指南及 12 工具只读远程 MCP 均免登录免费开放（按公平使用原则限流）",
+    "difficulty": 1,
+    "tags": [
+      "#health",
+      "#mcp",
+      "#clinical-calculators",
+      "#multilingual"
+    ],
+    "use_cases": "浏览器本地健康指标与心血管/肝肾风险估算、症状与用药安全参考、以及为 AI 助手通过 MCP 检索结构化医学指南与 134,700+ 越南医疗/BHYT 机构名录",
+    "pros": [
+      "覆盖 60 个临床计算器与 52 套循证问卷，公开展示方法学公式与文献来源",
+      "提供免 API Key 的只读远程 MCP（https://healthvietnam.com/mcp，12 个工具）与 5 个 SKILL.md 技能包",
+      "原生支持简体中文在内的 8 个实时站点版本，严格遵循 Zero-PHI 与隐私原则"
+    ],
+    "cons": [
+      "仅用于循证健康科普与参考，不能替代执业医师诊断或处方",
+      "医疗机构与 BHYT 医保编码名录主要覆盖越南本地医疗体系"
+    ],
+    "best_for": [
+      "需要循证健康计算器与多语言医学参考的公众用户",
+      "在东南亚及中文场景下接入只读医学知识与 MCP 工具的 AI 助手开发者"
+    ],
+    "alternatives": [
+      "ada-health",
+      "your-md"
+    ],
+    "icon_url": "https://www.google.com/s2/favicons?domain=healthvietnam.com&sz=64"
   }
 ]
