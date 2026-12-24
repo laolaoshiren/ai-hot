@@ -2348,6 +2348,37 @@
     "is_core": true
   },
   {
+    "id": "hf-tencent--Hy4.1-flash",
+    "name": "tencent/Hy4.1-flash",
+    "display_name": "Hy4.1-flash",
+    "url": "https://huggingface.co/tencent/Hy4.1-flash",
+    "author": "tencent",
+    "pipeline_tag": "image-text-to-text",
+    "likes": 208,
+    "downloads": 167,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "hy_v4_flash",
+      "text-generation",
+      "hunyuan",
+      "hy4.1-flash",
+      "moe",
+      "multimodal",
+      "instruct",
+      "image-text-to-text",
+      "conversational",
+      "license:other",
+      "endpoints_compatible",
+      "region:us"
+    ],
+    "created_at": "2026-12-22T12:27:47.000Z",
+    "source": "hf-trending",
+    "collected_at": "2026-12-24T13:33:07.296489",
+    "display_priority": 72,
+    "is_core": true
+  },
+  {
     "id": "hf-google--embeddinggemma-biomed",
     "name": "google/embeddinggemma-biomed",
     "display_name": "embeddinggemma-biomed",
@@ -2378,7 +2409,7 @@
     "created_at": "2026-11-20T23:42:26.000Z",
     "source": "hf-trending",
     "collected_at": "2026-12-20T11:51:41.124119",
-    "display_priority": 72,
+    "display_priority": 73,
     "is_core": true
   },
   {
@@ -2422,7 +2453,7 @@
     "created_at": "2026-12-01T10:29:45.000Z",
     "source": "hf-trending",
     "collected_at": "2026-12-05T07:06:04.778247",
-    "display_priority": 73,
+    "display_priority": 74,
     "is_core": true
   },
   {
@@ -2459,7 +2490,7 @@
     "created_at": "2026-11-06T09:46:49.000Z",
     "source": "hf-trending",
     "collected_at": "2026-12-18T12:18:38.551406",
-    "display_priority": 74,
+    "display_priority": 75,
     "is_core": true
   },
   {
@@ -2485,7 +2516,7 @@
     "created_at": "2026-04-17T21:38:35.000Z",
     "source": "hf-trending",
     "collected_at": "2026-04-22T19:04:20.232114",
-    "display_priority": 75,
+    "display_priority": 76,
     "is_core": true
   },
   {
@@ -2512,7 +2543,7 @@
     "created_at": "2026-12-07T16:20:48.000Z",
     "source": "hf-trending",
     "collected_at": "2026-12-09T20:19:29.317780",
-    "display_priority": 76,
+    "display_priority": 77,
     "is_core": true
   },
   {
@@ -2545,7 +2576,7 @@
     "created_at": "2026-09-01T13:16:57.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-24T02:27:27.740231",
-    "display_priority": 77,
+    "display_priority": 78,
     "is_core": true
   },
   {
@@ -2573,7 +2604,7 @@
     "created_at": "2026-08-24T22:05:51.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-01T10:53:15.300517",
-    "display_priority": 78,
+    "display_priority": 79,
     "is_core": true
   },
   {
@@ -2605,7 +2636,7 @@
     "created_at": "2026-11-18T10:39:58.000Z",
     "source": "hf-trending",
     "collected_at": "2026-12-01T01:32:31.614114",
-    "display_priority": 79,
+    "display_priority": 80,
     "is_core": true
   },
   {
@@ -2644,7 +2675,7 @@
     "created_at": "2026-09-02T15:46:22.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-06T14:44:38.912917",
-    "display_priority": 80,
+    "display_priority": 81,
     "is_core": true
   },
   {
@@ -2705,7 +2736,7 @@
     "created_at": "2026-05-11T07:43:51.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-22T08:53:24.188119",
-    "display_priority": 81,
+    "display_priority": 82,
     "is_core": true
   },
   {
@@ -2743,7 +2774,7 @@
     "created_at": "2026-07-16T10:24:13.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-05T08:23:38.326349",
-    "display_priority": 82,
+    "display_priority": 83,
     "is_core": true
   },
   {
@@ -2813,7 +2844,7 @@
     "created_at": "2026-07-14T07:32:18.000Z",
     "source": "hf-trending",
     "collected_at": "2026-07-17T07:56:37.994123",
-    "display_priority": 83,
+    "display_priority": 84,
     "is_core": true
   },
   {
@@ -2874,7 +2905,7 @@
     "created_at": "2026-05-11T14:56:58.000Z",
     "source": "hf-trending",
     "collected_at": "2026-05-23T13:08:00.366335",
-    "display_priority": 84,
+    "display_priority": 85,
     "is_core": true
   },
   {
@@ -2911,7 +2942,7 @@
     "created_at": "2026-08-25T03:10:55.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-27T17:25:07.542661",
-    "display_priority": 85,
+    "display_priority": 86,
     "is_core": true
   },
   {
@@ -2947,35 +2978,6 @@
     "created_at": "2026-08-14T04:55:07.000Z",
     "source": "hf-trending",
     "collected_at": "2026-08-24T06:45:32.444376",
-    "display_priority": 86,
-    "is_core": true
-  },
-  {
-    "id": "hf-nvidia--NVIDIA-Nemotron-Parse-2.0",
-    "name": "nvidia/NVIDIA-Nemotron-Parse-2.0",
-    "display_name": "NVIDIA-Nemotron-Parse-2.0",
-    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-2.0",
-    "author": "nvidia",
-    "pipeline_tag": "image-text-to-text",
-    "likes": 72,
-    "downloads": 3057,
-    "tags": [
-      "transformers",
-      "safetensors",
-      "nemotron_parse",
-      "feature-extraction",
-      "VLM",
-      "OCR",
-      "Parse",
-      "image-text-to-text",
-      "conversational",
-      "custom_code",
-      "license:other",
-      "region:us"
-    ],
-    "created_at": "2026-06-30T20:14:50.000Z",
-    "source": "hf-trending",
-    "collected_at": "2026-08-09T18:29:19.392283",
     "display_priority": 87,
     "is_core": true
   },

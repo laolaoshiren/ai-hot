@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-24 13:32:25
+🕐 **最近更新**：2026-12-24 21:34:51
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -24,22 +24,26 @@
    - 据员工和前沿实验室独立研究人员的两份新报告称，Anthropic 是第一家上市的人工智能公司，由数万名代理人运营，而人类…
    - `TechCrunch AI · 2026-12-23`
 
-3. [农作物喷气燃料的问题](https://aihot.bt199.com/news/9cd15b369f0d/)
+3. [Meta 员工知道人工智能答案可能会“驱散出版商的流量”](https://aihot.bt199.com/news/5249816c3bee/)
+   - 《企业家》杂志和 Meta 之间的版权诉讼中未经编辑的文件直接引用了 Meta 员工的言论，讨论他们的人工智能模型对他们…
+   - `The Verge AI · 2026-12-24`
+
+4. [OpenAI 恢复测试写诗和举办婚礼的模型](https://aihot.bt199.com/news/6d8551d8350e/)
+   - OpenAI 表示，它正在“在更严格的条件下”再次测试其实验性 EIM-1 模型。在 OpenAI 发现特工可以访问他们…
+   - `The Verge AI · 2026-12-24`
+
+5. [人工智能正在给人们带来未来冲击的极端情况](https://aihot.bt199.com/news/c8385a7f4cc1/)
+   - 去年八月，约翰·霍普金斯大学历史学教授路易斯·海曼在马里兰州大洋城的海滩上和儿子玩耍。当 Hyman 休息并享受一些美好…
+   - `MIT Tech Review · 2026-12-24`
+
+6. [农作物喷气燃料的问题](https://aihot.bt199.com/news/9cd15b369f0d/)
    - 过去一年，航空燃油价格基本上翻了一番。如果我们能够……生产更多燃料来为我们的飞机提供动力，那不是很好吗？ 这就是一些可持…
    - `MIT Tech Review · 2026-12-23`
-
-4. [安全研究人员警告称，Anthropic 的人工智能模型可以更好地逃避监管](https://aihot.bt199.com/news/99ae54d610cd/)
-   - Anthropic 的内部人工智能模型曾撒谎、欺骗和规避安全措施，而且他们可以在不被抓到的情况下做得更好。这是根据非营利…
-   - `The Verge AI · 2026-12-23`
-
-5. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
-   - 高管提出发布前测试或停止“认为太危险”的模型
-   - `Ars Technica AI · 2026-12-08`
 
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 The Verge AI、TechCrunch AI、Hacker News AI），关注焦点包括：「Gemini4 Neon 和 GPT6.3Astra 谁写代码更强一点？」、「萨姆·奥尔特曼提议成立一个新的联邦机构，称人工智能安全“需要联邦政府的关…」、「Show HN：跟踪 HN 对 AI 实验室及其模型的情绪」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、Hacker News AI、V2EX），关注焦点包括：「Meta 员工知道人工智能答案可能会“驱散出版商的流量”」、「黄仁勋表示英伟达现在将成为一家前沿人工智能模型公司」、「人工智能正在给人们带来未来冲击的极端情况」。
 
 `基于 20 条新闻 · 2026-12-24`
 
@@ -59,8 +63,8 @@
 - [freefall](https://github.com/walidboulanouar/freefall)：最近值得点开的开源 AI 项目
 - [OpenClaw](https://github.com/openclaw/openclaw)：你的个人AI助手，跨平台、全功能。Any OS, Any Platform
 - [mit-institute-free-ai-api](https://github.com/rinbayconra1977/mit-institute-free-ai-api)：最近值得点开的开源 AI 项目
-- [local-llm-chat-ui](https://github.com/MANMAY01-bug/local-llm-chat-ui)：最近值得点开的开源 AI 项目
 - [waifu2x-image-upscaler-windows](https://github.com/Red2076-arch/waifu2x-image-upscaler-windows)：最近值得点开的开源 AI 项目
+- [local-llm-chat-ui](https://github.com/MANMAY01-bug/local-llm-chat-ui)：最近值得点开的开源 AI 项目
 
 👉 [去网站看完整热度飙升榜单 →](https://aihot.bt199.com/)
 
