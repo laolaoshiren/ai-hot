@@ -1,39 +1,39 @@
 {
-  "updated_at": "2026-12-23T22:45:05.285631",
-  "date": "2026-12-23",
+  "updated_at": "2026-12-24T05:31:46.655782",
+  "date": "2026-12-24",
   "spotlight": {
-    "name": "Ai Website Cloner Template",
-    "url": "https://github.com/JCodesMore/ai-website-cloner-template",
+    "name": "Botsharp",
+    "url": "https://github.com/SciSharp/BotSharp",
     "type": "agent",
-    "description": "用 AI 编程 Agent 一条命令克隆网页的模板项目，适合快速复刻页面结构和样式。",
+    "description": "基于 .NET 的多 Agent 框架，适合构建企业级对话机器人和自动化业务流程。",
     "pricing": "开源免费",
-    "category": "编程 Agent"
+    "category": "多Agent Agent"
   },
   "alternates": [
     {
-      "id": "codeium",
-      "name": "Codeium",
-      "url": "https://codeium.com",
+      "id": "continue",
+      "name": "Continue",
+      "url": "https://continue.dev",
       "type": "tool",
-      "description": "免费 AI 代码补全和聊天，支持 70+ 编辑器",
-      "pricing": "个人免费 + Teams $12/月",
+      "description": "开源 AI 编程助手，可接入任意 LLM",
+      "pricing": "开源免费",
       "category": "编程"
     },
     {
-      "name": "Hermes Agent",
-      "url": "https://github.com/NousResearch/hermes-agent",
+      "name": "Claude Code",
+      "url": "https://docs.anthropic.com/en/docs/claude-code",
       "type": "agent",
-      "description": "Nous Research 开源 AI Agent 框架，支持 Telegram、Discord 和命令行，内置长期记忆、技能系统和自动化工作流。",
-      "pricing": "开源 + API费用",
-      "category": "助手 Agent"
+      "description": "Anthropic CLI编程智能体，终端内全自主编程",
+      "pricing": "API按量",
+      "category": "编程 Agent"
     },
     {
-      "name": "WeCom CLI",
-      "url": "https://github.com/WecomTeam/wecom-cli",
+      "name": "OneCLI",
+      "url": "https://github.com/onecli/onecli",
       "type": "agent",
-      "description": "企业微信命令行工具，让人类和 AI Agent 都能在终端中操作企业微信",
+      "description": "开源凭证保险库，让 AI Agent 安全访问各类服务，无需暴露 API 密钥",
       "pricing": "免费开源",
-      "category": "自动化 Agent"
+      "category": "安全 Agent"
     }
   ]
 }

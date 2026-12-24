@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-24 06:45:44
+🕐 **最近更新**：2026-12-24 13:32:25
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -39,7 +39,7 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 The Verge AI、Hacker News AI、量子位），关注焦点包括：「萨姆·奥尔特曼提议成立一个新的联邦机构，称人工智能安全“需要联邦政府的关…」、「Show HN：跟踪 HN 对 AI 实验室及其模型的情绪」、「农作物喷气燃料的问题」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 The Verge AI、TechCrunch AI、Hacker News AI），关注焦点包括：「Gemini4 Neon 和 GPT6.3Astra 谁写代码更强一点？」、「萨姆·奥尔特曼提议成立一个新的联邦机构，称人工智能安全“需要联邦政府的关…」、「Show HN：跟踪 HN 对 AI 实验室及其模型的情绪」。
 
 `基于 20 条新闻 · 2026-12-24`
 
