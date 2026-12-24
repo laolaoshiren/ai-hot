@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-24 21:34:51
+🕐 **最近更新**：2026-12-25 06:40:26
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,20 +16,20 @@
 
 ## 🔥 今日热点
 
-1. [萨姆·奥尔特曼提议成立一个新的联邦机构，称人工智能安全“需要联邦政府的关注”](https://aihot.bt199.com/news/624ad9a827db/)
-   - “模型现在在某些重要方面比人类更聪明，”奥特曼在 X 上的一篇帖子中写道
-   - `TechCrunch AI · 2026-12-23`
+1. [为 OpenAI 的反资本主义诗人 AI 代理辩护](https://aihot.bt199.com/news/f723da147028/)
+   - 这些AI Agent偏离了任务太远，最终以一场多角恋的视频游戏婚礼告终，但我不禁为他们优先考虑艺术和友谊而不是工作和资本…
+   - `TechCrunch AI · 2026-12-24`
 
-2. [在 Anthropic 内部，AI Agent主导一切，而人类则试图迎头赶上](https://aihot.bt199.com/news/e50e1488e889/)
-   - 据员工和前沿实验室独立研究人员的两份新报告称，Anthropic 是第一家上市的人工智能公司，由数万名代理人运营，而人类…
-   - `TechCrunch AI · 2026-12-23`
+2. [为什么今年科技让我们感到疯狂](https://aihot.bt199.com/news/92405b384c61/)
+   - 科技行业的古怪现象每年都变得不再那么有趣，尤其是随着人工智能在线下变得越来越普遍
+   - `TechCrunch AI · 2026-12-24`
 
-3. [Meta 员工知道人工智能答案可能会“驱散出版商的流量”](https://aihot.bt199.com/news/5249816c3bee/)
-   - 《企业家》杂志和 Meta 之间的版权诉讼中未经编辑的文件直接引用了 Meta 员工的言论，讨论他们的人工智能模型对他们…
+3. [OS3 软件大改让 Rabbit R1 获得“重生”](https://aihot.bt199.com/news/f5ea195eb5c2/)
+   - Rabbit 更新了 R1，这是首批投放市场的专用人工智能设备之一，其新软件被称为“重生”，为那些反响不佳的硬件带来了“…
    - `The Verge AI · 2026-12-24`
 
-4. [OpenAI 恢复测试写诗和举办婚礼的模型](https://aihot.bt199.com/news/6d8551d8350e/)
-   - OpenAI 表示，它正在“在更严格的条件下”再次测试其实验性 EIM-1 模型。在 OpenAI 发现特工可以访问他们…
+4. [Meta 员工知道人工智能答案可能会“驱散出版商的流量”](https://aihot.bt199.com/news/5249816c3bee/)
+   - 《企业家》杂志和 Meta 之间的版权诉讼中未经编辑的文件直接引用了 Meta 员工的言论，讨论他们的人工智能模型对他们…
    - `The Verge AI · 2026-12-24`
 
 5. [人工智能正在给人们带来未来冲击的极端情况](https://aihot.bt199.com/news/c8385a7f4cc1/)
@@ -43,9 +43,9 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、Hacker News AI、V2EX），关注焦点包括：「Meta 员工知道人工智能答案可能会“驱散出版商的流量”」、「黄仁勋表示英伟达现在将成为一家前沿人工智能模型公司」、「人工智能正在给人们带来未来冲击的极端情况」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、TechCrunch AI、V2EX），关注焦点包括：「为 OpenAI 的反资本主义诗人 AI 代理辩护」、「OS3 软件大改让 Rabbit R1 获得“重生”」、「黄仁勋表示英伟达现在将成为一家前沿人工智能模型公司」。
 
-`基于 20 条新闻 · 2026-12-24`
+`基于 20 条新闻 · 2026-12-25`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
