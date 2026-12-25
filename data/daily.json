@@ -1,39 +1,39 @@
 {
-  "updated_at": "2026-12-24T22:39:56.783444",
-  "date": "2026-12-24",
+  "updated_at": "2026-12-25T05:15:47.306196",
+  "date": "2026-12-25",
   "spotlight": {
-    "name": "Botsharp",
-    "url": "https://github.com/SciSharp/BotSharp",
+    "name": "Llmstack",
+    "url": "https://github.com/trypromptly/LLMStack",
     "type": "agent",
-    "description": "基于 .NET 的多 Agent 框架，适合构建企业级对话机器人和自动化业务流程。",
+    "description": "无代码多 Agent 应用构建平台，可基于自有数据搭建 LLM 工作流、Agent 和应用。",
     "pricing": "开源免费",
-    "category": "多Agent Agent"
+    "category": "编程 Agent"
   },
   "alternates": [
     {
-      "id": "continue",
-      "name": "Continue",
-      "url": "https://continue.dev",
+      "id": "windsurf",
+      "name": "Windsurf",
+      "url": "https://codeium.com/windsurf",
       "type": "tool",
-      "description": "开源 AI 编程助手，可接入任意 LLM",
-      "pricing": "开源免费",
+      "description": "Codeium 出品的 AI IDE，内置 Cascade 智能体",
+      "pricing": "免费 + Pro $15/月",
       "category": "编程"
     },
     {
-      "name": "Claude Code",
-      "url": "https://docs.anthropic.com/en/docs/claude-code",
+      "name": "Cursor Agent",
+      "url": "https://cursor.sh",
       "type": "agent",
-      "description": "Anthropic CLI编程智能体，终端内全自主编程",
-      "pricing": "API按量",
+      "description": "Cursor内置Agent模式，后台自主完成复杂编码任务",
+      "pricing": "Pro $20/月",
       "category": "编程 Agent"
     },
     {
-      "name": "OneCLI",
-      "url": "https://github.com/onecli/onecli",
+      "name": "Gemini CLI",
+      "url": "https://github.com/google-gemini/gemini-cli",
       "type": "agent",
-      "description": "开源凭证保险库，让 AI Agent 安全访问各类服务，无需暴露 API 密钥",
-      "pricing": "免费开源",
-      "category": "安全 Agent"
+      "description": "Google 开源的终端 AI Agent，直接在命令行调用 Gemini 模型完成编码、文件操作等任务",
+      "pricing": "免费",
+      "category": "编程 Agent"
     }
   ]
 }
