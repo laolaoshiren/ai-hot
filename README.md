@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-25 21:25:59
+🕐 **最近更新**：2026-12-26 06:40:51
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -45,7 +45,7 @@
 
 > ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、The Verge AI、V2EX），关注焦点包括：「黄仁勋和创始人神话的阴暗面」、「微型追踪器正在解开昆虫的生活」、「腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速」。
 
-`基于 20 条新闻 · 2026-12-25`
+`基于 20 条新闻 · 2026-12-26`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
@@ -63,8 +63,8 @@
 - [freefall](https://github.com/walidboulanouar/freefall)：最近值得点开的开源 AI 项目
 - [OpenClaw](https://github.com/openclaw/openclaw)：你的个人AI助手，跨平台、全功能。Any OS, Any Platform
 - [mit-institute-free-ai-api](https://github.com/rinbayconra1977/mit-institute-free-ai-api)：最近值得点开的开源 AI 项目
-- [waifu2x-image-upscaler-windows](https://github.com/Red2076-arch/waifu2x-image-upscaler-windows)：最近值得点开的开源 AI 项目
 - [local-llm-chat-ui](https://github.com/MANMAY01-bug/local-llm-chat-ui)：最近值得点开的开源 AI 项目
+- [waifu2x-image-upscaler-windows](https://github.com/Red2076-arch/waifu2x-image-upscaler-windows)：最近值得点开的开源 AI 项目
 
 👉 [去网站看完整热度飙升榜单 →](https://aihot.bt199.com/)
 

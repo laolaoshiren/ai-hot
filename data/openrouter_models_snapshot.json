@@ -1,6 +1,84 @@
 {
   "data": [
     {
+      "id": "moonshotai/kimi-k3.2-flash",
+      "canonical_slug": "moonshotai/kimi-k3.2-flash-20261221",
+      "hugging_face_id": null,
+      "is_open_weight": false,
+      "name": "MoonshotAI: Kimi K3.2 Flash",
+      "created": 1798207066,
+      "description": "Kimi K3.2 Flash is a fast, cost-efficient multimodal reasoning model from Moonshot AI, and the first Flash tier in the Kimi family. It is suited for high-volume and latency-sensitive work...",
+      "context_length": 1048576,
+      "architecture": {
+        "modality": "text+image+video->text",
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Other",
+        "instruct_type": null
+      },
+      "pricing": {
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
+        "input_cache_read": "0.000000006"
+      },
+      "top_provider": {
+        "context_length": 1048576,
+        "max_completion_tokens": 943718,
+        "is_moderated": false
+      },
+      "per_request_limits": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logprobs",
+        "max_tokens",
+        "presence_penalty",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_logprobs",
+        "top_p"
+      ],
+      "default_parameters": {
+        "top_p": 0.95
+      },
+      "supported_voices": null,
+      "knowledge_cutoff": null,
+      "expiration_date": null,
+      "links": {
+        "details": "/api/v1/models/moonshotai/kimi-k3.2-flash-20261221/endpoints"
+      },
+      "endpoints": [
+        "/api/v1/chat/completions",
+        "/api/v1/completions",
+        "/api/v1/messages",
+        "/api/v1/responses"
+      ],
+      "reasoning": {
+        "mandatory": true,
+        "default_enabled": true,
+        "supported_efforts": [
+          "max",
+          "xhigh",
+          "high",
+          "medium",
+          "low"
+        ],
+        "default_effort": "max"
+      }
+    },
+    {
       "id": "tencent/hy4.1-flash",
       "canonical_slug": "tencent/hy4.1-flash-20261224",
       "hugging_face_id": "tencent/Hy4.1-flash",
@@ -1855,13 +1933,13 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000013",
-        "completion": "0.00000021",
-        "input_cache_read": "0.000000006"
+        "prompt": "0.00000002",
+        "completion": "0.0000001",
+        "input_cache_read": "0.000000018"
       },
       "top_provider": {
         "context_length": 1048576,
-        "max_completion_tokens": 262144,
+        "max_completion_tokens": 943718,
         "is_moderated": false
       },
       "per_request_limits": null,
@@ -2020,8 +2098,8 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000025",
-        "completion": "0.00000015",
+        "prompt": "0.00000003",
+        "completion": "0.000000176",
         "input_cache_read": "0.000000001"
       },
       "top_provider": {
@@ -10787,9 +10865,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000015",
-        "completion": "0.0000006",
-        "input_cache_read": "0.000000015",
+        "prompt": "0.000000075",
+        "completion": "0.0000003",
+        "input_cache_read": "0.0000000075",
         "overrides": [
           {
             "utc_start": 1500,
@@ -10902,13 +10980,13 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000098",
-        "completion": "0.000000294",
-        "input_cache_read": "0.0000000029"
+        "prompt": "0.00000004",
+        "completion": "0.0000003",
+        "input_cache_read": "0.0000000111"
       },
       "top_provider": {
         "context_length": 1048576,
-        "max_completion_tokens": 393216,
+        "max_completion_tokens": 943718,
         "is_moderated": false
       },
       "per_request_limits": null,
@@ -11473,7 +11551,6 @@
         "logit_bias",
         "logprobs",
         "max_tokens",
-        "min_p",
         "presence_penalty",
         "reasoning",
         "reasoning_effort",
@@ -11714,8 +11791,8 @@
         "input_cache_read": "0.00000015"
       },
       "top_provider": {
-        "context_length": 1048576,
-        "max_completion_tokens": 943718,
+        "context_length": 1000000,
+        "max_completion_tokens": 262144,
         "is_moderated": false
       },
       "per_request_limits": null,
@@ -17604,13 +17681,13 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000013",
-        "completion": "0.00000021",
-        "input_cache_read": "0.000000006"
+        "prompt": "0.00000002",
+        "completion": "0.0000001",
+        "input_cache_read": "0.000000018"
       },
       "top_provider": {
         "context_length": 1048576,
-        "max_completion_tokens": 262144,
+        "max_completion_tokens": 943718,
         "is_moderated": false
       },
       "per_request_limits": null,
@@ -18405,9 +18482,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000013",
-        "completion": "0.00000059",
-        "input_cache_read": "0.000000002"
+        "prompt": "0.00000005",
+        "completion": "0.00000024",
+        "input_cache_read": "0.000000018"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -37397,9 +37474,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000075",
-        "completion": "0.000000225",
-        "input_cache_read": "0.0000000375"
+        "prompt": "0.00000005625",
+        "completion": "0.00000016875",
+        "input_cache_read": "0.000000028125"
       },
       "top_provider": {
         "context_length": 262144,
@@ -37672,9 +37749,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000069",
-        "completion": "0.000000115",
-        "input_cache_read": "0.000000034"
+        "prompt": "0.000000089",
+        "completion": "0.000000148",
+        "input_cache_read": "0.000000044"
       },
       "top_provider": {
         "context_length": 262144,
@@ -56678,5 +56755,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-25T13:25:16.463632+00:00"
+  "updated_at": "2026-12-25T22:40:20.653779+00:00"
 }
