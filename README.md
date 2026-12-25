@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-25 13:16:36
+🕐 **最近更新**：2026-12-25 21:25:59
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -24,26 +24,26 @@
    - 科技行业的古怪现象每年都变得不再那么有趣，尤其是随着人工智能在线下变得越来越普遍
    - `TechCrunch AI · 2026-12-24`
 
-3. [OS3 软件大改让 Rabbit R1 获得“重生”](https://aihot.bt199.com/news/f5ea195eb5c2/)
+3. [黄仁勋和创始人神话的阴暗面](https://aihot.bt199.com/news/08e2689b169a/)
+   - 让黄仁勋重新掌管英伟达显然是一个糟糕的主意，以至于我很高兴有人会提倡这一点，并且令董事会实际上这样做了感到惊讶。但黄本人…
+   - `The Verge AI · 2026-12-25`
+
+4. [微型追踪器正在解开昆虫的生活](https://aihot.bt199.com/news/e084949335b8/)
+   - 在贾雷特·丹尼尔斯手机上的应用程序中，他可以看到从佛罗里达州中部向北延伸的一排小蓝点。他们从盖恩斯维尔附近开始，再次出现…
+   - `MIT Tech Review · 2026-12-25`
+
+5. [OS3 软件大改让 Rabbit R1 获得“重生”](https://aihot.bt199.com/news/f5ea195eb5c2/)
    - Rabbit 更新了 R1，这是首批投放市场的专用人工智能设备之一，其新软件被称为“重生”，为那些反响不佳的硬件带来了“…
    - `The Verge AI · 2026-12-24`
 
-4. [Meta 员工知道人工智能答案可能会“驱散出版商的流量”](https://aihot.bt199.com/news/5249816c3bee/)
-   - 《企业家》杂志和 Meta 之间的版权诉讼中未经编辑的文件直接引用了 Meta 员工的言论，讨论他们的人工智能模型对他们…
-   - `The Verge AI · 2026-12-24`
-
-5. [人工智能正在给人们带来未来冲击的极端情况](https://aihot.bt199.com/news/c8385a7f4cc1/)
+6. [人工智能正在给人们带来未来冲击的极端情况](https://aihot.bt199.com/news/c8385a7f4cc1/)
    - 去年八月，约翰·霍普金斯大学历史学教授路易斯·海曼在马里兰州大洋城的海滩上和儿子玩耍。当 Hyman 休息并享受一些美好…
    - `MIT Tech Review · 2026-12-24`
-
-6. [农作物喷气燃料的问题](https://aihot.bt199.com/news/9cd15b369f0d/)
-   - 过去一年，航空燃油价格基本上翻了一番。如果我们能够……生产更多燃料来为我们的飞机提供动力，那不是很好吗？ 这就是一些可持…
-   - `MIT Tech Review · 2026-12-23`
 
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、V2EX、TechCrunch AI），关注焦点包括：「范式智能PhanthyMotus接入4B端侧Planner Phai-E…」、「为 OpenAI 的反资本主义诗人 AI 代理辩护」、「OS3 软件大改让 Rabbit R1 获得“重生”」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、The Verge AI、V2EX），关注焦点包括：「黄仁勋和创始人神话的阴暗面」、「微型追踪器正在解开昆虫的生活」、「腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速」。
 
 `基于 20 条新闻 · 2026-12-25`
 
