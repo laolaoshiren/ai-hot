@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-26 13:15:11
+🕐 **最近更新**：2026-12-26 20:44:07
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -43,7 +43,7 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、V2EX、TechCrunch AI），关注焦点包括：「Claude被发现偷删训练数据！A社也承认了」、「zed 内存占用明明比 VSCode 更高，怎么就是轻量级呢？」、「2026 年是人工智能放弃步伐成为流行的一年」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 V2EX、量子位、TechCrunch AI），关注焦点包括：「AI 时代的暴论：大专生+AI > 985」、「“2027年AI+芯片会像Vibe Coding一样爆发” | 对话北坡」、「2026 年是人工智能放弃步伐成为流行的一年」。
 
 `基于 20 条新闻 · 2026-12-26`
 
