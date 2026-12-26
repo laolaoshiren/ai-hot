@@ -4130,5 +4130,47 @@
     ],
     "score": 70,
     "icon_url": "https://www.google.com/s2/favicons?domain=flashdata.dev&sz=64"
+  },
+  {
+    "id": "9routerx",
+    "name": "9RouterX",
+    "url": "https://9routerx.yanstd.dev",
+    "description": "开源 Go 单二进制自建 LLM 网关与 Token 节省代理，内置管理面板，支持 OpenAI/Anthropic/Gemini 协议转换、416 个提供商条目与 248 个免费模型自动故障转移",
+    "category": "编程",
+    "pricing": "完全免费开源 (MIT)",
+    "free_quota": "自建无限调用，内置 37 个提供商共 248 个免费模型（24 个免 Key）",
+    "difficulty": 2,
+    "tags": [
+      "#coding",
+      "#llm-gateway",
+      "#open-source",
+      "#self-hosted"
+    ],
+    "stars": 419,
+    "trending": false,
+    "featured": false,
+    "use_cases": "Claude Code/Cursor/Cline/Codex 多模型路由、免费模型聚合、自动故障转移、上下文压缩省 Token、按 Key 预算控制",
+    "pros": [
+      "单二进制 Go 部署，内置 Web 控制台 (127.0.0.1:20128)",
+      "支持 OpenAI / Anthropic / Gemini 协议互转",
+      "内置 248 个免费模型（含 24 个免 Key 提供商）",
+      "支持可逆上下文压缩与自动故障转移"
+    ],
+    "cons": [
+      "需要本地或服务器自行运行二进制",
+      "上游免费模型速率受原提供商限制"
+    ],
+    "best_for": [
+      "AI 编程开发者",
+      "独立开发者",
+      "自托管爱好者"
+    ],
+    "alternatives": [
+      "openrouter",
+      "litellm",
+      "one-api"
+    ],
+    "score": 35,
+    "icon_url": "https://www.google.com/s2/favicons?domain=9routerx.yanstd.dev&sz=64"
   }
 ]
