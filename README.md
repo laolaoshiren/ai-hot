@@ -2,11 +2,11 @@
 
 > GitHub 只放首页摘要，**完整版请直接去网站看**：热点更全、搜索更强、导航更完整。
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-420-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-600-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-421-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-600-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-26 06:40:51
+🕐 **最近更新**：2026-12-26 13:15:11
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,12 +16,12 @@
 
 ## 🔥 今日热点
 
-1. [为 OpenAI 的反资本主义诗人 AI 代理辩护](https://aihot.bt199.com/news/f723da147028/)
-   - 这些AI Agent偏离了任务太远，最终以一场多角恋的视频游戏婚礼告终，但我不禁为他们优先考虑艺术和友谊而不是工作和资本…
-   - `TechCrunch AI · 2026-12-24`
+1. [2026 年是人工智能放弃步伐成为流行的一年](https://aihot.bt199.com/news/14e346f60a47/)
+   - 忘记愤怒退出吧——人工智能研究人员因担心发展速度超过了安全性而放弃了步伐，这加剧了监管的推动，这可能会重塑 2027 年…
+   - `TechCrunch AI · 2026-12-25`
 
-2. [为什么今年科技让我们感到疯狂](https://aihot.bt199.com/news/92405b384c61/)
-   - 科技行业的古怪现象每年都变得不再那么有趣，尤其是随着人工智能在线下变得越来越普遍
+2. [为 OpenAI 的反资本主义诗人 AI 代理辩护](https://aihot.bt199.com/news/f723da147028/)
+   - 这些AI Agent偏离了任务太远，最终以一场多角恋的视频游戏婚礼告终，但我不禁为他们优先考虑艺术和友谊而不是工作和资本…
    - `TechCrunch AI · 2026-12-24`
 
 3. [黄仁勋和创始人神话的阴暗面](https://aihot.bt199.com/news/08e2689b169a/)
@@ -43,7 +43,7 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、The Verge AI、V2EX），关注焦点包括：「黄仁勋和创始人神话的阴暗面」、「微型追踪器正在解开昆虫的生活」、「腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、V2EX、TechCrunch AI），关注焦点包括：「Claude被发现偷删训练数据！A社也承认了」、「zed 内存占用明明比 VSCode 更高，怎么就是轻量级呢？」、「2026 年是人工智能放弃步伐成为流行的一年」。
 
 `基于 20 条新闻 · 2026-12-26`
 
@@ -83,7 +83,7 @@
 ## 📂 分类入口
 
 - [🛠️ AI工具（185）](https://aihot.bt199.com/tools/)
-- [🧠 AI模型（420）](https://aihot.bt199.com/models/)
+- [🧠 AI模型（421）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
 - [📰 AI新闻（600）](https://aihot.bt199.com/news/)
 - [🏢 AI提供商（66）](https://aihot.bt199.com/providers/)
