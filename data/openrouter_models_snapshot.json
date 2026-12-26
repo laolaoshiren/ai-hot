@@ -4043,8 +4043,8 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000485",
-        "completion": "0.000001466",
+        "prompt": "0.0000005",
+        "completion": "0.000001286",
         "input_cache_read": "0.000000015"
       },
       "top_provider": {
@@ -4527,27 +4527,35 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000004",
-        "completion": "0.00002",
-        "input_cache_read": "0.0000004"
+        "prompt": "0.000002",
+        "completion": "0.00001",
+        "input_cache_read": "0.0000002"
       },
       "top_provider": {
         "context_length": 1048576,
-        "max_completion_tokens": 943718,
+        "max_completion_tokens": 65535,
         "is_moderated": false
       },
       "per_request_limits": null,
       "supported_parameters": [
+        "frequency_penalty",
         "include_reasoning",
         "logprobs",
         "max_tokens",
+        "presence_penalty",
         "reasoning",
         "reasoning_effort",
+        "repetition_penalty",
         "response_format",
+        "seed",
+        "stop",
         "structured_outputs",
+        "temperature",
         "tool_choice",
         "tools",
-        "top_logprobs"
+        "top_k",
+        "top_logprobs",
+        "top_p"
       ],
       "default_parameters": {
         "top_p": 0.95
@@ -10826,27 +10834,35 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000004",
-        "completion": "0.00002",
-        "input_cache_read": "0.0000004"
+        "prompt": "0.000002",
+        "completion": "0.00001",
+        "input_cache_read": "0.0000002"
       },
       "top_provider": {
         "context_length": 1048576,
-        "max_completion_tokens": 943718,
+        "max_completion_tokens": 65535,
         "is_moderated": false
       },
       "per_request_limits": null,
       "supported_parameters": [
+        "frequency_penalty",
         "include_reasoning",
         "logprobs",
         "max_tokens",
+        "presence_penalty",
         "reasoning",
         "reasoning_effort",
+        "repetition_penalty",
         "response_format",
+        "seed",
+        "stop",
         "structured_outputs",
+        "temperature",
         "tool_choice",
         "tools",
-        "top_logprobs"
+        "top_k",
+        "top_logprobs",
+        "top_p"
       ],
       "default_parameters": {
         "top_p": 0.95
@@ -11037,9 +11053,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000015",
-        "completion": "0.0000006",
-        "input_cache_read": "0.000000015",
+        "prompt": "0.000000075",
+        "completion": "0.0000003",
+        "input_cache_read": "0.0000000075",
         "overrides": [
           {
             "utc_start": 1500,
@@ -11152,9 +11168,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000045",
-        "completion": "0.00000025",
-        "input_cache_read": "0.0000000025"
+        "prompt": "0.00000004",
+        "completion": "0.0000003",
+        "input_cache_read": "0.0000000111"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -11477,36 +11493,27 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000021",
-        "completion": "0.0000011",
-        "input_cache_read": "0.0000000021"
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
+        "input_cache_read": "0.000000006"
       },
       "top_provider": {
         "context_length": 1048576,
-        "max_completion_tokens": 65536,
+        "max_completion_tokens": 943718,
         "is_moderated": false
       },
       "per_request_limits": null,
       "supported_parameters": [
-        "frequency_penalty",
         "include_reasoning",
-        "logit_bias",
         "logprobs",
         "max_tokens",
-        "presence_penalty",
         "reasoning",
         "reasoning_effort",
-        "repetition_penalty",
         "response_format",
-        "seed",
-        "stop",
         "structured_outputs",
-        "temperature",
         "tool_choice",
         "tools",
-        "top_k",
-        "top_logprobs",
-        "top_p"
+        "top_logprobs"
       ],
       "default_parameters": {},
       "supported_voices": null,
@@ -27156,250 +27163,6 @@
       }
     },
     {
-      "id": "moonshotai/kimi-k3:tee",
-      "canonical_slug": "moonshotai/kimi-k3-20260715",
-      "hugging_face_id": "moonshotai/Kimi-K3",
-      "is_open_weight": true,
-      "name": "MoonshotAI: Kimi K3 (TEE)",
-      "created": 1784215858,
-      "description": "Kimi K3 is a 2.8T parameter open-weight multimodal reasoning model from Moonshot AI. It is suited for complex coding, knowledge work, and long-horizon agentic workflows, and is particularly strong at...",
-      "context_length": 1048576,
-      "architecture": {
-        "modality": "text+image+video->text",
-        "input_modalities": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "Other",
-        "instruct_type": null
-      },
-      "pricing": {
-        "prompt": "0.0000023",
-        "completion": "0.000012",
-        "input_cache_read": "0.00000017411"
-      },
-      "top_provider": {
-        "context_length": 1048576,
-        "max_completion_tokens": 65535,
-        "is_moderated": false
-      },
-      "per_request_limits": null,
-      "supported_parameters": [
-        "frequency_penalty",
-        "include_reasoning",
-        "logprobs",
-        "max_tokens",
-        "presence_penalty",
-        "reasoning",
-        "reasoning_effort",
-        "repetition_penalty",
-        "response_format",
-        "seed",
-        "stop",
-        "structured_outputs",
-        "temperature",
-        "tools",
-        "top_k",
-        "top_logprobs",
-        "top_p"
-      ],
-      "default_parameters": {
-        "temperature": null,
-        "top_p": 0.95,
-        "top_k": null,
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null
-      },
-      "supported_voices": null,
-      "knowledge_cutoff": null,
-      "expiration_date": null,
-      "links": {
-        "details": "/api/v1/models/moonshotai/kimi-k3-20260715/endpoints"
-      },
-      "endpoints": [
-        "/api/v1/chat/completions",
-        "/api/v1/completions",
-        "/api/v1/messages",
-        "/api/v1/responses"
-      ],
-      "benchmarks": {
-        "design_arena": [
-          {
-            "arena": "agents",
-            "category": "agenticgamedev",
-            "elo": 1214,
-            "win_rate": 53.9,
-            "rank": 4
-          },
-          {
-            "arena": "agents",
-            "category": "androidnative",
-            "elo": 1224,
-            "win_rate": 55.6,
-            "rank": 15
-          },
-          {
-            "arena": "agents",
-            "category": "blender3d",
-            "elo": 1098,
-            "win_rate": 43.7,
-            "rank": 15
-          },
-          {
-            "arena": "agents",
-            "category": "codetovideo",
-            "elo": 1209,
-            "win_rate": 59,
-            "rank": 11
-          },
-          {
-            "arena": "agents",
-            "category": "fullstack",
-            "elo": 1364,
-            "win_rate": 60.8,
-            "rank": 11
-          },
-          {
-            "arena": "agents",
-            "category": "godotgamedev",
-            "elo": 1194,
-            "win_rate": 48.9,
-            "rank": 13
-          },
-          {
-            "arena": "agents",
-            "category": "htmlslides",
-            "elo": 1231,
-            "win_rate": 58.5,
-            "rank": 3
-          },
-          {
-            "arena": "agents",
-            "category": "mobileapps",
-            "elo": 1250,
-            "win_rate": 56.2,
-            "rank": 16
-          },
-          {
-            "arena": "agents",
-            "category": "pdf",
-            "elo": 1247,
-            "win_rate": 59.8,
-            "rank": 13
-          },
-          {
-            "arena": "agents",
-            "category": "python-pptxslides",
-            "elo": 1223,
-            "win_rate": 55.1,
-            "rank": 11
-          },
-          {
-            "arena": "agents",
-            "category": "spreadsheet",
-            "elo": 1061,
-            "win_rate": 27.7,
-            "rank": 33
-          },
-          {
-            "arena": "agents",
-            "category": "webapps",
-            "elo": 1255,
-            "win_rate": 57.9,
-            "rank": 15
-          },
-          {
-            "arena": "models",
-            "category": "3d",
-            "elo": 1324,
-            "win_rate": 62.9,
-            "rank": 20
-          },
-          {
-            "arena": "models",
-            "category": "asciiart",
-            "elo": 1350,
-            "win_rate": 69.5,
-            "rank": 4
-          },
-          {
-            "arena": "models",
-            "category": "codecategories",
-            "elo": 1411,
-            "win_rate": 59.7,
-            "rank": 13
-          },
-          {
-            "arena": "models",
-            "category": "dataviz",
-            "elo": 1345,
-            "win_rate": 63.5,
-            "rank": 4
-          },
-          {
-            "arena": "models",
-            "category": "gamedev",
-            "elo": 1313,
-            "win_rate": 55.3,
-            "rank": 17
-          },
-          {
-            "arena": "models",
-            "category": "svg",
-            "elo": 1348,
-            "win_rate": 59,
-            "rank": 11
-          },
-          {
-            "arena": "models",
-            "category": "uicomponent",
-            "elo": 1332,
-            "win_rate": 60.5,
-            "rank": 10
-          },
-          {
-            "arena": "models",
-            "category": "website",
-            "elo": 1395,
-            "win_rate": 59.5,
-            "rank": 5
-          }
-        ],
-        "artificial_analysis": {
-          "intelligence_index": null,
-          "coding_index": null,
-          "agentic_index": null,
-          "finance_and_accounting_index": null,
-          "strategy_and_ops_index": null,
-          "legal_index": null,
-          "healthcare_and_medical_index": null,
-          "engineering_index": null,
-          "economics_index": null,
-          "cyber_index": 41,
-          "openness_index": 39,
-          "multilingual_index": null,
-          "decision_index": null,
-          "coding_agent_index": null
-        }
-      },
-      "reasoning": {
-        "mandatory": false,
-        "default_enabled": true,
-        "supported_efforts": [
-          "max",
-          "high",
-          "low",
-          "none"
-        ],
-        "default_effort": "max"
-      }
-    },
-    {
       "id": "meta/muse-spark-1.1",
       "canonical_slug": "meta/muse-spark-1.1-20260709",
       "hugging_face_id": null,
@@ -34845,94 +34608,6 @@
         "structured_outputs",
         "temperature",
         "tool_choice",
-        "tools",
-        "top_k",
-        "top_logprobs",
-        "top_p"
-      ],
-      "default_parameters": {
-        "temperature": null,
-        "top_p": 0.95,
-        "top_k": null,
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null
-      },
-      "supported_voices": null,
-      "knowledge_cutoff": null,
-      "expiration_date": null,
-      "links": {
-        "details": "/api/v1/models/~moonshotai/kimi-latest/endpoints"
-      },
-      "endpoints": [
-        "/api/v1/chat/completions",
-        "/api/v1/completions",
-        "/api/v1/messages",
-        "/api/v1/responses"
-      ],
-      "reasoning": {
-        "mandatory": false,
-        "default_enabled": true,
-        "supported_efforts": [
-          "max",
-          "high",
-          "low",
-          "none"
-        ],
-        "default_effort": "max"
-      }
-    },
-    {
-      "id": "~moonshotai/kimi-latest:tee",
-      "canonical_slug": "~moonshotai/kimi-latest",
-      "alias_target": {
-        "slug": "moonshotai/kimi-k3",
-        "name": "MoonshotAI: Kimi K3"
-      },
-      "hugging_face_id": null,
-      "is_open_weight": false,
-      "name": "MoonshotAI: Kimi Latest (TEE)",
-      "created": 1777318428,
-      "description": "This model always redirects to the latest model in the Kimi family.",
-      "context_length": 1048576,
-      "architecture": {
-        "modality": "text+image+video->text",
-        "input_modalities": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "Router",
-        "instruct_type": null
-      },
-      "pricing": {
-        "prompt": "0.0000023",
-        "completion": "0.000012",
-        "input_cache_read": "0.00000017411"
-      },
-      "top_provider": {
-        "context_length": 1048576,
-        "max_completion_tokens": 65535,
-        "is_moderated": false
-      },
-      "per_request_limits": null,
-      "supported_parameters": [
-        "frequency_penalty",
-        "include_reasoning",
-        "logprobs",
-        "max_tokens",
-        "presence_penalty",
-        "reasoning",
-        "reasoning_effort",
-        "repetition_penalty",
-        "response_format",
-        "seed",
-        "stop",
-        "structured_outputs",
-        "temperature",
         "tools",
         "top_k",
         "top_logprobs",
@@ -43746,6 +43421,91 @@
       }
     },
     {
+      "id": "qwen/qwen3-coder-next:tee",
+      "canonical_slug": "qwen/qwen3-coder-next-2025-02-03",
+      "hugging_face_id": "Qwen/Qwen3-Coder-Next",
+      "is_open_weight": true,
+      "name": "Qwen: Qwen3 Coder Next (TEE)",
+      "created": 1770164101,
+      "description": "Qwen3-Coder-Next is an open-weight causal language model optimized for coding agents and local development workflows. It uses a sparse MoE design with 80B total parameters and only 3B activated per...",
+      "context_length": 262144,
+      "architecture": {
+        "modality": "text->text",
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Qwen",
+        "instruct_type": null
+      },
+      "pricing": {
+        "prompt": "0.00000011",
+        "completion": "0.0000008",
+        "input_cache_read": "0.0000000495"
+      },
+      "top_provider": {
+        "context_length": 262144,
+        "max_completion_tokens": 65536,
+        "is_moderated": false
+      },
+      "per_request_limits": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "logprobs",
+        "max_tokens",
+        "presence_penalty",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "default_parameters": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "frequency_penalty": null
+      },
+      "supported_voices": null,
+      "knowledge_cutoff": null,
+      "expiration_date": null,
+      "links": {
+        "details": "/api/v1/models/qwen/qwen3-coder-next-2025-02-03/endpoints"
+      },
+      "endpoints": [
+        "/api/v1/chat/completions",
+        "/api/v1/completions",
+        "/api/v1/messages",
+        "/api/v1/responses"
+      ],
+      "benchmarks": {
+        "design_arena": [],
+        "artificial_analysis": {
+          "intelligence_index": null,
+          "coding_index": null,
+          "agentic_index": null,
+          "finance_and_accounting_index": null,
+          "strategy_and_ops_index": null,
+          "legal_index": null,
+          "healthcare_and_medical_index": null,
+          "engineering_index": null,
+          "economics_index": null,
+          "cyber_index": null,
+          "openness_index": 42,
+          "multilingual_index": 79,
+          "decision_index": null,
+          "coding_agent_index": null
+        }
+      }
+    },
+    {
       "id": "moonshotai/kimi-k2.5",
       "canonical_slug": "moonshotai/kimi-k2.5-0127",
       "hugging_face_id": "moonshotai/Kimi-K2.5",
@@ -48460,6 +48220,95 @@
       }
     },
     {
+      "id": "qwen/qwen3-vl-30b-a3b-instruct:tee",
+      "canonical_slug": "qwen/qwen3-vl-30b-a3b-instruct",
+      "hugging_face_id": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+      "is_open_weight": true,
+      "name": "Qwen: Qwen3 VL 30B A3B Instruct (TEE)",
+      "created": 1759794476,
+      "description": "Qwen3-VL-30B-A3B-Instruct is a multimodal model that unifies strong text generation with visual understanding for images and videos. Its Instruct variant optimizes instruction-following for general multimodal tasks. It excels in perception...",
+      "context_length": 262144,
+      "architecture": {
+        "modality": "text+image->text",
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Qwen3",
+        "instruct_type": null
+      },
+      "pricing": {
+        "prompt": "0.00000017",
+        "completion": "0.00000065",
+        "input_cache_read": "0.000000085"
+      },
+      "top_provider": {
+        "context_length": 262144,
+        "max_completion_tokens": 16384,
+        "is_moderated": false
+      },
+      "per_request_limits": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "logprobs",
+        "max_tokens",
+        "presence_penalty",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "default_parameters": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "repetition_penalty": 1
+      },
+      "supported_voices": null,
+      "knowledge_cutoff": "2025-03-31",
+      "expiration_date": null,
+      "links": {
+        "details": "/api/v1/models/qwen/qwen3-vl-30b-a3b-instruct/endpoints"
+      },
+      "endpoints": [
+        "/api/v1/chat/completions",
+        "/api/v1/completions",
+        "/api/v1/messages",
+        "/api/v1/responses"
+      ],
+      "benchmarks": {
+        "design_arena": [],
+        "artificial_analysis": {
+          "intelligence_index": null,
+          "coding_index": null,
+          "agentic_index": null,
+          "finance_and_accounting_index": null,
+          "strategy_and_ops_index": null,
+          "legal_index": null,
+          "healthcare_and_medical_index": null,
+          "engineering_index": null,
+          "economics_index": null,
+          "cyber_index": null,
+          "openness_index": 50,
+          "multilingual_index": null,
+          "decision_index": null,
+          "coding_agent_index": null
+        }
+      }
+    },
+    {
       "id": "z-ai/glm-4.6",
       "canonical_slug": "z-ai/glm-4.6",
       "hugging_face_id": "zai-org/GLM-4.6",
@@ -51110,6 +50959,87 @@
         "tool_choice",
         "tools",
         "top_k",
+        "top_p"
+      ],
+      "default_parameters": {},
+      "supported_voices": null,
+      "knowledge_cutoff": "2025-06-30",
+      "expiration_date": null,
+      "links": {
+        "details": "/api/v1/models/qwen/qwen3-30b-a3b-instruct-2507/endpoints"
+      },
+      "endpoints": [
+        "/api/v1/chat/completions",
+        "/api/v1/completions",
+        "/api/v1/messages",
+        "/api/v1/responses"
+      ],
+      "benchmarks": {
+        "design_arena": [],
+        "artificial_analysis": {
+          "intelligence_index": null,
+          "coding_index": null,
+          "agentic_index": null,
+          "finance_and_accounting_index": null,
+          "strategy_and_ops_index": null,
+          "legal_index": null,
+          "healthcare_and_medical_index": null,
+          "engineering_index": null,
+          "economics_index": null,
+          "cyber_index": null,
+          "openness_index": 44,
+          "multilingual_index": 72,
+          "decision_index": null,
+          "coding_agent_index": null
+        }
+      }
+    },
+    {
+      "id": "qwen/qwen3-30b-a3b-instruct-2507:tee",
+      "canonical_slug": "qwen/qwen3-30b-a3b-instruct-2507",
+      "hugging_face_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "is_open_weight": true,
+      "name": "Qwen: Qwen3 30B A3B Instruct 2507 (TEE)",
+      "created": 1753806965,
+      "description": "Qwen3-30B-A3B-Instruct-2507 is a 30.5B-parameter mixture-of-experts language model from Qwen, with 3.3B active parameters per inference. It operates in non-thinking mode and is designed for high-quality instruction following, multilingual understanding, and...",
+      "context_length": 262144,
+      "architecture": {
+        "modality": "text->text",
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Qwen3",
+        "instruct_type": null
+      },
+      "pricing": {
+        "prompt": "0.0000001",
+        "completion": "0.00000032",
+        "input_cache_read": "0.00000005"
+      },
+      "top_provider": {
+        "context_length": 262144,
+        "max_completion_tokens": 65536,
+        "is_moderated": false
+      },
+      "per_request_limits": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "logprobs",
+        "max_tokens",
+        "presence_penalty",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
         "top_p"
       ],
       "default_parameters": {},
@@ -55743,6 +55673,70 @@
       ]
     },
     {
+      "id": "mistralai/mistral-nemo:tee",
+      "canonical_slug": "mistralai/mistral-nemo",
+      "hugging_face_id": "mistralai/Mistral-Nemo-Instruct-2407",
+      "is_open_weight": true,
+      "name": "Mistral: Mistral Nemo (TEE)",
+      "created": 1721347200,
+      "description": "A 12B parameter model with a 128k token context length built by Mistral in collaboration with NVIDIA. The model is multilingual, supporting English, French, German, Spanish, Italian, Portuguese, Chinese, Japanese,...",
+      "context_length": 131072,
+      "architecture": {
+        "modality": "text->text",
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Mistral",
+        "instruct_type": null
+      },
+      "pricing": {
+        "prompt": "0.00000003",
+        "completion": "0.00000003",
+        "input_cache_read": "0.000000015"
+      },
+      "top_provider": {
+        "context_length": 131072,
+        "max_completion_tokens": 65536,
+        "is_moderated": false
+      },
+      "per_request_limits": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "logprobs",
+        "max_tokens",
+        "presence_penalty",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "default_parameters": {
+        "temperature": 0.3
+      },
+      "supported_voices": null,
+      "knowledge_cutoff": "2024-04-30",
+      "expiration_date": null,
+      "links": {
+        "details": "/api/v1/models/mistralai/mistral-nemo/endpoints"
+      },
+      "endpoints": [
+        "/api/v1/chat/completions",
+        "/api/v1/completions",
+        "/api/v1/messages",
+        "/api/v1/responses"
+      ]
+    },
+    {
       "id": "openai/gpt-4o-mini",
       "canonical_slug": "openai/gpt-4o-mini",
       "hugging_face_id": null,
@@ -56926,5 +56920,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-26T12:43:36.069481+00:00"
+  "updated_at": "2026-12-26T21:36:15.396571+00:00"
 }
