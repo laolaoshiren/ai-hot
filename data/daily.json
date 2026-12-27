@@ -1,39 +1,39 @@
 {
-  "updated_at": "2026-12-26T21:36:15.534887",
-  "date": "2026-12-26",
+  "updated_at": "2026-12-27T05:00:40.593772",
+  "date": "2026-12-27",
   "spotlight": {
-    "name": "Memora",
-    "url": "https://github.com/ELZAI/memora",
+    "name": "Awesome Claw",
+    "url": "https://github.com/sameeerkashyap/awesome-claw",
     "type": "agent",
-    "description": "面向 AI 助手和 Agent 的记忆系统，目标是让智能体具备类似人的长期记忆能力。",
+    "description": "OpenClaw 风格 AI 助手和 Agent 项目合集，收录高效、开源的个人助手方案。",
     "pricing": "开源免费",
     "category": "助手 Agent"
   },
   "alternates": [
     {
-      "id": "trae",
-      "name": "Trae",
-      "url": "https://trae.ai",
+      "id": "midjourney",
+      "name": "Midjourney",
+      "url": "https://midjourney.com",
       "type": "tool",
-      "description": "字节跳动出品的 AI IDE，中文友好",
-      "pricing": "免费",
-      "category": "编程"
+      "description": "最强 AI 绘画工具，生成质量极高",
+      "pricing": "$10/月 起",
+      "category": "绘画"
     },
     {
-      "name": "Codex (ChatGPT)",
-      "url": "https://chatgpt.com",
+      "name": "Devin",
+      "url": "https://devin.ai",
       "type": "agent",
-      "description": "OpenAI内置编程智能体，可在沙盒中执行代码",
-      "pricing": "ChatGPT Pro $200/月",
+      "description": "全球首个AI软件工程师，能独立完成编程任务",
+      "pricing": "$500/月",
       "category": "编程 Agent"
     },
     {
-      "name": "MemPalace",
-      "url": "https://github.com/MemPalace/mempalace",
+      "name": "OpenMythos",
+      "url": "https://github.com/kyegomez/OpenMythos",
       "type": "agent",
-      "description": "最强开源 AI 记忆系统，号称性能超越 Mem0 等方案，且完全免费开源",
+      "description": "Claude Mythos 架构的开源复现版，基于公开研究论文还原 Anthropic 最新模型设计",
       "pricing": "免费",
-      "category": "平台 Agent"
+      "category": "研究 Agent"
     }
   ]
 }
