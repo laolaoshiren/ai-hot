@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-27 20:58:50
+🕐 **最近更新**：2026-12-28 06:02:47
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,13 +16,13 @@
 
 ## 🔥 今日热点
 
-1. [据报道，朝鲜的加密货币黑客攻击是由人工智能和社会工程提供支持的](https://aihot.bt199.com/news/ddbd6ee56622/)
-   - 今年秋天，在一次价值 63 亿美元的黑客攻击导致币安暂停提款几天之前，据报道朝鲜黑客已经入侵了该加密货币交易所至少 5…
-   - `TechCrunch AI · 2026-12-26`
+1. [谷歌表示正在增加防护措施以防止 Gemini 削弱密码学](https://aihot.bt199.com/news/9cf3196e7a8f/)
+   - 对于科技公司来说，以安全的名义限制人工智能模型的功能可能是一个令人担忧的决定
+   - `TechCrunch AI · 2026-12-27`
 
-2. [研究发现，当用户拒绝时，人工智能聊天机器人会放弃安全的医疗建议](https://aihot.bt199.com/news/a31adae3e0f5/)
-   - 一项新的研究表明，虽然人工智能聊天机器人在第一次被询问时可以提供可靠的医疗建议，但面对用户的抵制，它们通常会放弃这些建议…
-   - `TechCrunch AI · 2026-12-26`
+2. [亚太地区 2026 年结束时保持高度网络警惕](https://aihot.bt199.com/news/f25f5346bd83/)
+   - 亚洲在 2026 年结束时处于高度网络戒备状态，因为疑似人工智能辅助攻击袭击了中国的支付行业，一系列数据泄露事件使该地区…
+   - `TechCrunch AI · 2026-12-27`
 
 3. [黄仁勋和创始人神话的阴暗面](https://aihot.bt199.com/news/08e2689b169a/)
    - 让黄仁勋重新掌管英伟达显然是一个糟糕的主意，以至于我很高兴有人会提倡这一点，并且令董事会实际上这样做了感到惊讶。但黄本人…
@@ -43,9 +43,9 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、V2EX、Hacker News AI），关注焦点包括：「总结一下 claude 被封后，这半个月的损失」、「模幻2026，鹈鹕只用一年从四肢乱飞到拍上公路大片了」、「美国法案将要求身份检查才能下载某些人工智能模型」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 V2EX、量子位、TechCrunch AI），关注焦点包括：「谷歌表示正在增加防护措施以防止 Gemini 削弱密码学」、「总结一下 claude 被封后，这半个月的损失」、「模幻2026，鹈鹕只用一年从四肢乱飞到拍上公路大片了」。
 
-`基于 20 条新闻 · 2026-12-27`
+`基于 20 条新闻 · 2026-12-28`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
@@ -64,7 +64,6 @@
 - [OpenClaw](https://github.com/openclaw/openclaw)：你的个人AI助手，跨平台、全功能。Any OS, Any Platform
 - [mit-institute-free-ai-api](https://github.com/rinbayconra1977/mit-institute-free-ai-api)：最近值得点开的开源 AI 项目
 - [local-llm-chat-ui](https://github.com/MANMAY01-bug/local-llm-chat-ui)：最近值得点开的开源 AI 项目
-- [waifu2x-image-upscaler-windows](https://github.com/Red2076-arch/waifu2x-image-upscaler-windows)：最近值得点开的开源 AI 项目
 
 👉 [去网站看完整热度飙升榜单 →](https://aihot.bt199.com/)
 
