@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-27 13:01:17
+🕐 **最近更新**：2026-12-27 20:58:50
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -43,7 +43,7 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 V2EX、量子位、Hacker News AI），关注焦点包括：「美国法案将要求身份检查才能下载某些人工智能模型」、「据报道，朝鲜的加密货币黑客攻击是由人工智能和社会工程提供支持的」、「deepseek harness 越开发问题越多」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、V2EX、Hacker News AI），关注焦点包括：「总结一下 claude 被封后，这半个月的损失」、「模幻2026，鹈鹕只用一年从四肢乱飞到拍上公路大片了」、「美国法案将要求身份检查才能下载某些人工智能模型」。
 
 `基于 20 条新闻 · 2026-12-27`
 
