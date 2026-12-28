@@ -1,9 +1,9 @@
 +++
 title = "Intercom AI"
 description = "AI客服机器人，自动回答常见问题"
-seo_title = "Intercom AI 是什么？价格、优缺点、替代方案 - AI热榜"
-seo_description = "Intercom AI：AI客服机器人，自动回答常见问题 这里整理了价格、免费额度、适合人群、优缺点和替代方案，帮助你快速判断它值不值得用。"
-seo_keywords = "Intercom AI, 客服, AI工具, AI热榜, customer-service, chatbot, support"
+seo_title = "Intercom AI 是什么？价格、免费额度、优缺点与替代方案 - AI热榜"
+seo_description = "Intercom AI：AI客服机器人，自动回答常见问题 定价：订阅制 $74+/月。 免费额度：14天免费试用。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
+seo_keywords = "Intercom AI, 客服, AI工具, AI热榜, customer-service, chatbot, support, 免费额度"
 slug = "intercom-ai"
 type = "tools"
 
@@ -24,9 +24,21 @@ pros = []
 cons = []
 best_for = []
 alternatives = []
+alternative_names = []
 +++
 
 <!-- AUTO-GENERATED: tool page -->
 
-Intercom AI 是一款偏 客服 场景的 AI 工具。这里整理了它的价格、免费额度、优缺点、适合人群和替代方案，方便直接判断是否值得用。
+Intercom AI 是一款面向「客服」场景的 AI 工具。AI客服机器人，自动回答常见问题。
 
+## 核心信息一览
+
+- **所属分类**：客服
+- **定价方式**：订阅制 $74+/月
+- **免费额度**：14天免费试用
+- **官方网站**：[https://intercom.com](https://intercom.com)
+- **关键标签**：#customer-service / #chatbot / #support
+
+## 适用场景与人群
+
+- **典型场景**：客户支持、问题解答、工单管理

@@ -1,9 +1,9 @@
 +++
 title = "WPS AI"
 description = "WPS办公套件内置AI助手，支持文档写作和表格处理"
-seo_title = "WPS AI 是什么？价格、优缺点、替代方案 - AI热榜"
-seo_description = "WPS AI：WPS办公套件内置AI助手，支持文档写作和表格处理 这里整理了价格、免费额度、适合人群、优缺点和替代方案，帮助你快速判断它值不值得用。"
-seo_keywords = "WPS AI, 办公, AI工具, AI热榜, office, chinese, wps"
+seo_title = "WPS AI 是什么？价格、免费额度、优缺点与替代方案 - AI热榜"
+seo_description = "WPS AI：WPS办公套件内置AI助手，支持文档写作和表格处理 定价：免费 + 会员。 免费额度：基础功能免费。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
+seo_keywords = "WPS AI, 办公, AI工具, AI热榜, office, chinese, wps, 免费额度"
 slug = "wps-ai"
 type = "tools"
 
@@ -24,9 +24,17 @@ pros = []
 cons = []
 best_for = []
 alternatives = []
+alternative_names = []
 +++
 
 <!-- AUTO-GENERATED: tool page -->
 
-WPS AI 是一款偏 办公 场景的 AI 工具。这里整理了它的价格、免费额度、优缺点、适合人群和替代方案，方便直接判断是否值得用。
+WPS AI 是一款面向「办公」场景的 AI 工具。WPS办公套件内置AI助手，支持文档写作和表格处理。
 
+## 核心信息一览
+
+- **所属分类**：办公
+- **定价方式**：免费 + 会员
+- **免费额度**：基础功能免费
+- **官方网站**：[https://ai.wps.cn](https://ai.wps.cn)
+- **关键标签**：#office / #chinese / #wps

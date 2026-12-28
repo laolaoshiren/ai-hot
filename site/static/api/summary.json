@@ -1,0 +1,1662 @@
+{
+  "site": {
+    "name": "AI热榜",
+    "url": "https://aihot.bt199.com/",
+    "description": "中文 AI 世界实时热榜与结构化目录：每 6 小时自动更新大模型、AI 工具、AI Agent、API 提供商与行业新闻。",
+    "language": "zh-CN",
+    "update_frequency": "every_6_hours",
+    "llms_txt": "https://aihot.bt199.com/llms.txt",
+    "llms_full_txt": "https://aihot.bt199.com/llms-full.txt",
+    "rss": "https://aihot.bt199.com/index.xml",
+    "sitemap": "https://aihot.bt199.com/sitemap.xml"
+  },
+  "generated_at": "2026-12-29 04:17:18",
+  "last_update": "2026-12-29 00:00:05",
+  "stats": {
+    "tools": 185,
+    "models": 421,
+    "models_curated": 33,
+    "agents": 90,
+    "providers": 66,
+    "news": 600
+  },
+  "briefing": {
+    "date": "2026-12-29",
+    "content": "本期汇总近 20 条最新 AI 动态（主要来自 量子位、The Verge AI、V2EX），关注焦点包括：「特朗普拒绝签署更严格的人工智能出口管制法案，但将让它成为法律」、「2026 年是人工智能永远改变安全的一年」、「SomebodyGPT – 人类取代人工智能」。",
+    "news_count": 20
+  },
+  "spotlight": {
+    "id": "",
+    "name": "Cpprag",
+    "type": "agent",
+    "category": "编程 Agent",
+    "pricing": "开源免费",
+    "description": "把 C++ 代码库构造成 AST 级 RAG 知识库的示例，方便 AI 助手理解和查询大型 C++ 项目。",
+    "url": "https://github.com/dimitrovakulenko/CppRAG"
+  },
+  "rising": [
+    {
+      "id": "github-1497050842",
+      "name": "freefall",
+      "type": "project",
+      "stars": 28454,
+      "reason": "最近值得点开的开源 AI 项目",
+      "url": "https://github.com/walidboulanouar/freefall"
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "type": "agent",
+      "stars": 362093,
+      "reason": "你的个人AI助手，跨平台、全功能。Any OS, Any Platform",
+      "url": "https://github.com/openclaw/openclaw"
+    },
+    {
+      "id": "github-1483645702",
+      "name": "mit-institute-free-ai-api",
+      "type": "project",
+      "stars": 829,
+      "reason": "最近值得点开的开源 AI 项目",
+      "url": "https://github.com/rinbayconra1977/mit-institute-free-ai-api"
+    },
+    {
+      "id": "github-1493090724",
+      "name": "local-llm-chat-ui",
+      "type": "project",
+      "stars": 223,
+      "reason": "最近值得点开的开源 AI 项目",
+      "url": "https://github.com/MANMAY01-bug/local-llm-chat-ui"
+    }
+  ],
+  "hot_news": [
+    {
+      "id": "f1be339b1404",
+      "title": "特朗普警告共和党人芯片出口法案将使对台湾的攻击“不可避免”",
+      "url": "https://aihot.bt199.com/news/f1be339b1404/",
+      "original_url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+      "source": "TechCrunch AI",
+      "date": "2026-12-27",
+      "summary": "据报道，代表唐纳德·特朗普总统发出的一条信息警告国会共和党人，新的芯片出口管制“实际上可能会导致第三次世界大战”"
+    },
+    {
+      "id": "9cf3196e7a8f",
+      "title": "谷歌表示正在增加防护措施以防止 Gemini 削弱密码学",
+      "url": "https://aihot.bt199.com/news/9cf3196e7a8f/",
+      "original_url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+      "source": "TechCrunch AI",
+      "date": "2026-12-27",
+      "summary": "对于科技公司来说，以安全的名义限制人工智能模型的功能可能是一个令人担忧的决定"
+    },
+    {
+      "id": "bb69dc8111a6",
+      "title": "特朗普拒绝签署更严格的人工智能出口管制法案，但将让它成为法律",
+      "url": "https://aihot.bt199.com/news/bb69dc8111a6/",
+      "original_url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+      "source": "The Verge AI",
+      "date": "2026-12-28",
+      "summary": "据 CNBC 早些时候报道，唐纳德·特朗普总统表示，他不会签署限制中国获得先进人工智能芯片的出口管制法案，但将允许该法案…"
+    },
+    {
+      "id": "7d928031c30a",
+      "title": "我已准备好将我的收件箱交给人工智能",
+      "url": "https://aihot.bt199.com/news/7d928031c30a/",
+      "original_url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+      "source": "The Verge AI",
+      "date": "2026-12-28",
+      "summary": "我再也不想直接查看我的电子邮件收件箱了。我删除了电子邮件，然后第二天它们又回来了。我从列表中取消订阅，然后不知何故我又重…"
+    },
+    {
+      "id": "138f3850dbcf",
+      "title": "这种不可见光可以使室内空气更安全",
+      "url": "https://aihot.bt199.com/news/138f3850dbcf/",
+      "original_url": "https://www.technologyreview.com/2026/12/28/1151713/far-uvc-invisible-light-makes-indoor-air-safer/",
+      "source": "MIT Tech Review",
+      "date": "2026-12-28",
+      "summary": "流感病毒搭乘微小的呼吸道颗粒，从感染者的肺部侵入。在其他人吸入病毒之前，空气过滤器可能会捕获它，通风可能会将其带到室外…"
+    },
+    {
+      "id": "e084949335b8",
+      "title": "微型追踪器正在解开昆虫的生活",
+      "url": "https://aihot.bt199.com/news/e084949335b8/",
+      "original_url": "https://www.technologyreview.com/2026/12/25/1151688/tiny-trackers-unlocking-lives-insects/",
+      "source": "MIT Tech Review",
+      "date": "2026-12-25",
+      "summary": "在贾雷特·丹尼尔斯手机上的应用程序中，他可以看到从佛罗里达州中部向北延伸的一排小蓝点。他们从盖恩斯维尔附近开始，再次出现…"
+    },
+    {
+      "id": "7b4efa7fa5db",
+      "title": "2026 年是人工智能永远改变安全的一年",
+      "url": "https://aihot.bt199.com/news/7b4efa7fa5db/",
+      "original_url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
+      "source": "Ars Technica AI",
+      "date": "2026-12-28",
+      "summary": "人工智能在当今安全体系中的作用的好处、坏处和炒作"
+    },
+    {
+      "id": "401fd1446a13",
+      "title": "告别传统模式：生成式 AI 如何重构直播新生态？",
+      "url": "https://aihot.bt199.com/news/401fd1446a13/",
+      "original_url": "https://www.infoq.cn/article/c8Fiq0xJpmtZWs2UCkb1?utm_source=rss&utm_medium=article",
+      "source": "InfoQ AI",
+      "date": "2026-12-28",
+      "summary": ""
+    },
+    {
+      "id": "5d2471faf2f9",
+      "title": "2026企业级Agent实战案例精选",
+      "url": "https://aihot.bt199.com/news/5d2471faf2f9/",
+      "original_url": "https://www.infoq.cn/minibook/QgKJ4BSEBdAldeNJlXoP?utm_source=rss&utm_medium=article",
+      "source": "InfoQ AI",
+      "date": "2026-12-28",
+      "summary": ""
+    },
+    {
+      "id": "fc130e622136",
+      "title": "AI 时代技术团队独有的人类优势",
+      "url": "https://aihot.bt199.com/news/fc130e622136/",
+      "original_url": "https://www.infoq.cn/article/HVZOhP4kCwPsbp0vmDqo?utm_source=rss&utm_medium=article",
+      "source": "InfoQ AI",
+      "date": "2026-12-28",
+      "summary": ""
+    }
+  ],
+  "models_curated": {
+    "updated_at": "2026-12-28T15:58:51.330799",
+    "total": 33,
+    "categories": [
+      {
+        "id": "top",
+        "name": "🔥 顶级通用大模型",
+        "subtitle": "现在最值得关注、综合能力最强的一线模型",
+        "count": 7
+      },
+      {
+        "id": "coding",
+        "name": "💻 编程最强模型",
+        "subtitle": "写代码、改代码、做 Agent 开发最常用的一批模型",
+        "count": 4
+      },
+      {
+        "id": "multimodal",
+        "name": "👁️ 多模态主力模型",
+        "subtitle": "图文理解、视觉问答、复杂输入处理的主力模型",
+        "count": 4
+      },
+      {
+        "id": "image",
+        "name": "🎨 图像生成主力",
+        "subtitle": "当前最常用、效果最稳的一线生图模型",
+        "count": 3
+      },
+      {
+        "id": "video",
+        "name": "🎬 视频生成主力",
+        "subtitle": "当下最值得关注的视频生成模型与工作流主力",
+        "count": 4
+      },
+      {
+        "id": "open",
+        "name": "🌍 开源旗舰模型",
+        "subtitle": "社区采用度高、真正有人用的开源主力模型",
+        "count": 5
+      },
+      {
+        "id": "watch",
+        "name": "🧪 值得关注的新锐模型",
+        "subtitle": "还在快速爬升、值得盯着看的新一代模型",
+        "count": 6
+      }
+    ],
+    "items": [
+      {
+        "name": "GPT-6.2 Cyber",
+        "provider": "OpenAI",
+        "category": "top",
+        "source": "OpenRouter",
+        "badge": "综合王者",
+        "meta": "1.1M 上下文",
+        "freshness": "2026-12-21",
+        "why": "OpenAI 最新一线通用主力，推理、写作、执行力都很强",
+        "tags": [
+          "文本"
+        ],
+        "url": "https://openrouter.ai/openai/gpt-6.2-cyber"
+      },
+      {
+        "name": "Claude Fable 5.2",
+        "provider": "Anthropic",
+        "category": "top",
+        "source": "OpenRouter",
+        "badge": "长文与复杂任务",
+        "meta": "1M 上下文",
+        "freshness": "2026-11-09",
+        "why": "Anthropic 当前旗舰线，复杂任务稳定性强，长上下文和专业写作很能打",
+        "tags": [
+          "多模态",
+          "文本",
+          "图像"
+        ],
+        "url": "https://openrouter.ai/anthropic/claude-fable-5.2"
+      },
+      {
+        "name": "GLM 5.4",
+        "provider": "Z.ai",
+        "category": "top",
+        "source": "OpenRouter",
+        "badge": "国产主力",
+        "meta": "1.0M 上下文",
+        "freshness": "2026-12-02",
+        "why": "智谱当前一代通用旗舰模型，通用与编程能力兼顾",
+        "tags": [
+          "多模态",
+          "文本",
+          "图像",
+          "视频"
+        ],
+        "url": "https://openrouter.ai/z-ai/glm-5.4"
+      },
+      {
+        "name": "DeepSeek V4.1 Flash",
+        "provider": "DeepSeek",
+        "category": "top",
+        "source": "OpenRouter",
+        "badge": "国产旗舰",
+        "meta": "1.0M 上下文",
+        "freshness": "2026-09-10",
+        "why": "DeepSeek 当前主力：官方已把 V4-Pro 的请求全部路由到 V4.1-Flash，速度与性价比更优",
+        "tags": [
+          "多模态",
+          "文本",
+          "图像"
+        ],
+        "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash"
+      },
+      {
+        "name": "MiniMax M4",
+        "provider": "MiniMax",
+        "category": "top",
+        "source": "OpenRouter",
+        "badge": "国产长上下文主力",
+        "meta": "1.0M 上下文",
+        "freshness": "2026-12-03",
+        "why": "MiniMax 当前旗舰通用线，国产长上下文一线主力",
+        "tags": [
+          "多模态",
+          "文本",
+          "图像",
+          "视频"
+        ],
+        "url": "https://openrouter.ai/minimax/minimax-m4"
+      },
+      {
+        "name": "Qwen3.8 Max (0902)",
+        "provider": "Qwen",
+        "category": "top",
+        "source": "OpenRouter",
+        "badge": "国产编码主力",
+        "meta": "1M 上下文",
+        "freshness": "2026-09-03",
+        "why": "通义千问当前旗舰，2026-09-03 的 3.8 Max 快照，1M 上下文，代码与通用兼顾",
+        "tags": [
+          "多模态",
+          "文本",
+          "图像",
+          "视频"
+        ],
+        "url": "https://openrouter.ai/qwen/qwen3.8-max-0902"
+      },
+      {
+        "name": "Gemini 3.8 Flash",
+        "provider": "Google",
+        "category": "top",
+        "source": "OpenRouter",
+        "badge": "谷歌新锐",
+        "meta": "1.0M 上下文",
+        "freshness": "2026-09-02",
+        "why": "Google 当前最新 Flash 线，2026-09-02 发布，速度快、单价低",
+        "tags": [
+          "多模态",
+          "文本",
+          "图像",
+          "视频"
+        ],
+        "url": "https://openrouter.ai/google/gemini-3.8-flash"
+      },
+      {
+        "name": "GPT-6.2 Astra Pro",
+        "provider": "OpenAI",
+        "category": "coding",
+        "source": "OpenRouter",
+        "badge": "重度编码",
+        "meta": "1.1M 上下文",
+        "freshness": "2026-11-17",
+        "why": "OpenAI 最新 Pro 线，适合复杂工程任务和严肃编程场景",
+        "tags": [
+          "多模态",
+          "文本",
+          "图像"
+        ],
+        "url": "https://openrouter.ai/openai/gpt-6.2-astra-pro"
+      },
+      {
+        "name": "Claude Sonnet 5.6",
+        "provider": "Anthropic",
+        "category": "coding",
+        "source": "OpenRouter",
+        "badge": "开发者高频",
+        "meta": "1M 上下文",
+        "freshness": "2026-12-21",
+        "why": "Claude Code 生态当前主力底座，真实工程开发采用广",
+        "tags": [
+          "多模态",
+          "文本",
+          "图像"
+        ],
+        "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
+      },
+      {
+        "name": "Kimi K2.7 Code",
+        "provider": "MoonshotAI",
+        "category": "coding",
+        "source": "OpenRouter",
+        "badge": "Kimi 编程线",
+        "meta": "262K 上下文",
+        "freshness": "2026-06-12",
+        "why": "月之暗面编码专用线当前版本（2026-06-12），通用旗舰 K3 见开源榜",
+        "tags": [
+          "多模态",
+          "文本",
+          "图像"
+        ],
+        "url": "https://openrouter.ai/moonshotai/kimi-k2.7-code"
+      },
+      {
+        "name": "Qwen3-Coder-Next",
+        "provider": "Qwen",
+        "category": "coding",
+        "source": "HuggingFace",
+        "badge": "开源代码旗舰",
+        "meta": "❤️ 1317",
+        "freshness": "2026-01-30",
+        "why": "开源阵营里实用度高，开发者关注度高",
+        "tags": [
+          "文本"
+        ],
+        "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next"
+      },
+      {
+        "name": "GPT-5.4 Image 2",
+        "provider": "OpenAI",
+        "category": "multimodal",
+        "source": "OpenRouter",
+        "badge": "图文一体",
+        "meta": "272K 上下文",
+        "freshness": "2026-04-21",
+        "why": "OpenAI 最新图像/多模态模型，适合复杂多模态工作流",
+        "tags": [
+          "多模态",
+          "文本",
+          "图像"
+        ],
+        "url": "https://openrouter.ai/openai/gpt-5.4-image-2"
+      },
+      {
+        "name": "GLM 5V Turbo",
+        "provider": "Z.ai",
+        "category": "multimodal",
+        "source": "OpenRouter",
+        "badge": "视觉国产主力",
+        "meta": "202K 上下文",
+        "freshness": "2026-04-01",
+        "why": "国产视觉多模态里很值得关注",
+        "tags": [
+          "多模态",
+          "文本",
+          "图像",
+          "视频"
+        ],
+        "url": "https://openrouter.ai/z-ai/glm-5v-turbo"
+      },
+      {
+        "name": "gemma-4-31B-it",
+        "provider": "google",
+        "category": "multimodal",
+        "source": "HuggingFace",
+        "badge": "开源多模态热门",
+        "meta": "❤️ 2237",
+        "freshness": "2026-03-11",
+        "why": "Google 阵营近期开源关注度很高",
+        "tags": [
+          "多模态"
+        ],
+        "url": "https://huggingface.co/google/gemma-4-31B-it"
+      },
+      {
+        "name": "HY-Embodied-0.5",
+        "provider": "tencent",
+        "category": "multimodal",
+        "source": "HuggingFace",
+        "badge": "具身方向",
+        "meta": "❤️ 892",
+        "freshness": "2026-04-02",
+        "why": "具身智能方向里值得盯的代表模型",
+        "tags": [
+          "多模态"
+        ],
+        "url": "https://huggingface.co/tencent/HY-Embodied-0.5"
+      },
+      {
+        "name": "Z-Image-Turbo",
+        "provider": "Tongyi-MAI",
+        "category": "image",
+        "source": "HuggingFace",
+        "badge": "开源生图新主力",
+        "meta": "❤️ 4488",
+        "freshness": "2025-11-25",
+        "why": "通义新一代开源生图模型，是当前开源图像方向更值得看的一档",
+        "tags": [
+          "图像生成"
+        ],
+        "url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+      },
+      {
+        "name": "Nano Banana Pro (Gemini 3 Pro Image)",
+        "provider": "Google",
+        "category": "image",
+        "source": "OpenRouter",
+        "badge": "谷歌图像主力",
+        "meta": "131K 上下文",
+        "freshness": "2026-06-18",
+        "why": "Nano Banana Pro，Google 图像生成主力线，国内用户视角不能缺",
+        "tags": [
+          "多模态",
+          "文本",
+          "图像"
+        ],
+        "url": "https://openrouter.ai/google/gemini-3-pro-image"
+      },
+      {
+        "name": "Nano Banana 2 (Gemini 3.1 Flash Image)",
+        "provider": "Google",
+        "category": "image",
+        "source": "OpenRouter",
+        "badge": "轻量图像快模",
+        "meta": "131K 上下文",
+        "freshness": "2026-06-18",
+        "why": "Nano Banana 2，适合轻量快速出图与产品化场景",
+        "tags": [
+          "多模态",
+          "文本",
+          "图像"
+        ],
+        "url": "https://openrouter.ai/google/gemini-3.1-flash-image"
+      },
+      {
+        "name": "Seedance 2.5",
+        "provider": "ByteDance Seed",
+        "category": "video",
+        "source": "官方补充",
+        "badge": "最新视频王炸",
+        "meta": "官方发布",
+        "freshness": "",
+        "why": "字节当前视频主力，2026-08 上线，单次可生成 30 秒连续片段",
+        "tags": [
+          "视频生成",
+          "原生音频"
+        ],
+        "url": "https://seed.bytedance.com/"
+      },
+      {
+        "name": "Kling 3.0",
+        "provider": "快手可灵",
+        "category": "video",
+        "source": "官方补充",
+        "badge": "国内视频主力",
+        "meta": "官网可用",
+        "freshness": "",
+        "why": "可灵当前 3.0，智能分镜与原生音画同步，国内使用面很大",
+        "tags": [
+          "视频生成"
+        ],
+        "url": "https://app.klingai.com/global/"
+      },
+      {
+        "name": "Runway Gen-4.5",
+        "provider": "Runway",
+        "category": "video",
+        "source": "官方补充",
+        "badge": "国际视频主力",
+        "meta": "官方发布",
+        "freshness": "",
+        "why": "Runway 当前最新视频模型，运动质量与提示遵循度都有提升",
+        "tags": [
+          "视频生成"
+        ],
+        "url": "https://runway.com/research/introducing-runway-gen-4.5"
+      },
+      {
+        "name": "LTX-2.5",
+        "provider": "Lightricks",
+        "category": "video",
+        "source": "HuggingFace",
+        "badge": "开源视频新锐",
+        "meta": "❤️ 211",
+        "freshness": "2026-07-23",
+        "why": "Lightricks 当前开源视频线，2026-08 发布，开源阵营里热度最高的一档",
+        "tags": [
+          "视频生成"
+        ],
+        "url": "https://huggingface.co/Lightricks/LTX-2.5"
+      },
+      {
+        "name": "Qwen3.8-27B",
+        "provider": "Qwen",
+        "category": "open",
+        "source": "HuggingFace",
+        "badge": "开源通用王者",
+        "meta": "❤️ 8612",
+        "freshness": "2026-08-05",
+        "why": "Qwen 当前代际开源主力，点赞与采用度都是新模型里最高的一档",
+        "tags": [
+          "多模态"
+        ],
+        "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
+      },
+      {
+        "name": "Kimi-K3",
+        "provider": "moonshotai",
+        "category": "open",
+        "source": "HuggingFace",
+        "badge": "开源新热门",
+        "meta": "❤️ 5518",
+        "freshness": "2026-06-13",
+        "why": "月之暗面最新开源线，讨论度与关注度都很高",
+        "tags": [
+          "多模态"
+        ],
+        "url": "https://huggingface.co/moonshotai/Kimi-K3"
+      },
+      {
+        "name": "DeepSeek-V4-Flash",
+        "provider": "deepseek-ai",
+        "category": "open",
+        "source": "HuggingFace",
+        "badge": "开源推理主力",
+        "meta": "❤️ 1238",
+        "freshness": "2026-04-22",
+        "why": "DeepSeek 开源线当前主力（V4-Pro 已被官方路由到 V4.1-Flash）",
+        "tags": [
+          "文本"
+        ],
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+      },
+      {
+        "name": "gpt-oss-120b",
+        "provider": "openai",
+        "category": "open",
+        "source": "HuggingFace",
+        "badge": "OpenAI 开源线",
+        "meta": "❤️ 4806",
+        "freshness": "2025-08-04",
+        "why": "OpenAI 的开放权重模型，社区采用面很大",
+        "tags": [
+          "文本"
+        ],
+        "url": "https://huggingface.co/openai/gpt-oss-120b"
+      },
+      {
+        "name": "VibeVoice-ASR",
+        "provider": "microsoft",
+        "category": "open",
+        "source": "HuggingFace",
+        "badge": "语音识别新标杆",
+        "meta": "❤️ 1093",
+        "freshness": "2026-01-21",
+        "why": "接替 Whisper 成为当前开源 ASR 里更值得看的一档",
+        "tags": [
+          "语音识别"
+        ],
+        "url": "https://huggingface.co/microsoft/VibeVoice-ASR"
+      },
+      {
+        "name": "Fusion",
+        "provider": "OpenRouter",
+        "category": "watch",
+        "source": "OpenRouter",
+        "badge": "OpenRouter 新线",
+        "meta": "1M 上下文",
+        "freshness": "2026-06-13",
+        "why": "OpenRouter 自研 Fusion 模型，2026-06-13 发布，值得关注",
+        "tags": [
+          "文本"
+        ],
+        "url": "https://openrouter.ai/openrouter/fusion"
+      },
+      {
+        "name": "Step 3.7 Flash",
+        "provider": "StepFun",
+        "category": "watch",
+        "source": "OpenRouter",
+        "badge": "阶跃星辰新锐",
+        "meta": "256K 上下文",
+        "freshness": "2026-05-28",
+        "why": "阶跃星辰最新 Step 3.7 Flash，2026-05-28 发布",
+        "tags": [
+          "多模态",
+          "文本",
+          "图像",
+          "视频"
+        ],
+        "url": "https://openrouter.ai/stepfun/step-3.7-flash"
+      },
+      {
+        "name": "Nemotron 3.5 Lightning",
+        "provider": "NVIDIA",
+        "category": "watch",
+        "source": "OpenRouter",
+        "badge": "NVIDIA 新动向",
+        "meta": "262K 上下文",
+        "freshness": "2026-08-11",
+        "why": "NVIDIA 最新开源线，2026-08-11 发布，面向常驻 Agent 场景",
+        "tags": [
+          "文本"
+        ],
+        "url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning"
+      },
+      {
+        "name": "GLM 5.3 FlashX",
+        "provider": "Z.ai",
+        "category": "watch",
+        "source": "OpenRouter",
+        "badge": "国产最新发布",
+        "meta": "1.0M 上下文",
+        "freshness": "2026-09-18",
+        "why": "智谱 2026-09-18 刚发布的 FlashX 线，值得盯着看",
+        "tags": [
+          "多模态",
+          "文本",
+          "图像",
+          "视频"
+        ],
+        "url": "https://openrouter.ai/z-ai/glm-5.3-flashx"
+      },
+      {
+        "name": "Qwen3.8-Flash-Next",
+        "provider": "Qwen",
+        "category": "watch",
+        "source": "HuggingFace",
+        "badge": "Qwen 新代际",
+        "meta": "❤️ 2930",
+        "freshness": "2026-08-24",
+        "why": "Qwen3.8 开源线里最新发布的一档，热度上升中",
+        "tags": [
+          "多模态"
+        ],
+        "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
+      },
+      {
+        "name": "MiMo-V2.6-Flash-MOPD",
+        "provider": "Xiaomi",
+        "category": "watch",
+        "source": "OpenRouter",
+        "badge": "自动发现",
+        "meta": "1.0M 上下文",
+        "freshness": "2026-11-23",
+        "why": "从 OpenRouter 自动发现的高关注国产模型，应该进入候选榜单",
+        "tags": [
+          "多模态",
+          "文本",
+          "图像",
+          "视频"
+        ],
+        "url": "https://openrouter.ai/xiaomi/mimo-v2.6-flash-mopd"
+      }
+    ]
+  },
+  "featured_tools": [
+    {
+      "id": "aider",
+      "name": "Aider",
+      "category": "编程",
+      "description": "终端内的AI结对编程工具，支持多文件编辑",
+      "pricing": "开源免费",
+      "free_quota": "完全免费",
+      "use_cases": "终端编程、Git集成、多文件编辑、代码审查",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 80,
+      "detail_url": "https://aihot.bt199.com/tools/aider/",
+      "url": "https://aider.chat"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "category": "对话",
+      "description": "深度求索出品，国产最强开源大模型对话工具",
+      "pricing": "免费 + API 按量",
+      "free_quota": "对话免费",
+      "use_cases": "中文对话、代码生成、数学推理、开源部署",
+      "pros": [
+        "中文能力突出",
+        "完全免费",
+        "代码能力强",
+        "开源模型"
+      ],
+      "cons": [
+        "高峰期偶有繁忙",
+        "插件生态弱",
+        "多模态能力有限"
+      ],
+      "best_for": [
+        "中文用户",
+        "开发者",
+        "研究人员"
+      ],
+      "alternatives": [
+        "chatgpt",
+        "claude",
+        "kimi"
+      ],
+      "score": 70,
+      "detail_url": "https://aihot.bt199.com/tools/deepseek/",
+      "url": "https://chat.deepseek.com"
+    },
+    {
+      "id": "dify",
+      "name": "Dify",
+      "category": "Agent",
+      "description": "开源 LLM 应用开发平台，可视化搭建 AI 应用",
+      "pricing": "开源 + 云服务",
+      "free_quota": "自部署免费",
+      "use_cases": "AI应用搭建、工作流编排、知识库问答、Agent开发",
+      "pros": [
+        "开源可控",
+        "功能全面",
+        "RAG支持好",
+        "部署灵活"
+      ],
+      "cons": [
+        "需要技术基础",
+        "配置复杂",
+        "社区支持有限"
+      ],
+      "best_for": [
+        "开发者",
+        "企业用户",
+        "技术团队"
+      ],
+      "alternatives": [
+        "coze",
+        "langchain",
+        "fastgpt"
+      ],
+      "score": 70,
+      "detail_url": "https://aihot.bt199.com/tools/dify/",
+      "url": "https://dify.ai"
+    },
+    {
+      "id": "flux",
+      "name": "FLUX",
+      "category": "绘画",
+      "description": "新一代开源图像生成模型，质量超越 SD",
+      "pricing": "开源 + 商业 API",
+      "free_quota": "开源版免费",
+      "use_cases": "开源图像生成、本地部署、商业应用",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 70,
+      "detail_url": "https://aihot.bt199.com/tools/flux/",
+      "url": "https://blackforestlabs.ai"
+    },
+    {
+      "id": "notebooklm",
+      "name": "NotebookLM",
+      "category": "办公",
+      "description": "Google 出品的 AI 笔记/知识管理工具",
+      "pricing": "免费",
+      "free_quota": "完全免费",
+      "use_cases": "笔记整理、知识管理、文档问答、学习辅助",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 80,
+      "detail_url": "https://aihot.bt199.com/tools/notebooklm/",
+      "url": "https://notebooklm.google.com"
+    },
+    {
+      "id": "khan-academy-ai",
+      "name": "Khan Academy AI",
+      "category": "教育",
+      "description": "AI导师提供个性化数学、科学学习路径",
+      "pricing": "免费",
+      "free_quota": "完全免费",
+      "use_cases": "数学学习、科学教育、个性化辅导",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 80,
+      "detail_url": "https://aihot.bt199.com/tools/khan-academy-ai/",
+      "url": "https://khanacademy.org"
+    },
+    {
+      "id": "wealthfront",
+      "name": "Wealthfront",
+      "category": "金融",
+      "description": "AI理财顾问，自动化投资组合管理",
+      "pricing": "0.25%管理费",
+      "free_quota": "首$5000免费",
+      "use_cases": "投资管理、理财规划、资产配置",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 70,
+      "detail_url": "https://aihot.bt199.com/tools/wealthfront/",
+      "url": "https://wealthfront.com"
+    },
+    {
+      "id": "h2o-ai",
+      "name": "H2O.ai",
+      "category": "数据分析",
+      "description": "开源AI平台，自动化机器学习",
+      "pricing": "开源 + 企业版",
+      "free_quota": "开源免费",
+      "use_cases": "机器学习、预测分析、开源AI",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 70,
+      "detail_url": "https://aihot.bt199.com/tools/h2o-ai/",
+      "url": "https://h2o.ai"
+    },
+    {
+      "id": "resumeai",
+      "name": "ResumeAI",
+      "category": "简历",
+      "description": "免费 ATS 简历检查器，粘贴简历即得独立评分与改进建议",
+      "pricing": "免费 + 订阅",
+      "free_quota": "匿名每日 3 次 / 免费账号每日 10 次",
+      "use_cases": "ATS 兼容性检查、简历评分、按职位描述做针对性优化",
+      "pros": [
+        "免费额度公开透明",
+        "无需注册即可试用",
+        "可粘贴职位描述做匹配反馈"
+      ],
+      "cons": [
+        "聚焦 ATS 兼容性，不做完整排版设计",
+        "中文简历效果需自行验证"
+      ],
+      "best_for": [
+        "求职者",
+        "转行人群",
+        "应届生"
+      ],
+      "alternatives": [
+        "jobscan",
+        "rezi",
+        "teal"
+      ],
+      "score": 70,
+      "detail_url": "https://aihot.bt199.com/tools/resumeai/",
+      "url": "https://withresumeai.com/"
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "category": "本地模型",
+      "description": "本地运行大模型的最简单方式",
+      "pricing": "开源免费",
+      "free_quota": "完全免费",
+      "use_cases": "本地模型运行、离线使用、隐私保护、开发测试",
+      "pros": [
+        "本地运行",
+        "完全隐私",
+        "支持多种模型",
+        "简单易用"
+      ],
+      "cons": [
+        "需要硬件配置",
+        "模型选择有限",
+        "无云端同步"
+      ],
+      "best_for": [
+        "隐私敏感用户",
+        "技术爱好者",
+        "离线场景"
+      ],
+      "alternatives": [
+        "lmstudio",
+        "gpt4all",
+        "jan"
+      ],
+      "score": 80,
+      "detail_url": "https://aihot.bt199.com/tools/ollama/",
+      "url": "https://ollama.com"
+    },
+    {
+      "id": "可灵",
+      "name": "可灵 AI",
+      "category": "视频",
+      "description": "快手出品的 AI 视频生成工具，国产最强",
+      "pricing": "免费 + 会员",
+      "free_quota": "每日免费额度",
+      "use_cases": "",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 70,
+      "detail_url": "https://aihot.bt199.com/tools/%E5%8F%AF%E7%81%B5/",
+      "url": "https://klingai.com"
+    },
+    {
+      "id": "whisper",
+      "name": "Whisper",
+      "category": "语音",
+      "description": "OpenAI 开源语音识别模型",
+      "pricing": "开源免费",
+      "free_quota": "完全免费",
+      "use_cases": "",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 80,
+      "detail_url": "https://aihot.bt199.com/tools/whisper/",
+      "url": "https://github.com/openai/whisper"
+    },
+    {
+      "id": "suno",
+      "name": "Suno",
+      "category": "音乐",
+      "description": "AI 音乐生成工具，输入文字生成歌曲",
+      "pricing": "免费 + Pro $10/月",
+      "free_quota": "每日 5 首免费",
+      "use_cases": "歌曲创作、背景音乐、短视频配乐、音乐灵感",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 60,
+      "detail_url": "https://aihot.bt199.com/tools/suno/",
+      "url": "https://suno.com"
+    },
+    {
+      "id": "ada-health",
+      "name": "Ada Health",
+      "category": "健康",
+      "description": "AI症状检查器，提供健康评估和建议",
+      "pricing": "免费",
+      "free_quota": "完全免费",
+      "use_cases": "症状检查、健康评估、医疗建议",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 80,
+      "detail_url": "https://aihot.bt199.com/tools/ada-health/",
+      "url": "https://ada.com"
+    },
+    {
+      "id": "google-translate",
+      "name": "Google Translate",
+      "category": "翻译",
+      "description": "谷歌AI翻译，支持100+语言",
+      "pricing": "免费",
+      "free_quota": "完全免费",
+      "use_cases": "实时翻译、网页翻译、多语言交流",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 80,
+      "detail_url": "https://aihot.bt199.com/tools/google-translate/",
+      "url": "https://translate.google.com"
+    },
+    {
+      "id": "fathom",
+      "name": "Fathom",
+      "category": "会议",
+      "description": "AI会议记录，自动总结行动项",
+      "pricing": "免费",
+      "free_quota": "完全免费",
+      "use_cases": "会议总结、行动项跟踪、团队同步",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 80,
+      "detail_url": "https://aihot.bt199.com/tools/fathom/",
+      "url": "https://fathom.video"
+    },
+    {
+      "id": "火山写作",
+      "name": "火山写作",
+      "category": "写作",
+      "description": "字节跳动出品的AI写作工具",
+      "pricing": "免费",
+      "free_quota": "完全免费",
+      "use_cases": "",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 80,
+      "detail_url": "https://aihot.bt199.com/tools/%E7%81%AB%E5%B1%B1%E5%86%99%E4%BD%9C/",
+      "url": "https://writingo.net"
+    },
+    {
+      "id": "donotpay",
+      "name": "DoNotPay",
+      "category": "法律",
+      "description": "AI律师，自动处理罚单、取消订阅等法律事务",
+      "pricing": "订阅制",
+      "free_quota": "首次免费",
+      "use_cases": "罚单申诉、订阅取消、消费者权益",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 70,
+      "detail_url": "https://aihot.bt199.com/tools/donotpay/",
+      "url": "https://donotpay.com"
+    },
+    {
+      "id": "drift",
+      "name": "Drift",
+      "category": "客服",
+      "description": "AI对话营销，实时聊天和销售自动化",
+      "pricing": "企业定价",
+      "free_quota": "基础聊天免费",
+      "use_cases": "销售支持、实时聊天、潜在客户开发",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 70,
+      "detail_url": "https://aihot.bt199.com/tools/drift/",
+      "url": "https://drift.com"
+    },
+    {
+      "id": "klaviyo",
+      "name": "Klaviyo",
+      "category": "电商",
+      "description": "AI邮件营销平台，电商自动化",
+      "pricing": "免费 + 按联系人计费",
+      "free_quota": "250联系人免费",
+      "use_cases": "邮件营销、客户分群、销售自动化",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 70,
+      "detail_url": "https://aihot.bt199.com/tools/klaviyo/",
+      "url": "https://klaviyo.com"
+    },
+    {
+      "id": "marketmuse",
+      "name": "MarketMuse",
+      "category": "营销",
+      "description": "AI内容策略平台，优化SEO和内容规划",
+      "pricing": "订阅制 $149+/月",
+      "free_quota": "有限免费分析",
+      "use_cases": "SEO优化、内容规划、竞争分析",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 60,
+      "detail_url": "https://aihot.bt199.com/tools/marketmuse/",
+      "url": "https://marketmuse.com"
+    },
+    {
+      "id": "秘塔搜索",
+      "name": "秘塔 AI 搜索",
+      "category": "搜索",
+      "description": "国产 AI 搜索引擎，中文体验优秀",
+      "pricing": "免费",
+      "free_quota": "完全免费",
+      "use_cases": "",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 80,
+      "detail_url": "https://aihot.bt199.com/tools/%E7%A7%98%E5%A1%94%E6%90%9C%E7%B4%A2/",
+      "url": "https://metaso.cn"
+    },
+    {
+      "id": "canva-ai",
+      "name": "Canva AI",
+      "category": "设计",
+      "description": "AI设计助手，模板和智能设计建议",
+      "pricing": "免费 + Pro $13/月",
+      "free_quota": "基础功能免费",
+      "use_cases": "平面设计、社交媒体、演示文稿",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 60,
+      "detail_url": "https://aihot.bt199.com/tools/canva-ai/",
+      "url": "https://canva.com"
+    },
+    {
+      "id": "vllm",
+      "name": "vLLM",
+      "category": "推理引擎",
+      "description": "高性能 LLM 推理引擎，PagedAttention",
+      "pricing": "开源免费",
+      "free_quota": "完全免费",
+      "use_cases": "",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 80,
+      "detail_url": "https://aihot.bt199.com/tools/vllm/",
+      "url": "https://github.com/vllm-project/vllm"
+    }
+  ],
+  "top_agents": [
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "type": "助手 Agent",
+      "description": "🦞 你的个人AI助手，跨平台、全功能。Any OS, Any Platform",
+      "pricing": "开源免费",
+      "stars": 362093,
+      "trending": true,
+      "url": "https://github.com/openclaw/openclaw"
+    },
+    {
+      "id": "dify",
+      "name": "Dify",
+      "type": "平台 Agent",
+      "description": "开源LLM应用开发平台，可视化构建AI Agent",
+      "pricing": "开源 + Cloud",
+      "stars": 138737,
+      "trending": true,
+      "url": "https://github.com/langgenius/dify"
+    },
+    {
+      "id": "hermes-agent",
+      "name": "Hermes Agent",
+      "type": "助手 Agent",
+      "description": "Nous Research 开源 AI Agent 框架，支持 Telegram、Discord 和命令行，内置长期记忆、技能系统和自动化工作流。",
+      "pricing": "开源 + API费用",
+      "stars": 109378,
+      "trending": true,
+      "url": "https://github.com/NousResearch/hermes-agent"
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "type": "编程 Agent",
+      "description": "Google 开源的终端 AI Agent，直接在命令行调用 Gemini 模型完成编码、文件操作等任务",
+      "pricing": "免费",
+      "stars": 102078,
+      "trending": true,
+      "url": "https://github.com/google-gemini/gemini-cli"
+    },
+    {
+      "id": "browser-use",
+      "name": "Browser Use",
+      "type": "浏览器 Agent",
+      "description": "让AI控制浏览器的Agent框架，Python实现",
+      "pricing": "开源免费",
+      "stars": 89383,
+      "trending": true,
+      "url": "https://github.com/browser-use/browser-use"
+    },
+    {
+      "id": "autoresearch",
+      "name": "Autoresearch",
+      "type": "研究 Agent",
+      "description": "Karpathy 出品的自动研究 Agent，在单 GPU 上自动进行 nanochat 训练研究，自动化 AI 实验流程",
+      "pricing": "免费开源",
+      "stars": 75443,
+      "trending": true,
+      "url": "https://github.com/karpathy/autoresearch"
+    },
+    {
+      "id": "autogen",
+      "name": "AutoGen",
+      "type": "多 Agent",
+      "description": "微软多Agent对话框架，支持复杂任务协作",
+      "pricing": "开源免费",
+      "stars": 57319,
+      "trending": true,
+      "url": "https://github.com/microsoft/autogen"
+    },
+    {
+      "id": "flowise",
+      "name": "Flowise",
+      "type": "平台 Agent",
+      "description": "拖拽式AI Agent构建平台，可视化编排LLM工作流",
+      "pricing": "开源 + Cloud",
+      "stars": 52145,
+      "trending": true,
+      "url": "https://github.com/FlowiseAI/Flowise"
+    },
+    {
+      "id": "crewai",
+      "name": "CrewAI",
+      "type": "多 Agent",
+      "description": "角色扮演式多Agent协作框架，Agent可分工合作",
+      "pricing": "开源 + Pro",
+      "stars": 49499,
+      "trending": true,
+      "url": "https://github.com/crewAIInc/crewAI"
+    },
+    {
+      "id": "mempalace",
+      "name": "MemPalace",
+      "type": "平台 Agent",
+      "description": "最强开源 AI 记忆系统，号称性能超越 Mem0 等方案，且完全免费开源",
+      "pricing": "免费",
+      "stars": 48883,
+      "trending": true,
+      "url": "https://github.com/MemPalace/mempalace"
+    },
+    {
+      "id": "aider",
+      "name": "Aider",
+      "type": "编程 Agent",
+      "description": "终端AI结对编程工具，支持多模型",
+      "pricing": "开源免费",
+      "stars": 43688,
+      "trending": true,
+      "url": "https://github.com/Aider-AI/aider"
+    },
+    {
+      "id": "goose",
+      "name": "Goose",
+      "type": "编程 Agent",
+      "description": "开源可扩展AI编码Agent，安装执行编辑测试，支持任意LLM",
+      "pricing": "开源免费",
+      "stars": 42982,
+      "trending": true,
+      "url": "https://github.com/aaif-goose/goose"
+    },
+    {
+      "id": "tabby",
+      "name": "Tabby",
+      "type": "编程 Agent",
+      "description": "自托管 AI 代码助手，支持代码补全、问答，数据不出服务器，企业友好",
+      "pricing": "开源免费",
+      "stars": 33442,
+      "trending": true,
+      "url": "https://github.com/TabbyML/tabby"
+    },
+    {
+      "id": "graphify",
+      "name": "Graphify",
+      "type": "编程 Agent",
+      "description": "将代码、文档、论文自动构建为可查询知识图谱，兼容 Claude Code/Cursor/Gemini CLI 等10+工具",
+      "pricing": "免费",
+      "stars": 32623,
+      "trending": true,
+      "url": "https://github.com/safishamsi/graphify"
+    },
+    {
+      "id": "langgraph",
+      "name": "LangGraph",
+      "type": "多 Agent",
+      "description": "LangChain出品的有状态Agent编排框架",
+      "pricing": "开源免费",
+      "stars": 29966,
+      "trending": true,
+      "url": "https://github.com/langchain-ai/langgraph"
+    },
+    {
+      "id": "open-deep-research",
+      "name": "SmolAgents",
+      "type": "研究 Agent",
+      "description": "Hugging Face 轻量级 AI Agent 框架，主打代码优先、工具调用和快速搭建研究/自动化智能体。",
+      "pricing": "开源免费",
+      "stars": 26805,
+      "trending": true,
+      "url": "https://github.com/huggingface/smolagents"
+    },
+    {
+      "id": "gpt-researcher",
+      "name": "GPT Researcher",
+      "type": "研究 Agent",
+      "description": "AI研究助手，自动搜索+分析+生成报告",
+      "pricing": "开源 + API费用",
+      "stars": 26601,
+      "trending": true,
+      "url": "https://github.com/assafelovic/gpt-researcher"
+    },
+    {
+      "id": "opencli",
+      "name": "OpenCLI",
+      "type": "自动化 Agent",
+      "description": "通用 CLI 中心和 AI 原生运行时，将任何网站和工具变成你的命令行",
+      "pricing": "免费开源",
+      "stars": 16762,
+      "trending": true,
+      "url": "https://github.com/jackwener/OpenCLI"
+    },
+    {
+      "id": "pydantic-ai",
+      "name": "PydanticAI",
+      "type": "编程 Agent",
+      "description": "Pydantic 团队出品的 AI Agent 框架，类型安全、依赖注入，Python 开发者首选",
+      "pricing": "开源免费",
+      "stars": 16547,
+      "trending": true,
+      "url": "https://github.com/pydantic/pydantic-ai"
+    },
+    {
+      "id": "plandex",
+      "name": "Plandex",
+      "type": "编程 Agent",
+      "description": "面向大型项目的开源AI编码Agent，终端内全自主开发",
+      "pricing": "开源 + API费用",
+      "stars": 15275,
+      "trending": true,
+      "url": "https://github.com/plandex-ai/plandex"
+    }
+  ],
+  "providers": [
+    {
+      "id": "xiaomi",
+      "name": "小米 MiMo",
+      "type": "国产",
+      "provider_kind": "model_author",
+      "pricing": "按量计费",
+      "live_summary": "OpenRouter 已收录 4 个该作者/厂商相关模型，最近更新为 MiMo-V2.6-Flash-MOPD",
+      "latest_models": [
+        "MiMo-V2.6-Flash-MOPD",
+        "MiMo-V2.6-Pro-UltraSpeed",
+        "MiMo-V2.6-Flash"
+      ],
+      "url": "https://platform.xiaomimimo.com?ref=A3JKSD"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "type": "国际",
+      "provider_kind": "model_author",
+      "pricing": "按量计费",
+      "live_summary": "OpenRouter 已收录 94 个该作者/厂商相关模型，最近更新为 GPT-6.2 Cyber",
+      "latest_models": [
+        "GPT-6.2 Cyber",
+        "GPT-6.3 Astra",
+        "GPT-6.3 Astra (batch)"
+      ],
+      "url": "https://openai.com"
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "type": "国际",
+      "provider_kind": "model_author",
+      "pricing": "按量计费",
+      "live_summary": "OpenRouter 已收录 37 个该作者/厂商相关模型，最近更新为 Claude Opus 5.6",
+      "latest_models": [
+        "Claude Opus 5.6",
+        "Claude Opus 5.6 (batch)",
+        "Claude Sonnet 5.6"
+      ],
+      "url": "https://anthropic.com"
+    },
+    {
+      "id": "google",
+      "name": "Google AI",
+      "type": "国际",
+      "provider_kind": "model_author",
+      "pricing": "按量计费",
+      "live_summary": "OpenRouter 已收录 52 个该作者/厂商相关模型，最近更新为 Gemini Helium",
+      "latest_models": [
+        "Gemini Helium",
+        "Gemini Helium (batch)",
+        "Lyria 4"
+      ],
+      "url": "https://ai.google.dev"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "type": "国产",
+      "provider_kind": "model_author",
+      "pricing": "超低价",
+      "live_summary": "OpenRouter 已收录 22 个该作者/厂商相关模型，最近更新为 DeepSeek V4.1 Flash 1214",
+      "latest_models": [
+        "DeepSeek V4.1 Flash 1214",
+        "DeepSeek V4.1 Flash 1214 (batch)",
+        "DeepSeek V4.1 Flash 1214 (TEE)"
+      ],
+      "url": "https://deepseek.com"
+    },
+    {
+      "id": "alibaba",
+      "name": "阿里云 通义",
+      "type": "国产",
+      "provider_kind": "model_author",
+      "pricing": "免费额度+按量",
+      "live_summary": "OpenRouter 已收录 51 个该作者/厂商相关模型，最近更新为 Qwen4 35B A3B",
+      "latest_models": [
+        "Qwen4 35B A3B",
+        "Qwen4 35B A3B (batch)",
+        "Qwen4 35B A3B (TEE)"
+      ],
+      "url": "https://tongyi.aliyun.com"
+    },
+    {
+      "id": "baidu",
+      "name": "百度 文心",
+      "type": "国产",
+      "provider_kind": "model_author",
+      "pricing": "免费额度+按量",
+      "live_summary": "OpenRouter 已收录 2 个该作者/厂商相关模型，最近更新为 ERNIE-5.5-Flash-Preview",
+      "latest_models": [
+        "ERNIE-5.5-Flash-Preview",
+        "ERNIE-Light-DT-1.0"
+      ],
+      "url": "https://yiyan.baidu.com"
+    },
+    {
+      "id": "bytedance",
+      "name": "字节 豆包",
+      "type": "国产",
+      "provider_kind": "model_author",
+      "pricing": "免费额度",
+      "live_summary": "OpenRouter 已收录 4 个该作者/厂商相关模型，最近更新为 Seed 2.1 Turbo",
+      "latest_models": [
+        "Seed 2.1 Turbo",
+        "Seed-2.0-Lite",
+        "Seed-2.0-Mini"
+      ],
+      "url": "https://www.doubao.com"
+    },
+    {
+      "id": "tencent",
+      "name": "腾讯 混元",
+      "type": "国产",
+      "provider_kind": "model_author",
+      "pricing": "免费额度+按量",
+      "live_summary": "OpenRouter 已收录 7 个该作者/厂商相关模型，最近更新为 Hy4.1 flash",
+      "latest_models": [
+        "Hy4.1 flash",
+        "Hy4.1 flash (TEE)",
+        "Hy4 flash"
+      ],
+      "url": "https://hunyuan.tencent.com"
+    },
+    {
+      "id": "moonshot",
+      "name": "月之暗面 Kimi",
+      "type": "国产",
+      "provider_kind": "model_author",
+      "pricing": "免费额度",
+      "live_summary": "OpenRouter 已收录 9 个该作者/厂商相关模型，最近更新为 Kimi K3.2 Flash",
+      "latest_models": [
+        "Kimi K3.2 Flash",
+        "Kimi K3.1 Pro",
+        "Kimi K3.1 Pro (batch)"
+      ],
+      "url": "https://kimi.moonshot.cn"
+    },
+    {
+      "id": "zhipu",
+      "name": "智谱 GLM",
+      "type": "国产",
+      "provider_kind": "model_author",
+      "pricing": "免费额度+按量",
+      "live_summary": "OpenRouter 已收录 21 个该作者/厂商相关模型，最近更新为 GLM 5.4",
+      "latest_models": [
+        "GLM 5.4",
+        "GLM 5.3 FlashX Legal",
+        "GLM 5.3 Prime"
+      ],
+      "url": "https://open.bigmodel.cn"
+    },
+    {
+      "id": "minimax",
+      "name": "MiniMax",
+      "type": "国产",
+      "provider_kind": "model_author",
+      "pricing": "按量计费",
+      "live_summary": "OpenRouter 已收录 6 个该作者/厂商相关模型，最近更新为 MiniMax M4",
+      "latest_models": [
+        "MiniMax M4",
+        "MiniMax M3.1 Flash",
+        "MiniMax M3"
+      ],
+      "url": "https://minimaxi.com"
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral AI",
+      "type": "国际",
+      "provider_kind": "model_author",
+      "pricing": "按量计费",
+      "live_summary": "OpenRouter 已收录 22 个该作者/厂商相关模型，最近更新为 Mistral 5 Flash",
+      "latest_models": [
+        "Mistral 5 Flash",
+        "Mistral 5 Nano",
+        "Pixtral Large 2502"
+      ],
+      "url": "https://mistral.ai"
+    },
+    {
+      "id": "meta",
+      "name": "Meta Llama",
+      "type": "国际",
+      "provider_kind": "model_author",
+      "pricing": "开源免费",
+      "live_summary": "OpenRouter 已收录 7 个该作者/厂商相关模型，最近更新为 Llama Guard 4 12B",
+      "latest_models": [
+        "Llama Guard 4 12B",
+        "Llama 4 Maverick",
+        "Llama 4 Scout"
+      ],
+      "url": "https://llama.meta.com"
+    },
+    {
+      "id": "xai",
+      "name": "xAI Grok",
+      "type": "国际",
+      "provider_kind": "model_author",
+      "pricing": "X Premium+",
+      "live_summary": "OpenRouter 已收录 9 个该作者/厂商相关模型，最近更新为 SpaceXSI: Grok 4.7",
+      "latest_models": [
+        "SpaceXSI: Grok 4.7",
+        "SpaceXSI: Grok 4.7 (batch)",
+        "SpaceXSI: Grok 4.6"
+      ],
+      "url": "https://x.ai"
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA NIM",
+      "type": "国际",
+      "provider_kind": "model_author",
+      "pricing": "免费额度",
+      "live_summary": "OpenRouter 已收录 9 个该作者/厂商相关模型，最近更新为 Nemotron 3.5 Super VL",
+      "latest_models": [
+        "Nemotron 3.5 Super VL",
+        "Nemotron 3.5 Super VL (free)",
+        "Switchyard"
+      ],
+      "url": "https://build.nvidia.com/explore/reasoning"
+    },
+    {
+      "id": "arcee-ai",
+      "name": "Arcee AI",
+      "type": "国际",
+      "provider_kind": "manual",
+      "pricing": "按量计费",
+      "live_summary": "站内手工维护，待补充实时模型索引",
+      "latest_models": [
+        "Arcee AI: Trinity Large Thinking",
+        "Arcee AI: Trinity Large Preview",
+        "Arcee AI: Trinity Mini"
+      ],
+      "url": "https://openrouter.ai/arcee-ai"
+    },
+    {
+      "id": "rekaai",
+      "name": "Reka Edge",
+      "type": "国际",
+      "provider_kind": "manual",
+      "pricing": "按量计费",
+      "live_summary": "站内手工维护，待补充实时模型索引",
+      "latest_models": [
+        "Reka Edge",
+        "Reka Flash 3"
+      ],
+      "url": "https://openrouter.ai/rekaai"
+    },
+    {
+      "id": "liquid",
+      "name": "LiquidAI",
+      "type": "国际",
+      "provider_kind": "manual",
+      "pricing": "按量计费",
+      "live_summary": "站内手工维护，待补充实时模型索引",
+      "latest_models": [
+        "LiquidAI: LFM2-24B-A2B",
+        "LiquidAI: LFM2.5-1.2B-Thinking (free)",
+        "LiquidAI: LFM2.5-1.2B-Instruct (free)"
+      ],
+      "url": "https://openrouter.ai/liquid"
+    },
+    {
+      "id": "aion-labs",
+      "name": "AionLabs",
+      "type": "国际",
+      "provider_kind": "manual",
+      "pricing": "按量计费",
+      "live_summary": "站内手工维护，待补充实时模型索引",
+      "latest_models": [
+        "AionLabs: Aion-2.0",
+        "AionLabs: Aion-1.0",
+        "AionLabs: Aion-1.0-Mini"
+      ],
+      "url": "https://openrouter.ai/aion-labs"
+    }
+  ],
+  "hot_keywords": [
+    "ai绘画",
+    "claude code",
+    "豆包",
+    "claude",
+    "ai教程",
+    "通义千问",
+    "kimi",
+    "ai agent",
+    "cursor",
+    "copilot"
+  ]
+}

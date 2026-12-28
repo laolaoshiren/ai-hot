@@ -62,8 +62,69 @@ class SearchIndexTests(unittest.TestCase):
         index = self._generate({})
         self.assertEqual(
             sorted(k for k in index if k != 'generated_at'),
-            ['agents', 'models', 'news', 'tools'],
+            ['agents', 'models', 'models_curated', 'news', 'providers', 'tools'],
         )
+
+    def test_includes_curated_models_and_providers_and_caps_payloads(self):
+        index = self._generate({
+            'models_curated.json': {
+                'items': [{
+                    'name': 'GPT-6.2 Cyber',
+                    'provider': 'OpenAI',
+                    'category': 'top',
+                    'badge': '综合王者',
+                    'why': '主力模型',
+                    'url': 'https://openrouter.ai/openai/gpt-6.2-cyber',
+                    'meta': '1.1M 上下文',
+                    'freshness': '2026-12-21',
+                    'tags': ['文本'],
+                    'source': 'OpenRouter',
+                    'pricing_display': '$2/$8 / 1M',
+                    'context_length': 1100000,
+                    'icon_url': 'https://example.com/icon.png',
+                }],
+            },
+            'providers.json': [{
+                'id': 'xiaomi',
+                'name': '小米 MiMo',
+                'type': '国产',
+                'provider_kind': 'model_author',
+                'live_summary': '已收录 4 个模型',
+                'url': 'https://platform.xiaomimimo.com?ref=A3JKSD',
+                'pricing': '按量计费',
+                'models': [f'M{i}' for i in range(10)],
+                'latest_models': [f'L{i}' for i in range(10)],
+                'icon_url': 'https://example.com/xiaomi.png',
+            }],
+            'news.json': [{
+                'id': 'n-long',
+                'title': 'Long news',
+                'summary': 'A' * 400,
+                'ai_summary': '中' * 400,
+            }],
+        })
+        curated = index['models_curated'][0]
+        self.assertEqual(curated['name'], 'GPT-6.2 Cyber')
+        self.assertEqual(curated['pricing_display'], '$2/$8 / 1M')
+        self.assertNotIn('icon_url', curated)
+
+        prov = index['providers'][0]
+        self.assertEqual(prov['name'], '小米 MiMo')
+        self.assertEqual(len(prov['models']), 5)
+        self.assertEqual(len(prov['latest_models']), 5)
+        self.assertNotIn('icon_url', prov)
+
+        news = index['news'][0]
+        self.assertLessEqual(len(news['summary']), gsi.NEWS_SUMMARY_MAX_CHARS)
+        self.assertLessEqual(len(news['ai_summary']), gsi.NEWS_SUMMARY_MAX_CHARS)
+
+    def test_shipped_search_index_includes_new_sections_and_stays_under_500kb(self):
+        path = ROOT / 'site' / 'static' / 'search-index.json'
+        self.assertTrue(path.exists())
+        self.assertLess(path.stat().st_size, 500 * 1024)
+        payload = json.loads(path.read_text(encoding='utf-8'))
+        self.assertGreater(len(payload.get('models_curated') or []), 0)
+        self.assertGreater(len(payload.get('providers') or []), 0)
 
     def test_supports_dict_wrapped_items(self):
         index = self._generate({

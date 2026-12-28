@@ -1,9 +1,9 @@
 +++
 title = "AlphaSense"
 description = "AI市场情报平台，分析财报和新闻"
-seo_title = "AlphaSense 是什么？价格、优缺点、替代方案 - AI热榜"
-seo_description = "AlphaSense：AI市场情报平台，分析财报和新闻 这里整理了价格、免费额度、适合人群、优缺点和替代方案，帮助你快速判断它值不值得用。"
-seo_keywords = "AlphaSense, 金融, AI工具, AI热榜, finance, intelligence, research"
+seo_title = "AlphaSense 是什么？价格、免费额度、优缺点与替代方案 - AI热榜"
+seo_description = "AlphaSense：AI市场情报平台，分析财报和新闻 定价：企业定价。 免费额度：企业试用。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
+seo_keywords = "AlphaSense, 金融, AI工具, AI热榜, finance, intelligence, research, 免费额度"
 slug = "alphasense"
 type = "tools"
 
@@ -24,9 +24,21 @@ pros = []
 cons = []
 best_for = []
 alternatives = []
+alternative_names = []
 +++
 
 <!-- AUTO-GENERATED: tool page -->
 
-AlphaSense 是一款偏 金融 场景的 AI 工具。这里整理了它的价格、免费额度、优缺点、适合人群和替代方案，方便直接判断是否值得用。
+AlphaSense 是一款面向「金融」场景的 AI 工具。AI市场情报平台，分析财报和新闻。
 
+## 核心信息一览
+
+- **所属分类**：金融
+- **定价方式**：企业定价
+- **免费额度**：企业试用
+- **官方网站**：[https://alpha-sense.com](https://alpha-sense.com)
+- **关键标签**：#finance / #intelligence / #research
+
+## 适用场景与人群
+
+- **典型场景**：市场研究、财报分析、投资决策

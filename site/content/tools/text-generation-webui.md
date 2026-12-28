@@ -1,9 +1,9 @@
 +++
 title = "text-generation-webui"
 description = "本地大模型Web界面"
-seo_title = "text-generation-webui 是什么？价格、优缺点、替代方案 - AI热榜"
-seo_description = "text-generation-webui：本地大模型Web界面 这里整理了价格、免费额度、适合人群、优缺点和替代方案，帮助你快速判断它值不值得用。"
-seo_keywords = "text-generation-webui, 本地模型, AI工具, AI热榜, local, webui, advanced"
+seo_title = "text-generation-webui 是什么？价格、免费额度、优缺点与替代方案 - AI热榜"
+seo_description = "text-generation-webui：本地大模型Web界面 定价：开源免费。 免费额度：完全免费。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
+seo_keywords = "text-generation-webui, 本地模型, AI工具, AI热榜, local, webui, advanced, 免费额度"
 slug = "text-generation-webui"
 type = "tools"
 
@@ -24,9 +24,17 @@ pros = []
 cons = []
 best_for = []
 alternatives = []
+alternative_names = []
 +++
 
 <!-- AUTO-GENERATED: tool page -->
 
-text-generation-webui 是一款偏 本地模型 场景的 AI 工具。这里整理了它的价格、免费额度、优缺点、适合人群和替代方案，方便直接判断是否值得用。
+text-generation-webui 是一款面向「本地模型」场景的 AI 工具。本地大模型Web界面。
 
+## 核心信息一览
+
+- **所属分类**：本地模型
+- **定价方式**：开源免费
+- **免费额度**：完全免费
+- **官方网站**：[https://github.com/oobabooga/text-generation-webui](https://github.com/oobabooga/text-generation-webui)
+- **关键标签**：#local / #webui / #advanced

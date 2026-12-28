@@ -1,9 +1,9 @@
 +++
 title = "Klaviyo"
 description = "AI邮件营销平台，电商自动化"
-seo_title = "Klaviyo 是什么？价格、优缺点、替代方案 - AI热榜"
-seo_description = "Klaviyo：AI邮件营销平台，电商自动化 这里整理了价格、免费额度、适合人群、优缺点和替代方案，帮助你快速判断它值不值得用。"
-seo_keywords = "Klaviyo, 电商, AI工具, AI热榜, ecommerce, email, automation"
+seo_title = "Klaviyo 是什么？价格、免费额度、优缺点与替代方案 - AI热榜"
+seo_description = "Klaviyo：AI邮件营销平台，电商自动化 定价：免费 + 按联系人计费。 免费额度：250联系人免费。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
+seo_keywords = "Klaviyo, 电商, AI工具, AI热榜, ecommerce, email, automation, 免费额度"
 slug = "klaviyo"
 type = "tools"
 
@@ -24,9 +24,21 @@ pros = []
 cons = []
 best_for = []
 alternatives = []
+alternative_names = []
 +++
 
 <!-- AUTO-GENERATED: tool page -->
 
-Klaviyo 是一款偏 电商 场景的 AI 工具。这里整理了它的价格、免费额度、优缺点、适合人群和替代方案，方便直接判断是否值得用。
+Klaviyo 是一款面向「电商」场景的 AI 工具。AI邮件营销平台，电商自动化。
 
+## 核心信息一览
+
+- **所属分类**：电商
+- **定价方式**：免费 + 按联系人计费
+- **免费额度**：250联系人免费
+- **官方网站**：[https://klaviyo.com](https://klaviyo.com)
+- **关键标签**：#ecommerce / #email / #automation
+
+## 适用场景与人群
+
+- **典型场景**：邮件营销、客户分群、销售自动化

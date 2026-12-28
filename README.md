@@ -6,6 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
+🤖 **AI / LLM 索引**：[llms.txt](https://aihot.bt199.com/llms.txt) · [llms-full.txt](https://aihot.bt199.com/llms-full.txt) · [JSON API](https://aihot.bt199.com/api/summary.json) · [RSS](https://aihot.bt199.com/index.xml)  
 🕐 **最近更新**：2026-12-29 00:00:05
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
@@ -44,7 +45,6 @@
    - 人工智能在当今安全体系中的作用的好处、坏处和炒作
    - `Ars Technica AI · 2026-12-28`
 
-
 ## 🤖 AI 简报
 
 > ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、The Verge AI、V2EX），关注焦点包括：「特朗普拒绝签署更严格的人工智能出口管制法案，但将让它成为法律」、「2026 年是人工智能永远改变安全的一年」、「SomebodyGPT – 人类取代人工智能」。
@@ -53,12 +53,11 @@
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
-
 ## ⭐ 今日精选
 
-**[文心一言](https://aihot.bt199.com/tools/文心一言/)**
-- 百度出品的 AI 助手
-- `免费 + API 按量`
+**[Cpprag](https://github.com/dimitrovakulenko/CppRAG)**
+- 把 C++ 代码库构造成 AST 级 RAG 知识库的示例，方便 AI 助手理解和查询大型 C++ 项目。
+- `编程 Agent · 开源免费`
 
 👉 [去网站直接体验更多精选工具 →](https://aihot.bt199.com/tools/)
 
@@ -71,15 +70,29 @@
 
 👉 [去网站看完整热度飙升榜单 →](https://aihot.bt199.com/)
 
+## 🧠 前沿模型速览
+
+- **[GPT-6.2 Cyber](https://openrouter.ai/openai/gpt-6.2-cyber)**（`OpenAI · 综合王者 · 1.1M 上下文`）：OpenAI 最新一线通用主力，推理、写作、执行力都很强
+- **[Claude Fable 5.2](https://openrouter.ai/anthropic/claude-fable-5.2)**（`Anthropic · 长文与复杂任务 · 1M 上下文`）：Anthropic 当前旗舰线，复杂任务稳定性强，长上下文和专业写作很能打
+- **[GLM 5.4](https://openrouter.ai/z-ai/glm-5.4)**（`Z.ai · 国产主力 · 1.0M 上下文`）：智谱当前一代通用旗舰模型，通用与编程能力兼顾
+- **[DeepSeek V4.1 Flash](https://openrouter.ai/deepseek/deepseek-v4.1-flash)**（`DeepSeek · 国产旗舰 · 1.0M 上下文`）：DeepSeek 当前主力：官方已把 V4-Pro 的请求全部路由到 V4.1-Flash，速度与性价比更优
+- **[GPT-6.2 Astra Pro](https://openrouter.ai/openai/gpt-6.2-astra-pro)**（`OpenAI · 重度编码 · 1.1M 上下文`）：OpenAI 最新 Pro 线，适合复杂工程任务和严肃编程场景
+- **[Claude Sonnet 5.6](https://openrouter.ai/anthropic/claude-sonnet-5.6)**（`Anthropic · 开发者高频 · 1M 上下文`）：Claude Code 生态当前主力底座，真实工程开发采用广
+- **[GPT-5.4 Image 2](https://openrouter.ai/openai/gpt-5.4-image-2)**（`OpenAI · 图文一体 · 272K 上下文`）：OpenAI 最新图像/多模态模型，适合复杂多模态工作流
+- **[Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B)**（`Qwen · 开源通用王者 · ❤️ 8612`）：Qwen 当前代际开源主力，点赞与采用度都是新模型里最高的一档
+
+👉 [去网站查看全部前沿模型精选榜与开源模型 →](https://aihot.bt199.com/models/)
 
 ## 🛠️ 值得先看的工具
 
-- [Cursor](https://aihot.bt199.com/tools/cursor/)：AI-first 代码编辑器，基于 VS Code 深度集成 AI 能力 · `免费 + Pro $20/月`
-- [GitHub Copilot](https://aihot.bt199.com/tools/github-copilot/)：GitHub 官方 AI 编程助手，深度集成 VS Code/JetBrains · `$10/月 个人 / $19/月 企业`
-- [Claude Code](https://aihot.bt199.com/tools/claude-code/)：Anthropic 官方 CLI 编程助手，终端内直接 AI 编程 · `按 API 使用量计费`
-- [Codex CLI](https://aihot.bt199.com/tools/codex-cli/)：OpenAI 官方终端编程助手，轻量快速 · `按 API 使用量计费`
-- [Codeium](https://aihot.bt199.com/tools/codeium/)：免费 AI 代码补全和聊天，支持 70+ 编辑器 · `个人免费 + Teams $12/月`
-- [Continue](https://aihot.bt199.com/tools/continue/)：开源 AI 编程助手，可接入任意 LLM · `开源免费`
+- [Ollama](https://aihot.bt199.com/tools/ollama/)：本地运行大模型的最简单方式 · `开源免费`
+- [Aider](https://aihot.bt199.com/tools/aider/)：终端内的AI结对编程工具，支持多文件编辑 · `开源免费`
+- [FLUX](https://aihot.bt199.com/tools/flux/)：新一代开源图像生成模型，质量超越 SD · `开源 + 商业 API`
+- [可灵 AI](https://aihot.bt199.com/tools/%E5%8F%AF%E7%81%B5/)：快手出品的 AI 视频生成工具，国产最强 · `免费 + 会员`
+- [DeepSeek](https://aihot.bt199.com/tools/deepseek/)：深度求索出品，国产最强开源大模型对话工具 · `免费 + API 按量`
+- [Dify](https://aihot.bt199.com/tools/dify/)：开源 LLM 应用开发平台，可视化搭建 AI 应用 · `开源 + 云服务`
+- [Whisper](https://aihot.bt199.com/tools/whisper/)：OpenAI 开源语音识别模型 · `开源免费`
+- [vLLM](https://aihot.bt199.com/tools/vllm/)：高性能 LLM 推理引擎，PagedAttention · `开源免费`
 
 👉 [去网站看更多工具详情、对比和相关推荐 →](https://aihot.bt199.com/tools/)
 
@@ -97,17 +110,25 @@
 
 ## 🔑 热搜关键词
 
-[ai绘画](https://aihot.bt199.com/search/?q=ai%E7%BB%98%E7%94%BB) · [豆包](https://aihot.bt199.com/search/?q=%E8%B1%86%E5%8C%85) · [ai工具软件排名前十](https://aihot.bt199.com/search/?q=ai%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6%E6%8E%92%E5%90%8D%E5%89%8D%E5%8D%81) · [ai网站](https://aihot.bt199.com/search/?q=ai%E7%BD%91%E7%AB%99) · [ai写作](https://aihot.bt199.com/search/?q=ai%E5%86%99%E4%BD%9C) · [ai绘画免费图生图](https://aihot.bt199.com/search/?q=ai%E7%BB%98%E7%94%BB%E5%85%8D%E8%B4%B9%E5%9B%BE%E7%94%9F%E5%9B%BE) · [ai绘画软件](https://aihot.bt199.com/search/?q=ai%E7%BB%98%E7%94%BB%E8%BD%AF%E4%BB%B6) · [ai绘画网站](https://aihot.bt199.com/search/?q=ai%E7%BB%98%E7%94%BB%E7%BD%91%E7%AB%99)
+[ai绘画](https://aihot.bt199.com/search/?q=ai%E7%BB%98%E7%94%BB) · [claude code](https://aihot.bt199.com/search/?q=claude%20code) · [豆包](https://aihot.bt199.com/search/?q=%E8%B1%86%E5%8C%85) · [claude](https://aihot.bt199.com/search/?q=claude) · [ai教程](https://aihot.bt199.com/search/?q=ai%E6%95%99%E7%A8%8B) · [通义千问](https://aihot.bt199.com/search/?q=%E9%80%9A%E4%B9%89%E5%8D%83%E9%97%AE) · [kimi](https://aihot.bt199.com/search/?q=kimi) · [ai agent](https://aihot.bt199.com/search/?q=ai%20agent) · [cursor](https://aihot.bt199.com/search/?q=cursor) · [copilot](https://aihot.bt199.com/search/?q=copilot)
 
 👉 [去网站直接搜索这些关键词 →](https://aihot.bt199.com/search/)
+
+## 🤖 面向 AI 助手与开发者的开放接口
+
+AI热榜每 6 小时自动生成面向大模型与 AI 搜索引擎的结构化发现文件，欢迎引用：
+
+- **[llms.txt](https://aihot.bt199.com/llms.txt)**：遵循 llmstxt.org 规范的站点核心索引
+- **[llms-full.txt](https://aihot.bt199.com/llms-full.txt)**：完整结构化知识库（模型对比表、工具评测、Agent 与热点摘要）
+- **[api/summary.json](https://aihot.bt199.com/api/summary.json)**：机器可读 JSON 实时快照
+- **[index.xml](https://aihot.bt199.com/index.xml)**：RSS 订阅源 ｜ **[sitemap.xml](https://aihot.bt199.com/sitemap.xml)**：全站 XML Sitemap
 
 ## 🌐 这个 README 是干嘛的
 
 它不是部署说明书，而是 **https://aihot.bt199.com/ 的 GitHub 简化版**：
 
-- 在 GitHub 里先看重点内容
-- 想继续深挖，再点进网站完整浏览
-- 仓库本身也承担内容入口，而不只是代码托管
+- 所有动态板块（热点、简报、精选、飙升、前沿模型、精选工具、热搜词、数量徽章）均由自动化脚本定时同步
+- 在 GitHub 里先看重点内容，想继续深挖再点进网站完整浏览
 
 ## 🚀 继续浏览
 

@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """根据 data/news.json 生成站内可收录的新闻文章页。"""
 
-from pathlib import Path
 import json
 import re
+import sys
+from pathlib import Path
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
 ROOT = Path(__file__).resolve().parents[1]
 NEWS_JSON = ROOT / 'data' / 'news.json'
@@ -43,6 +47,26 @@ def toml_array(items):
     if not items:
         return '[]'
     return '[' + ', '.join(f'"{esc(x)}"' for x in items) + ']'
+
+
+def normalize_iso_datetime(raw: str) -> str:
+    """将 published 规范为合法 ISO-8601 时间（供 NewsArticle JSON-LD 与 article:published_time 使用）。"""
+    value = single_line(raw)
+    if not value:
+        return ''
+    # 完整 ISO 时间且已带时区（如 Z 或 +08:00）
+    match = re.match(r'^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}:\d{2})(?:\.\d+)?(Z|[+-]\d{2}:?\d{2})?$', value)
+    if match:
+        date_part, time_part, tz_part = match.groups()
+        if not tz_part:
+            tz_part = '+08:00'
+        elif tz_part != 'Z' and ':' not in tz_part and len(tz_part) == 5:
+            tz_part = f'{tz_part[:3]}:{tz_part[3:]}'
+        return f'{date_part}T{time_part}{tz_part}'
+    date_match = re.search(r'(\d{4}-\d{2}-\d{2})', value)
+    if date_match:
+        return f'{date_match.group(1)}T00:00:00+08:00'
+    return ''
 
 
 def build_keywords(item):
@@ -195,21 +219,23 @@ def select_article_body(item, intro: str) -> str:
 def build_page(item, list_page=1):
     news_id = item.get('id') or slugify(item.get('title_zh') or item.get('title') or 'news')
     slug = item.get('slug') or news_id
-    title = item.get('title') or slug
+    title = single_line(item.get('title') or slug)
     title_zh = clean_title_zh(item.get('title_zh') or title, title)
-    source = item.get('source', '')
-    published = item.get('published', '')
-    url = item.get('url', '')
+    source = single_line(item.get('source', ''))
+    published = single_line(item.get('published', ''))
+    date_published = normalize_iso_datetime(published or item.get('collected_at', ''))
+    url = single_line(item.get('url', ''))
     ai_summary = clean_summary(item.get('ai_summary') or '')
     summary_zh = clean_summary(item.get('summary_zh') or '')
     summary = clean_summary(item.get('summary') or '')
-    lang = item.get('lang', '')
+    lang = single_line(item.get('lang', ''))
     if str(lang).lower() == 'en' and looks_bad_en_summary(ai_summary):
         ai_summary = ''
     tags = item.get('tags') or []
+    cover_image = single_line(item.get('cover_image', ''))
     intro = single_line(build_intro(item, title_zh, source))
     seo_title = single_line(f'{title_zh}｜AI资讯解读 - AI热榜')
-    seo_description = single_line(intro[:120] if intro else f'{title_zh}：AI热榜整理的中文快读版，帮你快速了解这条 AI 新闻的重点。')
+    seo_description = single_line(intro[:140] if intro else f'{title_zh}：AI热榜整理的中文快读版，帮你快速了解这条 AI 新闻的重点。')
 
     raw_body = select_article_body(item, intro)
     if not raw_body:
@@ -218,6 +244,26 @@ def build_page(item, list_page=1):
     if '\n\n' not in raw_body:
         raw_body = raw_body.replace('。', '。\n\n').replace('！', '！\n\n').replace('？', '？\n\n').replace('. ', '.\n\n')
         raw_body = re.sub(r'\n{3,}', '\n\n', raw_body).strip()
+
+    params_lines = [
+        '[params]',
+        f'id = "{esc(news_id)}"',
+        f'name = "{esc(title_zh)}"',
+        f'title_en = "{esc(title)}"',
+        f'original_url = "{esc(url)}"',
+        f'source = "{esc(source)}"',
+        f'published = "{esc(published)}"',
+        f'datePublished = "{esc(date_published)}"',
+        f'lang = "{esc(lang)}"',
+        f'intro = "{esc(intro)}"',
+        f'ai_summary = "{esc(ai_summary)}"',
+        f'summary = "{esc(summary)}"',
+        f'summary_zh = "{esc(summary_zh)}"',
+        f'tags = {toml_array(tags)}',
+        f'list_page = {int(list_page)}',
+    ]
+    if cover_image:
+        params_lines.append(f'cover_image = "{esc(cover_image)}"')
 
     lines = [
         '+++',
@@ -229,20 +275,7 @@ def build_page(item, list_page=1):
         f'slug = "{esc(slug)}"',
         'type = "news"',
         '',
-        '[params]',
-        f'id = "{esc(news_id)}"',
-        f'name = "{esc(title_zh)}"',
-        f'title_en = "{esc(title)}"',
-        f'original_url = "{esc(url)}"',
-        f'source = "{esc(source)}"',
-        f'published = "{esc(published)}"',
-        f'lang = "{esc(lang)}"',
-        f'intro = "{esc(intro)}"',
-        f'ai_summary = "{esc(ai_summary)}"',
-        f'summary = "{esc(summary)}"',
-        f'summary_zh = "{esc(summary_zh)}"',
-        f'tags = {toml_array(tags)}',
-        f'list_page = {int(list_page)}',
+        *params_lines,
         '+++',
         '',
         GENERATED_MARKER.rstrip(),

@@ -1,9 +1,9 @@
 +++
 title = "SlidesAI"
 description = "Google Slides的AI插件"
-seo_title = "SlidesAI 是什么？价格、优缺点、替代方案 - AI热榜"
-seo_description = "SlidesAI：Google Slides的AI插件 这里整理了价格、免费额度、适合人群、优缺点和替代方案，帮助你快速判断它值不值得用。"
-seo_keywords = "SlidesAI, 办公, AI工具, AI热榜, ppt, google, plugin"
+seo_title = "SlidesAI 是什么？价格、免费额度、优缺点与替代方案 - AI热榜"
+seo_description = "SlidesAI：Google Slides的AI插件 定价：免费 + Pro $10/月。 免费额度：每月3次免费。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
+seo_keywords = "SlidesAI, 办公, AI工具, AI热榜, ppt, google, plugin, 免费额度"
 slug = "slides-ai"
 type = "tools"
 
@@ -24,9 +24,17 @@ pros = []
 cons = []
 best_for = []
 alternatives = []
+alternative_names = []
 +++
 
 <!-- AUTO-GENERATED: tool page -->
 
-SlidesAI 是一款偏 办公 场景的 AI 工具。这里整理了它的价格、免费额度、优缺点、适合人群和替代方案，方便直接判断是否值得用。
+SlidesAI 是一款面向「办公」场景的 AI 工具。Google Slides的AI插件。
 
+## 核心信息一览
+
+- **所属分类**：办公
+- **定价方式**：免费 + Pro $10/月
+- **免费额度**：每月3次免费
+- **官方网站**：[https://slidesai.io](https://slidesai.io)
+- **关键标签**：#ppt / #google / #plugin

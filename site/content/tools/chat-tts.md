@@ -1,9 +1,9 @@
 +++
 title = "ChatTTS"
 description = "开源对话式语音合成模型"
-seo_title = "ChatTTS 是什么？价格、优缺点、替代方案 - AI热榜"
-seo_description = "ChatTTS：开源对话式语音合成模型 这里整理了价格、免费额度、适合人群、优缺点和替代方案，帮助你快速判断它值不值得用。"
-seo_keywords = "ChatTTS, 语音, AI工具, AI热榜, tts, opensource, chinese"
+seo_title = "ChatTTS 是什么？价格、免费额度、优缺点与替代方案 - AI热榜"
+seo_description = "ChatTTS：开源对话式语音合成模型 定价：开源免费。 免费额度：完全免费。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
+seo_keywords = "ChatTTS, 语音, AI工具, AI热榜, tts, opensource, chinese, 免费额度"
 slug = "chat-tts"
 type = "tools"
 
@@ -24,9 +24,17 @@ pros = []
 cons = []
 best_for = []
 alternatives = []
+alternative_names = []
 +++
 
 <!-- AUTO-GENERATED: tool page -->
 
-ChatTTS 是一款偏 语音 场景的 AI 工具。这里整理了它的价格、免费额度、优缺点、适合人群和替代方案，方便直接判断是否值得用。
+ChatTTS 是一款面向「语音」场景的 AI 工具。开源对话式语音合成模型。
 
+## 核心信息一览
+
+- **所属分类**：语音
+- **定价方式**：开源免费
+- **免费额度**：完全免费
+- **官方网站**：[https://github.com/2noise/ChatTTS](https://github.com/2noise/ChatTTS)
+- **关键标签**：#tts / #opensource / #chinese

@@ -1,12 +1,12 @@
 baseURL = "https://aihot.bt199.com/"
 locale = "zh-CN"
-title = "AI热榜 - 每6小时更新 | AI工具大全·AI导航·AI工具推荐"
+title = "AI热榜 - 实时追踪大模型、AI工具、AI Agent、MCP与行业资讯"
 defaultContentLanguage = "zh"
 hasCJKLanguage = true
 
 # Hugo 默认会生成 sitemap.xml，覆盖 site/static/sitemap.xml —— 那是
 # scripts/generate_sitemap.py 生成的 sitemapindex，指向 pages/tools/news 三个分片。
-# 关掉自动 sitemap 让脚本产物生效，否则 sitemap-news.xml（4000+ 新闻 URL）无人引用。
+# 关掉自动 sitemap 让脚本产物生效，否则 sitemap-news.xml 无人引用。
 # 注意：这是顶层键，必须写在任何 [table] 之前，否则会被归进表里而失效。
 disableKinds = ["sitemap"]
 
@@ -15,14 +15,17 @@ disableKinds = ["sitemap"]
 [pagination]
   pagerSize = 20
 
-# 首页 RSS 默认会遍历全部子页面，不加限制时 index.xml 会涨到 3MB
+# 首页 RSS 限制条数，兼顾订阅体验与体积门禁
 [services.rss]
-  limit = 20
+  limit = 30
 
 [params]
-  description = "AI热榜 - 中文AI世界实时热榜。持续收录 AI 工具、AI 模型、AI Agent 与 AI 新闻，每6小时自动更新。AI工具排名、免费AI工具推荐、国产大模型对比、AI新闻一网打尽。"
-  keywords = "AI热榜, AI工具, AI导航, AI工具大全, AI工具推荐, 免费AI工具, AI写作, AI绘画, AI编程, 大模型, 国产大模型, AI Agent"
+  description = "AI热榜（aihot.bt199.com）是每6小时自动更新的中文 AI 实时雷达与结构化导航站，覆盖前沿大模型榜单、AI工具评测与对比、AI Agent 与 MCP 生态、国内外 API 提供商及 AI 行业新闻快讯。"
+  keywords = "AI热榜, AI大模型, AI工具大全, AI工具对比, AI Agent, MCP, AI编程工具, 开源大模型, 国产大模型, AI API提供商, AI新闻, 免费AI工具"
   author = "AI热榜"
+  siteName = "AI热榜"
+  llmsTxt = "https://aihot.bt199.com/llms.txt"
+  summaryApi = "https://aihot.bt199.com/api/summary.json"
 
 [params.homepage]
   showSpotlight = true
