@@ -17,6 +17,9 @@ import argparse
 import sys
 from pathlib import Path
 
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PUBLIC = ROOT / 'site' / 'public'
 
@@ -34,10 +37,15 @@ PAGE_LIMITS_KB = {
     'sitemap.xml': 120,
 }
 
-# 前端异步加载的资源 → 体积上限 KB
+# 前端异步加载、GEO 发现与核心静态资源 → 体积上限 KB
 ASSET_LIMITS_KB = {
     'search-index.json': 4000,
     'tools-full.json': 400,
+    'llms.txt': 120,
+    'llms-full.txt': 550,
+    'api/summary.json': 300,
+    'css/app.css': 80,
+    'js/app.js': 80,
 }
 
 # 任何单个 HTML 超过这个值都视为异常（正常详情页约 10-20KB）

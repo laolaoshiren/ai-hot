@@ -5,19 +5,28 @@ on:
     - cron: '0 */6 * * *'
   workflow_dispatch:
 
+concurrency:
+  group: ai-hot-aggregate
+  cancel-in-progress: false
+
 jobs:
   aggregate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
+    env:
+      PYTHONIOENCODING: utf-8
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: 'scripts/requirements.txt'
 
       - name: Install deps
         run: pip install -r scripts/requirements.txt
@@ -29,7 +38,9 @@ jobs:
         run: python scripts/aggregate.py
 
       - name: Sanitize secrets from scraped data
-        run: python scripts/sanitize_secrets.py
+        run: |
+          python scripts/sanitize_secrets.py
+          python scripts/sanitize_secrets.py --check
 
       - name: Run Regression Tests After Aggregation
         run: python -m unittest discover -s tests -p 'test_*.py'
@@ -41,12 +52,21 @@ jobs:
         run: |
           git config user.name "AI热榜 Bot"
           git config user.email "bot@airebang.com"
-          # site/data/ 与 site/content/news/*.md 不再入库（构建部署前动态生成），
+          # site/data/*.json 与 site/content/news/*.md 不再入库（构建部署前动态生成），
           # 避免每次聚合产生数千个文件 diff 把仓库历史撑爆。
+          # site/static/ 覆盖 llms.txt、llms-full.txt、api/summary.json、search-index.json、
+          # tools-full.json 与 sitemap*.xml 等生成产物。
           git add data/ README.md site/content/tools/ site/static/
           if git diff --staged --quiet; then
             echo "No changes"
           else
             git commit -m "🔄 [auto] 数据更新 $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M')"
-            git push
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash origin main && git push origin HEAD:main && break
+              if [ "$attempt" -eq 3 ]; then
+                echo "Failed to push after 3 attempts" >&2
+                exit 1
+              fi
+              sleep 3
+            done
           fi

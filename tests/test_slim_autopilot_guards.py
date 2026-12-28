@@ -1,13 +1,43 @@
 import json
+import subprocess
 import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
-from scripts import ai_enhance, news_article_enhance, news_rss, update_readme_links
+from scripts import ai_enhance, check_page_weight, news_article_enhance, news_rss, update_readme_links
 
 ROOT = Path(__file__).resolve().parents[1]
+
+REMOVED_LEGACY_PATHS = (
+    'scripts/chatgpt_gen.js',
+    'scripts/news_rewrite.py',
+    'scripts/add_tools.py',
+    'scripts/enhance_tools.py',
+    'scripts/fix_categories.py',
+    'scripts/generate_news_cover_images.py',
+    'scripts/news_cover_apply_from_result.py',
+    'scripts/run_news_cover_pipeline.py',
+    'tests/test_news_cover_images.py',
+    'site/static/news-images',
+    'site/static/icons',
+    'docs/DEEP_ANALYSIS_REPORT_v3.md',
+    'docs/DEEP_REVIEW_REPORT.md',
+    'docs/REPORT_v2.1.md',
+    'docs/UX_DESIGN_REVIEW_v4.md',
+    'docs/V3_DEVELOPMENT_GUIDE.md',
+    'docs/V4_COMPLETE_REPORT.md',
+    'docs/V4_DEVELOPMENT_PLAN.md',
+)
+
+FORBIDDEN_LEGACY_TOKENS = (
+    'news_rewrite',
+    'chatgpt_gen',
+    'generate_news_cover_images',
+    'news_cover_apply_from_result',
+    'run_news_cover_pipeline',
+)
 
 
 class SlimAutopilotGuardTests(unittest.TestCase):
@@ -115,12 +145,14 @@ class SlimAutopilotGuardTests(unittest.TestCase):
         gitignore = (ROOT / '.gitignore').read_text(encoding='utf-8')
         self.assertIn('site/content/news/*.md', gitignore)
         self.assertIn('!site/content/news/_index.md', gitignore)
+        self.assertIn('site/data/*.json', gitignore)
 
         agg_yml = (ROOT / '.github' / 'workflows' / 'aggregate.yml').read_text(encoding='utf-8')
         git_add_lines = [line for line in agg_yml.splitlines() if line.strip().startswith('git add ')]
         self.assertTrue(git_add_lines)
         for line in git_add_lines:
             self.assertNotIn('site/content/news', line)
+            self.assertNotIn('site/data', line)
 
         deploy_yml = (ROOT / '.github' / 'workflows' / 'deploy.yml').read_text(encoding='utf-8')
         self.assertIn('generate_news_pages.py', deploy_yml)
@@ -138,6 +170,88 @@ class SlimAutopilotGuardTests(unittest.TestCase):
         self.assertIn('ga4_id', partial)
         self.assertIn('umami_website_id', partial)
         self.assertIn('baidu_id', partial)
+
+    def test_removed_legacy_baggage_stays_deleted(self):
+        for rel in REMOVED_LEGACY_PATHS:
+            self.assertFalse((ROOT / rel).exists(), f'已清理的历史遗留路径不应再出现: {rel}')
+
+        self.assertTrue((ROOT / 'docs' / 'ARCHITECTURE.md').exists())
+
+        for script_path in (ROOT / 'scripts').glob('*.py'):
+            text = script_path.read_text(encoding='utf-8')
+            for token in FORBIDDEN_LEGACY_TOKENS:
+                self.assertNotIn(token, text, f'{script_path.name} 不应引用已废弃模块 {token}')
+
+    def test_workflows_are_hardened_and_modernized(self):
+        agg_yml = (ROOT / '.github' / 'workflows' / 'aggregate.yml').read_text(encoding='utf-8')
+        self.assertIn('concurrency:', agg_yml)
+        self.assertIn('cancel-in-progress: false', agg_yml)
+        self.assertIn('timeout-minutes:', agg_yml)
+        self.assertNotIn('actions/checkout@v4', agg_yml)
+        self.assertNotIn('actions/setup-python@v5', agg_yml)
+        self.assertIn('git pull --rebase', agg_yml)
+        self.assertIn('sanitize_secrets.py', agg_yml)
+        self.assertIn('quality_gate.py', agg_yml)
+
+        deploy_yml = (ROOT / '.github' / 'workflows' / 'deploy.yml').read_text(encoding='utf-8')
+        self.assertIn('concurrency:', deploy_yml)
+        self.assertIn('timeout-minutes:', deploy_yml)
+        self.assertNotIn('actions/checkout@v4', deploy_yml)
+        self.assertNotIn('force_orphan', deploy_yml)
+        for required_step in (
+            'generate_news_pages.py',
+            'generate_tool_pages.py',
+            'generate_search_index.py',
+            'generate_sitemap.py',
+            'generate_llms_txt.py',
+            'sanitize_secrets.py --check',
+            'hugo --minify',
+            'check_page_weight.py',
+        ):
+            self.assertIn(required_step, deploy_yml, f'deploy.yml 缺少关键步骤: {required_step}')
+
+    def test_no_generated_news_or_site_data_tracked_in_git(self):
+        if not (ROOT / '.git').exists():
+            self.skipTest('not a git checkout')
+        result = subprocess.run(
+            ['git', 'ls-files', 'site/content/news/', 'site/data/'],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        tracked = [line.strip() for line in result.stdout.splitlines() if line.strip()]
+        news_tracked = [p for p in tracked if p.startswith('site/content/news/')]
+        self.assertEqual(news_tracked, ['site/content/news/_index.md'])
+        site_data_json = [p for p in tracked if p.startswith('site/data/') and p.endswith('.json')]
+        self.assertEqual(site_data_json, [])
+
+    def test_check_page_weight_guards_geo_and_frontend_assets(self):
+        for asset in ('llms.txt', 'llms-full.txt', 'api/summary.json', 'css/app.css', 'js/app.js'):
+            self.assertIn(asset, check_page_weight.ASSET_LIMITS_KB)
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            all_paths = list(check_page_weight.PAGE_LIMITS_KB) + list(check_page_weight.ASSET_LIMITS_KB)
+            for rel in all_paths:
+                p = root / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text('ok', encoding='utf-8')
+
+            errors, _ = check_page_weight.check(root)
+            self.assertEqual(errors, [])
+
+            # Oversized llms-full.txt should fail
+            limit = check_page_weight.ASSET_LIMITS_KB['llms-full.txt']
+            (root / 'llms-full.txt').write_text('x' * int((limit + 20) * 1024), encoding='utf-8')
+            errors, _ = check_page_weight.check(root)
+            self.assertTrue(any('llms-full.txt' in err for err in errors), errors)
+
+            # Missing css/app.css should fail
+            (root / 'llms-full.txt').write_text('ok', encoding='utf-8')
+            (root / 'css/app.css').unlink()
+            errors, _ = check_page_weight.check(root)
+            self.assertTrue(any('css/app.css' in err for err in errors), errors)
 
 
 if __name__ == '__main__':

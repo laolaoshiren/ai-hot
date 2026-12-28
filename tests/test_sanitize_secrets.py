@@ -8,6 +8,8 @@ from scripts.sanitize_secrets import sanitize_files, sanitize_text
 # token-shaped literal -- otherwise GitHub Push Protection blocks pushes.
 HF_TOKEN = "hf_" + "oCfFIJsV" + "dYHmydnCHMExjTYiNVD" + "CzMtqKF"
 GHP_TOKEN = "ghp_" + "aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789"
+ANT_TOKEN = "sk-ant-" + "api03-" + "aBcDeFgHiJkLmNoPqRsTuVwXyZ012345"
+OR_TOKEN = "sk-or-v1-" + "0123456789abcdef0123456789abcdef"
 
 
 class SanitizeSecretsTests(unittest.TestCase):
@@ -24,6 +26,13 @@ class SanitizeSecretsTests(unittest.TestCase):
         self.assertNotIn("AKIA", clean)
         self.assertEqual(counts["github_token"], 1)
         self.assertEqual(counts["aws_access_key"], 1)
+
+    def test_sanitize_text_redacts_anthropic_and_openrouter_tokens(self):
+        text = f"a={ANT_TOKEN} b={OR_TOKEN}"
+        clean, counts = sanitize_text(text)
+        self.assertNotIn("sk-ant-", clean)
+        self.assertNotIn("sk-or-v1-", clean)
+        self.assertEqual(counts, {"anthropic_key": 1, "openrouter_key": 1})
 
     def test_sanitize_text_keeps_normal_urls_and_words(self):
         text = "see https://huggingface.co/blog and the sk-learn pipeline docs"

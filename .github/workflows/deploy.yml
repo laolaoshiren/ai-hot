@@ -6,6 +6,13 @@ on:
     paths:
       - 'site/**'
       - 'data/**'
+      - 'scripts/generate_news_pages.py'
+      - 'scripts/generate_tool_pages.py'
+      - 'scripts/generate_search_index.py'
+      - 'scripts/generate_sitemap.py'
+      - 'scripts/generate_llms_txt.py'
+      - 'scripts/check_page_weight.py'
+      - 'scripts/sanitize_secrets.py'
   workflow_run:
     workflows: ["6-Hour AI Data Aggregation"]
     types: [completed]
@@ -18,13 +25,21 @@ jobs:
       group: ai-hot-pages-deploy
       cancel-in-progress: true
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
       pages: write
       id-token: write
+    env:
+      PYTHONIOENCODING: utf-8
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
@@ -34,7 +49,7 @@ jobs:
 
       - name: Refresh meta timestamp (Asia/Shanghai)
         run: |
-          python - <<'PY'
+          python3 - <<'PY'
           import json
           from pathlib import Path
           from datetime import datetime
@@ -52,13 +67,16 @@ jobs:
           meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding='utf-8')
           PY
 
-      - name: Sync data to Hugo
-        # site/data 与 site/content/news/*.md 不入库（见 .gitignore），构建前从 data/ 动态同步与生成
+      - name: Sync data & generate dynamic pages
+        # site/data/*.json 与 site/content/news/*.md 不入库（见 .gitignore），构建前从 data/ 动态同步与生成
         run: |
           mkdir -p site/data
           cp -r data/* site/data/
           python3 scripts/generate_news_pages.py
           python3 scripts/generate_tool_pages.py
+          python3 scripts/generate_search_index.py
+          python3 scripts/generate_sitemap.py
+          python3 scripts/generate_llms_txt.py
 
       - name: Verify no secrets before build
         run: python3 scripts/sanitize_secrets.py --check
@@ -69,7 +87,7 @@ jobs:
 
       # 页面体积门禁：超标直接失败，宁可暂停发布也不上线一个过大的页面
       - name: Check page weight
-        run: python scripts/check_page_weight.py
+        run: python3 scripts/check_page_weight.py
 
       - name: Create CNAME
         run: echo "aihot.bt199.com" > site/public/CNAME
