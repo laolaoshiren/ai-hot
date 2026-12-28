@@ -4135,5 +4135,337 @@
     ],
     "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=flashdata.dev&sz=64"
+  },
+  {
+    "id": "frank-ai-researcher",
+    "name": "Frank AI Researcher",
+    "url": "https://www.hifrank.ai/",
+    "description": "AI 主持的语音客户访谈与调研平台，支持 50 多种语言自动开展访谈并提炼主题、引述与摘要，同时提供 ChatGPT 应用与远程 MCP 服务器",
+    "category": "办公",
+    "pricing": "免费版 + Starter $59/月（年付 $590/年，约 $49/月）；Growth $199/月",
+    "free_quota": "提供免费版（含基础访谈与远程 MCP 接入，无需绑卡）",
+    "difficulty": 1,
+    "tags": [
+      "#research",
+      "#voice",
+      "#interview",
+      "#mcp"
+    ],
+    "use_cases": "SaaS 与电商品牌用户访谈、激活/转化与流失原因调研、通过 MCP 将客户访谈洞察接入 Claude/ChatGPT",
+    "pros": [
+      "支持 50+ 语言语音主持访谈，自动生成文字记录、情绪与主题分析及精彩片段",
+      "全套餐（含免费版）开放远程 MCP 服务器，且提供 MIT 开源接入文档",
+      "通过 SOC 2 审计并符合 GDPR 合规要求"
+    ],
+    "cons": [
+      "付费方案按月度语音分钟数计费，中小团队高频访谈成本较高",
+      "控制台界面与文档目前以英文为主"
+    ],
+    "best_for": [
+      "产品经理与用户研究员",
+      "SaaS 与跨境电商品牌团队"
+    ],
+    "alternatives": [
+      "notebooklm",
+      "otter-ai",
+      "fathom"
+    ],
+    "score": 70,
+    "icon_url": "https://www.google.com/s2/favicons?domain=hifrank.ai&sz=64"
+  },
+  {
+    "id": "kite-new",
+    "name": "Kite",
+    "url": "https://kite.new/",
+    "description": "团队与 AI 智能体实时共用的协作设计画布，支持编程与对话 Agent 通过托管 MCP 直接绘制可编辑图层，并与 Figma 双向复制及导出 React/Tailwind 前端代码",
+    "category": "设计",
+    "pricing": "免费版 + Pro $20/编辑者/月（按年付 $16/月）",
+    "free_quota": "免费版不限编辑人数、3 个文件、每日 200 次 Agent 操作（无需 AI 积分）",
+    "difficulty": 1,
+    "tags": [
+      "#design",
+      "#canvas",
+      "#mcp",
+      "#ui"
+    ],
+    "use_cases": "让 AI 编程与对话 Agent 直接在团队设计系统中绘制界面、Figma 图层双向迁移、一键复制为 HTML/React/Tailwind",
+    "pros": [
+      "AI Agent 可通过托管 MCP 直接操作 Frame、组件与自动布局，并与团队成员实时同屏协作",
+      "支持读取团队设计系统变量与组件规范，减少生成稿风格偏移",
+      "支持浏览器及 Mac/Windows 桌面端，且无需额外购买平台 AI 积分"
+    ],
+    "cons": [
+      "免费版限制为 3 个文件与每日 200 次 Agent 操作",
+      "需要配合用户已有的 Claude/ChatGPT/Cursor 等外部订阅或模型使用"
+    ],
+    "best_for": [
+      "UI/UX 设计师",
+      "使用 AI 辅助前端与界面原型的产品研发团队"
+    ],
+    "alternatives": [
+      "figma-ai",
+      "canva-ai"
+    ],
+    "score": 70,
+    "icon_url": "https://www.google.com/s2/favicons?domain=kite.new&sz=64"
+  },
+  {
+    "id": "tinymusic",
+    "name": "TinyMusic",
+    "url": "https://tinymusic.ai/",
+    "description": "在线 AI 歌曲与音频生成平台，可根据文本描述或歌词生成带人声或纯伴奏的完整歌曲结构，同时提供 8-bit 芯片音乐、音效生成与人声分离工具",
+    "category": "音乐",
+    "pricing": "免费试听生成 + 一次性积分包 $29.90 起或付费订阅",
+    "free_quota": "注册赠送试用积分可在线生成试听（MP3/WAV 导出与商用授权需付费）",
+    "difficulty": 1,
+    "tags": [
+      "#music",
+      "#audio",
+      "#song-generator",
+      "#sfx"
+    ],
+    "use_cases": "短视频与播客配乐创作、歌词谱曲与人声伴奏生成、8-bit 游戏配乐与短音效制作",
+    "pros": [
+      "支持按前奏/主歌/副歌/尾奏完整结构生成歌曲，并可在同项目内改词或调整段落",
+      "除歌曲生成外，集成 8-bit 芯片音乐、短音效生成与 AI 人声分离等实用工具",
+      "提供无需订阅的一次性积分包，付费方案包含项目商用授权与无水印 MP3/WAV 下载"
+    ],
+    "cons": [
+      "免费试用仅支持在线生成试听，下载 MP3/WAV 与商用授权需付费解锁",
+      "以独立单曲发行至音乐流媒体平台需遵循单独授权条款"
+    ],
+    "best_for": [
+      "视频与播客创作者",
+      "独立游戏开发者",
+      "音乐创意与词曲原型制作者"
+    ],
+    "alternatives": [
+      "suno",
+      "udio",
+      "vocalremove-studio"
+    ],
+    "score": 70,
+    "icon_url": "https://www.google.com/s2/favicons?domain=tinymusic.ai&sz=64"
+  },
+  {
+    "id": "jvlang-ai",
+    "name": "巨浪 AI",
+    "url": "https://jvlangai.com/",
+    "description": "面向中文 AI 开发者的免登录比价与监测工具站，汇总主流大模型官方与渠道 API 公开报价、提供充值倍率与余额实付换算，并每日探测第三方中转站官网可达状态",
+    "category": "编程",
+    "pricing": "完全免费（免登录，站内含标注的赞助广告位）",
+    "free_quota": "全部比价、存活监测、倍率与余额换算及接入配置工具均免登录免费开放",
+    "difficulty": 1,
+    "tags": [
+      "#api",
+      "#pricing",
+      "#monitoring",
+      "#developer"
+    ],
+    "use_cases": "核对 OpenAI/Claude/Gemini/DeepSeek 等模型官方与渠道价格、测算中转站倍率与实际成本、查询中转站官网历史可达记录与 401/404 排错",
+    "pros": [
+      "无需登录注册，也不要求上传或保存用户的 API Key",
+      "持续自动监测数百家 API 渠道官网可达状态与公开报价变化，面向中文开发者整理",
+      "内置余额实付换算、倍率审计与 Claude Code/Codex 接入排错工具"
+    ],
+    "cons": [
+      "仅提供信息聚合、计算与官网可达监测，本身不提供模型推理或代充服务",
+      "官网 HTTP 可达不代表 API 实际调用稳定或资金安全，站内含赞助广告位，充值前仍需自行核实"
+    ],
+    "best_for": [
+      "需要对比模型 API 成本的中文开发者",
+      "使用 Claude Code / Codex 等编程 Agent 的个人与小团队"
+    ],
+    "alternatives": [
+      "codeburn",
+      "9router",
+      "quotio"
+    ],
+    "score": 70,
+    "icon_url": "https://www.google.com/s2/favicons?domain=jvlangai.com&sz=64"
+  },
+  {
+    "id": "knit-pcb",
+    "name": "Knit",
+    "url": "https://knitpcb.com/",
+    "description": "面向硬件工程师的 PCB 设计智能体，直接在本地 Altium Designer 与 Cadence Allegro 工程中执行布局布线，并支持在 OrCAD Capture 中编辑原理图",
+    "category": "Agent",
+    "pricing": "闭源商业软件（提供企业试用账户）",
+    "free_quota": "每家企业可申请 1 个试用账户",
+    "difficulty": 3,
+    "tags": [
+      "#agent",
+      "#pcb",
+      "#eda",
+      "#hardware"
+    ],
+    "use_cases": "1–8 层 PCB 辅助布局与布线、依据原理图和设计规则（DRC）批量修改走线、Altium Designer / Allegro 工程迭代",
+    "pros": [
+      "直接工作在本地原生 EDA 工程内，复用已有元件库与设计规则，无需迁移至网页端",
+      "支持通过文字、语音、参考图或板上标注下达修改指令，并从工程读回变更日志供核验",
+      "兼容 Altium Designer（6.9/18/22/26）与 Cadence Allegro / OrCAD Capture（SPB 16.6/26.1）"
+    ],
+    "cons": [
+      "闭源商业软件，目前仅支持 Windows 64 位桌面端",
+      "复杂高速走线调优、铺铜及投产前 DRC 最终确认仍需硬件工程师人工收尾"
+    ],
+    "best_for": [
+      "PCB 布局布线与硬件工程师",
+      "使用 Altium Designer 或 Cadence Allegro 的电子研发团队"
+    ],
+    "alternatives": [
+      "bluedoai",
+      "aident-loadout"
+    ],
+    "score": 70,
+    "icon_url": "https://www.google.com/s2/favicons?domain=knitpcb.com&sz=64"
+  },
+  {
+    "id": "crestgeo",
+    "name": "CrestGeo",
+    "url": "https://crestgeo.com/",
+    "description": "中文 AI 可见度（GEO）与网站技术信号检测工具，支持抽样查看品牌或店铺在豆包等 AI 回答中的提及情况，并核查 robots.txt、JSON-LD、llms.txt 与 sitemap 等技术配置",
+    "category": "营销",
+    "pricing": "基础检测出分免费 + 完整报告与修复包按需付费解锁",
+    "free_quota": "品牌 AI 抽样与网站技术基础评分及主要发现可免费查看",
+    "difficulty": 1,
+    "tags": [
+      "#geo",
+      "#seo",
+      "#marketing",
+      "#llms-txt"
+    ],
+    "use_cases": "检查品牌在豆包等中文 AI 中的可见度与表述准确性、审计网站对 AI 爬虫的 robots.txt/JSON-LD/llms.txt 友好度",
+    "pros": [
+      "同时覆盖中文 AI 品牌提及抽样与网站结构化技术信号两类检测",
+      "简体中文界面直接输入品牌名或网址即可出分，定位偏向白帽技术核查",
+      "提供明确的整改对照与可执行优化建议，不做夸大排名承诺"
+    ],
+    "cons": [
+      "完整详细报告与修复包需在出分后付费解锁",
+      "品牌抽样主要聚焦中文主流 AI 回答场景，且结果受模型实时回答波动影响"
+    ],
+    "best_for": [
+      "独立站长与 SEO/GEO 运营人员",
+      "关注 AI 搜索曝光的品牌与店铺运营者"
+    ],
+    "alternatives": [
+      "marketmuse",
+      "perplexity"
+    ],
+    "score": 70,
+    "icon_url": "https://www.google.com/s2/favicons?domain=crestgeo.com&sz=64"
+  },
+  {
+    "id": "pi-n",
+    "name": "pi-n",
+    "url": "https://github.com/zhexusun10/pi-n",
+    "description": "基于 Pi 的本地桌面端开源 AI 编程工作台，支持低上下文开销的 Direct 单 Agent 模式，以及多个 Agent 各自保留会话并通过 Git 工作区直接交接代码的 Compile 并行模式",
+    "category": "编程",
+    "pricing": "开源免费（MIT，模型费用由用户自有接入方计费）",
+    "free_quota": "软件本体 MIT 开源免费，需自行接入模型账号或 API",
+    "difficulty": 2,
+    "tags": [
+      "#coding",
+      "#agent",
+      "#open-source",
+      "#git"
+    ],
+    "stars": 18,
+    "use_cases": "降低编程 Agent 首轮上下文开销、将复杂开发任务编译为多 Agent 并行执行图、独立审查与返工复验",
+    "pros": [
+      "精简系统提示与工具说明，实测首轮上下文占用显著低于常规重型编程封装",
+      "Compile 模式通过 Git 工作区直接交接改动，减少主管模型转述导致的上下文失真",
+      "MIT 开源，提供 macOS/Windows 原生桌面端与中文文档，内置断流续跑与联网搜索扩展"
+    ],
+    "cons": [
+      "项目处于早期快速迭代阶段，社区生态与文档规模尚小",
+      "需要开发者自行配置模型接入并熟悉 Git 工作流"
+    ],
+    "best_for": [
+      "关注 Token 效率与可控工作流的 AI 编程开发者",
+      "尝试多 Agent 并行开发的工程师"
+    ],
+    "alternatives": [
+      "claude-code",
+      "codex-cli",
+      "aider"
+    ],
+    "score": 70,
+    "icon_url": "https://github.com/zhexusun10.png?size=128"
+  },
+  {
+    "id": "lynxflow",
+    "name": "LynxFlow AI 工具导航",
+    "url": "https://www.lynxflow.co/",
+    "description": "人工精选 410 款 AI 工具的中英双语导航站与模型价格索引，涵盖 20 个分类、场景工作流与对比评测，每日自动巡检链接并开放 JSON 与 llms.txt 数据接口",
+    "category": "效率",
+    "pricing": "完全免费",
+    "free_quota": "免登录零付费墙全部开放浏览与接口访问",
+    "difficulty": 1,
+    "tags": [
+      "#directory",
+      "#ai-tools",
+      "#bilingual",
+      "#open-data"
+    ],
+    "use_cases": "按场景与分类检索 AI 工具、筛选国内直连可用产品、对比主流大模型价格与工具替代方案",
+    "pros": [
+      "410 款工具人工筛选并每日探测链接存活状态，标注国内直连可用性",
+      "支持中英双语（及日文导航），附带对比页、任务场景与多步工作流整理",
+      "无付费墙，公开提供 sitemap、RSS、JSON 接口与 llms-full.txt"
+    ],
+    "cons": [
+      "定位为工具索引与选型参考站点，本身不提供模型对话或任务执行能力"
+    ],
+    "best_for": [
+      "开发者与 AI 工程师",
+      "需要快速调研选型的效率工具用户"
+    ],
+    "alternatives": [
+      "falcoscan",
+      "respawnstack",
+      "ideahunter"
+    ],
+    "score": 70,
+    "icon_url": "https://www.google.com/s2/favicons?domain=lynxflow.co&sz=64"
+  },
+  {
+    "id": "9routerx",
+    "name": "9RouterX",
+    "url": "https://9routerx.yanstd.dev/",
+    "description": "MIT 开源 Go 单二进制自建 LLM 网关与 Token 节省代理，内置 Web 管理控制台与 SQLite，支持 OpenAI/Anthropic/Gemini 协议互转、416 个提供商条目、自动故障转移与可逆上下文压缩",
+    "category": "编程",
+    "pricing": "开源免费（MIT）",
+    "free_quota": "自建无限路由调用，内置 37 家提供商共 248 个免费模型条目（含 24 个免 Key 模型）",
+    "difficulty": 2,
+    "tags": [
+      "#coding",
+      "#llm-gateway",
+      "#open-source",
+      "#self-hosted"
+    ],
+    "stars": 427,
+    "use_cases": "为 Claude Code、Cursor、Cline、Codex 提供统一本地端点，实现多渠道自动故障转移、工具输出上下文压缩省 Token 与按 Key 预算控制",
+    "pros": [
+      "Go 单二进制一键部署（支持 npm 与多平台发布包），内置 Svelte 5 控制台与 SQLite",
+      "支持 OpenAI / Anthropic / Gemini 协议互转，并附带 10 个 MCP 工具",
+      "支持熔断与自动故障转移、可逆上下文压缩及按客户端 Key 的用量预算管理"
+    ],
+    "cons": [
+      "需要用户在本地或服务器自行运行并维护服务",
+      "内置免费与免 Key 模型目录的可用性与速率取决于上游提供商条款与实时状态"
+    ],
+    "best_for": [
+      "重度使用 AI 编程 Agent 的开发者",
+      "需要统一管理多模型账号与成本的自托管用户"
+    ],
+    "alternatives": [
+      "9router",
+      "codeburn",
+      "claude-code"
+    ],
+    "score": 70,
+    "icon_url": "https://www.google.com/s2/favicons?domain=9routerx.yanstd.dev&sz=64"
   }
 ]
