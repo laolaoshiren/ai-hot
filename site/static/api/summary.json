@@ -2,24 +2,503 @@
   "site": {
     "name": "AI热榜",
     "url": "https://aihot.bt199.com/",
-    "description": "中文 AI 世界实时热榜与结构化目录：每 6 小时自动更新大模型、AI 工具、AI Agent、API 提供商与行业新闻。",
+    "models_workbench": "https://aihot.bt199.com/models/",
+    "description": "中文 AI 前沿大模型实时雷达、API 价格对比台（美元/人民币实时换算）与结构化导航站：每 6 小时自动更新大模型、AI 工具、AI Agent、API 提供商与行业新闻。",
     "language": "zh-CN",
     "update_frequency": "every_6_hours",
     "llms_txt": "https://aihot.bt199.com/llms.txt",
     "llms_full_txt": "https://aihot.bt199.com/llms-full.txt",
+    "models_live_json": "https://aihot.bt199.com/models-live.json",
     "rss": "https://aihot.bt199.com/index.xml",
     "sitemap": "https://aihot.bt199.com/sitemap.xml"
   },
-  "generated_at": "2026-12-29 05:11:26",
-  "last_update": "2026-12-29 05:11:26",
+  "generated_at": "2026-12-29 06:14:49",
+  "last_update": "2026-12-29 05:11:27",
+  "usd_cny": 7.25,
   "stats": {
     "tools": 189,
     "models": 421,
     "models_curated": 36,
+    "models_live": 36,
+    "new_30d_models": 10,
     "agents": 108,
     "providers": 60,
     "news": 600
   },
+  "model_scenarios": [
+    {
+      "id": "coding",
+      "title": "💻 写代码 / Agent 推荐",
+      "url": "https://aihot.bt199.com/models/?tab=coding",
+      "models": [
+        {
+          "name": "Claude Sonnet 5.6",
+          "provider": "Anthropic",
+          "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6",
+          "meta": "1M 上下文",
+          "price": "$2/$10 (¥14.5/¥72.5) / 1M",
+          "date": "2026-12-21",
+          "in_usd": 2.0,
+          "out_usd": 10.0,
+          "in_cny": 14.5,
+          "out_cny": 72.5
+        },
+        {
+          "name": "GPT-6.2 Astra Pro",
+          "provider": "OpenAI",
+          "url": "https://openrouter.ai/openai/gpt-6.2-astra-pro",
+          "meta": "1.1M 上下文",
+          "price": "$8/$40 (¥58/¥290) / 1M",
+          "date": "2026-11-17",
+          "in_usd": 8.0,
+          "out_usd": 40.0,
+          "in_cny": 58.0,
+          "out_cny": 290.0
+        },
+        {
+          "name": "Kimi K2.7 Code",
+          "provider": "MoonshotAI",
+          "url": "https://openrouter.ai/moonshotai/kimi-k2.7-code",
+          "meta": "262K 上下文",
+          "price": "$0.63/$3.5 (¥4.57/¥25.4) / 1M",
+          "date": "2026-06-12",
+          "in_usd": 0.63,
+          "out_usd": 3.5,
+          "in_cny": 4.57,
+          "out_cny": 25.38
+        },
+        {
+          "name": "Qwen3-Coder-Next",
+          "provider": "Qwen",
+          "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
+          "meta": "❤️ 1317",
+          "price": "开源免费",
+          "date": "2026-01-30"
+        }
+      ]
+    },
+    {
+      "id": "reasoning",
+      "title": "🧠 最强复杂推理",
+      "url": "https://aihot.bt199.com/models/?tab=reasoning",
+      "models": [
+        {
+          "name": "GPT-6.3 Astra",
+          "provider": "OpenAI",
+          "url": "https://openrouter.ai/openai/gpt-6.3-astra",
+          "meta": "1.1M 上下文",
+          "price": "$8/$40 (¥58/¥290) / 1M",
+          "date": "2026-12-11",
+          "in_usd": 8.0,
+          "out_usd": 40.0,
+          "in_cny": 58.0,
+          "out_cny": 290.0
+        },
+        {
+          "name": "Claude Opus 5.6",
+          "provider": "Anthropic",
+          "url": "https://openrouter.ai/anthropic/claude-opus-5.6",
+          "meta": "1M 上下文",
+          "price": "$4/$20 (¥29/¥145) / 1M",
+          "date": "2026-12-21",
+          "in_usd": 4.0,
+          "out_usd": 20.0,
+          "in_cny": 29.0,
+          "out_cny": 145.0
+        },
+        {
+          "name": "Gemini Helium",
+          "provider": "Google",
+          "url": "https://openrouter.ai/google/gemini-helium",
+          "meta": "1M 上下文",
+          "price": "$1.5/$7.5 (¥10.9/¥54.4) / 1M",
+          "date": "2026-12-18",
+          "in_usd": 1.5,
+          "out_usd": 7.5,
+          "in_cny": 10.88,
+          "out_cny": 54.38
+        },
+        {
+          "name": "DeepSeek V4.1 Flash 1214",
+          "provider": "DeepSeek",
+          "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+          "meta": "1M 上下文",
+          "price": "$0.02/$0.1 (¥0.14/¥0.73) / 1M",
+          "date": "2026-12-14",
+          "in_usd": 0.02,
+          "out_usd": 0.1,
+          "in_cny": 0.14,
+          "out_cny": 0.73
+        },
+        {
+          "name": "Qwen4 Max",
+          "provider": "Qwen",
+          "url": "https://openrouter.ai/qwen/qwen4-max",
+          "meta": "1M 上下文",
+          "price": "$1.42/$4.27 (¥10.3/¥31) / 1M",
+          "date": "2026-11-16",
+          "in_usd": 1.42,
+          "out_usd": 4.27,
+          "in_cny": 10.29,
+          "out_cny": 30.96
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "💸 极致低价 / 免费主力",
+      "url": "https://aihot.bt199.com/models/?tab=budget",
+      "models": [
+        {
+          "name": "DeepSeek V4.1 Flash 1214",
+          "provider": "DeepSeek",
+          "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+          "meta": "1M 上下文",
+          "price": "$0.02/$0.1 (¥0.14/¥0.73) / 1M",
+          "date": "2026-12-14",
+          "in_usd": 0.02,
+          "out_usd": 0.1,
+          "in_cny": 0.14,
+          "out_cny": 0.73
+        },
+        {
+          "name": "Hy4.1 flash",
+          "provider": "Tencent",
+          "url": "https://openrouter.ai/tencent/hy4.1-flash",
+          "meta": "1M 上下文",
+          "price": "$0.035/$0.14 (¥0.25/¥1.02) / 1M",
+          "date": "2026-12-24",
+          "in_usd": 0.035,
+          "out_usd": 0.14,
+          "in_cny": 0.25,
+          "out_cny": 1.02
+        },
+        {
+          "name": "Mistral 5 Flash",
+          "provider": "Mistral",
+          "url": "https://openrouter.ai/mistralai/mistral-5-flash",
+          "meta": "1M 上下文",
+          "price": "$0.084/$0.24 (¥0.61/¥1.74) / 1M",
+          "date": "2026-12-17",
+          "in_usd": 0.084,
+          "out_usd": 0.24,
+          "in_cny": 0.61,
+          "out_cny": 1.74
+        },
+        {
+          "name": "Nemotron 3.5 Super VL",
+          "provider": "NVIDIA",
+          "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl",
+          "meta": "1M 上下文",
+          "price": "$0.15/$0.47 (¥1.09/¥3.41) / 1M",
+          "date": "2026-10-15",
+          "in_usd": 0.15,
+          "out_usd": 0.47,
+          "in_cny": 1.09,
+          "out_cny": 3.41
+        },
+        {
+          "name": "Kimi K3.2 Flash",
+          "provider": "MoonshotAI",
+          "url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+          "meta": "1M 上下文",
+          "price": "$0.3/$1.2 (¥2.17/¥8.7) / 1M",
+          "date": "2026-12-25",
+          "in_usd": 0.3,
+          "out_usd": 1.2,
+          "in_cny": 2.17,
+          "out_cny": 8.7
+        }
+      ]
+    },
+    {
+      "id": "cn",
+      "title": "🇨🇳 国产最强直连",
+      "url": "https://aihot.bt199.com/models/?tab=cn",
+      "models": [
+        {
+          "name": "DeepSeek V4.1 Flash 1214",
+          "provider": "DeepSeek",
+          "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+          "meta": "1M 上下文",
+          "price": "$0.02/$0.1 (¥0.14/¥0.73) / 1M",
+          "date": "2026-12-14",
+          "in_usd": 0.02,
+          "out_usd": 0.1,
+          "in_cny": 0.14,
+          "out_cny": 0.73
+        },
+        {
+          "name": "MiniMax M4",
+          "provider": "MiniMax",
+          "url": "https://openrouter.ai/minimax/minimax-m4",
+          "meta": "1M 上下文",
+          "price": "$0.8/$3.1 (¥5.8/¥22.5) / 1M",
+          "date": "2026-12-03",
+          "in_usd": 0.8,
+          "out_usd": 3.1,
+          "in_cny": 5.8,
+          "out_cny": 22.48
+        },
+        {
+          "name": "GLM 5.4",
+          "provider": "Z.ai",
+          "url": "https://openrouter.ai/z-ai/glm-5.4",
+          "meta": "1M 上下文",
+          "price": "$1.4/$4.4 (¥10.1/¥31.9) / 1M",
+          "date": "2026-12-02",
+          "in_usd": 1.4,
+          "out_usd": 4.4,
+          "in_cny": 10.15,
+          "out_cny": 31.9
+        },
+        {
+          "name": "Qwen4 Max",
+          "provider": "Qwen",
+          "url": "https://openrouter.ai/qwen/qwen4-max",
+          "meta": "1M 上下文",
+          "price": "$1.42/$4.27 (¥10.3/¥31) / 1M",
+          "date": "2026-11-16",
+          "in_usd": 1.42,
+          "out_usd": 4.27,
+          "in_cny": 10.29,
+          "out_cny": 30.96
+        },
+        {
+          "name": "Kimi K3.2 Flash",
+          "provider": "MoonshotAI",
+          "url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+          "meta": "1M 上下文",
+          "price": "$0.3/$1.2 (¥2.17/¥8.7) / 1M",
+          "date": "2026-12-25",
+          "in_usd": 0.3,
+          "out_usd": 1.2,
+          "in_cny": 2.17,
+          "out_cny": 8.7
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "title": "🌍 开源可自部署",
+      "url": "https://aihot.bt199.com/models/?tab=open",
+      "models": [
+        {
+          "name": "Qwen4-35B-A3B",
+          "provider": "Qwen",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "meta": "❤️ 12117",
+          "price": "开源免费",
+          "date": "2026-12-03"
+        },
+        {
+          "name": "Kimi-K3.1-Pro",
+          "provider": "moonshotai",
+          "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+          "meta": "❤️ 2748",
+          "price": "开源免费",
+          "date": "2026-11-02"
+        },
+        {
+          "name": "DeepSeek-V4-Pro",
+          "provider": "deepseek-ai",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+          "meta": "❤️ 4297",
+          "price": "开源免费",
+          "date": "2026-04-22"
+        },
+        {
+          "name": "gpt-oss-120b",
+          "provider": "openai",
+          "url": "https://huggingface.co/openai/gpt-oss-120b",
+          "meta": "❤️ 4806",
+          "price": "开源免费",
+          "date": "2025-08-04"
+        },
+        {
+          "name": "cohere-transcribe-2.0",
+          "provider": "CohereLabs",
+          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+          "meta": "❤️ 1491",
+          "price": "开源免费",
+          "date": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "multimodal",
+      "title": "🎨 多模态 / 生图 / 视频",
+      "url": "https://aihot.bt199.com/models/?tab=multimodal",
+      "models": [
+        {
+          "name": "Muse Glimmer 1.5",
+          "provider": "Meta",
+          "url": "https://openrouter.ai/meta/muse-glimmer-1.5",
+          "meta": "1M 上下文",
+          "price": "$0.3/$1.2 (¥2.17/¥8.7) / 1M",
+          "date": "2026-12-18",
+          "in_usd": 0.3,
+          "out_usd": 1.2,
+          "in_cny": 2.17,
+          "out_cny": 8.7
+        },
+        {
+          "name": "GLM 5V Turbo",
+          "provider": "Z.ai",
+          "url": "https://openrouter.ai/z-ai/glm-5v-turbo",
+          "meta": "202K 上下文",
+          "price": "$1.2/$4 (¥8.7/¥29) / 1M",
+          "date": "2026-04-01",
+          "in_usd": 1.2,
+          "out_usd": 4.0,
+          "in_cny": 8.7,
+          "out_cny": 29.0
+        },
+        {
+          "name": "gemma-4-31B-it",
+          "provider": "google",
+          "url": "https://huggingface.co/google/gemma-4-31B-it",
+          "meta": "❤️ 2237",
+          "price": "开源免费",
+          "date": "2026-03-11"
+        },
+        {
+          "name": "sam3",
+          "provider": "facebook",
+          "url": "https://huggingface.co/facebook/sam3",
+          "meta": "❤️ 9699",
+          "price": "开源免费",
+          "date": "2025-11-07"
+        },
+        {
+          "name": "Nano Banana 3",
+          "provider": "Google",
+          "url": "https://openrouter.ai/google/gemini-nano-banana-3",
+          "meta": "131K 上下文",
+          "price": "$1.5/$7.5 (¥10.9/¥54.4) / 1M",
+          "date": "2026-12-08",
+          "in_usd": 1.5,
+          "out_usd": 7.5,
+          "in_cny": 10.88,
+          "out_cny": 54.38
+        }
+      ]
+    }
+  ],
+  "recent_model_launches": [
+    {
+      "name": "Kimi K3.2 Flash",
+      "provider": "MoonshotAI",
+      "date": "2026-12-25",
+      "url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+      "meta": "1M 上下文",
+      "price": "$0.3/$1.2 (¥2.17/¥8.7) / 1M"
+    },
+    {
+      "name": "Hy4.1 flash",
+      "provider": "Tencent",
+      "date": "2026-12-24",
+      "url": "https://openrouter.ai/tencent/hy4.1-flash",
+      "meta": "1M 上下文",
+      "price": "$0.035/$0.14 (¥0.25/¥1.02) / 1M"
+    },
+    {
+      "name": "Claude Opus 5.6",
+      "provider": "Anthropic",
+      "date": "2026-12-21",
+      "url": "https://openrouter.ai/anthropic/claude-opus-5.6",
+      "meta": "1M 上下文",
+      "price": "$4/$20 (¥29/¥145) / 1M"
+    },
+    {
+      "name": "Claude Sonnet 5.6",
+      "provider": "Anthropic",
+      "date": "2026-12-21",
+      "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6",
+      "meta": "1M 上下文",
+      "price": "$2/$10 (¥14.5/¥72.5) / 1M"
+    },
+    {
+      "name": "Gemini Helium",
+      "provider": "Google",
+      "date": "2026-12-18",
+      "url": "https://openrouter.ai/google/gemini-helium",
+      "meta": "1M 上下文",
+      "price": "$1.5/$7.5 (¥10.9/¥54.4) / 1M"
+    },
+    {
+      "name": "Muse Glimmer 1.5",
+      "provider": "Meta",
+      "date": "2026-12-18",
+      "url": "https://openrouter.ai/meta/muse-glimmer-1.5",
+      "meta": "1M 上下文",
+      "price": "$0.3/$1.2 (¥2.17/¥8.7) / 1M"
+    },
+    {
+      "name": "Mistral 5 Flash",
+      "provider": "Mistral",
+      "date": "2026-12-17",
+      "url": "https://openrouter.ai/mistralai/mistral-5-flash",
+      "meta": "1M 上下文",
+      "price": "$0.084/$0.24 (¥0.61/¥1.74) / 1M"
+    },
+    {
+      "name": "DeepSeek V4.1 Flash 1214",
+      "provider": "DeepSeek",
+      "date": "2026-12-14",
+      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+      "meta": "1M 上下文",
+      "price": "$0.02/$0.1 (¥0.14/¥0.73) / 1M"
+    },
+    {
+      "name": "GPT-6.3 Astra",
+      "provider": "OpenAI",
+      "date": "2026-12-11",
+      "url": "https://openrouter.ai/openai/gpt-6.3-astra",
+      "meta": "1.1M 上下文",
+      "price": "$8/$40 (¥58/¥290) / 1M"
+    },
+    {
+      "name": "Nano Banana 3",
+      "provider": "Google",
+      "date": "2026-12-08",
+      "url": "https://openrouter.ai/google/gemini-nano-banana-3",
+      "meta": "131K 上下文",
+      "price": "$1.5/$7.5 (¥10.9/¥54.4) / 1M"
+    }
+  ],
+  "china_api_access": [
+    {
+      "id": "zenmux",
+      "name": "ZenMux",
+      "url": "https://zenmux.ai/invite/16U6FF",
+      "highlight": "国内一站式直连 Claude / GPT / Gemini / DeepSeek 等全球与国产旗舰，支持免费额度上手零门槛"
+    },
+    {
+      "id": "siliconflow",
+      "name": "硅基流动",
+      "url": "https://cloud.siliconflow.cn/i/Ngl1oB14",
+      "highlight": "DeepSeek / Qwen / GLM / Kimi 等国产与开源大模型高性价比直连与免费额度"
+    },
+    {
+      "id": "volcengine",
+      "name": "火山引擎",
+      "url": "https://volcengine.com/L/A3Cm9GB_3J4/",
+      "highlight": "字节跳动 Seed / 豆包及主流开源大模型企业级低延迟 API 托管"
+    },
+    {
+      "id": "xiaomi",
+      "name": "小米 MiMo",
+      "url": "https://platform.xiaomimimo.com?ref=A3JKSD",
+      "highlight": "小米 MiMo 原厂多模态高速 API 接口"
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "url": "https://openrouter.ai",
+      "highlight": "全球 300+ 活跃模型统一路由与实时美元报价源"
+    }
+  ],
   "briefing": {
     "date": "2026-12-29",
     "content": "本期追踪近 20 条 AI 一线动态（主要来自 Hacker News、IT之家、The Decoder），核心聚焦前沿模型与开源、行业与应用动态，重点关注：「当 OpenAI 发布您的路线图时：2027 年人工智能创始人的 5 堂课」、「检查您的设备上是否运行了克劳德木马」、「特朗普拒绝签署更严格的人工智能出口管制法案，但将让它成为法律」。",
@@ -156,7 +635,7 @@
       "original_url": "https://www.ifanr.com/1704965?utm_source=rss&utm_medium=rss&utm_campaign",
       "source": "爱范儿",
       "date": "2026-12-28",
-      "summary": "我们让 Opus 5.6 拍一条全网最有 AI 味的视频，它挑了一把十二块钱的红色塑料凳。#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。"
+      "summary": "我们让 Opus 5.6 拍一条全网最有 AI 味的视频，它挑了一把十二块钱的红色塑料凳。"
     },
     {
       "id": "16ffef41f216",
@@ -233,7 +712,11 @@
         ],
         "url": "https://openrouter.ai/openai/gpt-6.3-astra",
         "pricing_display": "$8 / $40 per 1M",
-        "context_length": 1050000
+        "context_length": 1050000,
+        "in_usd": 8.0,
+        "out_usd": 40.0,
+        "in_cny": 58.0,
+        "out_cny": 290.0
       },
       {
         "name": "Claude Opus 5.6",
@@ -251,7 +734,11 @@
         ],
         "url": "https://openrouter.ai/anthropic/claude-opus-5.6",
         "pricing_display": "$4 / $20 per 1M",
-        "context_length": 1000000
+        "context_length": 1000000,
+        "in_usd": 4.0,
+        "out_usd": 20.0,
+        "in_cny": 29.0,
+        "out_cny": 145.0
       },
       {
         "name": "Gemini Helium",
@@ -270,7 +757,11 @@
         ],
         "url": "https://openrouter.ai/google/gemini-helium",
         "pricing_display": "$1.5 / $7.5 per 1M",
-        "context_length": 1048576
+        "context_length": 1048576,
+        "in_usd": 1.5,
+        "out_usd": 7.5,
+        "in_cny": 10.88,
+        "out_cny": 54.38
       },
       {
         "name": "DeepSeek V4.1 Flash 1214",
@@ -288,7 +779,11 @@
         ],
         "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
         "pricing_display": "$0.02 / $0.1 per 1M",
-        "context_length": 1048576
+        "context_length": 1048576,
+        "in_usd": 0.02,
+        "out_usd": 0.1,
+        "in_cny": 0.14,
+        "out_cny": 0.73
       },
       {
         "name": "Qwen4 Max",
@@ -307,7 +802,11 @@
         ],
         "url": "https://openrouter.ai/qwen/qwen4-max",
         "pricing_display": "$1.42 / $4.27 per 1M",
-        "context_length": 1000000
+        "context_length": 1000000,
+        "in_usd": 1.42,
+        "out_usd": 4.27,
+        "in_cny": 10.29,
+        "out_cny": 30.96
       },
       {
         "name": "GLM 5.4",
@@ -326,7 +825,11 @@
         ],
         "url": "https://openrouter.ai/z-ai/glm-5.4",
         "pricing_display": "$1.4 / $4.4 per 1M",
-        "context_length": 1048576
+        "context_length": 1048576,
+        "in_usd": 1.4,
+        "out_usd": 4.4,
+        "in_cny": 10.15,
+        "out_cny": 31.9
       },
       {
         "name": "MiniMax M4",
@@ -345,7 +848,11 @@
         ],
         "url": "https://openrouter.ai/minimax/minimax-m4",
         "pricing_display": "$0.8 / $3.1 per 1M",
-        "context_length": 1048576
+        "context_length": 1048576,
+        "in_usd": 0.8,
+        "out_usd": 3.1,
+        "in_cny": 5.8,
+        "out_cny": 22.48
       },
       {
         "name": "Grok 4.7",
@@ -363,7 +870,11 @@
         ],
         "url": "https://openrouter.ai/x-ai/grok-4.7",
         "pricing_display": "$2 / $6 per 1M",
-        "context_length": 500000
+        "context_length": 500000,
+        "in_usd": 2.0,
+        "out_usd": 6.0,
+        "in_cny": 14.5,
+        "out_cny": 43.5
       },
       {
         "name": "Claude Sonnet 5.6",
@@ -381,7 +892,11 @@
         ],
         "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6",
         "pricing_display": "$2 / $10 per 1M",
-        "context_length": 1000000
+        "context_length": 1000000,
+        "in_usd": 2.0,
+        "out_usd": 10.0,
+        "in_cny": 14.5,
+        "out_cny": 72.5
       },
       {
         "name": "GPT-6.2 Astra Pro",
@@ -399,7 +914,11 @@
         ],
         "url": "https://openrouter.ai/openai/gpt-6.2-astra-pro",
         "pricing_display": "$8 / $40 per 1M",
-        "context_length": 1050000
+        "context_length": 1050000,
+        "in_usd": 8.0,
+        "out_usd": 40.0,
+        "in_cny": 58.0,
+        "out_cny": 290.0
       },
       {
         "name": "Kimi K2.7 Code",
@@ -417,7 +936,11 @@
         ],
         "url": "https://openrouter.ai/moonshotai/kimi-k2.7-code",
         "pricing_display": "$0.63 / $3.5 per 1M",
-        "context_length": 262144
+        "context_length": 262144,
+        "in_usd": 0.63,
+        "out_usd": 3.5,
+        "in_cny": 4.57,
+        "out_cny": 25.38
       },
       {
         "name": "Qwen3-Coder-Next",
@@ -452,7 +975,11 @@
         ],
         "url": "https://openrouter.ai/meta/muse-glimmer-1.5",
         "pricing_display": "$0.3 / $1.2 per 1M",
-        "context_length": 1048576
+        "context_length": 1048576,
+        "in_usd": 0.3,
+        "out_usd": 1.2,
+        "in_cny": 2.17,
+        "out_cny": 8.7
       },
       {
         "name": "GLM 5V Turbo",
@@ -471,7 +998,11 @@
         ],
         "url": "https://openrouter.ai/z-ai/glm-5v-turbo",
         "pricing_display": "$1.2 / $4 per 1M",
-        "context_length": 202752
+        "context_length": 202752,
+        "in_usd": 1.2,
+        "out_usd": 4.0,
+        "in_cny": 8.7,
+        "out_cny": 29.0
       },
       {
         "name": "gemma-4-31B-it",
@@ -520,7 +1051,11 @@
         ],
         "url": "https://openrouter.ai/google/gemini-nano-banana-3",
         "pricing_display": "$1.5 / $7.5 per 1M",
-        "context_length": 131072
+        "context_length": 131072,
+        "in_usd": 1.5,
+        "out_usd": 7.5,
+        "in_cny": 10.88,
+        "out_cny": 54.38
       },
       {
         "name": "GPT-5.4 Image 2",
@@ -538,7 +1073,11 @@
         ],
         "url": "https://openrouter.ai/openai/gpt-5.4-image-2",
         "pricing_display": "$8 / $15 per 1M",
-        "context_length": 272000
+        "context_length": 272000,
+        "in_usd": 8.0,
+        "out_usd": 15.0,
+        "in_cny": 58.0,
+        "out_cny": 108.75
       },
       {
         "name": "flux-3-image-klein-comfy",
@@ -732,7 +1271,11 @@
         ],
         "url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
         "pricing_display": "$0.3 / $1.2 per 1M",
-        "context_length": 1048576
+        "context_length": 1048576,
+        "in_usd": 0.3,
+        "out_usd": 1.2,
+        "in_cny": 2.17,
+        "out_cny": 8.7
       },
       {
         "name": "Mistral 5 Flash",
@@ -750,7 +1293,11 @@
         ],
         "url": "https://openrouter.ai/mistralai/mistral-5-flash",
         "pricing_display": "$0.084 / $0.24 per 1M",
-        "context_length": 1048576
+        "context_length": 1048576,
+        "in_usd": 0.084,
+        "out_usd": 0.24,
+        "in_cny": 0.61,
+        "out_cny": 1.74
       },
       {
         "name": "Step 5",
@@ -769,7 +1316,11 @@
         ],
         "url": "https://openrouter.ai/stepfun/step-5",
         "pricing_display": "$1 / $2.7 per 1M",
-        "context_length": 1048576
+        "context_length": 1048576,
+        "in_usd": 1.0,
+        "out_usd": 2.7,
+        "in_cny": 7.25,
+        "out_cny": 19.58
       },
       {
         "name": "Nemotron 3.5 Super VL",
@@ -788,7 +1339,11 @@
         ],
         "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl",
         "pricing_display": "$0.15 / $0.47 per 1M",
-        "context_length": 1048576
+        "context_length": 1048576,
+        "in_usd": 0.15,
+        "out_usd": 0.47,
+        "in_cny": 1.09,
+        "out_cny": 3.41
       },
       {
         "name": "Hy4.1 flash",
@@ -806,7 +1361,11 @@
         ],
         "url": "https://openrouter.ai/tencent/hy4.1-flash",
         "pricing_display": "$0.035 / $0.14 per 1M",
-        "context_length": 1048576
+        "context_length": 1048576,
+        "in_usd": 0.035,
+        "out_usd": 0.14,
+        "in_cny": 0.25,
+        "out_cny": 1.02
       },
       {
         "name": "Ling 3.2 Air",
@@ -824,7 +1383,11 @@
         ],
         "url": "https://openrouter.ai/inclusionai/ling-3.2-air",
         "pricing_display": "$0.5 / $1 per 1M",
-        "context_length": 262144
+        "context_length": 262144,
+        "in_usd": 0.5,
+        "out_usd": 1.0,
+        "in_cny": 3.62,
+        "out_cny": 7.25
       },
       {
         "name": "MiMo-V2.6-Flash-MOPD",
@@ -843,43 +1406,30 @@
         ],
         "url": "https://openrouter.ai/xiaomi/mimo-v2.6-flash-mopd",
         "pricing_display": "$0.5 / $1 per 1M",
-        "context_length": 1048576
+        "context_length": 1048576,
+        "in_usd": 0.5,
+        "out_usd": 1.0,
+        "in_cny": 3.62,
+        "out_cny": 7.25
       }
     ]
   },
   "featured_tools": [
     {
-      "id": "cursor",
-      "name": "Cursor",
+      "id": "codeburn",
+      "name": "CodeBurn",
       "category": "编程",
-      "description": "AI-first 代码编辑器，基于 VS Code 深度集成 AI 能力",
-      "pricing": "免费 + Pro $20/月",
-      "free_quota": "免费版可用（每月含基础补全与高级模型试用额度）",
-      "use_cases": "代码补全、多文件重构、Bug修复、代码解释",
-      "pros": [
-        "AI代码补全智能",
-        "基于VS Code，生态丰富",
-        "支持多模型切换",
-        "中文友好"
-      ],
-      "cons": [
-        "高级功能需付费",
-        "偶有延迟",
-        "隐私顾虑"
-      ],
-      "best_for": [
-        "个人开发者",
-        "小团队",
-        "全栈工程师"
-      ],
-      "alternatives": [
-        "github-copilot",
-        "windsurf",
-        "claude-code"
-      ],
-      "score": 85,
-      "detail_url": "https://aihot.bt199.com/tools/cursor/",
-      "url": "https://cursor.com"
+      "description": "AI 编码成本可视化仪表盘，实时追踪 Claude Code/Codex/Cursor 的 token 消耗和费用",
+      "pricing": "免费",
+      "free_quota": "完全免费开源",
+      "use_cases": "",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 86,
+      "detail_url": "https://aihot.bt199.com/tools/codeburn/",
+      "url": "https://github.com/getagentseal/codeburn"
     },
     {
       "id": "deepseek",
@@ -915,53 +1465,53 @@
       "url": "https://chat.deepseek.com"
     },
     {
-      "id": "dify",
-      "name": "Dify",
+      "id": "autogen",
+      "name": "AutoGen",
       "category": "Agent",
-      "description": "开源 LLM 应用开发平台，可视化搭建 AI 应用",
-      "pricing": "开源 + 云服务",
-      "free_quota": "自部署免费",
-      "use_cases": "AI应用搭建、工作流编排、知识库问答、Agent开发",
-      "pros": [
-        "开源可控",
-        "功能全面",
-        "RAG支持好",
-        "部署灵活"
-      ],
-      "cons": [
-        "需要技术基础",
-        "配置复杂",
-        "社区支持有限"
-      ],
-      "best_for": [
-        "开发者",
-        "企业用户",
-        "技术团队"
-      ],
-      "alternatives": [
-        "coze",
-        "langchain",
-        "fastgpt"
-      ],
-      "score": 85,
-      "detail_url": "https://aihot.bt199.com/tools/dify/",
-      "url": "https://dify.ai"
-    },
-    {
-      "id": "flux",
-      "name": "FLUX",
-      "category": "绘画",
-      "description": "新一代开源图像生成模型，质量超越 SD",
-      "pricing": "开源 + 商业 API",
-      "free_quota": "开源版免费",
-      "use_cases": "开源图像生成、本地部署、商业应用",
+      "description": "微软出品的多 Agent 协作框架",
+      "pricing": "开源免费",
+      "free_quota": "完全免费",
+      "use_cases": "",
       "pros": [],
       "cons": [],
       "best_for": [],
       "alternatives": [],
-      "score": 78,
-      "detail_url": "https://aihot.bt199.com/tools/flux/",
-      "url": "https://blackforestlabs.ai"
+      "score": 91,
+      "detail_url": "https://aihot.bt199.com/tools/autogen/",
+      "url": "https://github.com/microsoft/autogen"
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "category": "绘画",
+      "description": "节点式 AI 绘画工作流引擎，最强可控性",
+      "pricing": "开源免费",
+      "free_quota": "完全免费",
+      "use_cases": "复杂图像工作流、批量生成、自定义pipeline",
+      "pros": [
+        "节点式工作流",
+        "高度灵活",
+        "社区活跃",
+        "免费开源"
+      ],
+      "cons": [
+        "学习曲线陡",
+        "需要技术基础",
+        "界面不直观"
+      ],
+      "best_for": [
+        "高级用户",
+        "AI艺术家",
+        "研究人员"
+      ],
+      "alternatives": [
+        "stable-diffusion-webui",
+        "fooocus",
+        "automatic1111"
+      ],
+      "score": 99,
+      "detail_url": "https://aihot.bt199.com/tools/comfyui/",
+      "url": "https://github.com/comfyanonymous/ComfyUI"
     },
     {
       "id": "notebooklm",
@@ -1059,20 +1609,34 @@
       "url": "https://wealthfront.com"
     },
     {
-      "id": "suno",
-      "name": "Suno",
+      "id": "vocalremove-studio",
+      "name": "VocalRemove Studio",
       "category": "音乐",
-      "description": "AI 音乐生成工具，输入文字生成歌曲",
-      "pricing": "免费 + Pro $10/月",
-      "free_quota": "每日 5 首免费",
-      "use_cases": "歌曲创作、背景音乐、短视频配乐、音乐灵感",
-      "pros": [],
-      "cons": [],
-      "best_for": [],
-      "alternatives": [],
-      "score": 74,
-      "detail_url": "https://aihot.bt199.com/tools/suno/",
-      "url": "https://suno.com"
+      "description": "网页版 AI 人声分离和音频处理工具，支持人声伴奏分离、降噪、多轨拆分及浏览器本地剪辑转码",
+      "pricing": "免费 + 会员（包月 / 包季 / 终身）",
+      "free_quota": "裁剪、拼接、格式转换与视频提音频免注册免费；AI 功能按会员每日次数计",
+      "use_cases": "翻唱伴奏提取、清唱人声分离、播客降噪、视频提取音频与本地剪辑",
+      "pros": [
+        "人声分离、降噪与多轨拆分一站完成",
+        "常规剪辑与格式转换在浏览器本地运行不上传文件",
+        "提供中文在内的 6 种语言界面"
+      ],
+      "cons": [
+        "AI 分离与降噪功能需邮箱注册登录",
+        "高频使用 AI 功能受每日次数限制"
+      ],
+      "best_for": [
+        "翻唱与 K 歌用户",
+        "播客与视频创作者",
+        "音乐练习者"
+      ],
+      "alternatives": [
+        "suno",
+        "udio"
+      ],
+      "score": 75,
+      "detail_url": "https://aihot.bt199.com/tools/vocalremove-studio/",
+      "url": "https://www.echoseq.com/zh"
     },
     {
       "id": "crestgeo",
@@ -1102,6 +1666,22 @@
       "score": 75,
       "detail_url": "https://aihot.bt199.com/tools/crestgeo/",
       "url": "https://crestgeo.com/"
+    },
+    {
+      "id": "whisper",
+      "name": "Whisper",
+      "category": "语音",
+      "description": "OpenAI 开源语音识别模型",
+      "pricing": "开源免费",
+      "free_quota": "完全免费",
+      "use_cases": "",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 91,
+      "detail_url": "https://aihot.bt199.com/tools/whisper/",
+      "url": "https://github.com/openai/whisper"
     },
     {
       "id": "ollama",
@@ -1151,22 +1731,6 @@
       "score": 75,
       "detail_url": "https://aihot.bt199.com/tools/%E5%8F%AF%E7%81%B5/",
       "url": "https://klingai.com"
-    },
-    {
-      "id": "whisper",
-      "name": "Whisper",
-      "category": "语音",
-      "description": "OpenAI 开源语音识别模型",
-      "pricing": "开源免费",
-      "free_quota": "完全免费",
-      "use_cases": "",
-      "pros": [],
-      "cons": [],
-      "best_for": [],
-      "alternatives": [],
-      "score": 91,
-      "detail_url": "https://aihot.bt199.com/tools/whisper/",
-      "url": "https://github.com/openai/whisper"
     },
     {
       "id": "kite-new",

@@ -39,6 +39,7 @@ class SearchIndexTests(unittest.TestCase):
                 'published': '2026-01-01',
                 'url': 'https://example.com/a',
                 'ai_summary': 'AI 摘要',
+                'tags': ['大模型发布', 'AI编程', '多余第三标签'],
                 # 这些字段让 news.json 涨到 35MB，绝不能进索引
                 'content_text': 'x' * 5000,
                 'content_excerpt': 'y' * 5000,
@@ -48,15 +49,42 @@ class SearchIndexTests(unittest.TestCase):
         news = index['news'][0]
         self.assertEqual(news['title'], '标题')
         self.assertEqual(news['id'], 'n1')
+        self.assertEqual(news['tags'], ['大模型发布', 'AI编程'])
         for heavy in ('content_text', 'content_excerpt', 'content_zh'):
             self.assertNotIn(heavy, news)
 
-    def test_skips_empty_values(self):
+    def test_skips_empty_values_and_false_booleans_while_preserving_zero_prices(self):
         index = self._generate({
-            'tools.json': [{'id': 't1', 'name': '工具', 'description': '', 'tags': [], 'pricing': None}],
+            'tools.json': [
+                {'id': 't1', 'name': '工具', 'description': '', 'tags': [], 'pricing': None, 'legacy': False, 'heat_score': 88},
+                {'id': 't2', 'name': '老工具', 'legacy': True, 'heat_score': 30},
+            ],
+            'models_curated.json': {
+                'items': [{
+                    'name': 'Free Model',
+                    'provider': 'Open',
+                    'in_usd': 0,
+                    'out_usd': 0.0,
+                    'iq': 45,
+                    'ca': 42,
+                    'is_cn': False,
+                    'has_free': True,
+                }],
+            },
+            'agents.json': [
+                {'name': 'Claude Code', 'rank_score': 250000, 'stars': 0},
+            ],
         })
-        tool = index['tools'][0]
-        self.assertEqual(tool, {'id': 't1', 'name': '工具'})
+        self.assertEqual(index['tools'][0], {'id': 't1', 'name': '工具', 'heat_score': 88})
+        self.assertEqual(index['tools'][1], {'id': 't2', 'name': '老工具', 'heat_score': 30, 'legacy': True})
+        model = index['models_curated'][0]
+        self.assertEqual(model['in_usd'], 0)
+        self.assertEqual(model['out_usd'], 0.0)
+        self.assertEqual(model['iq'], 45)
+        self.assertEqual(model['ca'], 42)
+        self.assertTrue(model['has_free'])
+        self.assertNotIn('is_cn', model)
+        self.assertEqual(index['agents'][0]['rank_score'], 250000)
 
     def test_all_categories_present_even_when_data_missing(self):
         index = self._generate({})
@@ -69,6 +97,7 @@ class SearchIndexTests(unittest.TestCase):
         index = self._generate({
             'models_curated.json': {
                 'items': [{
+                    'model_id': 'openai/gpt-6.2-cyber',
                     'name': 'GPT-6.2 Cyber',
                     'provider': 'OpenAI',
                     'category': 'top',
@@ -81,6 +110,10 @@ class SearchIndexTests(unittest.TestCase):
                     'source': 'OpenRouter',
                     'pricing_display': '$2/$8 / 1M',
                     'context_length': 1100000,
+                    'in_usd': 2.0,
+                    'out_usd': 8.0,
+                    'iq': 61,
+                    'ca': 58,
                     'icon_url': 'https://example.com/icon.png',
                 }],
             },
@@ -106,6 +139,10 @@ class SearchIndexTests(unittest.TestCase):
         curated = index['models_curated'][0]
         self.assertEqual(curated['name'], 'GPT-6.2 Cyber')
         self.assertEqual(curated['pricing_display'], '$2/$8 / 1M')
+        self.assertEqual(curated['in_usd'], 2.0)
+        self.assertEqual(curated['out_usd'], 8.0)
+        self.assertEqual(curated['iq'], 61)
+        self.assertEqual(curated['ca'], 58)
         self.assertNotIn('icon_url', curated)
 
         prov = index['providers'][0]
@@ -117,6 +154,45 @@ class SearchIndexTests(unittest.TestCase):
         news = index['news'][0]
         self.assertLessEqual(len(news['ai_summary']), gsi.NEWS_SUMMARY_MAX_CHARS)
         self.assertNotIn('summary', news)
+
+    def test_strips_placeholders_and_media_boilerplate_from_both_summary_and_ai_summary(self):
+        index = self._generate({
+            'news.json': [
+                {
+                    'id': 'infoq-placeholder',
+                    'title': 'InfoQ 文章',
+                    'summary': '点击查看原文>',
+                    'ai_summary': '点击查看原文>',
+                },
+                {
+                    'id': 'infoq-fallback',
+                    'title': 'InfoQ 有真摘要',
+                    'summary': '这是一段有效的真实中文摘要内容。',
+                    'ai_summary': '阅读全文',
+                },
+                {
+                    'id': 'ifanr-tail',
+                    'title': '爱范儿实测',
+                    'summary': '实测内容很精彩。#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。',
+                    'ai_summary': '实测内容很精彩。#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。',
+                },
+                {
+                    'id': 'en-readmore',
+                    'title': 'English stub',
+                    'summary': 'Read more',
+                    'ai_summary': 'Read more',
+                },
+            ],
+        })
+        n0, n1, n2, n3 = index['news']
+        self.assertNotIn('summary', n0)
+        self.assertNotIn('ai_summary', n0)
+        self.assertNotIn('ai_summary', n1)
+        self.assertEqual(n1['summary'], '这是一段有效的真实中文摘要内容。')
+        self.assertEqual(n2['ai_summary'], '实测内容很精彩。')
+        self.assertNotIn('#欢迎关注', n2['ai_summary'])
+        self.assertNotIn('summary', n3)
+        self.assertNotIn('ai_summary', n3)
 
     def test_news_deduplicates_summary_title_zh_and_url_when_redundant(self):
         index = self._generate({
@@ -161,11 +237,14 @@ class SearchIndexTests(unittest.TestCase):
         self.assertEqual(no_id_item['url'], 'https://example.com/fallback')
         self.assertNotIn('summary', no_id_item)
 
-    def test_shipped_search_index_includes_new_sections_and_stays_under_500kb(self):
+    def test_shipped_search_index_includes_new_sections_is_clean_and_stays_under_500kb(self):
         path = ROOT / 'site' / 'static' / 'search-index.json'
         self.assertTrue(path.exists())
         self.assertLess(path.stat().st_size, 500 * 1024)
-        payload = json.loads(path.read_text(encoding='utf-8'))
+        raw = path.read_text(encoding='utf-8')
+        self.assertNotIn('点击查看原文>', raw)
+        self.assertNotIn('#欢迎关注', raw)
+        payload = json.loads(raw)
         self.assertGreater(len(payload.get('models_curated') or []), 0)
         self.assertGreater(len(payload.get('providers') or []), 0)
 
@@ -228,7 +307,6 @@ class PageWeightGuardTests(unittest.TestCase):
         """static/sitemap.xml（脚本生成的 sitemapindex）不能被 Hugo 自动 sitemap 覆盖。"""
         config = self._hugo_config()
         self.assertIn('disableKinds', config)
-        # 必须是顶层键：TOML 中出现在第一个表头之后就会被归进该表而失效
         top_level = []
         for line in config.splitlines():
             if line.lstrip().startswith('['):
