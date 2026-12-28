@@ -15,6 +15,9 @@ import re
 import sys
 from pathlib import Path
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 ROOT = Path(__file__).resolve().parents[1]
 
 REDACTION = "[REDACTED]"
@@ -27,6 +30,8 @@ SECRET_PATTERNS = {
     "github_token": r"gh[pousr]_[A-Za-z0-9]{20,}",
     "github_pat": r"github_pat_[A-Za-z0-9_]{20,}",
     "aws_access_key": r"AKIA[0-9A-Z]{16}",
+    "anthropic_key": r"sk-ant-(?:api\d{2}-)?[A-Za-z0-9_-]{20,}",
+    "openrouter_key": r"sk-or-v1-[A-Za-z0-9]{32,}",
     "openai_key": r"sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{20,}",
     "google_api_key": r"AIza[0-9A-Za-z_-]{30,}",
     "slack_token": r"xox[baprs]-[A-Za-z0-9-]{10,}",

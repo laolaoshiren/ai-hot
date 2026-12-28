@@ -1,15 +1,21 @@
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
 .env
 *.log
 site/public/
 site/resources/
 .DS_Store
+Thumbs.db
 .hugo_build.lock
 
 # site/data 只是构建前从 data/ 复制出来的副本（内容逐字节一致），
-# 一起入库会让每次数据更新提交双份 35MB，仓库体积直接翻倍。
-# 构建流程见 .github/workflows/deploy.yml 的 Sync data to Hugo 步骤。
+# 一起入库会让每次数据更新提交双份数据，仓库体积直接翻倍。
+# 构建流程见 .github/workflows/deploy.yml 的 Sync data & generate dynamic pages 步骤。
 site/data/*.json
 
 # 自动生成的新闻静态页不再入库：news.json 每次新增几条就会改写全量页码，
