@@ -232,10 +232,13 @@ class AgentsRankingAndCleanupTests(unittest.TestCase):
         by_id = {a["id"]: a for a in agents}
         pos = {a["id"]: idx for idx, a in enumerate(agents)}
 
-        for fid in ("claude-code", "cursor-agent", "codex-agent", "devin", "coze", "n8n-ai", "manus", "genspark", "agentgpt"):
+        for fid in ("openclaw", "hermes-agent", "cursor-agent", "opencode", "claude-code", "codex-agent", "devin", "manus", "coze", "genspark"):
             self.assertIn(fid, by_id)
-            self.assertGreaterEqual(by_id[fid]["rank_score"], 180000)
-            self.assertLess(pos[fid], 15, f"flagship {fid} buried at #{pos[fid]}")
+            self.assertGreaterEqual(by_id[fid]["rank_score"], 500)
+            self.assertLessEqual(by_id[fid]["rank_score"], 1000)
+            self.assertLess(pos[fid], 16, f"flagship {fid} buried at #{pos[fid]}")
+
+        self.assertNotIn("agentgpt", by_id, "2023 zombie AgentGPT should no longer be hardcoded")
 
         pruned = (
             "memora", "awesome-claw", "bua", "langgraph_browser_use", "cpprag",
@@ -305,10 +308,11 @@ class KeywordsProvidersAndWeightTests(unittest.TestCase):
 
         for pid, expected_url in openrouter_providers.PROTECTED_AFFILIATE_URLS.items():
             self.assertEqual(by_id[pid]["url"], expected_url)
+            self.assertTrue(by_id[pid].get("affiliate"), f"{pid} should preserve affiliate=True")
 
-        authors = [p for p in providers if p.get("provider_kind") == "model_author" and p["id"] not in openrouter_providers.PROTECTED_AFFILIATE_URLS]
-        counts = [int(p.get("model_count") or 0) for p in authors]
-        self.assertEqual(counts, sorted(counts, reverse=True))
+        authors = [p for p in providers if p.get("provider_kind") == "model_author"]
+        scores = [float(p.get("provider_score") or 0.0) for p in authors]
+        self.assertEqual(scores, sorted(scores, reverse=True))
 
     def test_check_page_weight_limits_updated(self):
         self.assertEqual(check_page_weight.ASSET_LIMITS_KB["models-live.json"], 100)

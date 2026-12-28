@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 AI热榜 - 主聚合器 v4.1
-每 6 小时运行一次：全自动采集、动态精选、AI 增强、GEO/SEO 生成与质量校验。
+每日自动运行一次：全自动采集、动态精选、动量评分、AI 增强、GEO/SEO 生成与质量校验。
 """
 
 from __future__ import annotations
@@ -37,7 +37,8 @@ from refine_models import refine_models  # noqa: E402
 from generate_curated_models import generate_curated_models  # noqa: E402
 from generate_rising import generate_rising  # noqa: E402
 from keyword_collector import collect_keywords  # noqa: E402
-from agent_discover import discover_agents  # noqa: E402
+from agent_discover import discover_agents, rescore_agents  # noqa: E402
+from github_metrics import refresh_all_github_metrics  # noqa: E402
 from trending_scorer import compute_trending  # noqa: E402
 from daily_spotlight import select_daily_spotlight  # noqa: E402
 from link_checker import quick_check  # noqa: E402
@@ -67,6 +68,12 @@ class PipelineStep:
     func: Callable[[], str]
     network: bool = False
     critical: bool = False
+    offline_func: Callable[[], str] | None = None
+
+
+def update_providers_offline() -> str:
+    """离线模式基于本地 data/openrouter_models_snapshot.json 重算提供商实力分。"""
+    return update_providers(skip_network=True)
 
 
 def run_generate_llms_txt() -> str:
@@ -132,6 +139,7 @@ def build_pipeline() -> list[tuple[str, str, list[PipelineStep]]]:
                 PipelineStep("🤗 HF模型", discover_hf_models, network=True),
                 PipelineStep("🔑 关键词", collect_keywords, network=True),
                 PipelineStep("🤖 Agent发现", discover_agents, network=True),
+                PipelineStep("📊 GitHub动量同步", refresh_all_github_metrics, network=True),
             ],
         ),
         (
@@ -141,8 +149,14 @@ def build_pipeline() -> list[tuple[str, str, list[PipelineStep]]]:
                 PipelineStep("🧹 模型精简", refine_models),
                 PipelineStep("🏆 模型精选榜", generate_curated_models, network=True),
                 PipelineStep("📈 热度飙升", generate_rising),
-                PipelineStep("🏢 提供商更新", update_providers, network=True),
+                PipelineStep(
+                    "🏢 提供商更新",
+                    update_providers,
+                    network=True,
+                    offline_func=update_providers_offline,
+                ),
                 PipelineStep("🔗 链接检查", quick_check, network=True),
+                PipelineStep("🤖 Agent动量排序", rescore_agents),
                 PipelineStep("⭐ 工具评分", score_tools),
                 PipelineStep("⭐ 每日精选", select_daily_spotlight),
             ],
@@ -197,7 +211,7 @@ def run_pipeline(
         phase_fail = 0
 
         for step in steps:
-            if skip_network and step.network:
+            if skip_network and step.network and step.offline_func is None:
                 results[step.label] = "⏭️ 跳过（--skip-network）"
                 timings[step.label] = 0.0
                 phase_skip += 1
@@ -214,10 +228,11 @@ def run_pipeline(
                     duration_seconds=time.perf_counter() - start_all,
                 )
 
+            step_func = step.offline_func if (skip_network and step.network and step.offline_func is not None) else step.func
             step_start = time.perf_counter()
             print(f"  {step.label}...")
             try:
-                outcome = step.func()
+                outcome = step_func()
                 elapsed = time.perf_counter() - step_start
                 results[step.label] = f"✅ {outcome}"
                 timings[step.label] = elapsed

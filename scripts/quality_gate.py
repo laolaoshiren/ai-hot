@@ -502,6 +502,40 @@ def check_providers_integrity(errors: list[str], providers: list[dict[str, Any]]
     if variant_leaks:
         errors.append(f'providers latest_models contain API variants: {variant_leaks[:10]}')
 
+    # 动量实力榜顺序不变式：model_author 需按 provider_score 降序排列
+    authors = [p for p in providers if isinstance(p, dict) and p.get('provider_kind') == 'model_author' and p.get('provider_score') is not None]
+    if len(authors) >= 2:
+        scores = [float(p['provider_score']) for p in authors]
+        if scores != sorted(scores, reverse=True):
+            errors.append('providers model_author entries are not sorted descending by provider_score')
+
+
+def check_momentum_invariants(
+    errors: list[str],
+    tools: list[dict[str, Any]],
+    agents: list[dict[str, Any]],
+) -> None:
+    """校验归档项目压制与 Agent 动量排序不变式。"""
+    archived_high_tools = [
+        f"{t.get('id')}:{t.get('heat_score')}"
+        for t in tools
+        if isinstance(t, dict) and t.get('is_archived') and int(t.get('heat_score') or 0) > 35
+    ]
+    if archived_high_tools:
+        errors.append(f'archived tools exceed heat_score cap (<=35): {archived_high_tools[:10]}')
+
+    archived_high_agents = [
+        f"{a.get('id')}:{a.get('rank_score')}"
+        for a in agents
+        if isinstance(a, dict) and a.get('is_archived') and int(a.get('rank_score') or 0) > 60
+    ]
+    if archived_high_agents:
+        errors.append(f'archived agents exceed rank_score cap (<=60): {archived_high_agents[:10]}')
+
+    agent_ranks = [int(a.get('rank_score') or 0) for a in agents if isinstance(a, dict)]
+    if agent_ranks and agent_ranks != sorted(agent_ranks, reverse=True):
+        errors.append('agents.json is not sorted descending by rank_score')
+
 
 def check_readme_sync(errors: list[str], expected_date: str) -> None:
     readme = ROOT / 'README.md'
@@ -551,6 +585,7 @@ def main() -> int:
     tools = check_icon_url_records(errors, 'tools.json')
     agents = check_icon_url_records(errors, 'agents.json')
 
+    check_momentum_invariants(errors, tools, agents)
     check_tools_redirects(errors, tools)
     check_news_archive_integrity(errors)
 

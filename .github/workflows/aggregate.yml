@@ -1,8 +1,8 @@
-name: 6-Hour AI Data Aggregation
+name: Daily AI Data Aggregation
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '23 0 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -35,6 +35,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_*.py'
 
       - name: Run Aggregator
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/aggregate.py
 
       - name: Sanitize secrets from scraped data
@@ -99,7 +101,7 @@ jobs:
           llms_full_kb = (static_dir / 'llms-full.txt').stat().st_size / 1024 if (static_dir / 'llms-full.txt').exists() else 0.0
 
           lines = [
-              '## 🔄 AI热榜 6-Hour Aggregation Summary',
+              '## 🔄 AI热榜 Daily Aggregation Summary',
               '',
               f"- **Updated (UTC+8)**: `{meta.get('last_update', 'N/A')}`",
               f"- **Pipeline Steps**: ✅ {ok} succeeded / ❌ {fail} failed / ⏭️ {skip} skipped"

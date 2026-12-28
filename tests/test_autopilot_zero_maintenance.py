@@ -129,6 +129,7 @@ class ZeroMaintenanceBackendTests(unittest.TestCase):
             "name": "Cursor",
             "pricing": "免费 + Pro $20/月",
             "free_quota": "免费版可用",
+            "tier": 1,
             "featured": True,
             "trending": True,
             "use_cases": "代码补全、重构",

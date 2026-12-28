@@ -16,7 +16,7 @@ on:
       - 'scripts/check_page_weight.py'
       - 'scripts/sanitize_secrets.py'
   workflow_run:
-    workflows: ["6-Hour AI Data Aggregation"]
+    workflows: ["Daily AI Data Aggregation"]
     types: [completed]
   workflow_dispatch:
 
