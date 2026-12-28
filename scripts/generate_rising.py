@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""生成首页热度飙升数据。"""
+"""生成首页热度飙升数据：综合 GitHub 新锐项目、热门 Agent、最新旗舰模型与工具，稳定输出 5 条高信号动态。"""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import json
 import math
 import os
 import re
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import Any, Dict, Iterable, List, Optional
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
@@ -16,7 +16,9 @@ PROJECTS_PATH = os.path.join(DATA_DIR, "projects.json")
 TOOLS_PATH = os.path.join(DATA_DIR, "tools.json")
 AGENTS_PATH = os.path.join(DATA_DIR, "agents.json")
 MODELS_PATH = os.path.join(DATA_DIR, "models.json")
+CURATED_MODELS_PATH = os.path.join(DATA_DIR, "models_curated.json")
 DEFAULT_WINDOWS = (7, 14, 30)
+
 NOISY_MODEL_TERMS = (
     "gguf",
     "uncensored",
@@ -31,13 +33,20 @@ NOISY_MODEL_TERMS = (
     "8bit",
     "fp8",
     "nf4",
+    "abliterated",
+    ":batch",
+    ":tee",
+    "(batch)",
+    "(tee)",
 )
 MAINSTREAM_MODEL_AUTHORS = {
     "openai",
     "anthropic",
     "google",
     "meta-llama",
+    "meta",
     "mistralai",
+    "mistral",
     "qwen",
     "deepseek-ai",
     "deepseek",
@@ -45,38 +54,78 @@ MAINSTREAM_MODEL_AUTHORS = {
     "stabilityai",
     "runwayml",
     "bytedance-seed",
+    "bytedance",
     "zai-org",
     "z-ai",
     "minimax",
+    "minimaxai",
+    "moonshotai",
+    "xiaomi",
+    "x-ai",
+    "xai",
+    "tencent",
+    "nvidia",
+    "stepfun",
+    "inclusionai",
+    "lightricks",
+    "tongyi-mai",
+    "apple",
+    "facebook",
     "baai",
     "microsoft",
+    "coherelabs",
 }
 MAINSTREAM_MODEL_KEYWORDS = (
     "gpt",
     "claude",
     "gemini",
     "deepseek",
+    "qwen",
+    "glm",
+    "minimax",
+    "kimi",
+    "mimo",
+    "grok",
+    "muse",
     "flux",
     "sdxl",
     "stable-diffusion",
     "runway",
     "seedance",
     "kling",
-    "glm",
     "mistral",
     "llama",
+    "nemotron",
+    "step",
+    "hy4",
+    "hunyuan",
+    "gemma",
+    "ltx",
+    "z-image",
+    "ling",
+    "nano banana",
+    "depthpro",
+    "vibevoice",
 )
 MIN_GITHUB_STARS = 200
 MIN_MODEL_LIKES = 50
-MIN_MODEL_DOWNLOADS = 5000
+MIN_MODEL_DOWNLOADS = 1000
 BLOCKED_MODEL_NAME_TERMS = (
     "aggressive",
-    "flash",
     "dflash",
-    "tq",
-    "a3b",
     "uncensored",
     "nsfw",
+    "abliterated",
+)
+SPAM_PROJECT_TERMS = (
+    "free-ai-api",
+    "free-gpt-key",
+    "free-openai-key",
+    "usdt",
+    "virtual-card",
+    "applepay-vcc",
+    "crack",
+    "keygen",
 )
 
 
@@ -158,73 +207,101 @@ def score_model_candidate(item: Dict[str, Any]) -> float:
     age_factor = 1.0
     if age is not None:
         age_factor = max(0.4, min(1.6, window_days / max(age, 1.0)))
-    openrouter_bonus = 120.0 if item.get("openrouter_available") else 0.0
+    openrouter_bonus = 180.0 if item.get("openrouter_available") else 0.0
     return (likes * 1.5 + math.sqrt(downloads + 1) * 2.5 + openrouter_bonus) * age_factor
 
 
-def clean_intro(text: str, limit: int = 42) -> str:
+def clean_intro(text: str, limit: int = 44) -> str:
     text = re.sub(r"\s+", " ", (text or "").strip())
     text = re.sub(r"^[^\w\u4e00-\u9fff]+", "", text)
+    # 去掉末尾括号里的长参数附注，避免截断在半个括号里
+    if len(text) > limit:
+        without_paren = re.sub(r"（[^）]*）\s*$", "", text).strip()
+        if without_paren and len(without_paren) >= 10:
+            text = without_paren
     if not text:
         return "最近值得关注的一条新线"
     if len(text) > limit:
-        text = text[: limit - 1].rstrip() + "…"
+        text = text[: limit - 1].rstrip("，、；： ") + "…"
     return text
 
 
 def localize_intro(name: str, description: str, kind: str, openrouter_available: bool = False) -> str:
-    text = clean_intro(description)
-    lower = text.lower()
+    raw = re.sub(r"\s+", " ", (description or "").strip())
+    lower = raw.lower()
+    text = clean_intro(raw)
+    name_low = (name or "").lower()
 
-    if any(ch >= '\u4e00' and ch <= '\u9fff' for ch in text):
+    if any("\u4e00" <= ch <= "\u9fff" for ch in text):
         return text
 
-    if kind == 'project':
-        if 'memory system' in lower:
-            return '开源 AI 记忆系统，主打长期记忆与效果验证'
-        if 'job search system' in lower:
-            return '基于 Claude Code 的求职自动化工作流系统'
-        if 'curated list' in lower and 'open-source ai' in lower:
-            return '精选开源 AI 项目、模型与工具导航合集'
-        if 'agent' in lower:
-            return '最近讨论度很高的开源 AI 项目'
-        return '最近值得点开的开源 AI 项目'
+    if kind == "project":
+        if "voice" in lower and ("screen" in lower or "click" in lower or "macos" in lower):
+            return "开源语音+屏幕操控桌面 AI Agent，支持任意大模型接入"
+        if "gguf" in lower or "local" in lower and "chat" in lower:
+            return "轻量级本地模型桌面聊天工具，免配置直接运行本地权重"
+        if "memory system" in lower:
+            return "开源 AI 记忆系统，主打长期记忆与效果验证"
+        if "job search system" in lower:
+            return "基于 AI 编程助手的求职自动化工作流系统"
+        if "curated list" in lower and "open-source ai" in lower:
+            return "精选开源 AI 项目、模型与工具导航合集"
+        if "mcp" in lower:
+            return "高关注开源 MCP 生态项目，扩展 AI 智能体工具调用能力"
+        if "coding" in lower or "code" in lower or "ide" in lower:
+            return "近期星标增长迅速的开源 AI 编程项目"
+        if "agent" in lower:
+            return "近期社区讨论度很高的开源 AI Agent 项目"
+        return "近期 GitHub 关注度快速攀升的开源 AI 项目"
 
-    if kind == 'agent':
-        if 'research' in lower:
-            return '面向研究与信息整理的 Agent 代表项目'
-        if 'coding' in lower or 'software' in lower:
-            return '面向开发任务的 Agent 代表项目'
-        return '最近值得关注的 Agent 项目'
+    if kind == "agent":
+        if "research" in lower:
+            return "面向研究与信息整理的 Agent 代表项目"
+        if "coding" in lower or "software" in lower:
+            return "面向开发任务的 Agent 代表项目"
+        return "近期热度领先的开源 AI Agent 代表"
 
-    if kind == 'model':
+    if kind == "model":
         if openrouter_available:
-            return '已进入 OpenRouter 的新模型线，值得直接上手'
-        if name.lower().startswith('glm'):
-            return '智谱新一代通用模型线，近期关注度明显抬头'
-        if 'flux' in name.lower():
-            return '近期讨论度很高的图像模型新线'
-        return '最近值得关注的新模型线'
+            return f"{name} 已上线 OpenRouter，近期备受关注的最新主力模型"
+        if name_low.startswith("glm"):
+            return "智谱新一代通用模型线，近期关注度明显抬头"
+        if "qwen" in name_low:
+            return "通义千问新一代开源/商用主力模型，社区热度走高"
+        if "kimi" in name_low:
+            return "月之暗面 Kimi 最新一代模型线，长上下文与推理关注度高"
+        if "deepseek" in name_low:
+            return "DeepSeek 最新迭代版本，高性价比推理备受关注"
+        if "flux" in name_low:
+            return "近期讨论度很高的图像生成模型新线"
+        return "近期社区点赞与下载快速增长的新模型线"
 
-    if kind == 'tool':
-        if 'code editor' in lower:
-            return '面向开发者的 AI 编码工具代表'
-        return '最近被频繁提到的工具代表'
+    if kind == "tool":
+        if "code editor" in lower or "ide" in lower:
+            return "面向开发者的 AI 编码工具代表"
+        return "近期被高频提及的热门 AI 工具"
 
-    return text if text != '最近值得关注的一条新线' else '最近值得关注的一条新线'
+    return text if text != "最近值得关注的一条新线" else "最近值得关注的一条新线"
 
 
 def build_reason(item: Dict[str, Any]) -> str:
     name = item.get("name") or ""
     return localize_intro(
         name=name,
-        description=item.get("description") or "",
+        description=item.get("why") or item.get("description") or "",
         kind=item.get("type") or "",
         openrouter_available=bool(item.get("openrouter_available")),
     )
 
 
+def _is_spam_project(item: Dict[str, Any]) -> bool:
+    blob = f"{item.get('name', '')} {item.get('url', '')} {item.get('description', '')}".lower()
+    return any(term in blob for term in SPAM_PROJECT_TERMS)
+
+
 def normalize_project(item: Dict[str, Any], now_dt: datetime, preferred_days: int) -> Optional[Dict[str, Any]]:
+    if item.get("link_status") == "dead" or _is_spam_project(item):
+        return None
     created = item.get("created_at")
     age = age_days(created, now_dt)
     if age is None:
@@ -248,6 +325,8 @@ def normalize_project(item: Dict[str, Any], now_dt: datetime, preferred_days: in
 
 
 def normalize_tool(item: Dict[str, Any], now_dt: datetime, preferred_days: int) -> Optional[Dict[str, Any]]:
+    if item.get("link_status") == "dead":
+        return None
     created = item.get("added_at") or item.get("created_at") or item.get("collected_at")
     age = age_days(created, now_dt)
     if age is None:
@@ -274,6 +353,8 @@ def normalize_tool(item: Dict[str, Any], now_dt: datetime, preferred_days: int) 
 
 
 def normalize_agent(item: Dict[str, Any], now_dt: datetime, preferred_days: int) -> Optional[Dict[str, Any]]:
+    if item.get("link_status") == "dead" or _is_spam_project(item):
+        return None
     created = item.get("created_at") or item.get("collected_at")
     age = age_days(created, now_dt)
     if age is None:
@@ -316,26 +397,34 @@ def normalize_model(item: Dict[str, Any], now_dt: datetime, preferred_days: int)
         return None
     if any(term in name.lower() for term in BLOCKED_MODEL_NAME_TERMS):
         return None
+
+    is_openrouter = "openrouter.ai" in url or source == "openrouter"
     likes = int(item.get("likes") or 0)
     downloads = int(item.get("downloads") or 0)
-    if likes < MIN_MODEL_LIKES or downloads < MIN_MODEL_DOWNLOADS:
-        return None
-    if source.startswith("hf-"):
-        if author not in MAINSTREAM_MODEL_AUTHORS:
+
+    if not is_openrouter:
+        if likes < MIN_MODEL_LIKES:
             return None
-        if not any(keyword in haystack for keyword in MAINSTREAM_MODEL_KEYWORDS):
+        if downloads and downloads < MIN_MODEL_DOWNLOADS and likes < 300:
             return None
+        if source.startswith("hf-"):
+            if author not in MAINSTREAM_MODEL_AUTHORS:
+                return None
+            if not any(keyword in haystack for keyword in MAINSTREAM_MODEL_KEYWORDS):
+                return None
+
     return {
-        "id": item.get("id"),
+        "id": item.get("id") or re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"),
         "name": name,
         "url": url,
-        "description": item.get("author") or item.get("provider") or item.get("source") or "",
+        "description": item.get("why") or item.get("author") or item.get("provider") or item.get("source") or "",
+        "why": item.get("why") or "",
         "type": "model",
-        "likes": item.get("likes") or 0,
-        "downloads": item.get("downloads") or 0,
+        "likes": likes or (1000 if is_openrouter else 0),
+        "downloads": downloads or (50000 if is_openrouter else 0),
         "created_at": created,
         "window_days": window,
-        "openrouter_available": "openrouter.ai" in url or item.get("source") == "openrouter",
+        "openrouter_available": is_openrouter,
         "score": 0,
     }
 
@@ -358,9 +447,10 @@ def build_rising_candidates(
     agents: List[Dict[str, Any]],
     models: List[Dict[str, Any]],
     preferred_days: int = 7,
-    candidate_limit: int = 10,
+    candidate_limit: int = 12,
     display_limit: int = 5,
     now_iso: Optional[str] = None,
+    curated_models: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     now_dt = parse_dt(now_iso) if now_iso else datetime.now().astimezone()
     if now_dt is None:
@@ -382,7 +472,7 @@ def build_rising_candidates(
         if item:
             item["score"] = score_github_candidate(item)
             candidates.append(item)
-    for row in models:
+    for row in list(models) + list(curated_models or []):
         item = normalize_model(row, now_dt, preferred_days)
         if item:
             item["score"] = score_model_candidate(item)
@@ -398,13 +488,16 @@ def build_rising_candidates(
         for item in items:
             enriched = dict(item)
             enriched["reason"] = build_reason(enriched)
+            enriched.pop("why", None)
             result.append(enriched)
         return result
 
-    def pick_fallback(kind: str) -> Optional[Dict[str, Any]]:
+    def fallback_pool(kind: str) -> List[Dict[str, Any]]:
+        pool: List[Dict[str, Any]] = []
         if kind == "agent":
-            pool = []
             for row in agents:
+                if row.get("link_status") == "dead" or _is_spam_project(row):
+                    continue
                 stars = int(row.get("stars") or 0)
                 if stars < MIN_GITHUB_STARS:
                     continue
@@ -418,24 +511,45 @@ def build_rising_candidates(
                     "description": row.get("description") or "",
                     "type": "agent",
                     "stars": stars,
-                    "score": stars,
+                    "score": stars + (50000 if row.get("trending") else 0),
                     "window_days": active_window,
                 })
             pool.sort(key=lambda x: x.get("score", 0), reverse=True)
-            return pool[0] if pool else None
+            return pool
+
         if kind == "model":
-            pool = []
-            for row in models:
-                item = normalize_model(row, now_dt, preferred_days)
-                if not item:
+            for row in list(curated_models or []) + list(models):
+                url = str(row.get("url") or "")
+                name = row.get("display_name") or row.get("name") or ""
+                if not name or not url or any(t in f"{name} {url}".lower() for t in NOISY_MODEL_TERMS):
                     continue
-                item["score"] = score_model_candidate(item)
-                pool.append(item)
-            pool.sort(key=lambda x: x.get("score", 0), reverse=True)
-            return pool[0] if pool else None
+                created = str(row.get("freshness") or row.get("created_at") or "")
+                if not created:
+                    continue
+                likes = int(row.get("likes") or 0)
+                is_or = "openrouter.ai" in url
+                if not is_or and likes < MIN_MODEL_LIKES:
+                    continue
+                pool.append({
+                    "id": row.get("id") or re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"),
+                    "name": name,
+                    "url": url,
+                    "description": row.get("why") or row.get("provider") or row.get("author") or "",
+                    "why": row.get("why") or "",
+                    "type": "model",
+                    "likes": likes or (1000 if is_or else 0),
+                    "created_at": created,
+                    "openrouter_available": is_or,
+                    "score": (likes + (2000 if is_or else 0)),
+                    "window_days": active_window,
+                })
+            pool.sort(key=lambda x: (x.get("created_at", "")[:10], x.get("score", 0)), reverse=True)
+            return dedupe_items(pool)
+
         if kind == "project":
-            pool = []
             for row in projects:
+                if row.get("link_status") == "dead" or _is_spam_project(row):
+                    continue
                 stars = int(row.get("stars") or 0)
                 if stars < MIN_GITHUB_STARS:
                     continue
@@ -451,51 +565,95 @@ def build_rising_candidates(
                     "score": stars,
                     "window_days": active_window,
                 })
-            # 兜底时优先展示近年新建的热门开源项目，避免 2015 年的 tensorflow 长期占榜
-            recent_pool = [p for p in pool if p.get("created_at", "") >= "2025-01-01"]
+            recent_cutoff = f"{max(now_dt.year - 1, 2025)}-01-01"
+            recent_pool = [p for p in pool if p.get("created_at", "") >= recent_cutoff]
             target_pool = recent_pool or pool
             target_pool.sort(key=lambda x: (x.get("created_at", "")[:7], x.get("score", 0)), reverse=True)
-            return target_pool[0] if target_pool else None
-        return None
+            return target_pool
 
-    final_items = []
+        if kind == "tool":
+            for row in tools:
+                if row.get("link_status") == "dead":
+                    continue
+                if not (row.get("trending") or row.get("featured")):
+                    continue
+                pool.append({
+                    "id": row.get("id"),
+                    "name": row.get("name"),
+                    "url": row.get("url"),
+                    "description": row.get("description") or "",
+                    "type": "tool",
+                    "stars": int(row.get("stars") or 0),
+                    "score": int(row.get("score") or 50) + (30 if row.get("trending") else 0),
+                    "window_days": active_window,
+                })
+            pool.sort(key=lambda x: (x.get("score", 0), x.get("stars", 0)), reverse=True)
+            return pool
+
+        return pool
+
+    final_items: List[Dict[str, Any]] = []
     used_keys = set()
-    required_types = ["project", "model", "agent"]
-    for required_type in required_types:
-        preferred = next((item for item in filtered if item.get("type") == required_type), None)
-        if not preferred:
-            preferred = pick_fallback(required_type)
-        if preferred:
-            key = (preferred.get("type"), preferred.get("url") or preferred.get("name"))
-            if key not in used_keys:
-                used_keys.add(key)
-                final_items.append(preferred)
+    used_model_providers = set()
+    type_counts: Dict[str, int] = {}
 
-    type_counts = {}
-    for item in final_items:
-        item_type = item.get("type")
-        type_counts[item_type] = type_counts.get(item_type, 0) + 1
+    def _model_provider_key(item: Dict[str, Any]) -> str:
+        if item.get("type") != "model":
+            return ""
+        url = str(item.get("url") or "")
+        if "openrouter.ai/" in url:
+            return url.split("openrouter.ai/", 1)[1].split("/", 1)[0].lower()
+        if "huggingface.co/" in url:
+            return url.split("huggingface.co/", 1)[1].split("/", 1)[0].lower()
+        return ""
 
-    for item in filtered:
+    def try_add(item: Optional[Dict[str, Any]], max_per_type: int = 2, unique_provider: bool = True) -> bool:
+        if not item:
+            return False
         key = (item.get("type"), item.get("url") or item.get("name"))
         if key in used_keys:
-            continue
-        item_type = item.get("type")
-        if type_counts.get(item_type, 0) >= 2:
-            continue
+            return False
+        itype = item.get("type") or "other"
+        if type_counts.get(itype, 0) >= max_per_type:
+            return False
+        prov_key = _model_provider_key(item)
+        if unique_provider and prov_key and prov_key in used_model_providers:
+            return False
         used_keys.add(key)
-        type_counts[item_type] = type_counts.get(item_type, 0) + 1
+        if prov_key:
+            used_model_providers.add(prov_key)
+        type_counts[itype] = type_counts.get(itype, 0) + 1
         final_items.append(item)
+        return True
+
+    # 1. 确保 project / model / agent 三大核心维度各至少有 1 条代表
+    for required_type in ("project", "model", "agent"):
+        preferred = next((item for item in filtered if item.get("type") == required_type), None)
+        if not preferred:
+            fb = fallback_pool(required_type)
+            preferred = fb[0] if fb else None
+        try_add(preferred, max_per_type=2)
+
+    # 2. 按热度分补满 display_limit，同类型上限 2 条保持多元
+    for item in filtered:
         if len(final_items) >= display_limit:
             break
+        try_add(item, max_per_type=2)
 
+    # 3. 若 30 天窗口内仍不足 display_limit，从新鲜候选之外的近期高热池按多元顺序兜底补齐 5 条
     if len(final_items) < display_limit:
         for item in filtered:
-            key = (item.get("type"), item.get("url") or item.get("name"))
-            if key in used_keys:
-                continue
-            used_keys.add(key)
-            final_items.append(item)
+            if len(final_items) >= display_limit:
+                break
+            try_add(item, max_per_type=display_limit, unique_provider=False)
+
+    if len(final_items) < display_limit:
+        for kind in ("model", "project", "agent", "tool"):
+            for item in fallback_pool(kind):
+                if len(final_items) >= display_limit:
+                    break
+                if try_add(item, max_per_type=2):
+                    break
             if len(final_items) >= display_limit:
                 break
 
@@ -509,16 +667,20 @@ def build_rising_candidates(
     }
 
 
-def generate_rising(preferred_days: int = 7, candidate_limit: int = 10, display_limit: int = 5) -> str:
+def generate_rising(preferred_days: int = 7, candidate_limit: int = 12, display_limit: int = 5) -> str:
     projects = load_json(PROJECTS_PATH)
     tools = load_json(TOOLS_PATH)
     agents = load_json(AGENTS_PATH)
     models = load_json(MODELS_PATH)
+    curated_raw = load_json(CURATED_MODELS_PATH)
+    curated_models = curated_raw.get("items", []) if isinstance(curated_raw, dict) else []
+
     rising = build_rising_candidates(
         projects=projects,
         tools=tools,
         agents=agents,
         models=models,
+        curated_models=curated_models,
         preferred_days=preferred_days,
         candidate_limit=candidate_limit,
         display_limit=display_limit,

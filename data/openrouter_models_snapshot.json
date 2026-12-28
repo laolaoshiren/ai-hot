@@ -36268,8 +36268,8 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000089",
-        "completion": "0.0000015069",
+        "prompt": "0.00000085866",
+        "completion": "0.0000015217",
         "input_cache_read": "0.0000002"
       },
       "top_provider": {
@@ -37678,9 +37678,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000075",
-        "completion": "0.000000225",
-        "input_cache_read": "0.0000000375"
+        "prompt": "0.00000006375",
+        "completion": "0.00000019125",
+        "input_cache_read": "0.000000031875"
       },
       "top_provider": {
         "context_length": 262144,
@@ -37953,9 +37953,8 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000006",
-        "completion": "0.0000001",
-        "input_cache_read": "0.00000003"
+        "prompt": "0.0000002",
+        "completion": "0.0000004"
       },
       "top_provider": {
         "context_length": 262144,
@@ -51048,13 +51047,13 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000015",
-        "completion": "0.0000006"
+        "prompt": "0.00000007",
+        "completion": "0.00000028"
       },
       "top_provider": {
         "context_length": 262144,
         "max_completion_tokens": 235929,
-        "is_moderated": true
+        "is_moderated": false
       },
       "per_request_limits": null,
       "supported_parameters": [
@@ -54076,6 +54075,7 @@
         "max_tokens",
         "presence_penalty",
         "reasoning",
+        "structured_outputs",
         "temperature",
         "top_k",
         "top_p",
@@ -54191,6 +54191,7 @@
         "max_tokens",
         "presence_penalty",
         "reasoning",
+        "structured_outputs",
         "temperature",
         "top_k",
         "top_p",
@@ -54495,6 +54496,7 @@
         "frequency_penalty",
         "max_tokens",
         "presence_penalty",
+        "structured_outputs",
         "temperature",
         "top_k",
         "top_p",
@@ -57071,5 +57073,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-28T15:58:51.293861+00:00"
+  "updated_at": "2026-12-28T20:26:00.855209+00:00"
 }

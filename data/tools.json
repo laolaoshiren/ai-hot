@@ -2,11 +2,11 @@
   {
     "id": "cursor",
     "name": "Cursor",
-    "url": "https://cursor.sh",
+    "url": "https://cursor.com",
     "description": "AI-first 代码编辑器，基于 VS Code 深度集成 AI 能力",
     "category": "编程",
     "pricing": "免费 + Pro $20/月",
-    "free_quota": "2000 次补全 + 50 次高级请求/月",
+    "free_quota": "免费版可用（每月含基础补全与高级模型试用额度）",
     "difficulty": 1,
     "tags": [
       "#coding",
@@ -34,12 +34,14 @@
       "全栈工程师"
     ],
     "alternatives": [
-      "copilot",
-      "codeium",
-      "tabnine"
+      "github-copilot",
+      "windsurf",
+      "claude-code"
     ],
-    "score": 40,
-    "icon_url": "https://www.google.com/s2/favicons?domain=cursor.com&sz=64"
+    "score": 85,
+    "icon_url": "https://www.google.com/s2/favicons?domain=cursor.com&sz=64",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "github-copilot",
@@ -48,7 +50,7 @@
     "description": "GitHub 官方 AI 编程助手，深度集成 VS Code/JetBrains",
     "category": "编程",
     "pricing": "$10/月 个人 / $19/月 企业",
-    "free_quota": "学生/开源维护者免费",
+    "free_quota": "个人免费版（每月限额）+ 学生/开源维护者免费",
     "difficulty": 1,
     "tags": [
       "#coding",
@@ -76,20 +78,22 @@
     ],
     "alternatives": [
       "cursor",
-      "codeium",
-      "tabnine"
+      "windsurf",
+      "claude-code"
     ],
-    "score": 60,
-    "icon_url": "https://www.google.com/s2/favicons?domain=github.com&sz=64"
+    "score": 81,
+    "icon_url": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "claude-code",
     "name": "Claude Code",
-    "url": "https://docs.anthropic.com/en/docs/claude-code",
+    "url": "https://code.claude.com/docs/en/overview",
     "description": "Anthropic 官方 CLI 编程助手，终端内直接 AI 编程",
     "category": "编程",
-    "pricing": "按 API 使用量计费",
-    "free_quota": "无免费额度",
+    "pricing": "Claude Pro/Max 订阅或按 API 用量计费",
+    "free_quota": "随 Claude 订阅套餐包含或按 API 计费",
     "difficulty": 2,
     "tags": [
       "#coding",
@@ -98,8 +102,29 @@
     ],
     "featured": true,
     "use_cases": "终端编程、代码重构、PR生成、自动化开发",
-    "score": 70,
-    "icon_url": "https://www.google.com/s2/favicons?domain=anthropic.com&sz=64"
+    "score": 71,
+    "icon_url": "https://www.google.com/s2/favicons?domain=anthropic.com&sz=64",
+    "pros": [
+      "深度理解整库代码上下文",
+      "终端内直接编辑、跑测试并提交 PR",
+      "原生支持 MCP 工具与多 Agent 协作"
+    ],
+    "cons": [
+      "重度使用消耗 Token 较快",
+      "面向命令行开发工作流"
+    ],
+    "best_for": [
+      "专业工程师",
+      "后端与全栈开发者",
+      "大型代码库维护者"
+    ],
+    "alternatives": [
+      "codex-cli",
+      "cursor",
+      "windsurf"
+    ],
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "codex-cli",
@@ -116,27 +141,13 @@
       "#openai"
     ],
     "featured": true,
-    "score": 50,
-    "stars": 76914,
-    "icon_url": "https://github.com/openai.png?size=128"
-  },
-  {
-    "id": "codeium",
-    "name": "Codeium",
-    "url": "https://codeium.com",
-    "description": "免费 AI 代码补全和聊天，支持 70+ 编辑器",
-    "category": "编程",
-    "pricing": "个人免费 + Teams $12/月",
-    "free_quota": "个人永久免费",
-    "difficulty": 1,
-    "tags": [
-      "#coding",
-      "#free",
-      "#autocomplete"
-    ],
-    "featured": true,
-    "score": 60,
-    "icon_url": "https://www.google.com/s2/favicons?domain=codeium.com&sz=64"
+    "score": 76,
+    "stars": 140428,
+    "icon_url": "https://github.com/openai.png?size=128",
+    "stars_updated_at": "2026-12-29T04:25:49",
+    "link_status": "ok",
+    "created_at": "2025-04-13T05:37:54Z",
+    "link_checked_at": "2026-12-29T04:26:01"
   },
   {
     "id": "continue",
@@ -154,14 +165,16 @@
     ],
     "featured": true,
     "use_cases": "VS Code/JetBrains AI助手、自定义模型、私有部署",
-    "score": 80,
-    "icon_url": "https://www.google.com/s2/favicons?domain=continue.dev&sz=64"
+    "score": 79,
+    "icon_url": "https://www.google.com/s2/favicons?domain=continue.dev&sz=64",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "windsurf",
     "name": "Windsurf",
-    "url": "https://codeium.com/windsurf",
-    "description": "Codeium 出品的 AI IDE，内置 Cascade 智能体",
+    "url": "https://windsurf.com",
+    "description": "AI 原生编程 IDE（原 Codeium 升级），内置 Cascade 智能体，支持多文件上下文协作与自动重构",
     "category": "编程",
     "pricing": "免费 + Pro $15/月",
     "free_quota": "有限免费",
@@ -172,8 +185,30 @@
       "#agent"
     ],
     "featured": true,
-    "score": 60,
-    "icon_url": "https://www.google.com/s2/favicons?domain=codeium.com&sz=64"
+    "score": 81,
+    "icon_url": "https://www.google.com/s2/favicons?domain=windsurf.com&sz=64",
+    "use_cases": "AI 代码补全、多文件智能体编程、代码库理解与自动化重构",
+    "pros": [
+      "Cascade 多文件智能体能力强",
+      "继承原 Codeium 极速补全体验",
+      "兼容主流 VS Code 插件生态"
+    ],
+    "cons": [
+      "高级模型额度需订阅 Pro",
+      "大型仓库索引占用一定内存"
+    ],
+    "best_for": [
+      "全栈开发者",
+      "小团队",
+      "从 VS Code 迁移的用户"
+    ],
+    "alternatives": [
+      "cursor",
+      "github-copilot",
+      "trae"
+    ],
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "trae",
@@ -191,8 +226,10 @@
       "#free"
     ],
     "featured": true,
-    "score": 80,
-    "icon_url": "https://www.google.com/s2/favicons?domain=trae.ai&sz=64"
+    "score": 76,
+    "icon_url": "https://www.google.com/s2/favicons?domain=trae.ai&sz=64",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "midjourney",
@@ -231,8 +268,10 @@
       "stable-diffusion",
       "adobe-firefly"
     ],
-    "score": 60,
-    "icon_url": "https://www.google.com/s2/favicons?domain=midjourney.com&sz=64"
+    "score": 71,
+    "icon_url": "https://www.google.com/s2/favicons?domain=midjourney.com&sz=64",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "stable-diffusion",
@@ -271,8 +310,10 @@
       "dalle3",
       "comfyui"
     ],
-    "score": 80,
-    "icon_url": "https://www.google.com/s2/favicons?domain=stability.ai&sz=64"
+    "score": 86,
+    "icon_url": "https://www.google.com/s2/favicons?domain=stability.ai&sz=64",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "flux",
@@ -291,8 +332,10 @@
     "trending": true,
     "featured": true,
     "use_cases": "开源图像生成、本地部署、商业应用",
-    "score": 70,
-    "icon_url": "https://www.google.com/s2/favicons?domain=blackforestlabs.ai&sz=64"
+    "score": 78,
+    "icon_url": "https://www.google.com/s2/favicons?domain=blackforestlabs.ai&sz=64",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "comfyui",
@@ -331,15 +374,19 @@
       "fooocus",
       "automatic1111"
     ],
-    "score": 80,
-    "stars": 109593,
-    "icon_url": "https://github.com/comfyanonymous.png?size=128"
+    "score": 99,
+    "stars": 153614,
+    "icon_url": "https://github.com/comfyanonymous.png?size=128",
+    "stars_updated_at": "2026-12-29T04:25:49",
+    "link_status": "ok",
+    "created_at": "2023-01-17T03:15:56Z",
+    "link_checked_at": "2026-12-29T04:26:01"
   },
   {
     "id": "dalle3",
     "name": "DALL-E 3",
-    "url": "https://openai.com/dall-e-3",
-    "description": "OpenAI 官方图像生成，ChatGPT Plus 内置",
+    "url": "https://openai.com/index/dall-e-3/",
+    "description": "OpenAI 图像生成服务（已全面演进至 ChatGPT 内置 GPT Image 系列）",
     "category": "绘画",
     "pricing": "ChatGPT Plus 内含",
     "free_quota": "ChatGPT 免费版有限额度",
@@ -371,8 +418,10 @@
       "stable-diffusion",
       "adobe-firefly"
     ],
-    "score": 70,
-    "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64"
+    "score": 78,
+    "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "可灵",
@@ -390,8 +439,10 @@
     ],
     "trending": true,
     "featured": true,
-    "score": 70,
-    "icon_url": "https://www.google.com/s2/favicons?domain=klingai.com&sz=64"
+    "score": 75,
+    "icon_url": "https://www.google.com/s2/favicons?domain=klingai.com&sz=64",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "pika",
@@ -407,16 +458,18 @@
       "#easy"
     ],
     "featured": true,
-    "score": 70,
-    "icon_url": "https://www.google.com/s2/favicons?domain=pika.art&sz=64"
+    "score": 71,
+    "icon_url": "https://www.google.com/s2/favicons?domain=pika.art&sz=64",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "sora",
     "name": "Sora",
     "url": "https://sora.com",
-    "description": "OpenAI 视频生成模型，效果惊人",
+    "description": "OpenAI 官方 AI 视频生成平台，支持文生视频、图生视频与分镜续写",
     "category": "视频",
-    "pricing": "ChatGPT Pro $200/月",
+    "pricing": "ChatGPT Plus $20/月 起 / Pro $200/月",
     "free_quota": "无免费额度",
     "difficulty": 1,
     "tags": [
@@ -424,13 +477,15 @@
       "#openai"
     ],
     "featured": true,
-    "score": 60,
-    "icon_url": "https://www.google.com/s2/favicons?domain=sora.com&sz=64"
+    "score": 61,
+    "icon_url": "https://www.google.com/s2/favicons?domain=sora.com&sz=64",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "chatgpt",
     "name": "ChatGPT",
-    "url": "https://chat.openai.com",
+    "url": "https://chatgpt.com",
     "description": "最流行的 AI 对话工具，OpenAI 出品",
     "category": "对话",
     "pricing": "免费 + Plus $20/月",
@@ -464,7 +519,7 @@
       "gemini",
       "kimi"
     ],
-    "score": 60,
+    "score": 81,
     "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64"
   },
   {
@@ -504,7 +559,7 @@
       "gemini",
       "deepseek"
     ],
-    "score": 60,
+    "score": 81,
     "icon_url": "https://www.google.com/s2/favicons?domain=anthropic.com&sz=64"
   },
   {
@@ -522,7 +577,7 @@
       "#multimodal"
     ],
     "featured": true,
-    "score": 60,
+    "score": 71,
     "icon_url": "https://www.google.com/s2/favicons?domain=gemini.google.com&sz=64"
   },
   {
@@ -564,13 +619,13 @@
       "claude",
       "kimi"
     ],
-    "score": 70,
+    "score": 85,
     "icon_url": "https://www.google.com/s2/favicons?domain=deepseek.com&sz=64"
   },
   {
     "id": "kimi",
     "name": "Kimi",
-    "url": "https://kimi.moonshot.cn",
+    "url": "https://www.kimi.com",
     "description": "月之暗面出品，超长上下文 AI 助手",
     "category": "对话",
     "pricing": "免费 + 会员",
@@ -604,8 +659,8 @@
       "chatgpt",
       "deepseek"
     ],
-    "score": 70,
-    "icon_url": "https://www.google.com/s2/favicons?domain=moonshot.cn&sz=64"
+    "score": 81,
+    "icon_url": "https://www.google.com/s2/favicons?domain=kimi.com&sz=64"
   },
   {
     "id": "豆包",
@@ -623,7 +678,7 @@
       "#bytedance"
     ],
     "featured": true,
-    "score": 80,
+    "score": 76,
     "icon_url": "https://www.google.com/s2/favicons?domain=doubao.com&sz=64"
   },
   {
@@ -641,7 +696,7 @@
       "#alibaba"
     ],
     "featured": true,
-    "score": 70,
+    "score": 71,
     "icon_url": "https://www.google.com/s2/favicons?domain=tongyi.aliyun.com&sz=64"
   },
   {
@@ -659,7 +714,7 @@
       "#baidu"
     ],
     "featured": true,
-    "score": 70,
+    "score": 71,
     "icon_url": "https://www.google.com/s2/favicons?domain=yiyan.baidu.com&sz=64"
   },
   {
@@ -698,7 +753,7 @@
       "claude",
       "bing-copilot"
     ],
-    "score": 60,
+    "score": 81,
     "icon_url": "https://www.google.com/s2/favicons?domain=perplexity.ai&sz=64"
   },
   {
@@ -716,7 +771,7 @@
       "#free"
     ],
     "featured": true,
-    "score": 80,
+    "score": 76,
     "icon_url": "https://www.google.com/s2/favicons?domain=metaso.cn&sz=64"
   },
   {
@@ -733,7 +788,7 @@
       "#marketing"
     ],
     "featured": false,
-    "score": 60,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=jasper.ai&sz=64"
   },
   {
@@ -773,7 +828,7 @@
       "claude",
       "grammarly"
     ],
-    "score": 60,
+    "score": 75,
     "icon_url": "https://www.google.com/s2/favicons?domain=notion.so&sz=64"
   },
   {
@@ -792,7 +847,7 @@
     ],
     "featured": true,
     "use_cases": "PPT自动生成、演示文稿、报告制作",
-    "score": 60,
+    "score": 74,
     "icon_url": "https://www.google.com/s2/favicons?domain=gamma.app&sz=64"
   },
   {
@@ -809,7 +864,7 @@
       "#chinese"
     ],
     "featured": false,
-    "score": 70,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=aippt.cn&sz=64"
   },
   {
@@ -829,7 +884,7 @@
     ],
     "featured": true,
     "use_cases": "笔记整理、知识管理、文档问答、学习辅助",
-    "score": 80,
+    "score": 79,
     "icon_url": "https://www.google.com/s2/favicons?domain=notebooklm.google.com&sz=64"
   },
   {
@@ -870,7 +925,7 @@
       "langchain",
       "fastgpt"
     ],
-    "score": 70,
+    "score": 85,
     "icon_url": "https://www.google.com/s2/favicons?domain=dify.ai&sz=64"
   },
   {
@@ -910,7 +965,7 @@
       "langchain",
       "botpress"
     ],
-    "score": 80,
+    "score": 83,
     "icon_url": "https://www.google.com/s2/favicons?domain=coze.com&sz=64"
   },
   {
@@ -929,7 +984,7 @@
       "#python"
     ],
     "featured": true,
-    "score": 80,
+    "score": 76,
     "icon_url": "https://www.google.com/s2/favicons?domain=langchain.com&sz=64"
   },
   {
@@ -947,9 +1002,12 @@
       "#microsoft"
     ],
     "featured": true,
-    "score": 80,
-    "stars": 57319,
-    "icon_url": "https://github.com/microsoft.png?size=128"
+    "score": 91,
+    "stars": 62048,
+    "icon_url": "https://github.com/microsoft.png?size=128",
+    "stars_updated_at": "2026-12-29T04:25:49",
+    "link_status": "ok",
+    "created_at": "2023-08-18T11:43:45Z"
   },
   {
     "id": "crewai",
@@ -966,7 +1024,7 @@
       "#easy"
     ],
     "featured": true,
-    "score": 70,
+    "score": 71,
     "icon_url": "https://www.google.com/s2/favicons?domain=crewai.com&sz=64"
   },
   {
@@ -1007,7 +1065,7 @@
       "gpt4all",
       "jan"
     ],
-    "score": 80,
+    "score": 90,
     "icon_url": "https://www.google.com/s2/favicons?domain=ai.meta.com&sz=64"
   },
   {
@@ -1025,7 +1083,7 @@
       "#free"
     ],
     "featured": true,
-    "score": 80,
+    "score": 76,
     "icon_url": "https://www.google.com/s2/favicons?domain=lmstudio.ai&sz=64"
   },
   {
@@ -1043,9 +1101,12 @@
       "#performance"
     ],
     "featured": true,
-    "score": 80,
-    "stars": 77664,
-    "icon_url": "https://github.com/vllm-project.png?size=128"
+    "score": 91,
+    "stars": 99778,
+    "icon_url": "https://github.com/vllm-project.png?size=128",
+    "stars_updated_at": "2026-12-29T04:25:49",
+    "link_status": "ok",
+    "created_at": "2023-02-09T11:23:20Z"
   },
   {
     "id": "whisper",
@@ -1062,9 +1123,12 @@
       "#openai"
     ],
     "featured": true,
-    "score": 80,
-    "stars": 98183,
-    "icon_url": "https://github.com/openai.png?size=128"
+    "score": 91,
+    "stars": 116674,
+    "icon_url": "https://github.com/openai.png?size=128",
+    "stars_updated_at": "2026-12-29T04:25:49",
+    "link_status": "ok",
+    "created_at": "2022-09-16T20:02:54Z"
   },
   {
     "id": "fish-speech",
@@ -1081,9 +1145,12 @@
       "#chinese"
     ],
     "featured": true,
-    "score": 80,
-    "stars": 29869,
-    "icon_url": "https://github.com/fishaudio.png?size=128"
+    "score": 88,
+    "stars": 34399,
+    "icon_url": "https://github.com/fishaudio.png?size=128",
+    "stars_updated_at": "2026-12-29T04:25:49",
+    "link_status": "ok",
+    "created_at": "2023-10-10T03:16:51Z"
   },
   {
     "id": "suno",
@@ -1100,7 +1167,7 @@
     ],
     "featured": true,
     "use_cases": "歌曲创作、背景音乐、短视频配乐、音乐灵感",
-    "score": 60,
+    "score": 74,
     "icon_url": "https://www.google.com/s2/favicons?domain=suno.com&sz=64"
   },
   {
@@ -1117,7 +1184,7 @@
       "#generation"
     ],
     "featured": false,
-    "score": 70,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=udio.com&sz=64"
   },
   {
@@ -1136,7 +1203,7 @@
     "featured": true,
     "free_quota": "完全免费",
     "use_cases": "终端编程、Git集成、多文件编辑、代码审查",
-    "score": 80,
+    "score": 83,
     "icon_url": "https://www.google.com/s2/favicons?domain=aider.chat&sz=64"
   },
   {
@@ -1152,7 +1219,7 @@
     ],
     "url": "https://tabnine.com",
     "free_quota": "基础补全免费",
-    "score": 60,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=tabnine.com&sz=64"
   },
   {
@@ -1168,7 +1235,7 @@
     ],
     "url": "https://replit.com",
     "free_quota": "基础功能免费",
-    "score": 60,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=replit.com&sz=64"
   },
   {
@@ -1184,7 +1251,7 @@
     ],
     "url": "https://sourcegraph.com/cody",
     "free_quota": "个人免费",
-    "score": 60,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=sourcegraph.com&sz=64"
   },
   {
@@ -1202,7 +1269,7 @@
     "trending": true,
     "free_quota": "个人免费",
     "use_cases": "极速代码补全、低延迟、IDE集成",
-    "score": 60,
+    "score": 72,
     "icon_url": "https://www.google.com/s2/favicons?domain=supermaven.com&sz=64"
   },
   {
@@ -1218,7 +1285,7 @@
     ],
     "url": "https://mistral.ai",
     "free_quota": "API免费额度",
-    "score": 70,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=mistral.ai&sz=64"
   },
   {
@@ -1234,7 +1301,7 @@
     ],
     "url": "https://chatglm.cn",
     "free_quota": "对话免费",
-    "score": 70,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=chatglm.cn&sz=64"
   },
   {
@@ -1250,7 +1317,7 @@
     ],
     "url": "https://ying.baichuan-ai.com",
     "free_quota": "完全免费",
-    "score": 80,
+    "score": 70,
     "icon_url": "https://www.google.com/s2/favicons?domain=ying.baichuan-ai.com&sz=64"
   },
   {
@@ -1266,7 +1333,7 @@
     ],
     "url": "https://hailuoai.com",
     "free_quota": "基础免费",
-    "score": 70,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=hailuoai.com&sz=64"
   },
   {
@@ -1282,7 +1349,7 @@
     ],
     "url": "https://pi.ai",
     "free_quota": "完全免费",
-    "score": 80,
+    "score": 70,
     "icon_url": "https://www.google.com/s2/favicons?domain=pi.ai&sz=64"
   },
   {
@@ -1298,7 +1365,7 @@
     ],
     "url": "https://you.com",
     "free_quota": "基础搜索免费",
-    "score": 60,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=you.com&sz=64"
   },
   {
@@ -1314,7 +1381,7 @@
     ],
     "url": "https://phind.com",
     "free_quota": "基础搜索免费",
-    "score": 60,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=phind.com&sz=64"
   },
   {
@@ -1351,7 +1418,7 @@
       "notion-ai",
       "quillbot"
     ],
-    "score": 60,
+    "score": 72,
     "icon_url": "https://www.google.com/s2/favicons?domain=grammarly.com&sz=64"
   },
   {
@@ -1367,7 +1434,7 @@
     ],
     "url": "https://writesonic.com",
     "free_quota": "免费试用",
-    "score": 60,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=writesonic.com&sz=64"
   },
   {
@@ -1383,7 +1450,7 @@
     ],
     "url": "https://copy.ai",
     "free_quota": "免费2000字/月",
-    "score": 60,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=copy.ai&sz=64"
   },
   {
@@ -1399,7 +1466,7 @@
     ],
     "url": "https://quillbot.com",
     "free_quota": "基础改写免费",
-    "score": 60,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=quillbot.com&sz=64"
   },
   {
@@ -1415,24 +1482,8 @@
     ],
     "url": "https://xiezuocat.com",
     "free_quota": "基础功能免费",
-    "score": 70,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=xiezuocat.com&sz=64"
-  },
-  {
-    "id": "火山写作",
-    "name": "火山写作",
-    "description": "字节跳动出品的AI写作工具",
-    "category": "写作",
-    "pricing": "免费",
-    "tags": [
-      "#writing",
-      "#chinese",
-      "#free"
-    ],
-    "url": "https://writingo.net",
-    "free_quota": "完全免费",
-    "score": 80,
-    "icon_url": "https://www.google.com/s2/favicons?domain=writingo.net&sz=64"
   },
   {
     "id": "leonardo-ai",
@@ -1449,7 +1500,7 @@
     "trending": true,
     "free_quota": "每日150张免费",
     "use_cases": "游戏素材、角色设计、产品图、概念艺术",
-    "score": 60,
+    "score": 72,
     "icon_url": "https://www.google.com/s2/favicons?domain=leonardo.ai&sz=64"
   },
   {
@@ -1465,7 +1516,7 @@
     ],
     "url": "https://ideogram.ai",
     "free_quota": "每日25张免费",
-    "score": 60,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=ideogram.ai&sz=64"
   },
   {
@@ -1481,7 +1532,7 @@
     ],
     "url": "https://playground.com",
     "free_quota": "每日500张免费",
-    "score": 60,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=playground.com&sz=64"
   },
   {
@@ -1497,7 +1548,7 @@
     ],
     "url": "https://liblib.ai",
     "free_quota": "每日免费额度",
-    "score": 70,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=liblib.ai&sz=64"
   },
   {
@@ -1513,7 +1564,7 @@
     ],
     "url": "https://lumalabs.ai/dream-machine",
     "free_quota": "每月30次免费",
-    "score": 60,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=lumalabs.ai&sz=64"
   },
   {
@@ -1529,7 +1580,7 @@
     ],
     "url": "https://www.vidu.com",
     "free_quota": "免费试用",
-    "score": 70,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=vidu.com&sz=64"
   },
   {
@@ -1545,24 +1596,8 @@
     ],
     "url": "https://beautiful.ai",
     "free_quota": "基础功能免费",
-    "score": 60,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=beautiful.ai&sz=64"
-  },
-  {
-    "id": "tome",
-    "name": "Tome",
-    "description": "AI驱动的演示文稿生成",
-    "category": "办公",
-    "pricing": "免费 + Pro $10/月",
-    "tags": [
-      "#ppt",
-      "#presentation",
-      "#ai"
-    ],
-    "url": "https://tome.app",
-    "free_quota": "基础功能免费",
-    "score": 60,
-    "icon_url": "https://www.google.com/s2/favicons?domain=tome.app&sz=64"
   },
   {
     "id": "slides-ai",
@@ -1577,13 +1612,13 @@
     ],
     "url": "https://slidesai.io",
     "free_quota": "每月3次免费",
-    "score": 60,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=slidesai.io&sz=64"
   },
   {
     "id": "通义效率",
-    "name": "通义效率",
-    "description": "阿里出品的AI办公效率工具",
+    "name": "通义听悟",
+    "description": "阿里云 AI 音视频转写与办公效率工具（原通义效率升级），支持会议纪要、字幕翻译与摘要提取",
     "category": "办公",
     "pricing": "免费",
     "tags": [
@@ -1591,10 +1626,10 @@
       "#chinese",
       "#free"
     ],
-    "url": "https://tongyi.aliyun.com/xiaolv",
+    "url": "https://tingwu.aliyun.com",
     "free_quota": "完全免费",
-    "score": 80,
-    "icon_url": "https://www.google.com/s2/favicons?domain=tongyi.aliyun.com&sz=64"
+    "score": 70,
+    "icon_url": "https://www.google.com/s2/favicons?domain=tingwu.aliyun.com&sz=64"
   },
   {
     "id": "wps-ai",
@@ -1609,7 +1644,7 @@
     ],
     "url": "https://ai.wps.cn",
     "free_quota": "基础功能免费",
-    "score": 70,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=ai.wps.cn&sz=64"
   },
   {
@@ -1625,7 +1660,7 @@
     ],
     "url": "https://kagi.com",
     "free_quota": "无免费",
-    "score": 60,
+    "score": 55,
     "icon_url": "https://www.google.com/s2/favicons?domain=kagi.com&sz=64"
   },
   {
@@ -1641,7 +1676,7 @@
     ],
     "url": "https://www.tiangong.cn",
     "free_quota": "完全免费",
-    "score": 80,
+    "score": 70,
     "icon_url": "https://www.google.com/s2/favicons?domain=tiangong.cn&sz=64"
   },
   {
@@ -1657,7 +1692,7 @@
     ],
     "url": "https://bochaai.com",
     "free_quota": "完全免费",
-    "score": 80,
+    "score": 70,
     "icon_url": "https://www.google.com/s2/favicons?domain=bochaai.com&sz=64"
   },
   {
@@ -1696,7 +1731,7 @@
       "google-tts",
       "fish-audio"
     ],
-    "score": 60,
+    "score": 79,
     "icon_url": "https://www.google.com/s2/favicons?domain=elevenlabs.io&sz=64"
   },
   {
@@ -1712,7 +1747,7 @@
     ],
     "url": "https://azure.microsoft.com/ai",
     "free_quota": "每月50万字符免费",
-    "score": 70,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=azure.microsoft.com&sz=64"
   },
   {
@@ -1728,7 +1763,7 @@
     ],
     "url": "https://coqui.ai",
     "free_quota": "完全免费",
-    "score": 80,
+    "score": 70,
     "icon_url": "https://www.google.com/s2/favicons?domain=coqui.ai&sz=64"
   },
   {
@@ -1745,9 +1780,12 @@
     "url": "https://github.com/2noise/ChatTTS",
     "trending": true,
     "free_quota": "完全免费",
-    "score": 80,
-    "stars": 39137,
-    "icon_url": "https://github.com/2noise.png?size=128"
+    "score": 86,
+    "stars": 40229,
+    "icon_url": "https://github.com/2noise.png?size=128",
+    "stars_updated_at": "2026-12-29T04:25:49",
+    "link_status": "ok",
+    "created_at": "2024-05-27T18:26:49Z"
   },
   {
     "id": "musicfy",
@@ -1762,7 +1800,7 @@
     ],
     "url": "https://musicfy.lol",
     "free_quota": "基础功能免费",
-    "score": 60,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=musicfy.lol&sz=64"
   },
   {
@@ -1778,7 +1816,7 @@
     ],
     "url": "https://aiva.ai",
     "free_quota": "免费下载3首/月",
-    "score": 60,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=aiva.ai&sz=64"
   },
   {
@@ -1794,7 +1832,7 @@
     ],
     "url": "https://mubert.com",
     "free_quota": "基础功能免费",
-    "score": 60,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=mubert.com&sz=64"
   },
   {
@@ -1812,7 +1850,7 @@
     "trending": true,
     "free_quota": "完全免费",
     "use_cases": "自主任务执行、网络搜索、文件操作、自动化",
-    "score": 80,
+    "score": 77,
     "icon_url": "https://www.google.com/s2/favicons?domain=agpt.co&sz=64"
   },
   {
@@ -1828,9 +1866,12 @@
     ],
     "url": "https://github.com/yoheinakajima/babyagi",
     "free_quota": "完全免费",
-    "score": 80,
-    "stars": 22235,
-    "icon_url": "https://github.com/yoheinakajima.png?size=128"
+    "score": 82,
+    "stars": 22373,
+    "icon_url": "https://github.com/yoheinakajima.png?size=128",
+    "stars_updated_at": "2026-12-29T04:25:49",
+    "link_status": "ok",
+    "created_at": "2023-04-03T00:40:27Z"
   },
   {
     "id": "metagpt",
@@ -1845,9 +1886,12 @@
     ],
     "url": "https://github.com/geekan/MetaGPT",
     "free_quota": "完全免费",
-    "score": 80,
-    "stars": 67327,
-    "icon_url": "https://github.com/geekan.png?size=128"
+    "score": 85,
+    "stars": 71884,
+    "icon_url": "https://github.com/geekan.png?size=128",
+    "stars_updated_at": "2026-12-29T04:25:49",
+    "link_status": "ok",
+    "created_at": "2023-06-30T09:04:55Z"
   },
   {
     "id": "gpt4all",
@@ -1862,7 +1906,7 @@
     ],
     "url": "https://gpt4all.io",
     "free_quota": "完全免费",
-    "score": 80,
+    "score": 70,
     "icon_url": "https://www.google.com/s2/favicons?domain=gpt4all.io&sz=64"
   },
   {
@@ -1878,7 +1922,7 @@
     ],
     "url": "https://jan.ai",
     "free_quota": "完全免费",
-    "score": 80,
+    "score": 70,
     "icon_url": "https://www.google.com/s2/favicons?domain=jan.ai&sz=64"
   },
   {
@@ -1894,9 +1938,12 @@
     ],
     "url": "https://github.com/oobabooga/text-generation-webui",
     "free_quota": "完全免费",
-    "score": 80,
-    "stars": 46842,
-    "icon_url": "https://github.com/oobabooga.png?size=128"
+    "score": 82,
+    "stars": 47772,
+    "icon_url": "https://github.com/oobabooga.png?size=128",
+    "stars_updated_at": "2026-12-29T04:25:49",
+    "link_status": "ok",
+    "created_at": "2022-12-21T04:17:37Z"
   },
   {
     "id": "koboldcpp",
@@ -1911,7 +1958,7 @@
     ],
     "url": "https://github.com/LostRuins/koboldcpp",
     "free_quota": "完全免费",
-    "score": 80,
+    "score": 82,
     "stars": 10243,
     "icon_url": "https://github.com/LostRuins.png?size=128"
   },
@@ -1928,7 +1975,7 @@
     ],
     "url": "https://github.com/NVIDIA/TensorRT-LLM",
     "free_quota": "完全免费",
-    "score": 80,
+    "score": 82,
     "stars": 13448,
     "icon_url": "https://github.com/NVIDIA.png?size=128"
   },
@@ -1945,7 +1992,7 @@
     ],
     "url": "https://github.com/huggingface/text-generation-inference",
     "free_quota": "完全免费",
-    "score": 80,
+    "score": 82,
     "stars": 10842,
     "icon_url": "https://github.com/huggingface.png?size=128"
   },
@@ -1964,7 +2011,7 @@
     "trending": true,
     "free_quota": "完全免费",
     "use_cases": "高性能推理、API服务、模型部署",
-    "score": 80,
+    "score": 89,
     "stars": 26247,
     "icon_url": "https://github.com/sgl-project.png?size=128"
   },
@@ -1981,7 +2028,7 @@
     ],
     "url": "https://jimeng.jianying.com",
     "free_quota": "每日免费额度",
-    "score": 70,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=jimeng.jianying.com&sz=64"
   },
   {
@@ -2002,7 +2049,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=inclusionai.com&sz=64"
   },
   {
@@ -2023,7 +2070,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 80,
+    "score": 73,
     "icon_url": "https://www.google.com/s2/favicons?domain=khanacademy.org&sz=64"
   },
   {
@@ -2044,7 +2091,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 80,
+    "score": 73,
     "icon_url": "https://www.google.com/s2/favicons?domain=google.com&sz=64"
   },
   {
@@ -2065,7 +2112,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=quizlet.com&sz=64"
   },
   {
@@ -2086,7 +2133,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=photomath.com&sz=64"
   },
   {
@@ -2107,12 +2154,12 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 40,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=elsaspeak.com&sz=64"
   },
   {
     "name": "Century Tech",
-    "url": "https://century.tech",
+    "url": "https://www.century.tech",
     "description": "AI个性化学习平台，为学校和企业提供定制课程",
     "category": "教育",
     "pricing": "企业定价",
@@ -2128,7 +2175,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 70,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=century.tech&sz=64"
   },
   {
@@ -2149,7 +2196,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 70,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=gradescope.com&sz=64"
   },
   {
@@ -2170,29 +2217,8 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 80,
+    "score": 73,
     "icon_url": "https://www.google.com/s2/favicons?domain=ada.com&sz=64"
-  },
-  {
-    "name": "Babylon Health",
-    "url": "https://babylonhealth.com",
-    "description": "AI医生咨询，24/7在线健康服务",
-    "category": "健康",
-    "pricing": "订阅制",
-    "free_quota": "基础咨询免费",
-    "difficulty": 1,
-    "tags": [
-      "#health",
-      "#telemedicine",
-      "#consultation"
-    ],
-    "use_cases": "在线问诊、健康监测、医疗咨询",
-    "id": "babylon-health",
-    "stars": null,
-    "trending": false,
-    "featured": false,
-    "score": 70,
-    "icon_url": "https://www.google.com/s2/favicons?domain=babylonhealth.com&sz=64"
   },
   {
     "name": "Woebot",
@@ -2212,29 +2238,8 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 80,
+    "score": 73,
     "icon_url": "https://www.google.com/s2/favicons?domain=woebot.io&sz=64"
-  },
-  {
-    "name": "Your.MD",
-    "url": "https://your.md",
-    "description": "AI健康助手，提供个性化健康信息",
-    "category": "健康",
-    "pricing": "免费",
-    "free_quota": "完全免费",
-    "difficulty": 1,
-    "tags": [
-      "#health",
-      "#information",
-      "#wellness"
-    ],
-    "use_cases": "健康信息、疾病预防、生活方式建议",
-    "id": "your-md",
-    "stars": null,
-    "trending": false,
-    "featured": false,
-    "score": 80,
-    "icon_url": "https://www.google.com/s2/favicons?domain=your.md&sz=64"
   },
   {
     "name": "Fitbit AI",
@@ -2254,7 +2259,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 70,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=fitbit.com&sz=64"
   },
   {
@@ -2275,7 +2280,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 58,
     "icon_url": "https://www.google.com/s2/favicons?domain=tempus.com&sz=64"
   },
   {
@@ -2296,7 +2301,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 70,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=donotpay.com&sz=64"
   },
   {
@@ -2317,7 +2322,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=lawgeex.com&sz=64"
   },
   {
@@ -2338,7 +2343,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=kirasystems.com&sz=64"
   },
   {
@@ -2359,7 +2364,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 70,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=casetext.com&sz=64"
   },
   {
@@ -2380,7 +2385,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=juro.com&sz=64"
   },
   {
@@ -2401,7 +2406,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=luminance.com&sz=64"
   },
   {
@@ -2422,7 +2427,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 70,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=wealthfront.com&sz=64"
   },
   {
@@ -2443,7 +2448,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 70,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=betterment.com&sz=64"
   },
   {
@@ -2464,7 +2469,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 70,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=kavout.com&sz=64"
   },
   {
@@ -2485,7 +2490,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 70,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=upstart.com&sz=64"
   },
   {
@@ -2506,13 +2511,13 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=alpha-sense.com&sz=64"
   },
   {
-    "name": "Sentieo",
-    "url": "https://sentieo.com",
-    "description": "AI金融研究平台，文档搜索和分析",
+    "name": "AlphaSense (原 Sentieo)",
+    "url": "https://www.alphasense.com",
+    "description": "机构级 AI 金融研究与财报文档检索平台（原 Sentieo 已并入 AlphaSense）",
     "category": "金融",
     "pricing": "企业定价",
     "free_quota": "企业试用",
@@ -2527,8 +2532,8 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
-    "icon_url": "https://www.google.com/s2/favicons?domain=sentieo.com&sz=64"
+    "score": 68,
+    "icon_url": "https://www.google.com/s2/favicons?domain=alphasense.com&sz=64"
   },
   {
     "name": "Kensho",
@@ -2548,7 +2553,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 58,
     "icon_url": "https://www.google.com/s2/favicons?domain=kensho.com&sz=64"
   },
   {
@@ -2569,7 +2574,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 58,
     "icon_url": "https://www.google.com/s2/favicons?domain=zest.ai&sz=64"
   },
   {
@@ -2590,7 +2595,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=canva.com&sz=64"
   },
   {
@@ -2611,7 +2616,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=figma.com&sz=64"
   },
   {
@@ -2632,7 +2637,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=firefly.adobe.com&sz=64"
   },
   {
@@ -2653,7 +2658,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=runwayml.com&sz=64"
   },
   {
@@ -2674,7 +2679,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=looka.com&sz=64"
   },
   {
@@ -2695,7 +2700,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=marketmuse.com&sz=64"
   },
   {
@@ -2716,7 +2721,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=persado.com&sz=64"
   },
   {
@@ -2737,7 +2742,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=phrasee.co&sz=64"
   },
   {
@@ -2758,7 +2763,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=albert.ai&sz=64"
   },
   {
@@ -2779,7 +2784,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=intercom.com&sz=64"
   },
   {
@@ -2800,7 +2805,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=zendesk.com&sz=64"
   },
   {
@@ -2821,7 +2826,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 70,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=drift.com&sz=64"
   },
   {
@@ -2842,7 +2847,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=ada.cx&sz=64"
   },
   {
@@ -2863,7 +2868,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 70,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=freshdesk.com&sz=64"
   },
   {
@@ -2884,7 +2889,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=kustomer.com&sz=64"
   },
   {
@@ -2905,7 +2910,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=tableau.com&sz=64"
   },
   {
@@ -2926,7 +2931,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=powerbi.microsoft.com&sz=64"
   },
   {
@@ -2947,7 +2952,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=alteryx.com&sz=64"
   },
   {
@@ -2968,7 +2973,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 58,
     "icon_url": "https://www.google.com/s2/favicons?domain=datarobot.com&sz=64"
   },
   {
@@ -2989,7 +2994,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 70,
+    "score": 73,
     "icon_url": "https://www.google.com/s2/favicons?domain=h2o.ai&sz=64"
   },
   {
@@ -3010,7 +3015,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=sisense.com&sz=64"
   },
   {
@@ -3031,7 +3036,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=qlik.com&sz=64"
   },
   {
@@ -3052,7 +3057,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=thoughtspot.com&sz=64"
   },
   {
@@ -3073,7 +3078,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 40,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=deepl.com&sz=64"
   },
   {
@@ -3094,12 +3099,12 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 80,
+    "score": 73,
     "icon_url": "https://www.google.com/s2/favicons?domain=google.com&sz=64"
   },
   {
     "name": "Microsoft Translator",
-    "url": "https://translator.microsoft.com",
+    "url": "https://www.microsoft.com/en-us/translator/",
     "description": "微软AI翻译，集成Office和Edge",
     "category": "翻译",
     "pricing": "免费 + API计费",
@@ -3115,7 +3120,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=translator.microsoft.com&sz=64"
   },
   {
@@ -3136,7 +3141,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=inclusionai.com&sz=64"
   },
   {
@@ -3157,7 +3162,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=lilt.com&sz=64"
   },
   {
@@ -3178,7 +3183,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=unbabel.com&sz=64"
   },
   {
@@ -3199,7 +3204,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 40,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=otter.ai&sz=64"
   },
   {
@@ -3220,7 +3225,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=fireflies.ai&sz=64"
   },
   {
@@ -3241,7 +3246,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=grain.com&sz=64"
   },
   {
@@ -3262,7 +3267,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 80,
+    "score": 73,
     "icon_url": "https://www.google.com/s2/favicons?domain=fathom.video&sz=64"
   },
   {
@@ -3283,7 +3288,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=avoma.com&sz=64"
   },
   {
@@ -3304,7 +3309,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=chorus.ai&sz=64"
   },
   {
@@ -3325,7 +3330,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=resume.io&sz=64"
   },
   {
@@ -3346,7 +3351,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=kickresume.com&sz=64"
   },
   {
@@ -3367,7 +3372,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 40,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=jobscan.co&sz=64"
   },
   {
@@ -3388,7 +3393,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=tealhq.com&sz=64"
   },
   {
@@ -3409,7 +3414,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=rezi.ai&sz=64"
   },
   {
@@ -3430,7 +3435,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=zety.com&sz=64"
   },
   {
@@ -3451,7 +3456,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 60,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=shopify.com&sz=64"
   },
   {
@@ -3472,7 +3477,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 70,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=klaviyo.com&sz=64"
   },
   {
@@ -3493,7 +3498,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=dynamicyield.com&sz=64"
   },
   {
@@ -3514,7 +3519,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=bloomreach.com&sz=64"
   },
   {
@@ -3535,7 +3540,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 50,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=nosto.com&sz=64"
   },
   {
@@ -3556,7 +3561,7 @@
     "stars": null,
     "trending": false,
     "featured": false,
-    "score": 70,
+    "score": 68,
     "icon_url": "https://www.google.com/s2/favicons?domain=clerk.io&sz=64"
   },
   {
@@ -3576,7 +3581,7 @@
     ],
     "source": "hermes_discover",
     "last_seen": "2026-04-22",
-    "score": 80,
+    "score": 82,
     "stars": 3296,
     "icon_url": "https://github.com/getagentseal.png?size=128"
   },
@@ -3603,7 +3608,7 @@
     "source": "hermes_discover",
     "last_seen": "2026-04-22",
     "stars": 4307,
-    "score": 50,
+    "score": 81,
     "icon_url": "https://github.com/nguyenphutrong.png?size=128"
   },
   {
@@ -3629,7 +3634,7 @@
     "source": "hermes_discover",
     "last_seen": "2026-04-22",
     "stars": 2870,
-    "score": 50,
+    "score": 81,
     "icon_url": "https://github.com/decolua.png?size=128"
   },
   {
@@ -3666,7 +3671,7 @@
       "rezi",
       "teal"
     ],
-    "score": 70,
+    "score": 75,
     "icon_url": "https://www.google.com/s2/favicons?domain=withresumeai.com&sz=64"
   },
   {
@@ -3702,7 +3707,7 @@
       "notebooklm",
       "notion-ai"
     ],
-    "score": 70,
+    "score": 75,
     "icon_url": "https://www.google.com/s2/favicons?domain=remio.ai&sz=64"
   },
   {
@@ -3738,7 +3743,7 @@
       "coze",
       "dify"
     ],
-    "score": 50,
+    "score": 75,
     "icon_url": "https://www.google.com/s2/favicons?domain=skillhub.cn&sz=64"
   },
   {
@@ -3773,7 +3778,7 @@
       "perplexity",
       "kagi"
     ],
-    "score": 70,
+    "score": 75,
     "icon_url": "https://www.google.com/s2/favicons?domain=ideahunter.today&sz=64"
   },
   {
@@ -3807,7 +3812,7 @@
       "rezi",
       "jobscan"
     ],
-    "score": 70,
+    "score": 75,
     "icon_url": "https://www.google.com/s2/favicons?domain=jobemerge.work&sz=64"
   },
   {
@@ -3844,7 +3849,7 @@
       "claude-code",
       "cursor"
     ],
-    "score": 70,
+    "score": 75,
     "icon_url": "https://www.google.com/s2/favicons?domain=vostride.com&sz=64"
   },
   {
@@ -3879,7 +3884,7 @@
       "ideahunter",
       "falcoscan"
     ],
-    "score": 70,
+    "score": 75,
     "icon_url": "https://www.google.com/s2/favicons?domain=respawnstack.com&sz=64"
   },
   {
@@ -3915,7 +3920,7 @@
       "ideahunter",
       "respawnstack"
     ],
-    "score": 70,
+    "score": 75,
     "icon_url": "https://www.google.com/s2/favicons?domain=falcoscan.com&sz=64"
   },
   {
@@ -3951,7 +3956,7 @@
       "codex-cli",
       "devin"
     ],
-    "score": 70,
+    "score": 80,
     "icon_url": "https://www.google.com/s2/favicons?domain=orbi.build&sz=64"
   },
   {
@@ -3987,7 +3992,7 @@
       "suno",
       "udio"
     ],
-    "score": 70,
+    "score": 75,
     "icon_url": "https://www.google.com/s2/favicons?domain=echoseq.com&sz=64"
   },
   {
@@ -4022,7 +4027,7 @@
       "n8n",
       "dify"
     ],
-    "score": 60,
+    "score": 75,
     "icon_url": "https://www.google.com/s2/favicons?domain=aident.ai&sz=64"
   },
   {
@@ -4057,7 +4062,7 @@
       "openclaw",
       "skillhub-tanco"
     ],
-    "score": 70,
+    "score": 75,
     "icon_url": "https://www.google.com/s2/favicons?domain=bluedoai.com&sz=64"
   },
   {
@@ -4092,7 +4097,7 @@
     "alternatives": [
       "aident-loadout"
     ],
-    "score": 70,
+    "score": 75,
     "icon_url": "https://www.google.com/s2/favicons?domain=voygr.tech&sz=64"
   },
   {
@@ -4128,7 +4133,7 @@
       "perplexity",
       "aident-loadout"
     ],
-    "score": 70,
+    "score": 65,
     "icon_url": "https://www.google.com/s2/favicons?domain=flashdata.dev&sz=64"
   }
 ]

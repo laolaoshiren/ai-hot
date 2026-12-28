@@ -1,39 +1,51 @@
 {
-  "updated_at": "2026-12-28T15:58:51.429766",
-  "date": "2026-12-28",
+  "updated_at": "2026-12-29T04:26:55.327157+08:00",
+  "date": "2026-12-29",
   "spotlight": {
-    "name": "Cpprag",
-    "url": "https://github.com/dimitrovakulenko/CppRAG",
-    "type": "agent",
-    "description": "把 C++ 代码库构造成 AST 级 RAG 知识库的示例，方便 AI 助手理解和查询大型 C++ 项目。",
-    "pricing": "开源免费",
-    "category": "编程 Agent"
+    "id": "秘塔搜索",
+    "name": "秘塔 AI 搜索",
+    "url": "https://metaso.cn",
+    "internal_url": "/tools/秘塔搜索/",
+    "type": "tool",
+    "description": "国产 AI 搜索引擎，中文体验优秀",
+    "pricing": "免费",
+    "category": "搜索",
+    "icon_url": "https://www.google.com/s2/favicons?domain=metaso.cn&sz=64",
+    "score": 76
   },
   "alternates": [
     {
-      "id": "stable-diffusion",
-      "name": "Stable Diffusion",
-      "url": "https://stability.ai",
+      "name": "Claude Sonnet 5.6",
+      "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6",
+      "type": "model",
+      "description": "Claude Code 与主流 IDE 的高频工程底座，代码质量与速度平衡极佳（1M 上下文，API $2 / $10 per 1M）",
+      "pricing": "$2 / $10 per 1M",
+      "category": "开发者高频",
+      "provider": "Anthropic",
+      "icon_url": "https://www.google.com/s2/favicons?domain=anthropic.com&sz=64"
+    },
+    {
+      "id": "swarm",
+      "name": "Swarm",
+      "url": "https://github.com/openai/swarm",
+      "type": "agent",
+      "description": "探索符合人体工程学、轻量级多代理编排的教育框架。由 OpenAI 解决方案团队管理。",
+      "pricing": "开源免费",
+      "category": "自动化 Agent",
+      "icon_url": "https://github.com/openai.png?size=128",
+      "stars": 22397
+    },
+    {
+      "id": "豆包",
+      "name": "豆包",
+      "url": "https://www.doubao.com",
+      "internal_url": "/tools/豆包/",
       "type": "tool",
-      "description": "开源图像生成模型，本地部署无限制",
-      "pricing": "开源免费",
-      "category": "绘画"
-    },
-    {
-      "name": "SWE-Agent",
-      "url": "https://github.com/princeton-nlp/SWE-agent",
-      "type": "agent",
-      "description": "普林斯顿开源的软件工程Agent",
-      "pricing": "开源免费",
-      "category": "编程 Agent"
-    },
-    {
-      "name": "Graphify",
-      "url": "https://github.com/safishamsi/graphify",
-      "type": "agent",
-      "description": "将代码、文档、论文自动构建为可查询知识图谱，兼容 Claude Code/Cursor/Gemini CLI 等10+工具",
+      "description": "字节跳动出品的 AI 助手，功能全面",
       "pricing": "免费",
-      "category": "编程 Agent"
+      "category": "对话",
+      "icon_url": "https://www.google.com/s2/favicons?domain=doubao.com&sz=64",
+      "score": 76
     }
   ]
 }

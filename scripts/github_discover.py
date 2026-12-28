@@ -41,13 +41,25 @@ def search_repos(query, per_page=30):
         return []
 
 
+SPAM_REPO_KEYWORDS = (
+    "free-ai-api", "free-gpt-key", "usdt", "virtual-card", "applepay-vcc",
+    "crack", "keygen", "airdrop", "casino",
+)
+
+
+def _is_spam_repo(repo):
+    blob = f"{repo.get('full_name', '')} {repo.get('description') or ''}".lower()
+    return any(kw in blob for kw in SPAM_REPO_KEYWORDS)
+
+
 def discover_github_projects():
     existing = []
     projects_path = os.path.join(DATA_DIR, "projects.json")
     if os.path.exists(projects_path):
-        with open(projects_path) as f:
+        with open(projects_path, "r", encoding="utf-8") as f:
             existing = json.load(f)
 
+    existing = [p for p in existing if not _is_spam_repo({"full_name": p.get("name", ""), "description": p.get("description", "")})]
     existing_ids = {p["id"] for p in existing}
     thirty_days_ago = (datetime.now() - timedelta(days=30)).strftime("%Y-%m-%d")
     new_projects = []
@@ -59,13 +71,16 @@ def discover_github_projects():
             repo_id = f"github-{repo['id']}"
             if repo_id in existing_ids:
                 continue
+            if _is_spam_repo(repo):
+                continue
 
             topics = repo.get("topics", [])
             # 只收 AI 相关
             ai_topics = {"ai", "artificial-intelligence", "machine-learning", "llm",
                          "deep-learning", "nlp", "computer-vision", "generative-ai",
                          "ai-agent", "chatgpt", "gpt", "transformer"}
-            if not (set(topics) & ai_topics) and "ai" not in repo.get("description", "").lower():
+            desc = repo.get("description") or ""
+            if not (set(topics) & ai_topics) and "ai" not in desc.lower():
                 continue
 
             new_projects.append({

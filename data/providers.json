@@ -5,9 +5,9 @@
     "url": "https://platform.xiaomimimo.com?ref=A3JKSD",
     "logo": "🟠",
     "models": [
-      "MiMo-V2.5-Pro",
-      "MiMo-V2.5",
-      "MiMo-V2-Omni"
+      "MiMo-V2.6-Flash-MOPD",
+      "MiMo-V2.6-Pro-UltraSpeed",
+      "MiMo-V2.6-Flash"
     ],
     "type": "国产",
     "pricing": "按量计费",
@@ -22,9 +22,12 @@
     "model_count": 4,
     "last_updated": "2026-11-23",
     "modalities": [
+      "多模态",
+      "文本",
+      "图像",
       "视频"
     ],
-    "live_summary": "OpenRouter 已收录 4 个该作者/厂商相关模型，最近更新为 MiMo-V2.6-Flash-MOPD",
+    "live_summary": "OpenRouter 已收录 4 个该厂商独立模型，最新上线 MiMo-V2.6-Flash-MOPD（2026-11-23）",
     "icon_url": "https://www.google.com/s2/favicons?domain=xiaomimimo.com&sz=64"
   },
   {
@@ -33,10 +36,9 @@
     "url": "https://openai.com",
     "logo": "🟢",
     "models": [
-      "GPT-6 系列",
-      "GPT-5 系列",
-      "o 推理系列",
-      "Sora"
+      "GPT-6.2 Cyber",
+      "GPT-6.3 Astra",
+      "GPT-6.2 Astra Pro"
     ],
     "type": "国际",
     "pricing": "按量计费",
@@ -45,16 +47,17 @@
     "latest_models": [
       "GPT-6.2 Cyber",
       "GPT-6.3 Astra",
-      "GPT-6.3 Astra (batch)"
+      "GPT-6.2 Astra Pro"
     ],
-    "model_count": 94,
+    "model_count": 57,
     "last_updated": "2026-12-21",
     "modalities": [
+      "多模态",
       "文本",
-      "音频",
-      "多模态"
+      "图像",
+      "音频"
     ],
-    "live_summary": "OpenRouter 已收录 94 个该作者/厂商相关模型，最近更新为 GPT-6.2 Cyber",
+    "live_summary": "OpenRouter 已收录 57 个该厂商独立模型，最新上线 GPT-6.2 Cyber（2026-12-21）",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64"
   },
@@ -64,9 +67,9 @@
     "url": "https://anthropic.com",
     "logo": "🟠",
     "models": [
-      "Claude Opus 4",
-      "Claude Sonnet 4",
-      "Claude Haiku"
+      "Claude Opus 5.6",
+      "Claude Sonnet 5.6",
+      "Claude Fable 5.2"
     ],
     "type": "国际",
     "pricing": "按量计费",
@@ -74,15 +77,17 @@
     "source": "openrouter",
     "latest_models": [
       "Claude Opus 5.6",
-      "Claude Opus 5.6 (batch)",
-      "Claude Sonnet 5.6"
+      "Claude Sonnet 5.6",
+      "Claude Fable 5.2"
     ],
-    "model_count": 37,
+    "model_count": 21,
     "last_updated": "2026-12-21",
     "modalities": [
-      "多模态"
+      "多模态",
+      "文本",
+      "图像"
     ],
-    "live_summary": "OpenRouter 已收录 37 个该作者/厂商相关模型，最近更新为 Claude Opus 5.6",
+    "live_summary": "OpenRouter 已收录 21 个该厂商独立模型，最新上线 Claude Opus 5.6（2026-12-21）",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=anthropic.com&sz=64"
   },
@@ -92,8 +97,9 @@
     "url": "https://ai.google.dev",
     "logo": "🔵",
     "models": [
-      "Gemini 2.5 Pro",
-      "Gemini 2.5 Flash"
+      "Gemini Helium",
+      "Lyria 4",
+      "Nano Banana 3"
     ],
     "type": "国际",
     "pricing": "按量计费",
@@ -101,17 +107,18 @@
     "source": "openrouter",
     "latest_models": [
       "Gemini Helium",
-      "Gemini Helium (batch)",
-      "Lyria 4"
+      "Lyria 4",
+      "Nano Banana 3"
     ],
-    "model_count": 52,
+    "model_count": 32,
     "last_updated": "2026-12-18",
     "modalities": [
-      "视频",
-      "音频",
-      "多模态"
+      "多模态",
+      "文本",
+      "图像",
+      "视频"
     ],
-    "live_summary": "OpenRouter 已收录 52 个该作者/厂商相关模型，最近更新为 Gemini Helium",
+    "live_summary": "OpenRouter 已收录 32 个该厂商独立模型，最新上线 Gemini Helium（2026-12-18）",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=google.com&sz=64"
   },
@@ -121,8 +128,9 @@
     "url": "https://deepseek.com",
     "logo": "🟣",
     "models": [
-      "DeepSeek-V3",
-      "DeepSeek-R1"
+      "DeepSeek V4.1 Flash 1214",
+      "DeepSeek V4.1 Flash 1017",
+      "DeepSeek V4.1 Flash"
     ],
     "type": "国产",
     "pricing": "超低价",
@@ -130,15 +138,17 @@
     "source": "openrouter",
     "latest_models": [
       "DeepSeek V4.1 Flash 1214",
-      "DeepSeek V4.1 Flash 1214 (batch)",
-      "DeepSeek V4.1 Flash 1214 (TEE)"
+      "DeepSeek V4.1 Flash 1017",
+      "DeepSeek V4.1 Flash"
     ],
-    "model_count": 22,
+    "model_count": 15,
     "last_updated": "2026-12-14",
     "modalities": [
-      "多模态"
+      "多模态",
+      "文本",
+      "图像"
     ],
-    "live_summary": "OpenRouter 已收录 22 个该作者/厂商相关模型，最近更新为 DeepSeek V4.1 Flash 1214",
+    "live_summary": "OpenRouter 已收录 15 个该厂商独立模型，最新上线 DeepSeek V4.1 Flash 1214（2026-12-14）",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=deepseek.com&sz=64"
   },
@@ -148,8 +158,9 @@
     "url": "https://tongyi.aliyun.com",
     "logo": "🟤",
     "models": [
-      "Qwen3",
-      "QwQ-32B"
+      "Qwen4 35B A3B",
+      "Qwen4 Max",
+      "Qwen3.8 Max Prime"
     ],
     "type": "国产",
     "pricing": "免费额度+按量",
@@ -157,15 +168,18 @@
     "source": "openrouter",
     "latest_models": [
       "Qwen4 35B A3B",
-      "Qwen4 35B A3B (batch)",
-      "Qwen4 35B A3B (TEE)"
+      "Qwen4 Max",
+      "Qwen3.8 Max Prime"
     ],
-    "model_count": 51,
+    "model_count": 40,
     "last_updated": "2026-12-04",
     "modalities": [
+      "多模态",
+      "文本",
+      "图像",
       "视频"
     ],
-    "live_summary": "OpenRouter 已收录 51 个该作者/厂商相关模型，最近更新为 Qwen4 35B A3B",
+    "live_summary": "OpenRouter 已收录 40 个该厂商独立模型，最新上线 Qwen4 35B A3B（2026-12-04）",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=alibabacloud.com&sz=64"
   },
@@ -175,7 +189,8 @@
     "url": "https://yiyan.baidu.com",
     "logo": "🔴",
     "models": [
-      "ERNIE 4.5"
+      "ERNIE-5.5-Flash-Preview",
+      "ERNIE-Light-DT-1.0"
     ],
     "type": "国产",
     "pricing": "免费额度+按量",
@@ -190,7 +205,7 @@
     "modalities": [
       "文本"
     ],
-    "live_summary": "OpenRouter 已收录 2 个该作者/厂商相关模型，最近更新为 ERNIE-5.5-Flash-Preview",
+    "live_summary": "OpenRouter 已收录 2 个该厂商独立模型，最新上线 ERNIE-5.5-Flash-Preview（2026-11-10）",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=yiyan.baidu.com&sz=64"
   },
@@ -200,7 +215,9 @@
     "url": "https://www.doubao.com",
     "logo": "🟢",
     "models": [
-      "Doubao-Pro"
+      "Seed 2.1 Turbo",
+      "Seed-2.0-Lite",
+      "Seed-2.0-Mini"
     ],
     "type": "国产",
     "pricing": "免费额度",
@@ -214,10 +231,12 @@
     "model_count": 4,
     "last_updated": "2026-08-12",
     "modalities": [
-      "视频",
-      "多模态"
+      "多模态",
+      "文本",
+      "图像",
+      "视频"
     ],
-    "live_summary": "OpenRouter 已收录 4 个该作者/厂商相关模型，最近更新为 Seed 2.1 Turbo",
+    "live_summary": "OpenRouter 已收录 4 个该厂商独立模型，最新上线 Seed 2.1 Turbo（2026-08-12）",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=seed.bytedance.com&sz=64"
   },
@@ -227,7 +246,9 @@
     "url": "https://hunyuan.tencent.com",
     "logo": "🔵",
     "models": [
-      "Hunyuan-T1"
+      "Hy4.1 flash",
+      "Hy4 flash",
+      "Hy4"
     ],
     "type": "国产",
     "pricing": "免费额度+按量",
@@ -235,16 +256,17 @@
     "source": "openrouter",
     "latest_models": [
       "Hy4.1 flash",
-      "Hy4.1 flash (TEE)",
-      "Hy4 flash"
+      "Hy4 flash",
+      "Hy4"
     ],
-    "model_count": 7,
+    "model_count": 6,
     "last_updated": "2026-12-24",
     "modalities": [
       "多模态",
-      "文本"
+      "文本",
+      "图像"
     ],
-    "live_summary": "OpenRouter 已收录 7 个该作者/厂商相关模型，最近更新为 Hy4.1 flash",
+    "live_summary": "OpenRouter 已收录 6 个该厂商独立模型，最新上线 Hy4.1 flash（2026-12-24）",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=cloud.tencent.com&sz=64"
   },
@@ -254,7 +276,9 @@
     "url": "https://kimi.moonshot.cn",
     "logo": "🌙",
     "models": [
-      "Kimi K2"
+      "Kimi K3.2 Flash",
+      "Kimi K3.1 Pro",
+      "Kimi K3"
     ],
     "type": "国产",
     "pricing": "免费额度",
@@ -263,15 +287,17 @@
     "latest_models": [
       "Kimi K3.2 Flash",
       "Kimi K3.1 Pro",
-      "Kimi K3.1 Pro (batch)"
+      "Kimi K3"
     ],
-    "model_count": 9,
+    "model_count": 6,
     "last_updated": "2026-12-25",
     "modalities": [
-      "视频",
-      "多模态"
+      "多模态",
+      "文本",
+      "图像",
+      "视频"
     ],
-    "live_summary": "OpenRouter 已收录 9 个该作者/厂商相关模型，最近更新为 Kimi K3.2 Flash",
+    "live_summary": "OpenRouter 已收录 6 个该厂商独立模型，最新上线 Kimi K3.2 Flash（2026-12-25）",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=moonshot.cn&sz=64"
   },
@@ -281,8 +307,9 @@
     "url": "https://open.bigmodel.cn",
     "logo": "💚",
     "models": [
-      "GLM-4-Plus",
-      "GLM-Z1"
+      "GLM 5.4",
+      "GLM 5.3 FlashX Legal",
+      "GLM 5.3 Prime"
     ],
     "type": "国产",
     "pricing": "免费额度+按量",
@@ -293,13 +320,15 @@
       "GLM 5.3 FlashX Legal",
       "GLM 5.3 Prime"
     ],
-    "model_count": 21,
+    "model_count": 15,
     "last_updated": "2026-12-02",
     "modalities": [
-      "视频",
-      "文本"
+      "多模态",
+      "文本",
+      "图像",
+      "视频"
     ],
-    "live_summary": "OpenRouter 已收录 21 个该作者/厂商相关模型，最近更新为 GLM 5.4",
+    "live_summary": "OpenRouter 已收录 15 个该厂商独立模型，最新上线 GLM 5.4（2026-12-02）",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=z.ai&sz=64"
   },
@@ -309,7 +338,9 @@
     "url": "https://minimaxi.com",
     "logo": "💜",
     "models": [
-      "MiniMax-Text-01"
+      "MiniMax M4",
+      "MiniMax M3.1 Flash",
+      "MiniMax M3"
     ],
     "type": "国产",
     "pricing": "按量计费",
@@ -320,13 +351,15 @@
       "MiniMax M3.1 Flash",
       "MiniMax M3"
     ],
-    "model_count": 6,
+    "model_count": 5,
     "last_updated": "2026-12-03",
     "modalities": [
-      "视频",
-      "文本"
+      "多模态",
+      "文本",
+      "图像",
+      "视频"
     ],
-    "live_summary": "OpenRouter 已收录 6 个该作者/厂商相关模型，最近更新为 MiniMax M4",
+    "live_summary": "OpenRouter 已收录 5 个该厂商独立模型，最新上线 MiniMax M4（2026-12-03）",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=minimax.io&sz=64"
   },
@@ -336,8 +369,9 @@
     "url": "https://mistral.ai",
     "logo": "🟠",
     "models": [
-      "Mistral Large",
-      "Codestral"
+      "Mistral 5 Flash",
+      "Mistral 5 Nano",
+      "Pixtral Large 2502"
     ],
     "type": "国际",
     "pricing": "按量计费",
@@ -348,12 +382,14 @@
       "Mistral 5 Nano",
       "Pixtral Large 2502"
     ],
-    "model_count": 22,
+    "model_count": 16,
     "last_updated": "2026-12-17",
     "modalities": [
-      "多模态"
+      "多模态",
+      "文本",
+      "图像"
     ],
-    "live_summary": "OpenRouter 已收录 22 个该作者/厂商相关模型，最近更新为 Mistral 5 Flash",
+    "live_summary": "OpenRouter 已收录 16 个该厂商独立模型，最新上线 Mistral 5 Flash（2026-12-17）",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=mistral.ai&sz=64"
   },
@@ -363,25 +399,28 @@
     "url": "https://llama.meta.com",
     "logo": "🔵",
     "models": [
-      "Llama 4 Scout",
-      "Llama 4 Maverick"
+      "Muse Glimmer 1.5",
+      "Muse Ember 1.1",
+      "Muse Ember"
     ],
     "type": "国际",
     "pricing": "开源免费",
     "api": false,
     "source": "openrouter",
     "latest_models": [
-      "Llama Guard 4 12B",
-      "Llama 4 Maverick",
-      "Llama 4 Scout"
+      "Muse Glimmer 1.5",
+      "Muse Ember 1.1",
+      "Muse Ember"
     ],
-    "model_count": 7,
-    "last_updated": "2025-04-30",
+    "model_count": 16,
+    "last_updated": "2026-12-18",
     "modalities": [
       "多模态",
-      "文本"
+      "文本",
+      "图像",
+      "视频"
     ],
-    "live_summary": "OpenRouter 已收录 7 个该作者/厂商相关模型，最近更新为 Llama Guard 4 12B",
+    "live_summary": "OpenRouter 已收录 16 个该厂商独立模型，最新上线 Muse Glimmer 1.5（2026-12-18）",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=ai.meta.com&sz=64"
   },
@@ -391,23 +430,27 @@
     "url": "https://x.ai",
     "logo": "⬛",
     "models": [
-      "Grok 3"
+      "Grok 4.7",
+      "Grok 4.6",
+      "Grok 4.5"
     ],
     "type": "国际",
     "pricing": "X Premium+",
     "api": true,
     "source": "openrouter",
     "latest_models": [
-      "SpaceXSI: Grok 4.7",
-      "SpaceXSI: Grok 4.7 (batch)",
-      "SpaceXSI: Grok 4.6"
+      "Grok 4.7",
+      "Grok 4.6",
+      "Grok 4.5"
     ],
-    "model_count": 9,
+    "model_count": 6,
     "last_updated": "2026-09-21",
     "modalities": [
-      "多模态"
+      "多模态",
+      "文本",
+      "图像"
     ],
-    "live_summary": "OpenRouter 已收录 9 个该作者/厂商相关模型，最近更新为 SpaceXSI: Grok 4.7",
+    "live_summary": "OpenRouter 已收录 6 个该厂商独立模型，最新上线 Grok 4.7（2026-09-21）",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=x.ai&sz=64"
   },
@@ -417,8 +460,9 @@
     "url": "https://build.nvidia.com/explore/reasoning",
     "logo": "🟢",
     "models": [
-      "Llama 3.1 NIM",
-      "Mistral NIM"
+      "Nemotron 3.5 Super VL",
+      "Switchyard",
+      "Nemotron 3.5 Lightning"
     ],
     "type": "国际",
     "pricing": "免费额度",
@@ -426,16 +470,18 @@
     "source": "openrouter",
     "latest_models": [
       "Nemotron 3.5 Super VL",
-      "Nemotron 3.5 Super VL (free)",
-      "Switchyard"
+      "Switchyard",
+      "Nemotron 3.5 Lightning"
     ],
-    "model_count": 9,
+    "model_count": 6,
     "last_updated": "2026-10-15",
     "modalities": [
-      "视频",
-      "文本"
+      "多模态",
+      "文本",
+      "图像",
+      "视频"
     ],
-    "live_summary": "OpenRouter 已收录 9 个该作者/厂商相关模型，最近更新为 Nemotron 3.5 Super VL",
+    "live_summary": "OpenRouter 已收录 6 个该厂商独立模型，最新上线 Nemotron 3.5 Super VL（2026-10-15）",
     "provider_kind": "model_author",
     "icon_url": "https://www.google.com/s2/favicons?domain=nvidia.com&sz=64"
   },
@@ -452,12 +498,12 @@
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
+    "provider_kind": "model_author",
     "source": "manual",
     "latest_models": [
-      "Arcee AI: Trinity Large Thinking",
-      "Arcee AI: Trinity Large Preview",
-      "Arcee AI: Trinity Mini"
+      "Trinity Large Thinking",
+      "Trinity Large Preview",
+      "Trinity Mini"
     ],
     "model_count": 0,
     "last_updated": "",
@@ -477,16 +523,21 @@
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
       "Reka Edge",
       "Reka Flash 3"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引",
+    "model_count": 2,
+    "last_updated": "2026-03-20",
+    "modalities": [
+      "多模态",
+      "文本",
+      "图像",
+      "视频"
+    ],
+    "live_summary": "OpenRouter 已收录 2 个该厂商独立模型，最新上线 Reka Edge（2026-03-20）",
     "icon_url": "https://www.google.com/s2/favicons?domain=reka.ai&sz=64"
   },
   {
@@ -495,24 +546,24 @@
     "url": "https://openrouter.ai/liquid",
     "logo": "🆕",
     "models": [
-      "LiquidAI: LFM2-24B-A2B",
-      "LiquidAI: LFM2.5-1.2B-Thinking (free)",
-      "LiquidAI: LFM2.5-1.2B-Instruct (free)"
+      "LFM3-1.7B",
+      "LFM2.5-24B-A2B"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "LiquidAI: LFM2-24B-A2B",
-      "LiquidAI: LFM2.5-1.2B-Thinking (free)",
-      "LiquidAI: LFM2.5-1.2B-Instruct (free)"
+      "LFM3-1.7B",
+      "LFM2.5-24B-A2B"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引",
+    "model_count": 2,
+    "last_updated": "2026-11-06",
+    "modalities": [
+      "文本"
+    ],
+    "live_summary": "OpenRouter 已收录 2 个该厂商独立模型，最新上线 LFM3-1.7B（2026-11-06）",
     "icon_url": "https://www.google.com/s2/favicons?domain=liquid.ai&sz=64"
   },
   {
@@ -521,24 +572,26 @@
     "url": "https://openrouter.ai/aion-labs",
     "logo": "🆕",
     "models": [
-      "AionLabs: Aion-2.0",
-      "AionLabs: Aion-1.0",
-      "AionLabs: Aion-1.0-Mini"
+      "Aion 3.5 Mini",
+      "Aion 3.5",
+      "Aion-3.0-Mini"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "AionLabs: Aion-2.0",
-      "AionLabs: Aion-1.0",
-      "AionLabs: Aion-1.0-Mini"
+      "Aion 3.5 Mini",
+      "Aion 3.5",
+      "Aion-3.0-Mini"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引",
+    "model_count": 6,
+    "last_updated": "2026-09-23",
+    "modalities": [
+      "文本"
+    ],
+    "live_summary": "OpenRouter 已收录 6 个该厂商独立模型，最新上线 Aion 3.5 Mini（2026-09-23）",
     "icon_url": "https://www.google.com/s2/favicons?domain=aionlabs.ai&sz=64"
   },
   {
@@ -553,11 +606,11 @@
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
+    "provider_kind": "model_author",
     "source": "manual",
     "latest_models": [
-      "AllenAI: Olmo 3.1 32B Instruct",
-      "AllenAI: Olmo 3 32B Think"
+      "Olmo 3.1 32B Instruct",
+      "Olmo 3 32B Think"
     ],
     "model_count": 0,
     "last_updated": "",
@@ -571,22 +624,24 @@
     "url": "https://openrouter.ai/relace",
     "logo": "🆕",
     "models": [
-      "Relace: Relace Search",
-      "Relace: Relace Apply 3"
+      "Relace Search",
+      "Relace Apply 3"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "Relace: Relace Search",
-      "Relace: Relace Apply 3"
+      "Relace Search",
+      "Relace Apply 3"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引",
+    "model_count": 2,
+    "last_updated": "2025-12-08",
+    "modalities": [
+      "文本"
+    ],
+    "live_summary": "OpenRouter 已收录 2 个该厂商独立模型，最新上线 Relace Search（2025-12-08）",
     "icon_url": "https://www.google.com/s2/favicons?domain=relace.ai&sz=64"
   },
   {
@@ -595,24 +650,29 @@
     "url": "https://openrouter.ai/amazon",
     "logo": "🆕",
     "models": [
+      "Amazon Ergo",
       "Nova 2 Lite",
-      "Nova Premier 1.0",
       "Nova Lite 1.0"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
+      "Amazon Ergo",
       "Nova 2 Lite",
-      "Nova Premier 1.0",
       "Nova Lite 1.0"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引",
+    "model_count": 5,
+    "last_updated": "2026-12-01",
+    "modalities": [
+      "多模态",
+      "文本",
+      "图像",
+      "视频"
+    ],
+    "live_summary": "OpenRouter 已收录 5 个该厂商独立模型，最新上线 Amazon Ergo（2026-12-01）",
     "icon_url": "https://www.google.com/s2/favicons?domain=aws.amazon.com&sz=64"
   },
   {
@@ -621,24 +681,28 @@
     "url": "https://openrouter.ai/perplexity",
     "logo": "🆕",
     "models": [
-      "Perplexity: Sonar Pro Search",
-      "Perplexity: Sonar Reasoning Pro",
-      "Perplexity: Sonar Pro"
+      "Sonar Pro Search",
+      "Sonar Reasoning Pro",
+      "Sonar Pro"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "Perplexity: Sonar Pro Search",
-      "Perplexity: Sonar Reasoning Pro",
-      "Perplexity: Sonar Pro"
+      "Sonar Pro Search",
+      "Sonar Reasoning Pro",
+      "Sonar Pro"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引",
+    "model_count": 5,
+    "last_updated": "2025-10-30",
+    "modalities": [
+      "多模态",
+      "文本",
+      "图像"
+    ],
+    "live_summary": "OpenRouter 已收录 5 个该厂商独立模型，最新上线 Sonar Pro Search（2025-10-30）",
     "icon_url": "https://www.google.com/s2/favicons?domain=perplexity.ai&sz=64"
   },
   {
@@ -647,24 +711,26 @@
     "url": "https://openrouter.ai/thedrummer",
     "logo": "🆕",
     "models": [
-      "TheDrummer: Cydonia 24B V4.1",
-      "TheDrummer: Skyfall 36B V2",
-      "TheDrummer: UnslopNemo 12B"
+      "Cydonia 24B V4.1",
+      "Skyfall 36B V2",
+      "UnslopNemo 12B"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "TheDrummer: Cydonia 24B V4.1",
-      "TheDrummer: Skyfall 36B V2",
-      "TheDrummer: UnslopNemo 12B"
+      "Cydonia 24B V4.1",
+      "Skyfall 36B V2",
+      "UnslopNemo 12B"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引",
+    "model_count": 3,
+    "last_updated": "2025-09-27",
+    "modalities": [
+      "文本"
+    ],
+    "live_summary": "OpenRouter 已收录 3 个该厂商独立模型，最新上线 Cydonia 24B V4.1（2025-09-27）",
     "icon_url": "https://www.google.com/s2/favicons?domain=thedrummer.cc&sz=64"
   },
   {
@@ -680,12 +746,12 @@
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
+    "provider_kind": "model_author",
     "source": "manual",
     "latest_models": [
-      "Nous: Hermes 4 70B",
-      "Nous: Hermes 4 405B",
-      "Nous: Hermes 3 70B Instruct"
+      "Hermes 4 70B",
+      "Hermes 4 405B",
+      "Hermes 3 70B Instruct"
     ],
     "model_count": 0,
     "last_updated": "",
@@ -699,22 +765,24 @@
     "url": "https://openrouter.ai/morph",
     "logo": "🆕",
     "models": [
-      "Morph: Morph V3 Large",
-      "Morph: Morph V3 Fast"
+      "Morph V3 Large",
+      "Morph V3 Fast"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "Morph: Morph V3 Large",
-      "Morph: Morph V3 Fast"
+      "Morph V3 Large",
+      "Morph V3 Fast"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引",
+    "model_count": 2,
+    "last_updated": "2025-07-07",
+    "modalities": [
+      "文本"
+    ],
+    "live_summary": "OpenRouter 已收录 2 个该厂商独立模型，最新上线 Morph V3 Large（2025-07-07）",
     "icon_url": "https://www.google.com/s2/favicons?domain=morphllm.com&sz=64"
   },
   {
@@ -723,24 +791,28 @@
     "url": "https://openrouter.ai/cohere",
     "logo": "🆕",
     "models": [
-      "Cohere: Command A",
-      "Cohere: Command R7B (12-2024)",
-      "Cohere: Command R+ (08-2024)"
+      "Command A+",
+      "Command A",
+      "Command R7B (12-2024)"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "Cohere: Command A",
-      "Cohere: Command R7B (12-2024)",
-      "Cohere: Command R+ (08-2024)"
+      "Command A+",
+      "Command A",
+      "Command R7B (12-2024)"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引",
+    "model_count": 5,
+    "last_updated": "2026-09-22",
+    "modalities": [
+      "多模态",
+      "文本",
+      "图像"
+    ],
+    "live_summary": "OpenRouter 已收录 5 个该厂商独立模型，最新上线 Command A+（2026-09-22）",
     "icon_url": "https://www.google.com/s2/favicons?domain=cohere.com&sz=64"
   },
   {
@@ -749,22 +821,22 @@
     "url": "https://openrouter.ai/microsoft",
     "logo": "🆕",
     "models": [
-      "Microsoft: Phi 4",
-      "WizardLM-2 8x22B"
+      "Phi 4"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "Microsoft: Phi 4",
-      "WizardLM-2 8x22B"
+      "Phi 4"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引",
+    "model_count": 1,
+    "last_updated": "2025-01-10",
+    "modalities": [
+      "文本"
+    ],
+    "live_summary": "OpenRouter 已收录 1 个该厂商独立模型，最新上线 Phi 4（2025-01-10）",
     "icon_url": "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64"
   },
   {
@@ -773,24 +845,22 @@
     "url": "https://openrouter.ai/sao10k",
     "logo": "🆕",
     "models": [
-      "Sao10K: Llama 3.1 70B Hanami x1",
-      "Sao10K: Llama 3.3 Euryale 70B",
-      "Sao10K: Llama 3.1 Euryale 70B v2.2"
+      "Llama 3 8B Lunaris"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "Sao10K: Llama 3.1 70B Hanami x1",
-      "Sao10K: Llama 3.3 Euryale 70B",
-      "Sao10K: Llama 3.1 Euryale 70B v2.2"
+      "Llama 3 8B Lunaris"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引",
+    "model_count": 1,
+    "last_updated": "2024-08-13",
+    "modalities": [
+      "文本"
+    ],
+    "live_summary": "OpenRouter 已收录 1 个该厂商独立模型，最新上线 Llama 3 8B Lunaris（2024-08-13）",
     "icon_url": "https://www.google.com/s2/favicons?domain=huggingface.co/Sao10K&sz=64"
   },
   {
@@ -805,11 +875,11 @@
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
+    "provider_kind": "model_author",
     "source": "manual",
     "latest_models": [
-      "Inflection: Inflection 3 Productivity",
-      "Inflection: Inflection 3 Pi"
+      "Inflection 3 Productivity",
+      "Inflection 3 Pi"
     ],
     "model_count": 0,
     "last_updated": "",
@@ -823,22 +893,28 @@
     "url": "https://openrouter.ai/inclusionai",
     "logo": "🆕",
     "models": [
-      "inclusionAI: Ling-2.6-1T (free)",
-      "inclusionAI: Ling-2.6-flash (free)"
+      "LingSante 3.1 Air VL",
+      "Ling 3.2 Air",
+      "Ling 3.2 Flash"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "inclusionAI: Ling-2.6-1T (free)",
-      "inclusionAI: Ling-2.6-flash (free)"
+      "LingSante 3.1 Air VL",
+      "Ling 3.2 Air",
+      "Ling 3.2 Flash"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引",
+    "model_count": 4,
+    "last_updated": "2026-11-26",
+    "modalities": [
+      "多模态",
+      "文本",
+      "图像"
+    ],
+    "live_summary": "OpenRouter 已收录 4 个该厂商独立模型，最新上线 LingSante 3.1 Air VL（2026-11-26）",
     "icon_url": "https://www.google.com/s2/favicons?domain=inclusionai.com&sz=64"
   },
   {
@@ -847,20 +923,24 @@
     "url": "https://zenmux.ai/invite/16U6FF",
     "logo": "⚡",
     "models": [
-      "DeepSeek V4"
+      "DeepSeek V4.1",
+      "Claude 5.6",
+      "多模型聚合"
     ],
     "type": "聚合",
-    "pricing": "免费使用 DeepSeek V4",
+    "pricing": "免费体验额度 + 按量计费",
     "api": true,
     "source": "manual",
     "latest_models": [
-      "DeepSeek V4"
+      "DeepSeek V4.1",
+      "Claude 5.6",
+      "多模型聚合"
     ],
     "model_count": 0,
     "last_updated": "",
     "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引",
-    "provider_kind": "manual",
+    "live_summary": "多模型 API 聚合平台，统一接入 DeepSeek、Claude、GPT 等主流旗舰并提供体验额度",
+    "provider_kind": "platform",
     "icon_url": "https://www.google.com/s2/favicons?domain=zenmux.ai&sz=64"
   },
   {
@@ -869,6 +949,8 @@
     "url": "https://cloud.siliconflow.cn/i/Ngl1oB14",
     "logo": "💎",
     "models": [
+      "DeepSeek V4.1",
+      "Qwen4",
       "开源模型集群"
     ],
     "type": "国产聚合",
@@ -876,12 +958,14 @@
     "api": true,
     "source": "manual",
     "latest_models": [
+      "DeepSeek V4.1",
+      "Qwen4",
       "开源模型集群"
     ],
     "model_count": 0,
     "last_updated": "",
     "modalities": [],
-    "live_summary": "平台型提供商，展示的是接入能力与生态，不直接等同于某个模型作者",
+    "live_summary": "国产高性价比开源与商用模型推理平台，支持快速 API 接入与免费额度",
     "provider_kind": "platform",
     "icon_url": "https://www.google.com/s2/favicons?domain=siliconflow.cn&sz=64"
   },
@@ -891,21 +975,23 @@
     "url": "https://volcengine.com/L/A3Cm9GB_3J4/",
     "logo": "🌋",
     "models": [
+      "Seed 2.x",
       "Doubao",
-      "自定义模型"
+      "DeepSeek"
     ],
     "type": "云平台",
     "pricing": "按量计费",
     "api": true,
     "source": "manual",
     "latest_models": [
+      "Seed 2.x",
       "Doubao",
-      "自定义模型"
+      "DeepSeek"
     ],
     "model_count": 0,
     "last_updated": "",
     "modalities": [],
-    "live_summary": "平台型提供商，展示的是接入能力与生态，不直接等同于某个模型作者",
+    "live_summary": "字节跳动旗下云端大模型推理平台，提供豆包/Seed 与主流开源模型企业级托管",
     "provider_kind": "platform",
     "icon_url": "https://www.google.com/s2/favicons?domain=volcengine.com&sz=64"
   },
@@ -915,23 +1001,23 @@
     "url": "https://aws.amazon.com/bedrock",
     "logo": "🟠",
     "models": [
-      "Claude",
-      "Llama",
-      "Titan"
+      "Claude 5.6",
+      "Amazon Nova / Ergo",
+      "Llama 4"
     ],
     "type": "云平台",
     "pricing": "按量计费",
     "api": true,
     "source": "manual",
     "latest_models": [
-      "Claude",
-      "Llama",
-      "Titan"
+      "Claude 5.6",
+      "Amazon Nova / Ergo",
+      "Llama 4"
     ],
     "model_count": 0,
     "last_updated": "",
     "modalities": [],
-    "live_summary": "平台型提供商，展示的是接入能力与生态，不直接等同于某个模型作者",
+    "live_summary": "AWS 企业级托管基础模型平台，集成 Claude、Nova、Llama 等主流商用与开源模型",
     "provider_kind": "platform",
     "icon_url": "https://www.google.com/s2/favicons?domain=aws.amazon.com&sz=64"
   },
@@ -942,7 +1028,6 @@
     "logo": "🔵",
     "models": [
       "GPT-6 系列",
-      "GPT-5 系列",
       "o 推理系列"
     ],
     "type": "云平台",
@@ -951,13 +1036,12 @@
     "source": "manual",
     "latest_models": [
       "GPT-6 系列",
-      "GPT-5 系列",
       "o 推理系列"
     ],
     "model_count": 0,
     "last_updated": "",
     "modalities": [],
-    "live_summary": "平台型提供商，展示的是接入能力与生态，不直接等同于某个模型作者",
+    "live_summary": "微软云企业级 OpenAI 与前沿模型托管平台，主打合规、SLA 与私有网络接入",
     "provider_kind": "platform",
     "icon_url": "https://www.google.com/s2/favicons?domain=azure.microsoft.com&sz=64"
   },
@@ -967,19 +1051,21 @@
     "url": "https://openrouter.ai",
     "logo": "🔀",
     "models": [
-      "200+ 模型"
+      "300+ 模型",
+      "统一路由"
     ],
     "type": "聚合",
     "pricing": "按量计费",
     "api": true,
     "source": "manual",
     "latest_models": [
-      "200+ 模型"
+      "300+ 模型",
+      "统一路由"
     ],
-    "model_count": 0,
+    "model_count": 337,
     "last_updated": "",
     "modalities": [],
-    "live_summary": "平台型提供商，展示的是接入能力与生态，不直接等同于某个模型作者",
+    "live_summary": "全球主流 AI 模型统一路由网关，一套 OpenAI 兼容接口调用数百款前沿模型",
     "provider_kind": "platform",
     "icon_url": "https://www.google.com/s2/favicons?domain=openrouter.ai&sz=64"
   },
@@ -1001,7 +1087,7 @@
     "model_count": 0,
     "last_updated": "",
     "modalities": [],
-    "live_summary": "平台型提供商，展示的是接入能力与生态，不直接等同于某个模型作者",
+    "live_summary": "面向开源大模型的云端高速推理与微调平台，覆盖最新开源旗舰权重",
     "provider_kind": "platform",
     "icon_url": "https://www.google.com/s2/favicons?domain=together.ai&sz=64"
   },
@@ -1011,23 +1097,23 @@
     "url": "https://groq.com",
     "logo": "⚡",
     "models": [
-      "Llama",
-      "Mixtral",
-      "Gemma"
+      "Llama 4",
+      "Qwen",
+      "超低延迟推理"
     ],
     "type": "国际",
     "pricing": "免费额度",
     "api": true,
     "source": "manual",
     "latest_models": [
-      "Llama",
-      "Mixtral",
-      "Gemma"
+      "Llama 4",
+      "Qwen",
+      "超低延迟推理"
     ],
     "model_count": 0,
     "last_updated": "",
     "modalities": [],
-    "live_summary": "平台型提供商，展示的是接入能力与生态，不直接等同于某个模型作者",
+    "live_summary": "基于 LPU 硬件的超低延迟云端推理平台，提供免费额度与实时吞吐能力",
     "provider_kind": "platform",
     "icon_url": "https://www.google.com/s2/favicons?domain=groq.com&sz=64"
   },
@@ -1049,7 +1135,7 @@
     "model_count": 0,
     "last_updated": "",
     "modalities": [],
-    "live_summary": "平台型提供商，展示的是接入能力与生态，不直接等同于某个模型作者",
+    "live_summary": "面向 AI 编程场景精选路由的聚合 API，聚合高频编码旗舰与免费模型",
     "provider_kind": "platform",
     "icon_url": "https://www.google.com/s2/favicons?domain=opencode.ai&sz=64"
   },
@@ -1073,7 +1159,7 @@
     "model_count": 0,
     "last_updated": "",
     "modalities": [],
-    "live_summary": "平台型提供商，展示的是接入能力与生态，不直接等同于某个模型作者",
+    "live_summary": "本地与云端一体化开源模型运行平台，一条命令即可拉取和调用开源大模型",
     "provider_kind": "platform",
     "icon_url": "https://www.google.com/s2/favicons?domain=ollama.com&sz=64"
   },
@@ -1095,83 +1181,9 @@
     "model_count": 0,
     "last_updated": "",
     "modalities": [],
-    "live_summary": "平台型提供商，展示的是接入能力与生态，不直接等同于某个模型作者",
+    "live_summary": "面向开发者的多模型编码 API 聚合入口，支持主流编程旗舰快速切换",
     "provider_kind": "platform",
     "icon_url": "https://www.google.com/s2/favicons?domain=commandcode.ai&sz=64"
-  },
-  {
-    "id": "~anthropic",
-    "name": "Anthropic Claude Haiku Latest",
-    "url": "https://openrouter.ai/~anthropic",
-    "logo": "🆕",
-    "models": [
-      "Anthropic Claude Haiku Latest",
-      "Anthropic Claude Sonnet Latest",
-      "Claude Opus Latest"
-    ],
-    "type": "国际",
-    "pricing": "按量计费",
-    "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
-    "latest_models": [
-      "Anthropic Claude Haiku Latest",
-      "Anthropic Claude Sonnet Latest",
-      "Claude Opus Latest"
-    ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引",
-    "icon_url": "https://www.google.com/s2/favicons?domain=anthropic.com&sz=64"
-  },
-  {
-    "id": "~openai",
-    "name": "OpenAI GPT Mini Latest",
-    "url": "https://openrouter.ai/~openai",
-    "logo": "🆕",
-    "models": [
-      "OpenAI GPT Mini Latest",
-      "OpenAI GPT Latest"
-    ],
-    "type": "国际",
-    "pricing": "按量计费",
-    "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
-    "latest_models": [
-      "OpenAI GPT Mini Latest",
-      "OpenAI GPT Latest"
-    ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引",
-    "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64"
-  },
-  {
-    "id": "~google",
-    "name": "Google Gemini Pro Latest",
-    "url": "https://openrouter.ai/~google",
-    "logo": "🆕",
-    "models": [
-      "Google Gemini Pro Latest",
-      "Google Gemini Flash Latest"
-    ],
-    "type": "国际",
-    "pricing": "按量计费",
-    "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
-    "latest_models": [
-      "Google Gemini Pro Latest",
-      "Google Gemini Flash Latest"
-    ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引",
-    "icon_url": "https://www.google.com/s2/favicons?domain=gemini.google.com&sz=64"
   },
   {
     "id": "poolside",
@@ -1188,8 +1200,8 @@
     "provider_kind": "manual",
     "source": "manual",
     "latest_models": [
-      "Poolside: Laguna XS.2 (free)",
-      "Poolside: Laguna M.1 (free)"
+      "Laguna XS.2",
+      "Laguna M.1"
     ],
     "model_count": 0,
     "last_updated": "",
@@ -1203,22 +1215,22 @@
     "url": "https://openrouter.ai/ibm-granite",
     "logo": "🆕",
     "models": [
-      "IBM: Granite 4.1 8B",
-      "IBM: Granite 4.0 Micro"
+      "Granite 4.2 8B"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "IBM: Granite 4.1 8B",
-      "IBM: Granite 4.0 Micro"
+      "Granite 4.2 8B"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引",
+    "model_count": 1,
+    "last_updated": "2026-08-31",
+    "modalities": [
+      "文本"
+    ],
+    "live_summary": "OpenRouter 已收录 1 个该厂商独立模型，最新上线 Granite 4.2 8B（2026-08-31）",
     "icon_url": "https://www.google.com/s2/favicons?domain=openrouter.ai&sz=64"
   },
   {
@@ -1228,22 +1240,27 @@
     "logo": "🆕",
     "icon_url": "https://www.google.com/s2/favicons?domain=stepfun.com&sz=64",
     "models": [
-      "StepFun: Step 3.7 Flash",
-      "StepFun: Step 3.5 Flash"
+      "Step 5",
+      "Step 3.7 Flash"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "StepFun: Step 3.7 Flash",
-      "StepFun: Step 3.5 Flash"
+      "Step 5",
+      "Step 3.7 Flash"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引"
+    "model_count": 2,
+    "last_updated": "2026-11-30",
+    "modalities": [
+      "多模态",
+      "文本",
+      "图像",
+      "视频"
+    ],
+    "live_summary": "OpenRouter 已收录 2 个该厂商独立模型，最新上线 Step 5（2026-11-30）"
   },
   {
     "id": "nex-agi",
@@ -1252,22 +1269,24 @@
     "logo": "🆕",
     "icon_url": "https://www.google.com/s2/favicons?domain=nex-agi.com&sz=64",
     "models": [
-      "Nex AGI: Nex-N2-Pro (free)",
-      "Nex AGI: Nex-N2-Pro"
+      "Nex-IC"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "Nex AGI: Nex-N2-Pro (free)",
-      "Nex AGI: Nex-N2-Pro"
+      "Nex-IC"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引"
+    "model_count": 1,
+    "last_updated": "2026-12-17",
+    "modalities": [
+      "多模态",
+      "文本",
+      "图像"
+    ],
+    "live_summary": "OpenRouter 已收录 1 个该厂商独立模型，最新上线 Nex-IC（2026-12-17）"
   },
   {
     "id": "cognitivecomputations",
@@ -1276,22 +1295,22 @@
     "logo": "🆕",
     "icon_url": "https://www.google.com/s2/favicons?domain=cognitivecomputations.com&sz=64",
     "models": [
-      "Venice: Uncensored (free)",
-      "Venice: Uncensored"
+      "Uncensored"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "Venice: Uncensored (free)",
-      "Venice: Uncensored"
+      "Uncensored"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引"
+    "model_count": 1,
+    "last_updated": "2025-07-09",
+    "modalities": [
+      "文本"
+    ],
+    "live_summary": "OpenRouter 已收录 1 个该厂商独立模型，最新上线 Uncensored（2025-07-09）"
   },
   {
     "id": "kwaipilot",
@@ -1310,9 +1329,9 @@
     "provider_kind": "manual",
     "source": "manual",
     "latest_models": [
-      "Kwaipilot: KAT-Coder-Air V2.5",
-      "Kwaipilot: KAT-Coder-Pro V2.5",
-      "Kwaipilot: KAT-Coder-Pro V2"
+      "KAT-Coder-Air V2.5",
+      "KAT-Coder-Pro V2.5",
+      "KAT-Coder-Pro V2"
     ],
     "model_count": 0,
     "last_updated": "",
@@ -1326,22 +1345,29 @@
     "logo": "🆕",
     "icon_url": "https://www.google.com/s2/favicons?domain=thinkingmachines.com&sz=64",
     "models": [
-      "Thinking Machines: Inkling Small",
-      "Thinking Machines: Inkling"
+      "Inkling 2 Mini",
+      "Inkling 2 Small",
+      "Inkling"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "Thinking Machines: Inkling Small",
-      "Thinking Machines: Inkling"
+      "Inkling 2 Mini",
+      "Inkling 2 Small",
+      "Inkling"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引"
+    "model_count": 3,
+    "last_updated": "2026-11-21",
+    "modalities": [
+      "多模态",
+      "文本",
+      "图像",
+      "音频"
+    ],
+    "live_summary": "OpenRouter 已收录 3 个该厂商独立模型，最新上线 Inkling 2 Mini（2026-11-21）"
   },
   {
     "id": "upstage",
@@ -1350,22 +1376,26 @@
     "logo": "🆕",
     "icon_url": "https://www.google.com/s2/favicons?domain=upstage.com&sz=64",
     "models": [
-      "Upstage: Solar Pro 4",
-      "Upstage: Solar Pro 3"
+      "Solar Mini 4.5",
+      "Solar Pro 4 Contributor",
+      "Solar Pro 4"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "Upstage: Solar Pro 4",
-      "Upstage: Solar Pro 3"
+      "Solar Mini 4.5",
+      "Solar Pro 4 Contributor",
+      "Solar Pro 4"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引"
+    "model_count": 3,
+    "last_updated": "2026-11-24",
+    "modalities": [
+      "文本"
+    ],
+    "live_summary": "OpenRouter 已收录 3 个该厂商独立模型，最新上线 Solar Mini 4.5（2026-11-24）"
   },
   {
     "id": "sakana",
@@ -1374,22 +1404,28 @@
     "logo": "🆕",
     "icon_url": "https://www.google.com/s2/favicons?domain=sakana.com&sz=64",
     "models": [
-      "Sakana: Sakana Namazu",
-      "Sakana: Fugu Ultra"
+      "Fugu Ultra v2",
+      "Fugu Max",
+      "Sakana Namazu"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "Sakana: Sakana Namazu",
-      "Sakana: Fugu Ultra"
+      "Fugu Ultra v2",
+      "Fugu Max",
+      "Sakana Namazu"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引"
+    "model_count": 4,
+    "last_updated": "2026-09-11",
+    "modalities": [
+      "多模态",
+      "文本",
+      "图像"
+    ],
+    "live_summary": "OpenRouter 已收录 4 个该厂商独立模型，最新上线 Fugu Ultra v2（2026-09-11）"
   },
   {
     "id": "inception",
@@ -1407,32 +1443,8 @@
     "provider_kind": "manual",
     "source": "manual",
     "latest_models": [
-      "Inception: Mercury 2.5 Preview",
-      "Inception: Mercury 2"
-    ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引"
-  },
-  {
-    "id": "~z-ai",
-    "name": "Z.ai",
-    "url": "https://openrouter.ai/~z-ai",
-    "logo": "🆕",
-    "icon_url": "https://www.google.com/s2/favicons?domain=~z-ai.com&sz=64",
-    "models": [
-      "GLM Flash Latest",
-      "GLM Latest"
-    ],
-    "type": "国际",
-    "pricing": "按量计费",
-    "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
-    "latest_models": [
-      "GLM Flash Latest",
-      "GLM Latest"
+      "Mercury 2.5 Preview",
+      "Mercury 2"
     ],
     "model_count": 0,
     "last_updated": "",
@@ -1446,48 +1458,24 @@
     "logo": "🆕",
     "icon_url": "https://www.google.com/s2/favicons?domain=inference-net.com&sz=64",
     "models": [
-      "Inference.net: Schematron V2 Turbo",
-      "Inference.net: Schematron V2 Small"
+      "Schematron V2 Turbo",
+      "Schematron V2 Small"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "Inference.net: Schematron V2 Turbo",
-      "Inference.net: Schematron V2 Small"
+      "Schematron V2 Turbo",
+      "Schematron V2 Small"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引"
-  },
-  {
-    "id": "~deepseek",
-    "name": "DeepSeek",
-    "url": "https://openrouter.ai/~deepseek",
-    "logo": "🆕",
-    "icon_url": "https://www.google.com/s2/favicons?domain=~deepseek.com&sz=64",
-    "models": [
-      "DeepSeek Pro Latest",
-      "DeepSeek Flash Latest",
-      "DeepSeek V4 Flash Latest"
+    "model_count": 2,
+    "last_updated": "2026-09-12",
+    "modalities": [
+      "文本"
     ],
-    "type": "国际",
-    "pricing": "按量计费",
-    "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
-    "latest_models": [
-      "DeepSeek Pro Latest",
-      "DeepSeek Flash Latest",
-      "DeepSeek V4 Flash Latest"
-    ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引"
+    "live_summary": "OpenRouter 已收录 2 个该厂商独立模型，最新上线 Schematron V2 Turbo（2026-09-12）"
   },
   {
     "id": "particle-ai",
@@ -1496,22 +1484,24 @@
     "logo": "🆕",
     "icon_url": "https://www.google.com/s2/favicons?domain=particle-ai.com&sz=64",
     "models": [
-      "Particle AI: Particle-1",
-      "Particle AI: Particle-1 (free)"
+      "Particle-1"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "Particle AI: Particle-1",
-      "Particle AI: Particle-1 (free)"
+      "Particle-1"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引"
+    "model_count": 1,
+    "last_updated": "2026-10-28",
+    "modalities": [
+      "多模态",
+      "文本",
+      "图像"
+    ],
+    "live_summary": "OpenRouter 已收录 1 个该厂商独立模型，最新上线 Particle-1（2026-10-28）"
   },
   {
     "id": "prism-ml",
@@ -1520,22 +1510,26 @@
     "logo": "🆕",
     "icon_url": "https://www.google.com/s2/favicons?domain=prism-ml.com&sz=64",
     "models": [
-      "PrismML: Ternary Bonsai 2 9B",
-      "PrismML: Ternary Bonsai 2 27B"
+      "Ternary Bonsai 2 9B",
+      "Ternary Bonsai 2 27B"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "PrismML: Ternary Bonsai 2 9B",
-      "PrismML: Ternary Bonsai 2 27B"
+      "Ternary Bonsai 2 9B",
+      "Ternary Bonsai 2 27B"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引"
+    "model_count": 2,
+    "last_updated": "2026-10-16",
+    "modalities": [
+      "多模态",
+      "文本",
+      "图像"
+    ],
+    "live_summary": "OpenRouter 已收录 2 个该厂商独立模型，最新上线 Ternary Bonsai 2 9B（2026-10-16）"
   },
   {
     "id": "moondream",
@@ -1553,8 +1547,8 @@
     "provider_kind": "manual",
     "source": "manual",
     "latest_models": [
-      "Moondream: Moondream 3 Preview",
-      "Moondream: Moondream 3.1"
+      "Moondream 3 Preview",
+      "Moondream 3.1"
     ],
     "model_count": 0,
     "last_updated": "",
@@ -1568,22 +1562,28 @@
     "logo": "🆕",
     "icon_url": "https://www.google.com/s2/favicons?domain=scaledown.com&sz=64",
     "models": [
-      "ScaleDown: Summarize",
-      "ScaleDown: Extract"
+      "Toolcall Fast",
+      "Toolcall",
+      "Summarize"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "ScaleDown: Summarize",
-      "ScaleDown: Extract"
+      "Toolcall Fast",
+      "Toolcall",
+      "Summarize"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引"
+    "model_count": 4,
+    "last_updated": "2026-12-15",
+    "modalities": [
+      "多模态",
+      "文本",
+      "图像"
+    ],
+    "live_summary": "OpenRouter 已收录 4 个该厂商独立模型，最新上线 Toolcall Fast（2026-12-15）"
   },
   {
     "id": "perceptron",
@@ -1592,46 +1592,27 @@
     "logo": "🆕",
     "icon_url": "https://www.google.com/s2/favicons?domain=perceptron.com&sz=64",
     "models": [
-      "Perceptron: Perceptron Mk1.5",
-      "Perceptron: Perceptron Mk1"
+      "Perceptron Mk1.5",
+      "Perceptron Mk1"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "Perceptron: Perceptron Mk1.5",
-      "Perceptron: Perceptron Mk1"
+      "Perceptron Mk1.5",
+      "Perceptron Mk1"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引"
-  },
-  {
-    "id": "~moonshotai",
-    "name": "MoonshotAI",
-    "url": "https://openrouter.ai/~moonshotai",
-    "logo": "🆕",
-    "icon_url": "https://www.google.com/s2/favicons?domain=~moonshotai.com&sz=64",
-    "models": [
-      "Kimi Pro Latest",
-      "Kimi Latest"
+    "model_count": 2,
+    "last_updated": "2026-09-25",
+    "modalities": [
+      "多模态",
+      "文本",
+      "图像",
+      "视频"
     ],
-    "type": "国际",
-    "pricing": "按量计费",
-    "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
-    "latest_models": [
-      "Kimi Pro Latest",
-      "Kimi Latest"
-    ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引"
+    "live_summary": "OpenRouter 已收录 2 个该厂商独立模型，最新上线 Perceptron Mk1.5（2026-09-25）"
   },
   {
     "id": "prime-intellect",
@@ -1640,21 +1621,21 @@
     "logo": "🆕",
     "icon_url": "https://www.google.com/s2/favicons?domain=prime-intellect.com&sz=64",
     "models": [
-      "Prime Intellect: INTELLECT-4",
-      "Prime Intellect: INTELLECT-4 (free)"
+      "INTELLECT-4"
     ],
     "type": "国际",
     "pricing": "按量计费",
     "api": true,
-    "provider_kind": "manual",
-    "source": "manual",
+    "provider_kind": "model_author",
+    "source": "openrouter",
     "latest_models": [
-      "Prime Intellect: INTELLECT-4",
-      "Prime Intellect: INTELLECT-4 (free)"
+      "INTELLECT-4"
     ],
-    "model_count": 0,
-    "last_updated": "",
-    "modalities": [],
-    "live_summary": "站内手工维护，待补充实时模型索引"
+    "model_count": 1,
+    "last_updated": "2026-12-19",
+    "modalities": [
+      "文本"
+    ],
+    "live_summary": "OpenRouter 已收录 1 个该厂商独立模型，最新上线 INTELLECT-4（2026-12-19）"
   }
 ]

@@ -128,7 +128,7 @@ def collect_keywords():
     kw_path = os.path.join(DATA_DIR, "keywords.json")
     existing = {}
     if os.path.exists(kw_path):
-        with open(kw_path) as f:
+        with open(kw_path, "r", encoding="utf-8") as f:
             old = json.load(f)
             existing = old.get("keywords", {})
 

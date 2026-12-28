@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-AI热榜 - 主聚合器 v3.1
-每6小时运行一次，采集+AI增强
+AI热榜 - 主聚合器 v4.0
+每6小时运行一次：全自动采集、动态精选、AI 增强、GEO/SEO 生成与质量校验
 """
 
-import os
-import sys
 import json
+import os
 import shutil
+import sys
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -37,6 +37,11 @@ from openrouter_providers import update_providers
 from enrich_hot_data import enrich_hot_data
 from update_readme_links import update_readme_links
 
+try:
+    from generate_llms_txt import generate_llms_txt
+except ImportError:
+    generate_llms_txt = None
+
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 SITE_DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "site", "data")
 SH_TZ = timezone(timedelta(hours=8))
@@ -46,11 +51,18 @@ def sh_now():
     return datetime.now(SH_TZ)
 
 
+def run_generate_llms_txt():
+    """生成 GEO llms.txt / llms-full.txt / api/summary.json（模块未合入前优雅跳过）。"""
+    if generate_llms_txt is None:
+        return "跳过（generate_llms_txt 模块待合入）"
+    return generate_llms_txt()
+
+
 def sync_to_site():
     """同步数据到 Hugo site/data 目录"""
     if not os.path.exists(SITE_DATA_DIR):
         os.makedirs(SITE_DATA_DIR)
-    
+
     count = 0
     for filename in os.listdir(DATA_DIR):
         if filename.endswith(".json"):
@@ -58,14 +70,14 @@ def sync_to_site():
             dst = os.path.join(SITE_DATA_DIR, filename)
             shutil.copy2(src, dst)
             count += 1
-    
+
     return f"同步 {count} 个文件到 site/data/"
 
 
 def write_meta(now, results):
     meta = {
         "last_update": now,
-        "version": "3.0",
+        "version": "4.0",
         "results": results,
     }
     meta_path = os.path.join(DATA_DIR, "meta.json")
@@ -79,7 +91,7 @@ def write_meta(now, results):
 
 def main():
     now = sh_now().strftime("%Y-%m-%d %H:%M:%S")
-    print(f"🚀 AI热榜数据采集 v3.0 - {now}")
+    print(f"🚀 AI热榜数据采集 v4.0 - {now}")
     print("=" * 50)
 
     # Phase 1: 数据采集
@@ -102,8 +114,9 @@ def main():
         ("🏆 模型精选榜", generate_curated_models),
         ("📈 热度飙升", generate_rising),
         ("🏢 提供商更新", update_providers),
-        ("⭐ 每日精选", select_daily_spotlight),
         ("🔗 链接检查", quick_check),
+        ("⭐ 工具评分", score_tools),
+        ("⭐ 每日精选", select_daily_spotlight),
     ]
 
     # Phase 3: AI 增强（已移除模板式标题洗稿）
@@ -113,7 +126,6 @@ def main():
         ("📄 正文抽取", extract_news_content),
         ("✍️ 新闻文章增强", enhance_news),
         ("📰 每日快报", generate_daily_briefing),
-        ("⭐ 工具评分", score_tools),
     ]
 
     # Phase 4: 同步部署
@@ -126,6 +138,7 @@ def main():
         ("📦 同步数据", sync_to_site),
         ("🔎 生成搜索索引", generate_search_index),
         ("🗺️ 生成Sitemap", generate_sitemap),
+        ("🤖 生成LLMs.txt", run_generate_llms_txt),
         ("📘 更新README", update_readme_links),
     ]
 
@@ -158,17 +171,17 @@ def main():
     finish_time = sh_now().strftime('%Y-%m-%d %H:%M:%S')
     write_meta(finish_time, results)
 
-    # README 依赖 meta.last_update。必须在最终 meta 写入后再刷新一次，
-    # 否则质量门禁会看到 README 仍停留在上一轮日期，导致定时任务失败并发邮件。
-    try:
-        result = update_readme_links()
-        results["📘 更新README"] = f"✅ {result}"
-        print(f"  📘 最终同步README...\n    → {result}")
-    except Exception as e:
-        results["📘 更新README"] = f"❌ {e}"
-        print(f"  📘 最终同步README...\n    → ❌ {e}")
+    # README 与 llms.txt 依赖 meta.last_update，必须在最终 meta 写入后再刷新一次，
+    # 否则质量门禁会看到 README 仍停留在上一轮日期。
+    for label, fn in (("🤖 生成LLMs.txt", run_generate_llms_txt), ("📘 更新README", update_readme_links)):
+        try:
+            result = fn()
+            results[label] = f"✅ {result}"
+            print(f"  {label}（最终同步）...\n    → {result}")
+        except Exception as e:
+            results[label] = f"❌ {e}"
+            print(f"  {label}（最终同步）...\n    → ❌ {e}")
 
-    # 记录最终 README 同步结果，避免 meta.results 留下过期状态。
     write_meta(finish_time, results)
 
     print(f"\n✅ 采集流程结束 - {finish_time}")

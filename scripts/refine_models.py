@@ -18,9 +18,11 @@ NOISE_PATTERNS = [
 ]
 
 PREFERRED_AUTHORS = {
-    'openai', 'openai-community', 'meta-llama', 'google', 'qwen', 'zai-org', 'moonshotai',
+    'openai', 'openai-community', 'meta-llama', 'meta', 'google', 'qwen', 'zai-org', 'moonshotai',
     'black-forest-labs', 'stabilityai', 'deepseek-ai', 'deepseek', 'mistralai',
-    'microsoft', 'tencent', 'baai', 'tiiuae', 'runwayml', 'hunyuan', 'nvidia'
+    'microsoft', 'tencent', 'baai', 'tiiuae', 'runwayml', 'hunyuan', 'nvidia',
+    'tongyi-mai', 'lightricks', 'minimaxai', 'inclusionai', 'stepfun-ai', 'xiaomi',
+    'bytedance-seed', 'apple', 'facebook', 'openbmb', 'allenai', 'wan-ai',
 }
 
 
@@ -71,6 +73,15 @@ def score_model(model):
 
     score += likes * 10
     score += min(downloads // 100, 5000)
+
+    # 优先近期发布的开源旗舰，避免 2022 年老模型长期占满分类配额
+    created = str(model.get('created_at') or '')
+    if len(created) >= 4 and created[:4].isdigit():
+        year = int(created[:4])
+        if year >= 2026:
+            score += 25000
+        elif year == 2025:
+            score += 12000
 
     if is_noise_model(model):
         score -= 200000
@@ -160,6 +171,7 @@ def refine_models():
     print(f'\n✅ 模型精简完成: {len(models)} → {len(refined)}')
     print(f'✅ 去重替换更优版本: {replaced_by_better}')
     print('已保存到 models.json')
+    return f'精简模型 {len(models)} → {len(refined)} 个（过滤噪音 {removed_noise} 个）'
 
 
 if __name__ == '__main__':

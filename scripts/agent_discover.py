@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """
-AI Agent 自动发现器
-从 GitHub 搜索热门 AI Agent 项目，自动更新 agents.json
+AI Agent 自动发现与元数据同步器
+1. 从 GitHub 自动发现高星 AI Agent 项目（支持 GitHub REST API + gh CLI 回退）
+2. 过滤低星/垃圾/加密诈骗仓库，确保中文描述质量
+3. 自动刷新 agents.json 与 tools.json 中 GitHub 项目的最新 stars
+4. 自动同步 data/agent_type_order.json 分类排序与数量统计
 """
 
-import os
 import json
+import os
+import re
 import subprocess
 from datetime import datetime
+from urllib.parse import urlparse
+
+import requests
 
 try:
     from scripts.icon_resolver import resolve_icon
@@ -18,25 +25,40 @@ except ModuleNotFoundError:
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 AGENTS_FILE = os.path.join(DATA_DIR, "agents.json")
+AGENT_ORDER_FILE = os.path.join(DATA_DIR, "agent_type_order.json")
+TOOLS_FILE = os.path.join(DATA_DIR, "tools.json")
 
 SEARCH_QUERIES = [
-    "autonomous AI agent",
-    "AI coding agent",
-    "multi-agent framework",
-    "AI assistant agent",
-    "openclaw",
-    "browser use agent",
-    "research agent LLM",
+    "autonomous AI agent stars:>500",
+    "AI coding agent stars:>500",
+    "multi-agent framework stars:>500",
+    "browser use agent stars:>500",
+    "research agent LLM stars:>500",
+    "mcp agent stars:>500",
 ]
 
+MIN_DISCOVERY_STARS = 500
+
+SPAM_REPO_KEYWORDS = (
+    "usdt", "vcc", "virtual-card", "applepay", "airdrop", "crypto-drainer",
+    "casino", "gambling", "crack", "keygen", "free-gpt-key", "free-ai-api",
+    "bypass-paywall", "carding", "phishing", "spam",
+)
+
+TYPE_NORMALIZE = {
+    "多Agent Agent": "多 Agent",
+    "多Agent": "多 Agent",
+    "AI Agent": "通用 Agent",
+}
+
 TYPE_KEYWORDS = {
-    "编程 Agent": ["coding", "code", "program", "swe", "dev", "copilot", "aider", "opencode"],
-    "研究 Agent": ["research", "search", "analysis", "report", "storm"],
-    "自动化 Agent": ["automation", "autonomous", "auto", "orchestrat"],
-    "助手 Agent": ["assistant", "chat", "personal", "openclaw", "hermes"],
+    "编程 Agent": ["coding", "code", "program", "swe", "dev", "copilot", "aider", "opencode", "ide"],
+    "研究 Agent": ["research", "search", "analysis", "report", "storm", "paper", "rag"],
+    "自动化 Agent": ["automation", "autonomous", "auto", "orchestrat", "workflow", "cli"],
+    "助手 Agent": ["assistant", "chat", "personal", "openclaw", "hermes", "memory"],
     "浏览器 Agent": ["browser", "web", "scrape", "navigate", "computer use"],
     "多 Agent": ["multi-agent", "crew", "swarm", "team", "autogen", "langgraph"],
-    "平台 Agent": ["platform", "dify", "coze", "n8n", "build"],
+    "平台 Agent": ["platform", "dify", "coze", "n8n", "build", "studio"],
 }
 
 TYPE_ICONS = {
@@ -47,8 +69,13 @@ TYPE_ICONS = {
     "浏览器 Agent": "🌐",
     "多 Agent": "👥",
     "平台 Agent": "🏗️",
+    "效率 Agent": "🧵",
+    "创作 Agent": "✍️",
+    "安全 Agent": "🔐",
     "通用 Agent": "⭐",
 }
+
+PLACEHOLDER_DESC_PREFIX = "GitHub 开源 "
 
 
 def zh_ratio(text):
@@ -58,19 +85,31 @@ def zh_ratio(text):
     return zh / max(letters, 1)
 
 
+def is_spam_repo(full_name, description=""):
+    blob = f"{full_name} {description}".lower()
+    return any(kw in blob for kw in SPAM_REPO_KEYWORDS)
+
+
+def normalize_agent_type(raw_type, name="", description=""):
+    t = TYPE_NORMALIZE.get(str(raw_type or "").strip(), str(raw_type or "").strip())
+    if t and t in TYPE_ICONS:
+        return t
+    return classify_agent(name, description)
+
+
 def localize_agent_description(name, raw_desc, agent_type):
     """确保自动发现的 Agent 描述为可读中文，避免触发 quality_gate 拦截。"""
-    desc = " ".join(str(raw_desc or "").split()).strip()[:160]
+    desc = " ".join(str(raw_desc or "").split()).strip()[:180]
     if len(desc) >= 8 and zh_ratio(desc) >= 0.4:
-        return desc[:100]
+        return desc[:110]
     if desc:
         try:
             translated = " ".join(str(translate_text(desc) or "").split()).strip()
             if len(translated) >= 8 and zh_ratio(translated) >= 0.4:
-                return translated[:100]
+                return translated[:110]
         except Exception:
             pass
-    return f"GitHub 开源 {agent_type} 项目，提供自动化智能体能力与可扩展工作流支持"
+    return f"GitHub 开源 {agent_type} 项目，支持基于大模型的自主任务执行与可扩展工作流"
 
 
 def icon_for_type(agent_type):
@@ -85,25 +124,172 @@ def classify_agent(name, description):
     return "通用 Agent"
 
 
+def github_headers():
+    headers = {
+        "Accept": "application/vnd.github.v3+json",
+        "User-Agent": "AI-Hot-Bot/2.0 (https://aihot.bt199.com)",
+    }
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"token {token}"
+    return headers
+
+
+def extract_github_repo(url):
+    try:
+        p = urlparse(str(url or ""))
+    except Exception:
+        return None
+    if p.netloc.lower() not in {"github.com", "www.github.com"}:
+        return None
+    parts = [x for x in p.path.strip("/").split("/") if x]
+    if len(parts) < 2:
+        return None
+    owner, repo = parts[0], parts[1]
+    if owner.lower() in {"features", "marketplace", "topics", "collections", "orgs", "sponsors"}:
+        return None
+    repo = re.sub(r"\.git$", "", repo)
+    return f"{owner}/{repo}"
+
+
 def run_gh_search(query, limit=5):
+    """优先走 GitHub REST Search API（可拿完整 stars/description/created_at），失败时回退 gh CLI。"""
+    try:
+        resp = requests.get(
+            "https://api.github.com/search/repositories",
+            params={"q": query, "sort": "stars", "order": "desc", "per_page": limit},
+            headers=github_headers(),
+            timeout=15,
+        )
+        if resp.status_code == 200:
+            repos = []
+            for item in resp.json().get("items", []):
+                repos.append({
+                    "full_name": item.get("full_name", ""),
+                    "description": item.get("description") or "",
+                    "stars": int(item.get("stargazers_count") or 0),
+                    "created_at": item.get("created_at") or "",
+                })
+            return repos
+    except Exception:
+        pass
+
     try:
         result = subprocess.run(
-            ["gh", "search", "repos", query, "--sort", "stars", "--limit", str(limit)],
-            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30
+            [
+                "gh", "search", "repos", query,
+                "--sort", "stars", "--limit", str(limit),
+                "--json", "fullName,description,stargazersCount,createdAt",
+            ],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30,
         )
-        repos = []
-        for line in result.stdout.strip().split("\n"):
-            if not line.strip():
-                continue
-            parts = line.split("\t")
-            if len(parts) >= 2:
-                repos.append({
-                    "full_name": parts[0].strip(),
-                    "description": parts[1].strip() if len(parts) > 1 else "",
-                })
-        return repos
+        if result.returncode == 0 and result.stdout.strip():
+            payload = json.loads(result.stdout)
+            return [
+                {
+                    "full_name": item.get("fullName", ""),
+                    "description": item.get("description") or "",
+                    "stars": int(item.get("stargazersCount") or 0),
+                    "created_at": item.get("createdAt") or "",
+                }
+                for item in payload
+                if item.get("fullName")
+            ]
     except Exception:
-        return []
+        pass
+    return []
+
+
+def fetch_github_repo_meta(full_name):
+    """获取单个 GitHub 仓库的 stars、description、created_at 及 404 状态。"""
+    try:
+        resp = requests.get(
+            f"https://api.github.com/repos/{full_name}",
+            headers=github_headers(),
+            timeout=12,
+        )
+        if resp.status_code == 200:
+            data = resp.json()
+            return {
+                "status": 200,
+                "stars": int(data.get("stargazers_count") or 0),
+                "description": data.get("description") or "",
+                "created_at": data.get("created_at") or "",
+                "archived": bool(data.get("archived")),
+            }
+        if resp.status_code in (404, 410):
+            return {"status": resp.status_code}
+        if resp.status_code == 403:
+            return {"status": 403, "rate_limited": True}
+    except Exception:
+        pass
+    return None
+
+
+def refresh_github_stars(records, max_requests=20, localize_placeholders=False):
+    """增量刷新 GitHub 项目的 stars 与占位描述，遵守 API 速率限制。"""
+    candidates = []
+    for idx, item in enumerate(records):
+        repo = extract_github_repo(item.get("github_url") or item.get("url"))
+        if not repo:
+            continue
+        missing_stars = item.get("stars") is None or int(item.get("stars") or 0) == 0
+        has_placeholder = localize_placeholders and str(item.get("description") or "").startswith(PLACEHOLDER_DESC_PREFIX)
+        last_refreshed = str(item.get("stars_updated_at") or "")
+        priority = (0 if (missing_stars or has_placeholder) else 1, last_refreshed, idx)
+        candidates.append((priority, item, repo, has_placeholder))
+
+    candidates.sort(key=lambda x: x[0])
+    updated = 0
+    now_iso = datetime.now().isoformat(timespec="seconds")
+
+    for _, item, repo, has_placeholder in candidates[:max_requests]:
+        meta = fetch_github_repo_meta(repo)
+        if not meta:
+            continue
+        if meta.get("rate_limited"):
+            break
+        if meta.get("status") in (404, 410):
+            item["link_status"] = "dead"
+            item["stars_updated_at"] = now_iso
+            updated += 1
+            continue
+        item["stars"] = meta["stars"]
+        item["stars_updated_at"] = now_iso
+        item["link_status"] = "ok"
+        if meta.get("created_at") and not item.get("created_at"):
+            item["created_at"] = meta["created_at"]
+        if has_placeholder and meta.get("description"):
+            localized = localize_agent_description(
+                item.get("name", ""),
+                meta["description"],
+                item.get("type", "通用 Agent"),
+            )
+            if localized and not localized.startswith(PLACEHOLDER_DESC_PREFIX):
+                item["description"] = localized
+        updated += 1
+
+    return updated
+
+
+def sync_agent_type_order(agents):
+    """根据 agents.json 自动生成 data/agent_type_order.json，按最高 stars 与数量排序。"""
+    stats = {}
+    for a in agents:
+        if a.get("link_status") == "dead":
+            continue
+        atype = normalize_agent_type(a.get("type"), a.get("name", ""), a.get("description", ""))
+        a["type"] = atype
+        entry = stats.setdefault(atype, {"type": atype, "max_stars": 0, "count": 0})
+        entry["count"] += 1
+        stars = int(a.get("stars") or 0)
+        if stars > entry["max_stars"]:
+            entry["max_stars"] = stars
+
+    ordered = sorted(stats.values(), key=lambda x: (x["max_stars"], x["count"]), reverse=True)
+    with open(AGENT_ORDER_FILE, "w", encoding="utf-8") as f:
+        json.dump(ordered, f, ensure_ascii=False, indent=2)
+    return len(ordered)
 
 
 def load_existing():
@@ -116,10 +302,28 @@ def load_existing():
 def discover_agents():
     """主入口函数，供 aggregate.py 调用"""
     existing = load_existing()
-    existing_ids = {a["id"] for a in existing}
 
-    agent_keywords = ["agent", "assistant", "copilot", "autonomous", "openclaw",
-                      "hermes", "autogpt", "crew", "swarm", "browser use"]
+    # 清理垃圾仓库并标准化 type / icon_url
+    cleaned_existing = []
+    for a in existing:
+        if is_spam_repo(a.get("url", ""), a.get("description", "")):
+            continue
+        a["type"] = normalize_agent_type(a.get("type"), a.get("name", ""), a.get("description", ""))
+        if not a.get("icon"):
+            a["icon"] = icon_for_type(a["type"])
+        icon_url = resolve_icon(a, "agent")
+        if icon_url:
+            a["icon_url"] = icon_url
+        cleaned_existing.append(a)
+    existing = cleaned_existing
+
+    existing_ids = {a["id"] for a in existing}
+    existing_urls = {str(a.get("url") or "").rstrip("/").lower() for a in existing}
+
+    agent_keywords = [
+        "agent", "assistant", "copilot", "autonomous", "openclaw",
+        "hermes", "autogpt", "crew", "swarm", "browser use", "mcp",
+    ]
 
     new_agents = []
     seen = set()
@@ -127,43 +331,68 @@ def discover_agents():
     for query in SEARCH_QUERIES:
         repos = run_gh_search(query, limit=5)
         for repo in repos:
-            repo_name = repo["full_name"].split("/")[-1].lower()
-            if repo_name in seen:
+            full_name = repo.get("full_name", "")
+            if not full_name or "/" not in full_name:
+                continue
+            repo_name = full_name.split("/")[-1].lower()
+            url = f"https://github.com/{full_name}"
+            if repo_name in seen or repo_name in existing_ids or url.lower() in existing_urls:
                 continue
             seen.add(repo_name)
 
-            if repo_name in existing_ids:
+            raw_desc = repo.get("description") or ""
+            stars = int(repo.get("stars") or 0)
+            if stars and stars < MIN_DISCOVERY_STARS:
+                continue
+            if is_spam_repo(full_name, raw_desc):
                 continue
 
-            desc = repo.get("description", "").lower()
-            if not any(kw in repo_name or kw in desc for kw in agent_keywords):
+            desc_low = raw_desc.lower()
+            if not any(kw in repo_name or kw in desc_low for kw in agent_keywords):
                 continue
 
             display_name = repo_name.replace("-", " ").replace("_", " ").title()
-            agent_type = classify_agent(repo_name, repo.get("description", ""))
-            url = f"https://github.com/{repo['full_name']}"
+            agent_type = classify_agent(repo_name, raw_desc)
             agent = {
                 "id": repo_name,
                 "name": display_name,
                 "url": url,
-                "description": localize_agent_description(display_name, repo.get("description", ""), agent_type),
+                "description": localize_agent_description(display_name, raw_desc, agent_type),
                 "type": agent_type,
                 "icon": icon_for_type(agent_type),
                 "icon_url": resolve_icon({"name": display_name, "url": url}, "agent"),
                 "pricing": "开源免费",
                 "difficulty": 2,
+                "stars": stars,
+                "created_at": repo.get("created_at") or "",
                 "source": "github",
                 "last_seen": datetime.now().isoformat(),
             }
             new_agents.append(agent)
 
-    if new_agents:
-        all_agents = existing + new_agents
-        with open(AGENTS_FILE, "w", encoding="utf-8") as f:
-            json.dump(all_agents, f, ensure_ascii=False, indent=2)
-        return f"发现 {len(new_agents)} 个新Agent，总计 {len(all_agents)} 个"
+    all_agents = existing + new_agents
+    budget = 40 if os.environ.get("GITHUB_TOKEN") else 15
+    refreshed_agents = refresh_github_stars(all_agents, max_requests=budget, localize_placeholders=True)
+    order_count = sync_agent_type_order(all_agents)
 
-    return f"无新发现，当前 {len(existing)} 个Agent"
+    with open(AGENTS_FILE, "w", encoding="utf-8") as f:
+        json.dump(all_agents, f, ensure_ascii=False, indent=2)
+
+    # 同时刷新 tools.json 中的 GitHub stars
+    refreshed_tools = 0
+    if os.path.exists(TOOLS_FILE):
+        with open(TOOLS_FILE, "r", encoding="utf-8") as f:
+            tools = json.load(f)
+        refreshed_tools = refresh_github_stars(tools, max_requests=10, localize_placeholders=False)
+        if refreshed_tools:
+            with open(TOOLS_FILE, "w", encoding="utf-8") as f:
+                json.dump(tools, f, ensure_ascii=False, indent=2)
+
+    return (
+        f"发现 {len(new_agents)} 个新Agent，总计 {len(all_agents)} 个"
+        f"（刷新 stars: Agent {refreshed_agents} / 工具 {refreshed_tools}，分类排序 {order_count} 类）"
+    )
+
 
 if __name__ == "__main__":
     print(discover_agents())

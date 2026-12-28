@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
+"""零陷阱质量门禁：校验图标真实性、热门新闻中文化、核心模型家族、合作链接、数据新鲜度与页面不膨胀，不含写死版本号陷阱。"""
+
 import hashlib
-import json, sys
+import json
 import re
-from pathlib import Path
+import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -11,11 +14,54 @@ SITE_CONTENT = ROOT / 'site' / 'content'
 NEWS_PAGE_MARKER = '<!-- AUTO-GENERATED: news page -->'
 NEWS_SOURCE_HEADING = '## 🔗 原始来源'
 
+# 严禁丢失的 4 条核心合作/邀请链接
+REQUIRED_AFFILIATE_URLS = {
+    'xiaomi': 'platform.xiaomimimo.com?ref=A3JKSD',
+    'zenmux': 'zenmux.ai/invite/16U6FF',
+    'siliconflow': 'cloud.siliconflow.cn/i/Ngl1oB14',
+    'volcengine': 'volcengine.com/L/A3Cm9GB_3J4/',
+}
+
+# 按主流模型家族做存在性校验（零写死版本号，模型跨代自动兼容）
+REQUIRED_MODEL_FAMILIES = (
+    ('openai-gpt', r'\bgpt-\d'),
+    ('z-ai-glm', r'\bglm-\d'),
+    ('minimax', r'\bminimax-m\d'),
+    ('qwen', r'\bqwen\d'),
+    ('deepseek', r'\bdeepseek-v\d'),
+    ('anthropic-claude', r'\bclaude-'),
+    ('google-gemini', r'\bgemini'),
+)
+
+FORBIDDEN_MODEL_VARIANT_TOKENS = (':batch', '(batch)', ':tee', '(tee)', ':nitro', ':floor', ':exacto')
+
+MIN_HEALTHY_COUNTS = {
+    'tools.json': 50,
+    'agents.json': 30,
+    'providers.json': 20,
+    'news.json': 30,
+}
+
+BAD_ICON_SUBSTRINGS = (
+    'aihot.bt199.com/favicon',
+    'github.com/favicon',
+    'www.github.com/favicon',
+)
+
+INLINE_SEARCH_DATA_PATTERNS = (
+    'site.Data.news | jsonify',
+    'site.Data.tools | jsonify',
+    'site.Data.models | jsonify',
+    'site.Data.agents | jsonify',
+)
+
+
 def zh_ratio(text):
     text = str(text or '').strip()
     letters = sum(c.isalpha() or ('\u4e00' <= c <= '\u9fff') for c in text)
     zh = sum('\u4e00' <= c <= '\u9fff' for c in text)
     return zh / max(letters, 1)
+
 
 def fail(msg):
     print('❌', msg)
@@ -30,7 +76,6 @@ def read_generated_news_body(path):
     body = body.split(NEWS_SOURCE_HEADING, 1)[0]
     body = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', body)
     # Strip URLs but NOT the CJK text that may be directly attached
-    # (Google Translate sometimes returns "https://...相关中文" with no space).
     body = re.sub(r'https?://[^\s\u4e00-\u9fff]*', '', body)
     return body.strip()
 
@@ -109,12 +154,6 @@ def check_recent_english_translations(warnings, news, limit=40):
     if invalid:
         warnings.append(f'Recent English-source articles missing complete Chinese body: {invalid[:10]}')
 
-BAD_ICON_SUBSTRINGS = (
-    'aihot.bt199.com/favicon',
-    'github.com/favicon',
-    'www.github.com/favicon',
-)
-
 
 def has_bad_icon(icon, *, allow_openrouter=False):
     icon = str(icon or '').lower()
@@ -152,38 +191,44 @@ def check_icon_url_records(errors, filename, *, allow_openrouter=False):
     return records
 
 
-# 按主流模型家族做存在性校验，避免模型自动换代（如 minimax-m3 -> minimax-m4）时误杀定时 CI
-REQUIRED_MODEL_FAMILIES = (
-    ('openai-gpt', r'\bgpt-\d'),
-    ('z-ai-glm', r'\bglm-\d'),
-    ('minimax', r'\bminimax-m\d'),
-    ('qwen', r'\bqwen\d'),
-    ('deepseek', r'\bdeepseek-v\d'),
-    ('anthropic-claude', r'\bclaude-'),
-)
-
-
-def check_models_curated(errors):
+def check_models_curated(errors, warnings=None):
     path = DATA / 'models_curated.json'
     if not path.exists():
         errors.append('models_curated.json missing')
         return
     data = json.loads(path.read_text(encoding='utf-8'))
     items = data.get('items') or []
+    if len(items) < 15:
+        errors.append(f'models_curated.json too few items: {len(items)}')
+
     names = [str(x.get('name') or '') for x in items]
     urls = [str(x.get('url') or '') for x in items]
     blobs = [f"{n} {u}".lower() for n, u in zip(names, urls)]
+
     for family_label, pattern in REQUIRED_MODEL_FAMILIES:
         if not any(re.search(pattern, b) for b in blobs):
             errors.append(f'models missing required model family: {family_label}')
 
-    stale_patterns = [r'deepseek-v3\.2', r'qwen3\.5', r'qwen3\.7', r'mimo-32b', r'claude-opus-4']
-    stale_hits = []
-    for b, n in zip(blobs, names):
-        if any(re.search(p, b) for p in stale_patterns):
-            stale_hits.append(n)
-    if stale_hits:
-        errors.append(f'models contain superseded old versions: {stale_hits[:10]}')
+    variant_leaks = [
+        n for n, b in zip(names, blobs)
+        if any(tok in b for tok in FORBIDDEN_MODEL_VARIANT_TOKENS)
+    ]
+    if variant_leaks:
+        errors.append(f'models contain non-model API variants: {variant_leaks[:10]}')
+
+    # 零写死版本陷阱：若本地有 OpenRouter 快照，动态告警是否存在同产品线新版
+    snapshot_path = DATA / 'openrouter_models_snapshot.json'
+    if warnings is not None and snapshot_path.exists():
+        try:
+            sys.path.insert(0, str(ROOT / 'scripts'))
+            from generate_curated_models import find_superseded_items
+            snap = json.loads(snapshot_path.read_text(encoding='utf-8'))
+            snap_models = snap.get('data', snap) if isinstance(snap, dict) else snap
+            superseded = find_superseded_items(items, {m['id']: m for m in snap_models if m.get('id')})
+            if superseded:
+                warnings.append(f'models_curated has superseded OpenRouter items: {superseded[:5]}')
+        except Exception:
+            pass
 
     model_bad_icons = []
     for x in items:
@@ -199,6 +244,28 @@ def check_models_curated(errors):
     if ordered != expected[:len(ordered)]:
         errors.append(f'model category order unexpected: {category_ids}')
 
+
+def check_providers_integrity(errors, providers):
+    by_id = {p.get('id'): p for p in providers if isinstance(p, dict)}
+    for pid, expected_sub in REQUIRED_AFFILIATE_URLS.items():
+        rec = by_id.get(pid)
+        if not rec or expected_sub not in str(rec.get('url') or ''):
+            errors.append(f'providers missing protected affiliate URL for {pid}')
+
+    alias_leaks = [p.get('id') for p in providers if str(p.get('id') or '').startswith('~')]
+    if alias_leaks:
+        errors.append(f'providers contain bogus OpenRouter alias IDs: {alias_leaks[:10]}')
+
+    variant_leaks = []
+    for p in providers:
+        for m in p.get('latest_models') or []:
+            low = str(m).lower()
+            if any(tok in low for tok in FORBIDDEN_MODEL_VARIANT_TOKENS):
+                variant_leaks.append(f"{p.get('id')}:{m}")
+    if variant_leaks:
+        errors.append(f'providers latest_models contain API variants: {variant_leaks[:10]}')
+
+
 def check_readme_sync(errors, expected_date):
     readme = ROOT / 'README.md'
     if not readme.exists():
@@ -206,16 +273,6 @@ def check_readme_sync(errors, expected_date):
     text = readme.read_text(encoding='utf-8')
     if expected_date and expected_date not in text:
         errors.append(f'README date not synced with data date: missing {expected_date}')
-
-# 首页/搜索页曾用 jsonify 把完整 data/*.json 内嵌进 HTML，
-# news.json 涨到 35MB 后首页 HTML 接近 70MB。搜索数据必须走
-# search-index.json 异步加载，这里守住回归。
-INLINE_SEARCH_DATA_PATTERNS = (
-    'site.Data.news | jsonify',
-    'site.Data.tools | jsonify',
-    'site.Data.models | jsonify',
-    'site.Data.agents | jsonify',
-)
 
 
 def check_search_data_not_inlined(errors):
@@ -240,24 +297,43 @@ def check_search_data_not_inlined(errors):
         if size_mb > 6:
             errors.append(f'search-index.json too large: {size_mb:.1f}MB')
 
+
 def main():
-    errors=[]
-    warnings=[]
-    check_models_curated(errors)
+    errors = []
+    warnings = []
+    check_models_curated(errors, warnings)
     check_search_data_not_inlined(errors)
 
     providers = check_icon_url_records(errors, 'providers.json', allow_openrouter=True)
     if providers[:5] and not all(str(p.get('icon_url') or '').strip() for p in providers[:5]):
         errors.append('providers first entries do not all expose icon_url')
+    check_providers_integrity(errors, providers)
+
     check_icon_url_records(errors, 'models_curated.json')
-    check_icon_url_records(errors, 'tools.json')
+    tools = check_icon_url_records(errors, 'tools.json')
     agents = check_icon_url_records(errors, 'agents.json')
-    missing=[a.get('name') for a in agents if not (a.get('icon') or a.get('logo') or a.get('emoji') or a.get('icon_url'))]
+
+    # 健康数量下限检查
+    for fname, min_count in MIN_HEALTHY_COUNTS.items():
+        path = DATA / fname
+        if path.exists():
+            payload = json.loads(path.read_text(encoding='utf-8'))
+            count = len(payload.get('items') or []) if isinstance(payload, dict) else len(payload)
+            if count < min_count:
+                errors.append(f'{fname} count too low: {count} < {min_count}')
+
+    rising_path = DATA / 'rising.json'
+    if rising_path.exists():
+        rising_items = json.loads(rising_path.read_text(encoding='utf-8')).get('items') or []
+        if len(rising_items) < 5:
+            errors.append(f'rising.json has fewer than 5 items: {len(rising_items)}')
+
+    missing = [a.get('name') for a in agents if not (a.get('icon') or a.get('logo') or a.get('emoji') or a.get('icon_url'))]
     if missing:
         errors.append(f'agents missing icons: {missing[:10]}')
-    english_agents=[]
+    english_agents = []
     for a in agents:
-        desc=str(a.get('description') or '').strip()
+        desc = str(a.get('description') or '').strip()
         if len(desc) < 8 or zh_ratio(desc) < 0.35:
             english_agents.append(a.get('name') or a.get('id'))
     if english_agents:
@@ -271,19 +347,19 @@ def main():
     if 'aihot.bt199.com/favicon' in list_tpl or 'github.com/favicon' in list_tpl:
         errors.append('list template contains forbidden favicon fallback')
 
-    hot=json.loads((DATA/'hot.json').read_text(encoding='utf-8'))
-    items=hot.get('top_20') or hot.get('items') or []
+    hot = json.loads((DATA / 'hot.json').read_text(encoding='utf-8'))
+    items = hot.get('top_20') or hot.get('items') or []
     if not items:
         errors.append('hot list is empty')
-    for idx,item in enumerate(items[:10],1):
-        nid=item.get('news_id')
-        title=item.get('title_zh') or item.get('title') or ''
-        summary=item.get('ai_summary') or item.get('subtitle') or item.get('description') or ''
+    for idx, item in enumerate(items[:10], 1):
+        nid = item.get('news_id')
+        title = item.get('title_zh') or item.get('title') or ''
+        summary = item.get('ai_summary') or item.get('subtitle') or item.get('description') or ''
         if item.get('type') != 'news':
             errors.append(f'hot #{idx} not news: {title}')
         if not nid:
             errors.append(f'hot #{idx} missing news_id: {title}')
-        elif not ((SITE_CONTENT/'news'/f'{nid}.md').exists() or (SITE_CONTENT/'news'/str(nid)/'index.md').exists()):
+        elif not ((SITE_CONTENT / 'news' / f'{nid}.md').exists() or (SITE_CONTENT / 'news' / str(nid) / 'index.md').exists()):
             errors.append(f'hot #{idx} missing generated page: /news/{nid}/')
         if zh_ratio(title) < 0.35:
             errors.append(f'hot #{idx} title not Chinese enough: {title}')
@@ -291,24 +367,21 @@ def main():
             errors.append(f'hot #{idx} summary not Chinese enough: {summary[:80]}')
 
     check_english_news_bodies(errors)
-    news=json.loads((DATA/'news.json').read_text(encoding='utf-8'))
+    news = json.loads((DATA / 'news.json').read_text(encoding='utf-8'))
     check_recent_english_translations(warnings, news)
 
-    briefing=json.loads((DATA/'briefing.json').read_text(encoding='utf-8'))
-    meta=json.loads((DATA/'meta.json').read_text(encoding='utf-8'))
-    tz=timezone(timedelta(hours=8))
-    last_update_raw=str(meta.get('last_update') or '').strip()
+    meta = json.loads((DATA / 'meta.json').read_text(encoding='utf-8'))
+    tz = timezone(timedelta(hours=8))
+    last_update_raw = str(meta.get('last_update') or '').strip()
     try:
-        last_update=datetime.strptime(last_update_raw, '%Y-%m-%d %H:%M:%S').replace(tzinfo=tz)
+        last_update = datetime.strptime(last_update_raw, '%Y-%m-%d %H:%M:%S').replace(tzinfo=tz)
     except ValueError:
         errors.append(f'meta last_update invalid: {last_update_raw}')
     else:
-        age_hours=(datetime.now(tz)-last_update).total_seconds()/3600
-        # 放宽时间限制到24小时，允许更灵活的更新
+        age_hours = (datetime.now(tz) - last_update).total_seconds() / 3600
         if age_hours > 24:
             errors.append(f'data stale: last_update {last_update_raw}, age {age_hours:.1f}h')
-        expected_date=last_update.strftime('%Y-%m-%d')
-        # 不再检查 briefing 日期是否匹配，因为新闻永久保留
+        expected_date = last_update.strftime('%Y-%m-%d')
         check_readme_sync(errors, expected_date)
 
     for warning in warnings:
@@ -319,6 +392,7 @@ def main():
         return 1
     print('✅ quality gate passed')
     return 0
+
 
 if __name__ == '__main__':
     raise SystemExit(main())

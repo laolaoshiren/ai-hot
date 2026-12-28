@@ -146,7 +146,7 @@ class NewsBodyLanguageTests(unittest.TestCase):
         self.assertIn('content_zh', updated[1])
         self.assertEqual(translate_mock.call_count, 1)
 
-    def test_enhancer_persists_cooldown_before_reporting_failure(self):
+    def test_enhancer_persists_cooldown_without_crashing_on_transient_failure(self):
         item = {
             'id': 'failed',
             'lang': 'en',
@@ -166,13 +166,66 @@ class NewsBodyLanguageTests(unittest.TestCase):
                 'translate',
                 return_value='The untranslated English response.',
             ), patch.object(news_article_enhance.time, 'sleep'):
-                with self.assertRaises(RuntimeError):
-                    news_article_enhance.enhance_news(limit=1)
+                # 默认非严格模式下记录冷却并不抛异常污染 aggregate.py
+                summary = news_article_enhance.enhance_news(limit=1)
+                self.assertIn('失败 1 条', summary)
+                self.assertIn('冷却状态', summary)
             updated = json.loads(news_path.read_text(encoding='utf-8'))[0]
 
         self.assertIn('translation_retry_after', updated)
         self.assertIn('正文翻译失败', updated['translation_error'])
         self.assertNotIn('content_zh', updated)
+
+    def test_enhancer_strict_mode_raises_on_failure(self):
+        item = {
+            'id': 'failed-strict',
+            'lang': 'en',
+            'title': 'Failed article',
+            'title_zh': '翻译失败的文章',
+            'summary': 'English summary',
+            'summary_zh': '这是一条中文摘要',
+            'ai_summary': '这是一条可用的中文摘要',
+            'content_text': 'The translation service keeps returning the original English article body.',
+        }
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            news_path = Path(tmpdir) / 'news.json'
+            news_path.write_text(json.dumps([item], ensure_ascii=False), encoding='utf-8')
+            with patch.object(news_article_enhance, 'NEWS_PATH', news_path), patch.object(
+                news_article_enhance,
+                'translate',
+                return_value='The untranslated English response.',
+            ), patch.object(news_article_enhance.time, 'sleep'):
+                with self.assertRaises(RuntimeError):
+                    news_article_enhance.enhance_news(limit=1, raise_on_failure=True)
+
+    def test_enhancer_populates_zh_fields_and_fixes_ai_terms(self):
+        items = [
+            {
+                'id': 'zh-item',
+                'lang': 'zh',
+                'title': '量子位：开源模型新突破',
+                'summary': '全新开源推理模型发布，大幅降低推理成本。',
+            }
+        ]
+        with tempfile.TemporaryDirectory() as tmpdir:
+            news_path = Path(tmpdir) / 'news.json'
+            news_path.write_text(json.dumps(items, ensure_ascii=False), encoding='utf-8')
+            with patch.object(news_article_enhance, 'NEWS_PATH', news_path):
+                news_article_enhance.enhance_news(limit=1)
+            updated = json.loads(news_path.read_text(encoding='utf-8'))[0]
+
+        self.assertEqual(updated['title_zh'], '量子位：开源模型新突破')
+        self.assertIn('全新开源推理模型发布', updated['ai_summary'])
+
+        fixed = news_article_enhance.fix_ai_translation_terms(
+            '拥抱脸与开放人工智能在百万代币上的编码代理与开放重量模型评测'
+        )
+        self.assertIn('Hugging Face', fixed)
+        self.assertIn('OpenAI', fixed)
+        self.assertIn('百万 Token', fixed)
+        self.assertIn('编程 Agent', fixed)
+        self.assertIn('开放权重模型', fixed)
 
     def test_long_body_translation_is_chunked(self):
         source = ('This sentence contains enough text to require another translation chunk. ' * 8).strip()

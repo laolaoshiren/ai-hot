@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+"""将 hot.json 中的新闻条目与 news.json 站内详情页精确关联（无写死历史规则）。"""
+
 import json
 import re
 from pathlib import Path
@@ -12,8 +14,6 @@ NEWS_PATH = DATA_DIR / 'news.json'
 def norm(text: str) -> str:
     text = str(text or '').lower().strip()
     text = re.sub(r'^[^\w\u4e00-\u9fff]+', '', text)
-    text = text.replace('一夜断供', '').replace('完整界面', 'ui').replace('深度伪造检测', 'likeness detection')
-    text = text.replace('原生互动故事创作平台', '').replace('政治应用', '选举').replace('负责人', '')
     text = re.sub(r'[\W_]+', '', text)
     return text
 
@@ -31,33 +31,24 @@ def enrich_hot_data():
     hot = json.loads(HOT_PATH.read_text(encoding='utf-8'))
     news = json.loads(NEWS_PATH.read_text(encoding='utf-8'))
 
-    by_url = {str(n.get('url', '')).rstrip('/'): n for n in news if n.get('id')}
+    news_by_id = {n.get('id'): n for n in news if n.get('id')}
+    by_url = {str(n.get('url', '')).rstrip('/'): n for n in news if n.get('id') and n.get('url')}
     items = hot.get('items') or hot.get('top_20') or hot.get('hot_list') or []
     matched = 0
-
-    special_rules = [
-        (lambda title: 'claude design' in title.lower(), 'd5c19f9f7a21'),
-        (lambda title: 'youtube' in title.lower() and ('伪造' in title or 'likeness' in title.lower()), '2d537bc7c412'),
-        (lambda title: '选举' in title or 'election' in title.lower() or '政治应用' in title, '314fefba7e73'),
-        (lambda title: 'john ternus' in title.lower(), '7faac906f243'),
-    ]
-    news_by_id = {n.get('id'): n for n in news if n.get('id')}
 
     for item in items:
         if item.get('type') != 'news':
             continue
         candidate = None
-        raw_title = str(item.get('title') or '')
-        for matcher, forced_id in special_rules:
-            if matcher(raw_title) and forced_id in news_by_id:
-                candidate = news_by_id[forced_id]
-                break
+        existing_id = item.get('news_id')
+        if existing_id and existing_id in news_by_id:
+            candidate = news_by_id[existing_id]
         url = str(item.get('url', '')).rstrip('/')
         if url and not candidate:
             candidate = by_url.get(url)
         if not candidate:
-            item_title = norm(item.get('title'))
-            raw_item_title = str(item.get('title') or '')
+            item_title = norm(item.get('title_zh') or item.get('title'))
+            raw_item_title = str(item.get('title_zh') or item.get('title') or '')
             best = None
             best_score = 0
             for n in news:
@@ -75,9 +66,15 @@ def enrich_hot_data():
             if not candidate and best_score >= 3:
                 candidate = best
         if candidate:
-            item['news_id'] = candidate.get('id')
-            item['internal_url'] = f"https://aihot.bt199.com/news/{candidate.get('id')}/"
-            item['ai_summary'] = candidate.get('ai_summary') or candidate.get('summary_zh') or candidate.get('summary') or item.get('subtitle', '')
+            cid = candidate.get('id')
+            item['news_id'] = cid
+            item['internal_url'] = f"https://aihot.bt199.com/news/{cid}/"
+            item['ai_summary'] = (
+                candidate.get('ai_summary')
+                or candidate.get('summary_zh')
+                or candidate.get('summary')
+                or item.get('subtitle', '')
+            )[:120]
             item['title_zh'] = candidate.get('title_zh') or candidate.get('title') or item.get('title', '')
             matched += 1
 

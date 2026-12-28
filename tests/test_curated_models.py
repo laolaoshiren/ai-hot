@@ -54,6 +54,37 @@ class ResolveLatestOpenRouterIdTests(unittest.TestCase):
             'openai/gpt-6-astra',
         )
 
+    def test_mini_token_does_not_reject_gemini_flagship(self):
+        models = self._models(
+            ('google/gemini-3.8-flash', 'Google: Gemini 3.8 Flash', 100),
+            ('google/gemini-helium', 'Google: Gemini Helium', 200),
+        )
+        self.assertEqual(
+            gcm.resolve_latest_openrouter_id(models, 'google', 'gemini', 'flagship'),
+            'google/gemini-helium',
+        )
+
+    def test_curated_specs_have_no_hardcoded_openrouter_versions_or_dates(self):
+        for spec in gcm.CURATED_ITEMS:
+            self.assertNotEqual(spec.get('source'), 'openrouter', f'发现写死 OpenRouter ID: {spec}')
+            self.assertNotEqual(spec.get('source'), 'huggingface', f'发现写死 HF URL: {spec}')
+            blob = f"{spec.get('why', '')} {spec.get('why_role', '')}"
+            self.assertIsNone(re.search(r'202\d-\d{2}', blob), f'发现写死日期文案: {blob}')
+
+    def test_hf_dynamic_selector_skips_gguf_and_picks_official_flagship(self):
+        hf_map = {
+            'https://huggingface.co/unsloth/Qwen4-35B-GGUF': {
+                'name': 'unsloth/Qwen4-35B-GGUF', 'author': 'unsloth', 'likes': 9999,
+                'pipeline_tag': 'text-generation', 'created_at': '2026-12-10T00:00:00Z',
+            },
+            'https://huggingface.co/Qwen/Qwen4-35B-A3B': {
+                'name': 'Qwen/Qwen4-35B-A3B', 'author': 'Qwen', 'likes': 4500,
+                'pipeline_tag': 'image-text-to-text', 'created_at': '2026-12-03T00:00:00Z',
+            },
+        }
+        picked = gcm.resolve_latest_hf_url(hf_map, {'authors': ['qwen'], 'min_likes': 500})
+        self.assertEqual(picked, 'https://huggingface.co/Qwen/Qwen4-35B-A3B')
+
 
 class CleanNameTests(unittest.TestCase):
     def test_strips_arbitrary_provider_prefix(self):

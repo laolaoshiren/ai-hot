@@ -1,15 +1,32 @@
 {
   "date": "2026-12-29",
-  "content": "本期汇总近 20 条最新 AI 动态（主要来自 量子位、The Verge AI、V2EX），关注焦点包括：「特朗普拒绝签署更严格的人工智能出口管制法案，但将让它成为法律」、「2026 年是人工智能永远改变安全的一年」、「SomebodyGPT – 人类取代人工智能」。",
+  "content": "本期追踪近 20 条 AI 一线动态（主要来自 IT之家、Hacker News、The Decoder），核心聚焦前沿模型与开源、算力芯片与政策安全，重点关注：「新基准显示，模糊的提示阻碍了您的人工智能编程 Agent」、「特朗普拒绝签署更严格的人工智能出口管制法案，但将让它成为法律」、「1B DiT＋三项技术创新，昆仑万维将AI人声演唱推向毫秒级生成时代」。",
   "news_count": 20,
   "sources": {
-    "The Verge AI": 4,
-    "Ars Technica AI": 1,
-    "Hacker News AI": 3,
-    "MIT Tech Review": 1,
-    "量子位": 5,
-    "V2EX": 4,
-    "TechCrunch AI": 2
+    "Hacker News": 5,
+    "The Decoder": 3,
+    "IT之家": 8,
+    "The Verge AI": 2,
+    "雷锋网": 1,
+    "Ars Technica AI": 1
   },
+  "themes": [
+    {
+      "name": "前沿模型与开源",
+      "count": 10
+    },
+    {
+      "name": "算力芯片与政策安全",
+      "count": 4
+    },
+    {
+      "name": "行业与应用动态",
+      "count": 3
+    },
+    {
+      "name": "产品应用与多模态",
+      "count": 2
+    }
+  ],
   "emoji": "⚡"
 }

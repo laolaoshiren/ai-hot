@@ -15,13 +15,13 @@ def track_github_trending():
     if not os.path.exists(projects_path):
         return "无项目数据，跳过"
 
-    with open(projects_path) as f:
+    with open(projects_path, "r", encoding="utf-8") as f:
         projects = json.load(f)
 
     # 加载上次的 stars 记录
     prev_trending = {}
     if os.path.exists(trending_path):
-        with open(trending_path) as f:
+        with open(trending_path, "r", encoding="utf-8") as f:
             prev_trending = {t["id"]: t for t in json.load(f).get("rankings", [])}
 
     now = datetime.now().isoformat()

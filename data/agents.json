@@ -10,7 +10,9 @@
     "trending": true,
     "icon": "🦞",
     "stars": 362093,
-    "icon_url": "https://github.com/openclaw.png?size=128"
+    "icon_url": "https://github.com/openclaw.png?size=128",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "hermes-agent",
@@ -23,31 +25,37 @@
     "trending": true,
     "icon": "🤖",
     "stars": 109378,
-    "icon_url": "https://github.com/NousResearch.png?size=128"
+    "icon_url": "https://github.com/NousResearch.png?size=128",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "claude-code",
     "name": "Claude Code",
-    "url": "https://docs.anthropic.com/en/docs/claude-code",
+    "url": "https://code.claude.com/docs/en/overview",
     "description": "Anthropic CLI编程智能体，终端内全自主编程",
     "type": "编程 Agent",
     "pricing": "API按量",
     "difficulty": 2,
     "trending": true,
     "icon": "🟠",
-    "icon_url": "https://www.google.com/s2/favicons?domain=anthropic.com&sz=64"
+    "icon_url": "https://www.google.com/s2/favicons?domain=anthropic.com&sz=64",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "cursor-agent",
     "name": "Cursor Agent",
-    "url": "https://cursor.sh",
+    "url": "https://cursor.com",
     "description": "Cursor内置Agent模式，后台自主完成复杂编码任务",
     "type": "编程 Agent",
     "pricing": "Pro $20/月",
     "difficulty": 1,
     "trending": true,
     "icon": "⌨️",
-    "icon_url": "https://www.google.com/s2/favicons?domain=cursor.com&sz=64"
+    "icon_url": "https://www.google.com/s2/favicons?domain=cursor.com&sz=64",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "codex-agent",
@@ -55,11 +63,13 @@
     "url": "https://chatgpt.com",
     "description": "OpenAI内置编程智能体，可在沙盒中执行代码",
     "type": "编程 Agent",
-    "pricing": "ChatGPT Pro $200/月",
+    "pricing": "ChatGPT Plus / Pro 订阅可用",
     "difficulty": 1,
     "trending": true,
     "icon": "🟢",
-    "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64"
+    "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "devin",
@@ -71,7 +81,9 @@
     "difficulty": 2,
     "trending": true,
     "icon": "🧑‍💻",
-    "icon_url": "https://www.google.com/s2/favicons?domain=devin.ai&sz=64"
+    "icon_url": "https://www.google.com/s2/favicons?domain=devin.ai&sz=64",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "swe-agent",
@@ -83,7 +95,9 @@
     "difficulty": 3,
     "icon": "🔬",
     "stars": 19030,
-    "icon_url": "https://github.com/princeton-nlp.png?size=128"
+    "icon_url": "https://github.com/princeton-nlp.png?size=128",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "gpt-researcher",
@@ -96,7 +110,9 @@
     "trending": true,
     "icon": "🔍",
     "stars": 26601,
-    "icon_url": "https://github.com/assafelovic.png?size=128"
+    "icon_url": "https://github.com/assafelovic.png?size=128",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "storm",
@@ -108,7 +124,9 @@
     "difficulty": 2,
     "icon": "🌪️",
     "stars": 28100,
-    "icon_url": "https://github.com/stanford-oval.png?size=128"
+    "icon_url": "https://github.com/stanford-oval.png?size=128",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "open-deep-research",
@@ -121,7 +139,9 @@
     "trending": true,
     "icon": "🤗",
     "stars": 26805,
-    "icon_url": "https://github.com/huggingface.png?size=128"
+    "icon_url": "https://github.com/huggingface.png?size=128",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "autogpt",
@@ -133,7 +153,9 @@
     "difficulty": 3,
     "icon": "🚀",
     "stars": 183662,
-    "icon_url": "https://github.com/Significant-Gravitas.png?size=128"
+    "icon_url": "https://github.com/Significant-Gravitas.png?size=128",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "babyagi",
@@ -145,7 +167,9 @@
     "difficulty": 3,
     "icon": "👶",
     "stars": 22235,
-    "icon_url": "https://github.com/yoheinakajima.png?size=128"
+    "icon_url": "https://github.com/yoheinakajima.png?size=128",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "agentgpt",
@@ -156,7 +180,9 @@
     "pricing": "免费 + Pro",
     "difficulty": 1,
     "icon": "🤖",
-    "icon_url": "https://www.google.com/s2/favicons?domain=agentgpt.reworkd.ai&sz=64"
+    "icon_url": "https://www.google.com/s2/favicons?domain=agentgpt.reworkd.ai&sz=64",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "superagi",
@@ -168,7 +194,9 @@
     "difficulty": 3,
     "icon": "⚡",
     "stars": 17473,
-    "icon_url": "https://github.com/TransformerOptimus.png?size=128"
+    "icon_url": "https://github.com/TransformerOptimus.png?size=128",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "crewai",
@@ -181,7 +209,9 @@
     "trending": true,
     "icon": "👥",
     "stars": 49499,
-    "icon_url": "https://github.com/crewAIInc.png?size=128"
+    "icon_url": "https://github.com/crewAIInc.png?size=128",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok"
   },
   {
     "id": "metagpt",
@@ -712,7 +742,11 @@
     "source": "github",
     "last_seen": "2026-04-24T08:21:10.188701",
     "icon": "⚡",
-    "icon_url": "https://github.com/snarktank.png?size=128"
+    "icon_url": "https://github.com/snarktank.png?size=128",
+    "stars": 22526,
+    "stars_updated_at": "2026-12-29T04:25:37",
+    "link_status": "ok",
+    "created_at": "2026-01-07T14:45:10Z"
   },
   {
     "id": "pentagi",
@@ -725,7 +759,11 @@
     "source": "github",
     "last_seen": "2026-04-24T08:21:10.188713",
     "icon": "⚡",
-    "icon_url": "https://github.com/vxcontrol.png?size=128"
+    "icon_url": "https://github.com/vxcontrol.png?size=128",
+    "stars": 37137,
+    "stars_updated_at": "2026-12-29T04:25:37",
+    "link_status": "ok",
+    "created_at": "2025-01-06T22:22:48Z"
   },
   {
     "id": "agent-skills",
@@ -738,7 +776,11 @@
     "source": "github",
     "last_seen": "2026-04-24T08:21:11.145867",
     "icon": "🛠️",
-    "icon_url": "https://github.com/addyosmani.png?size=128"
+    "icon_url": "https://github.com/addyosmani.png?size=128",
+    "stars": 127169,
+    "stars_updated_at": "2026-12-29T04:25:37",
+    "link_status": "ok",
+    "created_at": "2026-02-15T20:20:26Z"
   },
   {
     "id": "cmux",
@@ -751,7 +793,11 @@
     "source": "github",
     "last_seen": "2026-04-24T08:21:11.145883",
     "icon": "🛠️",
-    "icon_url": "https://github.com/manaflow-ai.png?size=128"
+    "icon_url": "https://github.com/manaflow-ai.png?size=128",
+    "stars": 29340,
+    "stars_updated_at": "2026-12-29T04:25:37",
+    "link_status": "ok",
+    "created_at": "2026-01-28T10:03:24Z"
   },
   {
     "id": "figma-context-mcp",
@@ -764,7 +810,11 @@
     "source": "github",
     "last_seen": "2026-04-24T08:21:11.145887",
     "icon": "🛠️",
-    "icon_url": "https://github.com/GLips.png?size=128"
+    "icon_url": "https://github.com/GLips.png?size=128",
+    "stars": 16508,
+    "stars_updated_at": "2026-12-29T04:25:37",
+    "link_status": "ok",
+    "created_at": "2025-02-13T02:55:06Z"
   },
   {
     "id": "ai-website-cloner-template",
@@ -777,20 +827,28 @@
     "source": "github",
     "last_seen": "2026-04-24T08:21:11.145890",
     "icon": "🛠️",
-    "icon_url": "https://github.com/JCodesMore.png?size=128"
+    "icon_url": "https://github.com/JCodesMore.png?size=128",
+    "stars": 41600,
+    "stars_updated_at": "2026-12-29T04:25:37",
+    "link_status": "ok",
+    "created_at": "2026-03-13T11:14:39Z"
   },
   {
     "id": "botsharp",
     "name": "Botsharp",
     "url": "https://github.com/SciSharp/BotSharp",
     "description": "基于 .NET 的多 Agent 框架，适合构建企业级对话机器人和自动化业务流程。",
-    "type": "多Agent Agent",
+    "type": "多 Agent",
     "pricing": "开源免费",
     "difficulty": 2,
     "source": "github",
     "last_seen": "2026-04-24T08:21:12.090146",
     "icon": "🤖",
-    "icon_url": "https://github.com/SciSharp.png?size=128"
+    "icon_url": "https://github.com/SciSharp.png?size=128",
+    "stars": 3127,
+    "stars_updated_at": "2026-12-29T04:25:37",
+    "link_status": "ok",
+    "created_at": "2017-12-17T13:51:22Z"
   },
   {
     "id": "llmstack",
@@ -803,7 +861,11 @@
     "source": "github",
     "last_seen": "2026-04-24T08:21:12.090157",
     "icon": "🛠️",
-    "icon_url": "https://github.com/trypromptly.png?size=128"
+    "icon_url": "https://github.com/trypromptly.png?size=128",
+    "stars": 2307,
+    "stars_updated_at": "2026-12-29T04:25:37",
+    "link_status": "ok",
+    "created_at": "2023-08-06T00:39:25Z"
   },
   {
     "id": "memora",
@@ -816,7 +878,11 @@
     "source": "github",
     "last_seen": "2026-04-24T08:21:13.127162",
     "icon": "🤖",
-    "icon_url": "https://github.com/ELZAI.png?size=128"
+    "icon_url": "https://github.com/ELZAI.png?size=128",
+    "stars": 98,
+    "stars_updated_at": "2026-12-29T04:25:37",
+    "link_status": "ok",
+    "created_at": "2024-12-19T13:34:06Z"
   },
   {
     "id": "awesome-claw",
@@ -829,7 +895,11 @@
     "source": "github",
     "last_seen": "2026-04-24T08:21:13.127173",
     "icon": "🤖",
-    "icon_url": "https://github.com/sameeerkashyap.png?size=128"
+    "icon_url": "https://github.com/sameeerkashyap.png?size=128",
+    "stars": 66,
+    "stars_updated_at": "2026-12-29T04:25:37",
+    "link_status": "ok",
+    "created_at": "2026-02-19T06:00:03Z"
   },
   {
     "id": "cpprag",
@@ -842,7 +912,11 @@
     "source": "github",
     "last_seen": "2026-04-24T08:21:13.127176",
     "icon": "🛠️",
-    "icon_url": "https://github.com/dimitrovakulenko.png?size=128"
+    "icon_url": "https://github.com/dimitrovakulenko.png?size=128",
+    "stars": 8,
+    "stars_updated_at": "2026-12-29T04:25:37",
+    "link_status": "ok",
+    "created_at": "2024-10-11T18:40:42Z"
   },
   {
     "id": "agent",
@@ -855,7 +929,11 @@
     "source": "github",
     "last_seen": "2026-04-24T08:21:13.127181",
     "icon": "🤖",
-    "icon_url": "https://github.com/heelenzhang.png?size=128"
+    "icon_url": "https://github.com/heelenzhang.png?size=128",
+    "stars": 6,
+    "stars_updated_at": "2026-12-29T04:25:37",
+    "link_status": "ok",
+    "created_at": "2022-08-02T11:14:55Z"
   },
   {
     "id": "agentbigbrain",
@@ -868,20 +946,28 @@
     "source": "github",
     "last_seen": "2026-04-24T08:21:13.127188",
     "icon": "⚡",
-    "icon_url": "https://github.com/AgentBigBrain.png?size=128"
+    "icon_url": "https://github.com/AgentBigBrain.png?size=128",
+    "stars": 7,
+    "stars_updated_at": "2026-12-29T04:25:37",
+    "link_status": "ok",
+    "created_at": "2026-03-04T03:44:33Z"
   },
   {
     "id": "ragflow",
     "name": "Ragflow",
     "url": "https://github.com/infiniflow/ragflow",
     "description": "开源 RAG 引擎，支持知识库检索增强生成，适合构建企业问答和文档型 AI Agent。",
-    "type": "AI Agent",
+    "type": "研究 Agent",
     "pricing": "开源免费",
     "difficulty": 2,
     "source": "github",
     "last_seen": "2026-04-24T08:21:14.050225",
     "icon": "🤖",
-    "icon_url": "https://github.com/infiniflow.png?size=128"
+    "icon_url": "https://github.com/infiniflow.png?size=128",
+    "stars": 96223,
+    "stars_updated_at": "2026-12-29T04:25:37",
+    "link_status": "ok",
+    "created_at": "2023-12-12T06:13:13Z"
   },
   {
     "id": "cc-switch",
@@ -894,7 +980,11 @@
     "source": "github",
     "last_seen": "2026-04-24T08:21:14.050236",
     "icon": "🛠️",
-    "icon_url": "https://github.com/farion1231.png?size=128"
+    "icon_url": "https://github.com/farion1231.png?size=128",
+    "stars": 164697,
+    "stars_updated_at": "2026-12-29T04:25:37",
+    "link_status": "ok",
+    "created_at": "2025-08-04T14:16:16Z"
   },
   {
     "id": "awesome-openclaw-skills",
@@ -1170,19 +1260,6 @@
     "last_seen": "2026-11-26T18:54:53.471202"
   },
   {
-    "id": "virtual-card-usdt-browser-agent-applepay-vcc-sandbox",
-    "name": "Virtual Card Usdt Browser Agent Applepay Vcc Sandbox",
-    "url": "https://github.com/MarchelloBruckman875170/virtual-card-usdt-browser-agent-applepay-vcc-sandbox",
-    "description": "GitHub 开源 自动化 Agent 项目，提供自动化智能体能力与可扩展工作流支持",
-    "type": "自动化 Agent",
-    "icon": "⚡",
-    "icon_url": "https://github.com/MarchelloBruckman875170.png?size=128",
-    "pricing": "开源免费",
-    "difficulty": 2,
-    "source": "github",
-    "last_seen": "2026-11-26T18:54:54.326744"
-  },
-  {
     "id": "agent-benchmark",
     "name": "Agent Benchmark",
     "url": "https://github.com/reflex-dev/agent-benchmark",
@@ -1194,5 +1271,290 @@
     "difficulty": 2,
     "source": "github",
     "last_seen": "2026-11-26T18:54:54.856266"
+  },
+  {
+    "id": "ruflo",
+    "name": "Ruflo",
+    "url": "https://github.com/ruvnet/ruflo",
+    "description": "🌊 原始特工安全带。部署智能多人群体、协调自主工作流程并构建对话式人工智能系统。具有自适应记忆、自学习功能",
+    "type": "编程 Agent",
+    "icon": "🛠️",
+    "icon_url": "https://github.com/ruvnet.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 85537,
+    "created_at": "2025-06-02T21:24:20Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:22.891220"
+  },
+  {
+    "id": "weknora",
+    "name": "Weknora",
+    "url": "https://github.com/Tencent/WeKnora",
+    "description": "开源LLM知识平台：将原始文档变成可查询的RAG、自主推理代理和自我维护的Wiki。",
+    "type": "研究 Agent",
+    "icon": "📚",
+    "icon_url": "https://github.com/Tencent.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 40196,
+    "created_at": "2025-07-22T08:01:23Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:23.252176"
+  },
+  {
+    "id": "superpowers",
+    "name": "Superpowers",
+    "url": "https://github.com/obra/superpowers",
+    "description": "有效的代理技能框架和软件开发方法。",
+    "type": "编程 Agent",
+    "icon": "🛠️",
+    "icon_url": "https://github.com/obra.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 344989,
+    "created_at": "2025-10-09T19:45:18Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:24.412046"
+  },
+  {
+    "id": "ponytail",
+    "name": "Ponytail",
+    "url": "https://github.com/DietrichGebert/ponytail",
+    "description": "让你的AI Agent像房间里最懒的高级开发人员一样思考。最好的代码是你从未编写过的代码。",
+    "type": "编程 Agent",
+    "icon": "🛠️",
+    "icon_url": "https://github.com/DietrichGebert.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 221100,
+    "created_at": "2026-06-12T00:52:37Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:24.785750"
+  },
+  {
+    "id": "system-prompts-and-models-of-ai-tools",
+    "name": "System Prompts And Models Of Ai Tools",
+    "url": "https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools",
+    "description": "GitHub 开源 编程 Agent 项目，支持基于大模型的自主任务执行与可扩展工作流",
+    "type": "编程 Agent",
+    "icon": "🛠️",
+    "icon_url": "https://github.com/x1xhlol.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 145295,
+    "created_at": "2025-03-05T16:38:29Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:25.373582"
+  },
+  {
+    "id": "taste-skill",
+    "name": "Taste Skill",
+    "url": "https://github.com/Leonxlnx/taste-skill",
+    "description": "赋予编程 Agent品味的代理技能：艺术指导、参考图像和浏览器检查，而不是通用的 AI 页面",
+    "type": "编程 Agent",
+    "icon": "🛠️",
+    "icon_url": "https://github.com/Leonxlnx.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 134567,
+    "created_at": "2026-02-19T21:44:05Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:25.719816"
+  },
+  {
+    "id": "impeccable",
+    "name": "Impeccable",
+    "url": "https://github.com/pbakaus/impeccable",
+    "description": "编程 Agent的设计词汇。更加优雅和大胆地进行引导，通过批评和审计进行审查，在人工智能发布之前抓住它。",
+    "type": "编程 Agent",
+    "icon": "🛠️",
+    "icon_url": "https://github.com/pbakaus.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 132147,
+    "created_at": "2025-11-16T01:52:04Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:26.068265"
+  },
+  {
+    "id": "openai-agents-python",
+    "name": "Openai Agents Python",
+    "url": "https://github.com/openai/openai-agents-python",
+    "description": "用于多Agent 工作流的轻量级、强大的框架",
+    "type": "自动化 Agent",
+    "icon": "⚡",
+    "icon_url": "https://github.com/openai.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 31631,
+    "created_at": "2025-03-11T03:42:36Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:27.379579"
+  },
+  {
+    "id": "haystack",
+    "name": "Haystack",
+    "url": "https://github.com/deepset-ai/haystack",
+    "description": "开源 AI 编排框架，用于构建上下文工程、生产就绪的 LLM 应用程序。通过对 r 的显式控制来设计模块化管道和Agent 工作流",
+    "type": "研究 Agent",
+    "icon": "📚",
+    "icon_url": "https://github.com/deepset-ai.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 27341,
+    "created_at": "2019-11-14T09:05:28Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:28.110070"
+  },
+  {
+    "id": "swarm",
+    "name": "Swarm",
+    "url": "https://github.com/openai/swarm",
+    "description": "探索符合人体工程学、轻量级多代理编排的教育框架。由 OpenAI 解决方案团队管理。",
+    "type": "自动化 Agent",
+    "icon": "⚡",
+    "icon_url": "https://github.com/openai.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 22397,
+    "created_at": "2024-02-22T20:53:54Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:29.366859"
+  },
+  {
+    "id": "freebuff",
+    "name": "Freebuff",
+    "url": "https://github.com/CodebuffAI/freebuff",
+    "description": "适用于桌面、终端 (CLI)、浏览器和全栈应用程序部署的免费无限 AI 编程 Agent — 以及 Buffy 个人 AI 助手。超过 100 万开发者使用。",
+    "type": "编程 Agent",
+    "icon": "🛠️",
+    "icon_url": "https://github.com/CodebuffAI.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 15220,
+    "created_at": "2024-07-09T21:21:56Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:30.577217"
+  },
+  {
+    "id": "nanobrowser",
+    "name": "Nanobrowser",
+    "url": "https://github.com/nanobrowser/nanobrowser",
+    "description": "用于网络自动化的开源AI Agent。使用真实的登录浏览器自动执行日常任务。",
+    "type": "自动化 Agent",
+    "icon": "⚡",
+    "icon_url": "https://github.com/nanobrowser.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 14685,
+    "created_at": "2024-12-31T08:11:27Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:31.395189"
+  },
+  {
+    "id": "browserless",
+    "name": "Browserless",
+    "url": "https://github.com/browserless/browserless",
+    "description": "Docker 中用于 Puppeteer、Playwright 和 AI 代理的自托管无头浏览器。或者使用我们的云。",
+    "type": "浏览器 Agent",
+    "icon": "🌐",
+    "icon_url": "https://github.com/browserless.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 14075,
+    "created_at": "2017-11-17T04:35:31Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:31.981167"
+  },
+  {
+    "id": "noca",
+    "name": "Noca",
+    "url": "https://github.com/NVIDIA/NOCA",
+    "description": "NVIDIA 开放计算机代理 (NOCA)：计算机使用代理和 CLI，用于隔离目标计算机上的桌面、浏览器和终端工作流程。",
+    "type": "自动化 Agent",
+    "icon": "⚡",
+    "icon_url": "https://github.com/NVIDIA.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 13988,
+    "created_at": "2026-07-21T22:04:12Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:32.360279"
+  },
+  {
+    "id": "ecc",
+    "name": "Ecc",
+    "url": "https://github.com/affaan-m/ECC",
+    "description": "代理利用性能优化系统。 Claude Code、Codex、Opencode、Cursor 等的技能、直觉、记忆、安全性和研究优先的开发。",
+    "type": "编程 Agent",
+    "icon": "🛠️",
+    "icon_url": "https://github.com/affaan-m.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 330953,
+    "created_at": "2026-01-18T00:51:51Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:34.058199"
+  },
+  {
+    "id": "tradingagents",
+    "name": "Tradingagents",
+    "url": "https://github.com/TauricResearch/TradingAgents",
+    "description": "GitHub 开源 研究 Agent 项目，支持基于大模型的自主任务执行与可扩展工作流",
+    "type": "研究 Agent",
+    "icon": "📚",
+    "icon_url": "https://github.com/TauricResearch.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 127674,
+    "created_at": "2024-12-28T03:31:08Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:34.408795"
+  },
+  {
+    "id": "deer-flow",
+    "name": "Deer Flow",
+    "url": "https://github.com/bytedance/deer-flow",
+    "description": "一个开源的长期 SuperAgent 工具，用于研究、编码和创建。借助沙箱、内存、工具、技能、子代理和消息网关，它可以处理不同的情况。",
+    "type": "编程 Agent",
+    "icon": "🛠️",
+    "icon_url": "https://github.com/bytedance.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 87067,
+    "created_at": "2025-05-07T02:50:19Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:35.130834"
+  },
+  {
+    "id": "khoj",
+    "name": "Khoj",
+    "url": "https://github.com/khoj-ai/khoj",
+    "description": "您的私人人工智能第二大脑。从网络和文档中获取答案。构建自定义代理、安排自动化、进行深入研究。将任何在线或本地大语言模型转变为您的个人 A",
+    "type": "编程 Agent",
+    "icon": "🛠️",
+    "icon_url": "https://github.com/khoj-ai.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 38558,
+    "created_at": "2021-08-16T01:48:44Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:35.574261"
+  },
+  {
+    "id": "agent-reach",
+    "name": "Agent Reach",
+    "url": "https://github.com/Panniantong/Agent-Reach",
+    "description": "GitHub 开源 研究 Agent 项目，支持基于大模型的自主任务执行与可扩展工作流",
+    "type": "研究 Agent",
+    "icon": "📚",
+    "icon_url": "https://github.com/Panniantong.png?size=128",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "stars": 128461,
+    "created_at": "2026-02-24T02:10:24Z",
+    "source": "github",
+    "last_seen": "2026-12-29T04:25:37.238690"
   }
 ]

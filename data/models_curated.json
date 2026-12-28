@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-28T15:58:51.330799",
-  "total": 33,
+  "updated_at": "2026-12-29T04:26:00.919810",
+  "total": 36,
   "categories": [
     {
       "id": "top",
       "name": "🔥 顶级通用大模型",
       "subtitle": "现在最值得关注、综合能力最强的一线模型",
-      "count": 7
+      "count": 8
     },
     {
       "id": "coding",
@@ -24,7 +24,7 @@
       "id": "image",
       "name": "🎨 图像生成主力",
       "subtitle": "当前最常用、效果最稳的一线生图模型",
-      "count": 3
+      "count": 4
     },
     {
       "id": "video",
@@ -42,41 +42,107 @@
       "id": "watch",
       "name": "🧪 值得关注的新锐模型",
       "subtitle": "还在快速爬升、值得盯着看的新一代模型",
-      "count": 6
+      "count": 7
     }
   ],
   "items": [
     {
       "category": "top",
       "source": "OpenRouter",
-      "name": "GPT-6.2 Cyber",
+      "name": "GPT-6.3 Astra",
       "provider": "OpenAI",
-      "url": "https://openrouter.ai/openai/gpt-6.2-cyber",
-      "freshness": "2026-12-21",
+      "url": "https://openrouter.ai/openai/gpt-6.3-astra",
+      "freshness": "2026-12-11",
       "badge": "综合王者",
-      "why": "OpenAI 最新一线通用主力，推理、写作、执行力都很强",
+      "why": "OpenAI 最新一代通用主力，推理、写作与复杂任务执行力全面领先（1.1M 上下文，API $8 / $40 per 1M）",
       "meta": "1.1M 上下文",
       "tags": [
-        "文本"
+        "多模态",
+        "文本",
+        "图像",
+        "音频"
       ],
+      "context_length": 1050000,
+      "pricing_display": "$8 / $40 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64"
     },
     {
       "category": "top",
       "source": "OpenRouter",
-      "name": "Claude Fable 5.2",
+      "name": "Claude Opus 5.6",
       "provider": "Anthropic",
-      "url": "https://openrouter.ai/anthropic/claude-fable-5.2",
-      "freshness": "2026-11-09",
+      "url": "https://openrouter.ai/anthropic/claude-opus-5.6",
+      "freshness": "2026-12-21",
       "badge": "长文与复杂任务",
-      "why": "Anthropic 当前旗舰线，复杂任务稳定性强，长上下文和专业写作很能打",
+      "why": "Anthropic 最新旗舰线，擅长复杂推理、长文写作与深度工程分析（1M 上下文，API $4 / $20 per 1M）",
       "meta": "1M 上下文",
       "tags": [
         "多模态",
         "文本",
         "图像"
       ],
+      "context_length": 1000000,
+      "pricing_display": "$4 / $20 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=anthropic.com&sz=64"
+    },
+    {
+      "category": "top",
+      "source": "OpenRouter",
+      "name": "Gemini Helium",
+      "provider": "Google",
+      "url": "https://openrouter.ai/google/gemini-helium",
+      "freshness": "2026-12-18",
+      "badge": "谷歌主力",
+      "why": "Google 最新原生多模态主力，长上下文与音视频图文理解俱佳（1M 上下文，API $1.5 / $7.5 per 1M）",
+      "meta": "1M 上下文",
+      "tags": [
+        "多模态",
+        "文本",
+        "图像",
+        "视频"
+      ],
+      "context_length": 1048576,
+      "pricing_display": "$1.5 / $7.5 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=google.com&sz=64"
+    },
+    {
+      "category": "top",
+      "source": "OpenRouter",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "provider": "DeepSeek",
+      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+      "freshness": "2026-12-14",
+      "badge": "国产高性价比旗舰",
+      "why": "DeepSeek 当前最新主力，推理与通用能力强且 API 定价极具性价比（1M 上下文，API $0.02 / $0.1 per 1M）",
+      "meta": "1M 上下文",
+      "tags": [
+        "多模态",
+        "文本",
+        "图像"
+      ],
+      "context_length": 1048576,
+      "pricing_display": "$0.02 / $0.1 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=deepseek.com&sz=64"
+    },
+    {
+      "category": "top",
+      "source": "OpenRouter",
+      "name": "Qwen4 Max",
+      "provider": "Qwen",
+      "url": "https://openrouter.ai/qwen/qwen4-max",
+      "freshness": "2026-11-16",
+      "badge": "通义旗舰",
+      "why": "阿里云通义千问最新旗舰线，中文理解、推理与代码能力均衡（1M 上下文，API $1.42 / $4.27 per 1M）",
+      "meta": "1M 上下文",
+      "tags": [
+        "多模态",
+        "文本",
+        "图像",
+        "视频"
+      ],
+      "context_length": 1000000,
+      "pricing_display": "$1.42 / $4.27 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=qwenlm.github.io&sz=64"
     },
     {
       "category": "top",
@@ -86,32 +152,17 @@
       "url": "https://openrouter.ai/z-ai/glm-5.4",
       "freshness": "2026-12-02",
       "badge": "国产主力",
-      "why": "智谱当前一代通用旗舰模型，通用与编程能力兼顾",
-      "meta": "1.0M 上下文",
+      "why": "智谱最新一代通用旗舰模型，中文与 Agent 工具调用兼顾（1M 上下文，API $1.4 / $4.4 per 1M）",
+      "meta": "1M 上下文",
       "tags": [
         "多模态",
         "文本",
         "图像",
         "视频"
       ],
+      "context_length": 1048576,
+      "pricing_display": "$1.4 / $4.4 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=z.ai&sz=64"
-    },
-    {
-      "category": "top",
-      "source": "OpenRouter",
-      "name": "DeepSeek V4.1 Flash",
-      "provider": "DeepSeek",
-      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
-      "freshness": "2026-09-10",
-      "badge": "国产旗舰",
-      "why": "DeepSeek 当前主力：官方已把 V4-Pro 的请求全部路由到 V4.1-Flash，速度与性价比更优",
-      "meta": "1.0M 上下文",
-      "tags": [
-        "多模态",
-        "文本",
-        "图像"
-      ],
-      "icon_url": "https://www.google.com/s2/favicons?domain=deepseek.com&sz=64"
     },
     {
       "category": "top",
@@ -121,25 +172,7 @@
       "url": "https://openrouter.ai/minimax/minimax-m4",
       "freshness": "2026-12-03",
       "badge": "国产长上下文主力",
-      "why": "MiniMax 当前旗舰通用线，国产长上下文一线主力",
-      "meta": "1.0M 上下文",
-      "tags": [
-        "多模态",
-        "文本",
-        "图像",
-        "视频"
-      ],
-      "icon_url": "https://www.google.com/s2/favicons?domain=minimax.io&sz=64"
-    },
-    {
-      "category": "top",
-      "source": "OpenRouter",
-      "name": "Qwen3.8 Max (0902)",
-      "provider": "Qwen",
-      "url": "https://openrouter.ai/qwen/qwen3.8-max-0902",
-      "freshness": "2026-09-03",
-      "badge": "国产编码主力",
-      "why": "通义千问当前旗舰，2026-09-03 的 3.8 Max 快照，1M 上下文，代码与通用兼顾",
+      "why": "MiniMax 最新旗舰通用线，主打长上下文与多模态任务处理（1M 上下文，API $0.8 / $3.1 per 1M）",
       "meta": "1M 上下文",
       "tags": [
         "多模态",
@@ -147,42 +180,28 @@
         "图像",
         "视频"
       ],
-      "icon_url": "https://www.google.com/s2/favicons?domain=qwenlm.github.io&sz=64"
+      "context_length": 1048576,
+      "pricing_display": "$0.8 / $3.1 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=minimax.io&sz=64"
     },
     {
       "category": "top",
       "source": "OpenRouter",
-      "name": "Gemini 3.8 Flash",
-      "provider": "Google",
-      "url": "https://openrouter.ai/google/gemini-3.8-flash",
-      "freshness": "2026-09-02",
-      "badge": "谷歌新锐",
-      "why": "Google 当前最新 Flash 线，2026-09-02 发布，速度快、单价低",
-      "meta": "1.0M 上下文",
-      "tags": [
-        "多模态",
-        "文本",
-        "图像",
-        "视频"
-      ],
-      "icon_url": "https://www.google.com/s2/favicons?domain=google.com&sz=64"
-    },
-    {
-      "category": "coding",
-      "source": "OpenRouter",
-      "name": "GPT-6.2 Astra Pro",
-      "provider": "OpenAI",
-      "url": "https://openrouter.ai/openai/gpt-6.2-astra-pro",
-      "freshness": "2026-11-17",
-      "badge": "重度编码",
-      "why": "OpenAI 最新 Pro 线，适合复杂工程任务和严肃编程场景",
-      "meta": "1.1M 上下文",
+      "name": "Grok 4.7",
+      "provider": "xAI",
+      "url": "https://openrouter.ai/x-ai/grok-4.7",
+      "freshness": "2026-09-21",
+      "badge": "xAI 旗舰",
+      "why": "xAI 最新一代 Grok 旗舰模型，实时推理与复杂问答表现突出（500K 上下文，API $2 / $6 per 1M）",
+      "meta": "500K 上下文",
       "tags": [
         "多模态",
         "文本",
         "图像"
       ],
-      "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64"
+      "context_length": 500000,
+      "pricing_display": "$2 / $6 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=x.ai&sz=64"
     },
     {
       "category": "coding",
@@ -192,14 +211,35 @@
       "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6",
       "freshness": "2026-12-21",
       "badge": "开发者高频",
-      "why": "Claude Code 生态当前主力底座，真实工程开发采用广",
+      "why": "Claude Code 与主流 IDE 的高频工程底座，代码质量与速度平衡极佳（1M 上下文，API $2 / $10 per 1M）",
       "meta": "1M 上下文",
       "tags": [
         "多模态",
         "文本",
         "图像"
       ],
+      "context_length": 1000000,
+      "pricing_display": "$2 / $10 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=anthropic.com&sz=64"
+    },
+    {
+      "category": "coding",
+      "source": "OpenRouter",
+      "name": "GPT-6.2 Astra Pro",
+      "provider": "OpenAI",
+      "url": "https://openrouter.ai/openai/gpt-6.2-astra-pro",
+      "freshness": "2026-11-17",
+      "badge": "重度编码",
+      "why": "OpenAI 最新 Pro 推理线，适合高难度架构设计与复杂工程重构（1.1M 上下文，API $8 / $40 per 1M）",
+      "meta": "1.1M 上下文",
+      "tags": [
+        "多模态",
+        "文本",
+        "图像"
+      ],
+      "context_length": 1050000,
+      "pricing_display": "$8 / $40 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64"
     },
     {
       "category": "coding",
@@ -209,13 +249,15 @@
       "url": "https://openrouter.ai/moonshotai/kimi-k2.7-code",
       "freshness": "2026-06-12",
       "badge": "Kimi 编程线",
-      "why": "月之暗面编码专用线当前版本（2026-06-12），通用旗舰 K3 见开源榜",
+      "why": "月之暗面面向代码生成与 Agent 工程优化的专用主力线（262K 上下文，API $0.889 / $4.3 per 1M）",
       "meta": "262K 上下文",
       "tags": [
         "多模态",
         "文本",
         "图像"
       ],
+      "context_length": 262144,
+      "pricing_display": "$0.889 / $4.3 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=moonshot.cn&sz=64"
     },
     {
@@ -226,29 +268,34 @@
       "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
       "freshness": "2026-01-30",
       "badge": "开源代码旗舰",
-      "why": "开源阵营里实用度高，开发者关注度高",
+      "why": "开源社区实用度与关注度领先的代码大模型，适合本地与私有化部署（HF 1,317 赞，2026-01 开源）",
       "meta": "❤️ 1317",
+      "pricing_display": "开源免费",
       "tags": [
-        "文本"
+        "文本",
+        "开源"
       ],
       "icon_url": "https://huggingface.co/Qwen.png"
     },
     {
       "category": "multimodal",
       "source": "OpenRouter",
-      "name": "GPT-5.4 Image 2",
-      "provider": "OpenAI",
-      "url": "https://openrouter.ai/openai/gpt-5.4-image-2",
-      "freshness": "2026-04-21",
-      "badge": "图文一体",
-      "why": "OpenAI 最新图像/多模态模型，适合复杂多模态工作流",
-      "meta": "272K 上下文",
+      "name": "Muse Glimmer 1.5",
+      "provider": "Meta",
+      "url": "https://openrouter.ai/meta/muse-glimmer-1.5",
+      "freshness": "2026-12-18",
+      "badge": "Meta 多模态新线",
+      "why": "Meta 最新原生多模态系列，覆盖图文与视频理解工作流（1M 上下文，API $0.3 / $1.2 per 1M）",
+      "meta": "1M 上下文",
       "tags": [
         "多模态",
         "文本",
-        "图像"
+        "图像",
+        "视频"
       ],
-      "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64"
+      "context_length": 1048576,
+      "pricing_display": "$0.3 / $1.2 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=ai.meta.com&sz=64"
     },
     {
       "category": "multimodal",
@@ -258,7 +305,7 @@
       "url": "https://openrouter.ai/z-ai/glm-5v-turbo",
       "freshness": "2026-04-01",
       "badge": "视觉国产主力",
-      "why": "国产视觉多模态里很值得关注",
+      "why": "智谱视觉多模态专用线，擅长图表解析、GUI 理解与多图推理（202K 上下文，API $1.2 / $4 per 1M）",
       "meta": "202K 上下文",
       "tags": [
         "多模态",
@@ -266,6 +313,8 @@
         "图像",
         "视频"
       ],
+      "context_length": 202752,
+      "pricing_display": "$1.2 / $4 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=z.ai&sz=64"
     },
     {
@@ -276,76 +325,102 @@
       "url": "https://huggingface.co/google/gemma-4-31B-it",
       "freshness": "2026-03-11",
       "badge": "开源多模态热门",
-      "why": "Google 阵营近期开源关注度很高",
+      "why": "Google 开源多模态主力，轻量高质且社区生态完善（HF 2,237 赞，2026-03 开源）",
       "meta": "❤️ 2237",
+      "pricing_display": "开源免费",
       "tags": [
-        "多模态"
+        "多模态",
+        "开源"
       ],
       "icon_url": "https://huggingface.co/google.png"
     },
     {
       "category": "multimodal",
       "source": "HuggingFace",
-      "name": "HY-Embodied-0.5",
-      "provider": "tencent",
-      "url": "https://huggingface.co/tencent/HY-Embodied-0.5",
-      "freshness": "2026-04-02",
-      "badge": "具身方向",
-      "why": "具身智能方向里值得盯的代表模型",
-      "meta": "❤️ 892",
+      "name": "sam3",
+      "provider": "facebook",
+      "url": "https://huggingface.co/facebook/sam3",
+      "freshness": "2025-11-07",
+      "badge": "具身与空间智能",
+      "why": "具身智能与空间感知方向高关注开源代表模型（HF 9,695 赞，2025-11 开源）",
+      "meta": "❤️ 9695",
+      "pricing_display": "开源免费",
       "tags": [
-        "多模态"
+        "开源"
       ],
-      "icon_url": "https://huggingface.co/tencent.png"
+      "icon_url": "https://huggingface.co/facebook.png"
+    },
+    {
+      "category": "image",
+      "source": "OpenRouter",
+      "name": "Nano Banana 3",
+      "provider": "Google",
+      "url": "https://openrouter.ai/google/gemini-nano-banana-3",
+      "freshness": "2026-12-08",
+      "badge": "谷歌图像主力",
+      "why": "Google 最新原生图像生成与编辑模型，中文与文字排版表现稳健（131K 上下文，API $1.5 / $7.5 per 1M）",
+      "meta": "131K 上下文",
+      "tags": [
+        "多模态",
+        "文本",
+        "图像"
+      ],
+      "context_length": 131072,
+      "pricing_display": "$1.5 / $7.5 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=google.com&sz=64"
+    },
+    {
+      "category": "image",
+      "source": "OpenRouter",
+      "name": "GPT-5.4 Image 2",
+      "provider": "OpenAI",
+      "url": "https://openrouter.ai/openai/gpt-5.4-image-2",
+      "freshness": "2026-04-21",
+      "badge": "GPT 图像主力",
+      "why": "OpenAI 最新图像生成模型，指令遵循与复杂文字渲染能力出色（272K 上下文，API $8 / $15 per 1M）",
+      "meta": "272K 上下文",
+      "tags": [
+        "多模态",
+        "文本",
+        "图像"
+      ],
+      "context_length": 272000,
+      "pricing_display": "$8 / $15 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64"
     },
     {
       "category": "image",
       "source": "HuggingFace",
-      "name": "Z-Image-Turbo",
-      "provider": "Tongyi-MAI",
-      "url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
-      "freshness": "2025-11-25",
-      "badge": "开源生图新主力",
-      "why": "通义新一代开源生图模型，是当前开源图像方向更值得看的一档",
-      "meta": "❤️ 4488",
+      "name": "flux-3-image-klein-comfy",
+      "provider": "black-forest-labs",
+      "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+      "freshness": "2026-10-14",
+      "badge": "开源生图编辑标杆",
+      "why": "Black Forest Labs 开源图像生成与编辑主力，工作流生态最成熟（HF 6,118 赞，2026-10 开源）",
+      "meta": "❤️ 6118",
+      "pricing_display": "开源免费",
       "tags": [
-        "图像生成"
+        "图像编辑",
+        "开源"
       ],
-      "icon_url": "https://huggingface.co/Tongyi-MAI.png"
+      "icon_url": "https://huggingface.co/black-forest-labs.png"
     },
     {
       "category": "image",
-      "source": "OpenRouter",
-      "name": "Nano Banana Pro (Gemini 3 Pro Image)",
-      "provider": "Google",
-      "url": "https://openrouter.ai/google/gemini-3-pro-image",
-      "freshness": "2026-06-18",
-      "badge": "谷歌图像主力",
-      "why": "Nano Banana Pro，Google 图像生成主力线，国内用户视角不能缺",
-      "meta": "131K 上下文",
+      "source": "HuggingFace",
+      "name": "Qwen-Image-2.1",
+      "provider": "Qwen",
+      "url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+      "freshness": "2026-09-14",
+      "badge": "国产开源生图主力",
+      "why": "国产开源图像生成主力线，出图速度与中文提示词贴合度高（HF 3,926 赞，2026-09 开源）",
+      "meta": "❤️ 3926",
+      "pricing_display": "开源免费",
       "tags": [
-        "多模态",
-        "文本",
-        "图像"
+        "图像生成",
+        "开源"
       ],
-      "icon_url": "https://www.google.com/s2/favicons?domain=google.com&sz=64"
-    },
-    {
-      "category": "image",
-      "source": "OpenRouter",
-      "name": "Nano Banana 2 (Gemini 3.1 Flash Image)",
-      "provider": "Google",
-      "url": "https://openrouter.ai/google/gemini-3.1-flash-image",
-      "freshness": "2026-06-18",
-      "badge": "轻量图像快模",
-      "why": "Nano Banana 2，适合轻量快速出图与产品化场景",
-      "meta": "131K 上下文",
-      "tags": [
-        "多模态",
-        "文本",
-        "图像"
-      ],
-      "icon_url": "https://www.google.com/s2/favicons?domain=google.com&sz=64"
+      "icon_url": "https://huggingface.co/Qwen.png"
     },
     {
       "category": "video",
@@ -354,13 +429,14 @@
       "provider": "ByteDance Seed",
       "url": "https://seed.bytedance.com/",
       "freshness": "",
-      "badge": "最新视频王炸",
-      "why": "字节当前视频主力，2026-08 上线，单次可生成 30 秒连续片段",
+      "badge": "字节视频旗舰",
+      "why": "字节跳动 Seed 最新视频生成旗舰，支持长片段连续镜头与原生音画同步",
       "meta": "官方发布",
       "tags": [
         "视频生成",
         "原生音频"
       ],
+      "pricing_display": "官网体验 / API",
       "icon_url": "https://www.google.com/s2/favicons?domain=seed.bytedance.com&sz=64"
     },
     {
@@ -368,30 +444,33 @@
       "source": "官方补充",
       "name": "Kling 3.0",
       "provider": "快手可灵",
-      "url": "https://app.klingai.com/global/",
+      "url": "https://kling.ai/",
       "freshness": "",
       "badge": "国内视频主力",
-      "why": "可灵当前 3.0，智能分镜与原生音画同步，国内使用面很大",
+      "why": "快手可灵当前主力视频模型，支持智能分镜控制与原生音画同步，国内创作者常用",
       "meta": "官网可用",
       "tags": [
-        "视频生成"
+        "视频生成",
+        "原生音频"
       ],
-      "icon_url": "https://www.google.com/s2/favicons?domain=klingai.com&sz=64"
+      "pricing_display": "每日免费额度 + 订阅",
+      "icon_url": "https://www.google.com/s2/favicons?domain=kling.ai&sz=64"
     },
     {
       "category": "video",
       "source": "官方补充",
       "name": "Runway Gen-4.5",
       "provider": "Runway",
-      "url": "https://runway.com/research/introducing-runway-gen-4.5",
+      "url": "https://runway.com/",
       "freshness": "",
       "badge": "国际视频主力",
-      "why": "Runway 当前最新视频模型，运动质量与提示遵循度都有提升",
+      "why": "Runway 最新视频生成主力，镜头运动质感、物理一致性与提示遵循度处于一线",
       "meta": "官方发布",
       "tags": [
         "视频生成"
       ],
-      "icon_url": "https://www.google.com/s2/favicons?domain=runwayml.com&sz=64"
+      "pricing_display": "订阅制",
+      "icon_url": "https://www.google.com/s2/favicons?domain=runway.com&sz=64"
     },
     {
       "category": "video",
@@ -400,56 +479,64 @@
       "provider": "Lightricks",
       "url": "https://huggingface.co/Lightricks/LTX-2.5",
       "freshness": "2026-07-23",
-      "badge": "开源视频新锐",
-      "why": "Lightricks 当前开源视频线，2026-08 发布，开源阵营里热度最高的一档",
-      "meta": "❤️ 211",
+      "badge": "开源视频主力",
+      "why": "开源社区热度领先的视频生成模型，支持本地 ComfyUI 与自定义工作流（HF 17,747 赞，2026-07 开源）",
+      "meta": "❤️ 17747",
+      "pricing_display": "开源免费",
       "tags": [
-        "视频生成"
+        "视频生成",
+        "开源"
       ],
       "icon_url": "https://huggingface.co/Lightricks.png"
     },
     {
       "category": "open",
       "source": "HuggingFace",
-      "name": "Qwen3.8-27B",
+      "name": "Qwen4-35B-A3B",
       "provider": "Qwen",
-      "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
-      "freshness": "2026-08-05",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "freshness": "2026-12-03",
       "badge": "开源通用王者",
-      "why": "Qwen 当前代际开源主力，点赞与采用度都是新模型里最高的一档",
-      "meta": "❤️ 8612",
+      "why": "Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,103 赞，2026-12 开源）",
+      "meta": "❤️ 12103",
+      "pricing_display": "开源免费",
       "tags": [
-        "多模态"
+        "多模态",
+        "开源"
       ],
       "icon_url": "https://huggingface.co/Qwen.png"
     },
     {
       "category": "open",
       "source": "HuggingFace",
-      "name": "Kimi-K3",
+      "name": "Kimi-K3.1-Pro",
       "provider": "moonshotai",
-      "url": "https://huggingface.co/moonshotai/Kimi-K3",
-      "freshness": "2026-06-13",
-      "badge": "开源新热门",
-      "why": "月之暗面最新开源线，讨论度与关注度都很高",
-      "meta": "❤️ 5518",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "freshness": "2026-11-02",
+      "badge": "Kimi 开源旗舰",
+      "why": "月之暗面开源主力权重，长上下文推理与多模态表现备受开发者关注（HF 2,747 赞，2026-11 开源）",
+      "meta": "❤️ 2747",
+      "pricing_display": "开源免费",
       "tags": [
-        "多模态"
+        "多模态",
+        "开源"
       ],
       "icon_url": "https://huggingface.co/moonshotai.png"
     },
     {
       "category": "open",
       "source": "HuggingFace",
-      "name": "DeepSeek-V4-Flash",
+      "name": "DeepSeek-V4-Pro",
       "provider": "deepseek-ai",
-      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
       "freshness": "2026-04-22",
-      "badge": "开源推理主力",
-      "why": "DeepSeek 开源线当前主力（V4-Pro 已被官方路由到 V4.1-Flash）",
-      "meta": "❤️ 1238",
+      "badge": "DeepSeek 开源主力",
+      "why": "DeepSeek 最新开源权重主力，推理效率与私有化部署性价比突出（HF 4,297 赞，2026-04 开源）",
+      "meta": "❤️ 4297",
+      "pricing_display": "开源免费",
       "tags": [
-        "文本"
+        "文本",
+        "开源"
       ],
       "icon_url": "https://huggingface.co/deepseek-ai.png"
     },
@@ -460,109 +547,149 @@
       "provider": "openai",
       "url": "https://huggingface.co/openai/gpt-oss-120b",
       "freshness": "2025-08-04",
-      "badge": "OpenAI 开源线",
-      "why": "OpenAI 的开放权重模型，社区采用面很大",
+      "badge": "OpenAI 开放权重",
+      "why": "OpenAI 官方开放权重系列，开源社区适配广泛、本地推理友好（HF 4,806 赞，2025-08 开源）",
       "meta": "❤️ 4806",
+      "pricing_display": "开源免费",
       "tags": [
-        "文本"
+        "文本",
+        "开源"
       ],
       "icon_url": "https://huggingface.co/openai.png"
     },
     {
       "category": "open",
       "source": "HuggingFace",
-      "name": "VibeVoice-ASR",
-      "provider": "microsoft",
-      "url": "https://huggingface.co/microsoft/VibeVoice-ASR",
-      "freshness": "2026-01-21",
-      "badge": "语音识别新标杆",
-      "why": "接替 Whisper 成为当前开源 ASR 里更值得看的一档",
-      "meta": "❤️ 1093",
+      "name": "cohere-transcribe-2.0",
+      "provider": "CohereLabs",
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+      "freshness": "2026-12-04",
+      "badge": "开源语音识别新标杆",
+      "why": "新一代高口碑开源语音识别模型，多语种转写与长音频稳定性优秀（HF 1,488 赞，2026-12 开源）",
+      "meta": "❤️ 1488",
+      "pricing_display": "开源免费",
       "tags": [
-        "语音识别"
+        "语音识别",
+        "开源"
       ],
-      "icon_url": "https://huggingface.co/microsoft.png"
+      "icon_url": "https://huggingface.co/CohereLabs.png"
     },
     {
       "category": "watch",
       "source": "OpenRouter",
-      "name": "Fusion",
-      "provider": "OpenRouter",
-      "url": "https://openrouter.ai/openrouter/fusion",
-      "freshness": "2026-06-13",
-      "badge": "OpenRouter 新线",
-      "why": "OpenRouter 自研 Fusion 模型，2026-06-13 发布，值得关注",
+      "name": "Kimi K3.2 Flash",
+      "provider": "MoonshotAI",
+      "url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+      "freshness": "2026-12-25",
+      "badge": "Kimi 最新主力",
+      "why": "月之暗面最新上线版本，长上下文与多模态响应速度持续跃升（1M 上下文，API $0.3 / $1.2 per 1M）",
       "meta": "1M 上下文",
-      "tags": [
-        "文本"
-      ],
-      "icon_url": "https://www.google.com/s2/favicons?domain=openrouter.ai&sz=64"
-    },
-    {
-      "category": "watch",
-      "source": "OpenRouter",
-      "name": "Step 3.7 Flash",
-      "provider": "StepFun",
-      "url": "https://openrouter.ai/stepfun/step-3.7-flash",
-      "freshness": "2026-05-28",
-      "badge": "阶跃星辰新锐",
-      "why": "阶跃星辰最新 Step 3.7 Flash，2026-05-28 发布",
-      "meta": "256K 上下文",
       "tags": [
         "多模态",
         "文本",
         "图像",
         "视频"
       ],
-      "icon_url": "https://www.google.com/s2/favicons?domain=openrouter.ai&sz=64"
+      "context_length": 1048576,
+      "pricing_display": "$0.3 / $1.2 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=moonshot.cn&sz=64"
     },
     {
       "category": "watch",
       "source": "OpenRouter",
-      "name": "Nemotron 3.5 Lightning",
-      "provider": "NVIDIA",
-      "url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning",
-      "freshness": "2026-08-11",
-      "badge": "NVIDIA 新动向",
-      "why": "NVIDIA 最新开源线，2026-08-11 发布，面向常驻 Agent 场景",
-      "meta": "262K 上下文",
+      "name": "Mistral 5 Flash",
+      "provider": "Mistral",
+      "url": "https://openrouter.ai/mistralai/mistral-5-flash",
+      "freshness": "2026-12-17",
+      "badge": "欧洲主力新代际",
+      "why": "Mistral 最新主力线，兼顾高速推理、多语种理解与低 API 成本（1M 上下文，API $0.084 / $0.24 per 1M）",
+      "meta": "1M 上下文",
       "tags": [
-        "文本"
+        "多模态",
+        "文本",
+        "图像"
       ],
+      "context_length": 1048576,
+      "pricing_display": "$0.084 / $0.24 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=mistral.ai&sz=64"
+    },
+    {
+      "category": "watch",
+      "source": "OpenRouter",
+      "name": "Step 5",
+      "provider": "StepFun",
+      "url": "https://openrouter.ai/stepfun/step-5",
+      "freshness": "2026-11-30",
+      "badge": "阶跃星辰新旗舰",
+      "why": "阶跃星辰最新一代多模态主力模型，值得持续关注（1M 上下文，API $1 / $2.7 per 1M）",
+      "meta": "1M 上下文",
+      "tags": [
+        "多模态",
+        "文本",
+        "图像",
+        "视频"
+      ],
+      "context_length": 1048576,
+      "pricing_display": "$1 / $2.7 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=stepfun.com&sz=64"
+    },
+    {
+      "category": "watch",
+      "source": "OpenRouter",
+      "name": "Nemotron 3.5 Super VL",
+      "provider": "NVIDIA",
+      "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl",
+      "freshness": "2026-10-15",
+      "badge": "NVIDIA 开源新线",
+      "why": "NVIDIA 最新 Nemotron 系列，面向高效推理与常驻 Agent 场景（1M 上下文，API $0.15 / $0.47 per 1M）",
+      "meta": "1M 上下文",
+      "tags": [
+        "多模态",
+        "文本",
+        "图像",
+        "视频"
+      ],
+      "context_length": 1048576,
+      "pricing_display": "$0.15 / $0.47 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=nvidia.com&sz=64"
     },
     {
       "category": "watch",
       "source": "OpenRouter",
-      "name": "GLM 5.3 FlashX",
-      "provider": "Z.ai",
-      "url": "https://openrouter.ai/z-ai/glm-5.3-flashx",
-      "freshness": "2026-09-18",
-      "badge": "国产最新发布",
-      "why": "智谱 2026-09-18 刚发布的 FlashX 线，值得盯着看",
-      "meta": "1.0M 上下文",
+      "name": "Hy4.1 flash",
+      "provider": "Tencent",
+      "url": "https://openrouter.ai/tencent/hy4.1-flash",
+      "freshness": "2026-12-24",
+      "badge": "腾讯混元新锐",
+      "why": "腾讯混元最新一代主力线，超低单价与长上下文能力突出（1M 上下文，API $0.035 / $0.14 per 1M）",
+      "meta": "1M 上下文",
       "tags": [
         "多模态",
         "文本",
-        "图像",
-        "视频"
+        "图像"
       ],
-      "icon_url": "https://www.google.com/s2/favicons?domain=z.ai&sz=64"
+      "context_length": 1048576,
+      "pricing_display": "$0.035 / $0.14 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=cloud.tencent.com&sz=64"
     },
     {
       "category": "watch",
-      "source": "HuggingFace",
-      "name": "Qwen3.8-Flash-Next",
-      "provider": "Qwen",
-      "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
-      "freshness": "2026-08-24",
-      "badge": "Qwen 新代际",
-      "why": "Qwen3.8 开源线里最新发布的一档，热度上升中",
-      "meta": "❤️ 2930",
+      "source": "OpenRouter",
+      "name": "Ling 3.2 Air",
+      "provider": "InclusionAI",
+      "url": "https://openrouter.ai/inclusionai/ling-3.2-air",
+      "freshness": "2026-11-25",
+      "badge": "蚂蚁百灵新线",
+      "why": "InclusionAI 最新百灵系列模型，高性价比国产开源/商用新锐（262K 上下文，API $0.5 / $1 per 1M）",
+      "meta": "262K 上下文",
       "tags": [
-        "多模态"
+        "多模态",
+        "文本",
+        "图像"
       ],
-      "icon_url": "https://huggingface.co/Qwen.png"
+      "context_length": 262144,
+      "pricing_display": "$0.5 / $1 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=inclusionai.com&sz=64"
     },
     {
       "category": "watch",
@@ -571,15 +698,17 @@
       "provider": "Xiaomi",
       "url": "https://openrouter.ai/xiaomi/mimo-v2.6-flash-mopd",
       "freshness": "2026-11-23",
-      "badge": "自动发现",
-      "why": "从 OpenRouter 自动发现的高关注国产模型，应该进入候选榜单",
-      "meta": "1.0M 上下文",
+      "badge": "小米 MiMo 新锐",
+      "why": "小米 MiMo 最新多模态主力线，支持音视频输入与高速推理（1M 上下文，API $0.5 / $1 per 1M）",
+      "meta": "1M 上下文",
       "tags": [
         "多模态",
         "文本",
         "图像",
         "视频"
       ],
+      "context_length": 1048576,
+      "pricing_display": "$0.5 / $1 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=xiaomimimo.com&sz=64"
     }
   ]
