@@ -1045,6 +1045,21 @@
 
     let allModels = ssrModels.slice();
     let hasLive = false;
+    let pendingProv = '';
+
+    const resolveProvKey = (raw) => {
+      const low = String(raw || '').trim().toLowerCase();
+      if (!low || low === 'all') return 'all';
+      const hit = allModels.find((m) => (m.p || '').toLowerCase() === low || (m.pl || '').toLowerCase() === low);
+      return hit ? (hit.p || hit.pl) : '';
+    };
+    const syncUrlParams = () => {
+      const p = new URLSearchParams(location.search);
+      if (st.tab === 'all') p.delete('tab'); else p.set('tab', st.tab);
+      if (st.prov === 'all') p.delete('provider'); else p.set('provider', st.prov);
+      history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p.toString() : ''));
+    };
+    const provBtn = (m) => `<button type="button" class="mw-prov-link" data-mw-filter-provider="${esc(m.p || m.pl)}" title="查看 ${esc(m.pl)} 全系模型">${esc(m.pl)}</button>`;
 
     const getIcon = (m) => m.icon || ssrIconByP[m.p] || (ICON_DOMAINS[m.p] ? 'https://www.google.com/s2/favicons?domain=' + ICON_DOMAINS[m.p] + '&sz=64' : '');
     const getUrl = (m) => m.url || (m.id && m.id.includes('/') && !m.id.startsWith('curated/') ? 'https://openrouter.ai/' + m.id : ROOT_BASE + 'models/');
@@ -1104,9 +1119,25 @@
       if (!provSel) return;
       const cnt = {}, lbl = {};
       allModels.forEach((m) => { const k = m.p || m.pl; if (k) { cnt[k] = (cnt[k] || 0) + 1; lbl[k] = m.pl || k; } });
+      if (pendingProv) {
+        const hit = resolveProvKey(pendingProv);
+        if (hit && cnt[hit]) { st.prov = hit; pendingProv = ''; }
+      }
       const ks = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]);
       provSel.innerHTML = `<option value="all">全部厂商 (${ks.length})</option>` + ks.map((k) => `<option value="${esc(k)}">${esc(lbl[k])} (${cnt[k]})</option>`).join('');
       provSel.value = (st.prov !== 'all' && cnt[st.prov]) ? st.prov : (st.prov = 'all');
+    }
+
+    function filterByProvider(raw) {
+      const k = resolveProvKey(raw);
+      if (!k || k === 'all') return;
+      st.prov = k; pendingProv = ''; st.allScope = 'live'; st.showAll = false;
+      if (st.tab !== 'all') selectTab('all', { skipUrl: true, noScroll: true });
+      if (provSel) provSel.value = k;
+      syncUrlParams(); renderSubbar(); renderMain();
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      const lbl = (allModels.find((m) => m.p === k || m.pl === k) || {}).pl || k;
+      showToast(`已筛选 ${lbl} 全系模型`);
     }
 
     function renderNewStrip() {
@@ -1119,7 +1150,7 @@
         const pr = (m.in != null && m.out != null) ? ((m.in <= 0 && m.out <= 0) ? '免费' : `${fmtUnit(m.in, curr, rate)}/${fmtUnit(m.out, curr, rate)}`) : (m.pricingRaw || '实时报价');
         return `<article class="mw-new-card"><div class="mw-new-card-top"><span class="pill pill-success">${m.iq ? 'IQ ' + m.iq : 'NEW'}</span><time class="mw-new-date tabular">${esc(m.d)}</time></div>`
           + `<div class="mw-new-name"><a href="${esc(getUrl(m))}" target="_blank" rel="noopener noreferrer">${esc(m.n)}</a></div>`
-          + `<div class="mw-new-meta tabular">${esc(m.pl)}${m.ctx ? ' · ' + fmtCtx(m.ctx) : ''}</div>`
+          + `<div class="mw-new-meta tabular">${provBtn(m)}${m.ctx ? ' · ' + fmtCtx(m.ctx) : ''}</div>`
           + `<div class="mw-new-foot"><span class="mw-new-price tabular">${esc(pr)}</span><div class="mw-action-row">`
           + (cid ? `<button type="button" class="mw-mini-btn" data-copy-model-id="${esc(cid)}" title="复制 Model ID: ${esc(cid)}">📋</button>` : '')
           + `<button type="button" class="mw-mini-btn" data-mw-compare-id="${esc(m.id)}" aria-pressed="${on}">+对比</button></div></div></article>`;
@@ -1139,7 +1170,12 @@
         new: `<span>追踪近 30 天全球最新上线的大模型，按发布日期倒序排列。</span>`,
         all: hasLive ? `<div class="mw-seg-group mw-seg-compact" role="group" aria-label="展示范围"><button type="button" class="mw-seg-btn" data-all-scope="live" aria-pressed="${st.allScope === 'live'}">🌐 实时全库 (${allModels.length})</button><button type="button" class="mw-seg-btn" data-all-scope="curated" aria-pressed="${st.allScope === 'curated'}">🏆 精选主力</button></div><span>综合基准指数与上新推荐，点击表头可任意列排序。</span>` : ''
       };
-      subbar.innerHTML = map[t] || '';
+      let html = map[t] || '';
+      if (st.prov !== 'all') {
+        const lbl = (allModels.find((m) => m.p === st.prov || m.pl === st.prov) || {}).pl || st.prov;
+        html = `<span class="pill pill-brand">🏢 当前厂商：${esc(lbl)} 全系 <button type="button" class="mw-prov-clear" data-mw-clear-prov aria-label="清除厂商筛选">×</button></span>` + html;
+      }
+      subbar.innerHTML = html;
     }
 
     function filteredModels() {
@@ -1155,7 +1191,7 @@
         if (st.tab === 'open' && !m.ow) return false;
         if (st.tab === 'multimodal' && !m.om.some((x) => x !== 'text') && !m.im.some((x) => x === 'video' || x === 'audio') && m.cat !== 'multimodal') return false;
         if (st.tab === 'new' && !isNew30d(m.d)) return false;
-        if (st.prov !== 'all' && m.p !== st.prov && m.pl !== st.prov) return false;
+        if (st.prov !== 'all' && m.p !== st.prov && m.pl.toLowerCase() !== st.prov.toLowerCase()) return false;
         if (st.minCtx > 0 && (m.ctx || 0) < st.minCtx) return false;
         if (st.caps.has('reasoning') && !m.caps.includes('reasoning')) return false;
         if (st.caps.has('tools') && !m.caps.includes('tools')) return false;
@@ -1229,7 +1265,7 @@
           const outH = m.out == null ? '<span class="mw-cell-sub">—</span>' : ((m.out <= 0 ? '<span class="pill pill-success">免费</span>' : esc(fmtUnit(m.out, curr, rate))) + (m.cr != null ? `<div class="mw-cell-sub">缓存 ${esc(fmtUnit(m.cr, curr, rate))}</div>` : ''));
           const costH = mo == null ? '<span class="mw-cell-sub">—</span>' : `<strong class="${mo <= 0 ? 'mw-cost-free' : 'mw-cost-num'}">${esc(fmtMonth(mo, curr, rate))}</strong>`;
           const scH = (m.iq || m.ca) ? `${m.iq ? `<span class="pill pill-brand">IQ ${m.iq}</span>` : ''}${m.ca ? `<span class="pill pill-info">Code ${m.ca}</span>` : ''}` : (m.badge ? `<span class="pill">${esc(m.badge)}</span>` : '<span class="mw-cell-sub">—</span>');
-          return `<tr><th scope="row" class="mw-cell-model"><div class="mw-model-cell"><div class="entity-avatar mw-avatar">${avatarHtml(getIcon(m), 30)}</div><div class="mw-model-info"><div class="mw-model-title"><a href="${esc(getUrl(m))}" target="_blank" rel="noopener noreferrer">${esc(m.n)}</a>${isNew30d(m.d) ? '<span class="mw-tag-mini is-new">NEW</span>' : ''}${m.cn ? '<span class="mw-tag-mini is-cn">国产</span>' : ''}${m.ow ? '<span class="mw-tag-mini is-ow">开源</span>' : ''}${m.fr ? '<span class="mw-tag-mini is-free">免费</span>' : ''}</div><div class="mw-model-sub tabular">${esc(m.pl)}${m.d ? ' · ' + esc(m.d) : ''}</div></div></div></th>`
+          return `<tr><th scope="row" class="mw-cell-model"><div class="mw-model-cell"><div class="entity-avatar mw-avatar">${avatarHtml(getIcon(m), 30)}</div><div class="mw-model-info"><div class="mw-model-title"><a href="${esc(getUrl(m))}" target="_blank" rel="noopener noreferrer">${esc(m.n)}</a>${isNew30d(m.d) ? '<span class="mw-tag-mini is-new">NEW</span>' : ''}${m.cn ? '<span class="mw-tag-mini is-cn">国产</span>' : ''}${m.ow ? '<span class="mw-tag-mini is-ow">开源</span>' : ''}${m.fr ? '<span class="mw-tag-mini is-free">免费</span>' : ''}</div><div class="mw-model-sub tabular">${provBtn(m)}${m.d ? ' · ' + esc(m.d) : ''}</div></div></div></th>`
             + `<td class="mw-cell-score tabular"><div class="mw-score-pair">${scH}</div></td>`
             + `<td class="mw-cell-ctx tabular"><div class="mw-ctx-main">${esc(m.ctx ? fmtCtx(m.ctx) : (m.meta || '—'))}</div>${m.mo ? `<div class="mw-cell-sub">输出 ${esc(fmtCtx(m.mo))}</div>` : ''}</td>`
             + `<td class="mw-cell-price tabular">${inH}</td><td class="mw-cell-price tabular">${outH}</td><td class="mw-cell-cost tabular">${costH}</td>`
@@ -1241,7 +1277,7 @@
         crdView.innerHTML = vis.map((m) => {
           const cid = copyableId(m), on = st.cmpIds.includes(m.id), mo = monthUsd(m);
           const pr = (m.in != null && m.out != null) ? ((m.in <= 0 && m.out <= 0) ? '免费' : `入 ${fmtUnit(m.in, curr, rate)} / 出 ${fmtUnit(m.out, curr, rate)}`) : (m.pricingRaw || '查看报价');
-          return `<article class="entity-card"><div class="entity-head"><div class="entity-avatar">${avatarHtml(getIcon(m), 38)}</div><div class="entity-title-wrap"><h3 class="entity-name"><a href="${esc(getUrl(m))}" target="_blank" rel="noopener noreferrer">${esc(m.n)}</a></h3><div class="entity-sub tabular">${esc(m.pl)}${m.d ? ' · ' + esc(m.d) : ''}${m.ctx ? ' · ' + fmtCtx(m.ctx) : ''}</div></div>${m.iq ? `<span class="pill pill-brand tabular">IQ ${m.iq}</span>` : (m.badge ? `<span class="pill pill-brand">${esc(m.badge)}</span>` : '')}</div>`
+          return `<article class="entity-card"><div class="entity-head"><div class="entity-avatar">${avatarHtml(getIcon(m), 38)}</div><div class="entity-title-wrap"><h3 class="entity-name"><a href="${esc(getUrl(m))}" target="_blank" rel="noopener noreferrer">${esc(m.n)}</a></h3><div class="entity-sub tabular">${provBtn(m)}${m.d ? ' · ' + esc(m.d) : ''}${m.ctx ? ' · ' + fmtCtx(m.ctx) : ''}</div></div>${m.iq ? `<span class="pill pill-brand tabular">IQ ${m.iq}</span>` : (m.badge ? `<span class="pill pill-brand">${esc(m.badge)}</span>` : '')}</div>`
             + `<p class="entity-desc">${esc(m.why || (cid ? 'Model ID: ' + cid : m.pl + ' 主力大模型'))}</p>`
             + `<div class="entity-tags">${m.ca ? `<span class="pill pill-info tabular">Code ${m.ca}</span>` : ''}${m.cn ? '<span class="pill pill-danger">国产</span>' : ''}${m.ow ? '<span class="pill pill-info">开源</span>' : ''}${m.fr ? '<span class="pill pill-success">免费</span>' : ''}${capPills(m)}</div>`
             + `<div class="entity-foot"><span class="entity-price tabular">${esc(pr)}${mo != null ? ' · 约 ' + esc(fmtMonth(mo, curr, rate)) : ''}</span><div class="entity-actions">${cid ? `<button type="button" class="entity-action-link mw-copy-btn" data-copy-model-id="${esc(cid)}">📋 ID</button>` : ''}<button type="button" class="entity-action-link mw-cmp-btn" data-mw-compare-id="${esc(m.id)}" aria-pressed="${on}">${on ? '✓ 已选' : '⚔️ 对比'}</button></div></div></article>`;
@@ -1323,11 +1359,7 @@
         if (on && !(opts && opts.noScroll)) { try { b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (_) {} }
       });
       if (panel) panel.setAttribute('aria-labelledby', 'tab-' + tab);
-      if (!(opts && opts.skipUrl)) {
-        const p = new URLSearchParams(location.search);
-        if (tab === 'all') p.delete('tab'); else p.set('tab', tab);
-        history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p.toString() : ''));
-      }
+      if (!(opts && opts.skipUrl)) syncUrlParams();
       renderSubbar(); renderMain();
     }
 
@@ -1339,14 +1371,14 @@
     }
 
     function resetAll() {
-      st.q = ''; st.prov = 'all'; st.minCtx = 0; st.caps.clear(); st.freeOnly = false;
+      st.q = ''; st.prov = 'all'; pendingProv = ''; st.minCtx = 0; st.caps.clear(); st.freeOnly = false;
       st.sortBy = 'smart'; st.sortDir = 'desc'; st.showAll = false;
       if (searchIn) searchIn.value = '';
       if (provSel) provSel.value = 'all';
       if (ctxSel) ctxSel.value = '0';
       if (sortSel) sortSel.value = 'smart';
       capBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
-      renderSubbar(); renderMain();
+      syncUrlParams(); renderSubbar(); renderMain();
     }
 
     tabBtns.forEach((b, idx) => {
@@ -1368,12 +1400,13 @@
       st.showAll = false; renderMain();
     }));
     if (subbar) subbar.addEventListener('click', (e) => {
+      if (e.target.closest('[data-mw-clear-prov]')) { st.prov = 'all'; pendingProv = ''; if (provSel) provSel.value = 'all'; syncUrlParams(); renderSubbar(); renderMain(); return; }
       const cb = e.target.closest('[data-coding-mode]'); if (cb) { st.codingMode = cb.dataset.codingMode; st.sortBy = 'smart'; if (sortSel) sortSel.value = 'smart'; renderSubbar(); renderMain(); return; }
       const fb = e.target.closest('[data-budget-free]'); if (fb) { st.freeOnly = !st.freeOnly; renderSubbar(); renderMain(); return; }
       const sb = e.target.closest('[data-all-scope]'); if (sb) { st.allScope = sb.dataset.allScope; st.showAll = false; renderSubbar(); renderMain(); }
     });
     if (searchIn) { let tm = null; searchIn.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { st.q = searchIn.value; st.showAll = false; renderMain(); }, 120); }); }
-    if (provSel) provSel.addEventListener('change', () => { st.prov = provSel.value; st.showAll = false; renderMain(); });
+    if (provSel) provSel.addEventListener('change', () => { st.prov = provSel.value; pendingProv = ''; st.allScope = 'live'; st.showAll = false; syncUrlParams(); renderSubbar(); renderMain(); });
     if (ctxSel) ctxSel.addEventListener('change', () => { st.minCtx = Number(ctxSel.value) || 0; st.showAll = false; renderMain(); });
     if (sortSel) sortSel.addEventListener('change', () => { st.sortBy = sortSel.value; st.sortDir = ['in_asc', 'out_asc', 'cost_asc'].includes(st.sortBy) ? 'asc' : 'desc'; renderMain(); });
     thBtns.forEach((b) => b.addEventListener('click', () => {
@@ -1399,6 +1432,7 @@
     if (cPct) cPct.addEventListener('input', () => { st.calc.preset = 'custom'; st.calc.cachePct = Number(cPct.value) || 0; renderMain(); });
 
     root.addEventListener('click', (e) => {
+      const pb = e.target.closest('[data-mw-filter-provider]'); if (pb) { filterByProvider(pb.dataset.mwFilterProvider); return; }
       const cb = e.target.closest('[data-mw-compare-id]'); if (cb) { toggleCmp(cb.dataset.mwCompareId); return; }
       const rb = e.target.closest('[data-mw-rm-cmp]'); if (rb) toggleCmp(rb.dataset.mwRmCmp);
     });
@@ -1417,6 +1451,7 @@
     const params = new URLSearchParams(location.search);
     const initTab = (params.get('tab') || location.hash.replace(/^#/, '') || 'all').toLowerCase();
     if (params.get('q') && searchIn) { st.q = params.get('q'); searchIn.value = st.q; }
+    if (params.get('provider')) { pendingProv = params.get('provider').trim(); st.allScope = 'live'; }
     fillProviders(); setView(st.view); selectTab(initTab, { skipUrl: true, noScroll: true }); syncCmpUI();
 
     fetch(liveUrl).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((data) => {
