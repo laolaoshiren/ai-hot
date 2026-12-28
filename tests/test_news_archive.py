@@ -218,6 +218,18 @@ class PermanentPageAndRedirectTests(unittest.TestCase):
         self.assertIn('newsBreadcrumbLink', tpl)
         self.assertEqual(tpl.count('<h1'), 1)
 
+    def test_tool_single_template_renders_archived_stub_with_alternatives_not_soft_404(self):
+        tpl = (ROOT / 'site' / 'layouts' / 'tools' / 'single.html').read_text(encoding='utf-8')
+        self.assertIn('{{ if .Params.archived }}', tpl)
+        self.assertIn('📦 已下线归档', tpl)
+        self.assertIn('.Params.redirect_reason', tpl)
+        self.assertIn('.Params.redirect_url', tpl)
+        self.assertIn('.Params.alternatives', tpl)
+        self.assertIn('tool-archive-banner', tpl)
+        # 仅非归档缺失工具才回退到通用未找到卡片
+        self.assertIn('😕 未找到该 AI 工具', tpl)
+        self.assertLess(tpl.index('📦 已下线归档'), tpl.index('😕 未找到该 AI 工具'))
+
     def test_generate_tool_pages_emits_aliases_and_preserves_retired_stubs(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

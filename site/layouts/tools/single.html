@@ -3,6 +3,83 @@
 {{ $tools := hugo.Data.tools }}
 {{ $matches := where $tools "id" $toolId }}
 {{ if eq (len $matches) 0 }}
+{{ if .Params.archived }}
+{{ $archivedName := .Params.name | default .Title }}
+{{ $archivedCat := .Params.category | default "AI 工具" }}
+{{ $redirectUrl := .Params.redirect_url | default "/tools/" }}
+{{ $redirectReason := .Params.redirect_reason | default .Description | default "该工具已停止原有服务或下架，推荐浏览同类活跃 AI 工具。" }}
+{{ $archivedAlts := slice }}
+{{ range $rawAlt := .Params.alternatives }}
+    {{ $altMatches := where $tools "id" $rawAlt }}
+    {{ if gt (len $altMatches) 0 }}
+        {{ $archivedAlts = $archivedAlts | append (index $altMatches 0) }}
+    {{ end }}
+{{ end }}
+
+<nav class="breadcrumb" aria-label="面包屑导航">
+    <a href="{{ relURL "/" }}">首页</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ relURL "/tools/" }}">AI 工具</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ $archivedName }}</span>
+</nav>
+
+<article class="card card-accent" style="margin-block-end:1.5rem">
+    <div class="flex-wrap-gap" style="margin-block-end:0.65rem">
+        <span class="pill pill-amber">📦 已下线归档</span>
+        {{ with .Params.category }}<span class="pill">{{ . }}</span>{{ end }}
+    </div>
+
+    <h1 class="tool-detail-h1">{{ $archivedName }}</h1>
+
+    <div class="tool-archive-banner" role="note" style="margin-block:1rem 1.25rem;padding:0.9rem 1.1rem;border-radius:var(--radius-md);background:var(--amber-soft);border:1px solid var(--border-subtle);color:var(--ink-secondary);font-size:0.95rem;line-height:1.7">
+        📦 <strong>工具归档说明</strong>：{{ $redirectReason }}
+    </div>
+
+    <div class="flex-wrap-gap">
+        <a href="{{ $redirectUrl | relURL }}" class="btn btn-primary">{{ with .Params.category }}浏览「{{ . }}」分类工具 →{{ else }}浏览全部 AI 工具 →{{ end }}</a>
+        <a href="{{ relURL "/tools/" }}" class="btn">返回 AI 工具导航</a>
+        <a href="{{ relURL "/search/" }}" class="btn btn-ghost">🔍 全站搜索</a>
+    </div>
+</article>
+
+{{ if gt (len $archivedAlts) 0 }}
+<section class="card" aria-labelledby="archived-alts-h">
+    <div class="card-head">
+        <h2 id="archived-alts-h" class="card-title">🔄 推荐活跃替代工具</h2>
+        <a href="{{ $redirectUrl | relURL }}" class="card-more">查看更多同类 →</a>
+    </div>
+    <div class="entity-grid">
+        {{ range $archivedAlts }}
+        <article class="entity-card">
+            <div class="entity-head">
+                <div class="entity-avatar">
+                    {{ if .icon_url }}
+                    <img src="{{ .icon_url }}" alt="" width="38" height="38" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                    <span class="entity-avatar-fallback" hidden aria-hidden="true">🛠️</span>
+                    {{ else }}
+                    <span class="entity-avatar-fallback" aria-hidden="true">🛠️</span>
+                    {{ end }}
+                </div>
+                <div class="entity-title-wrap">
+                    <h3 class="entity-name"><a href="{{ relURL "/tools/" }}{{ .id }}/">{{ .name }}</a></h3>
+                    <div class="entity-sub">{{ .category }}</div>
+                </div>
+                {{ if .trending }}<span class="pill pill-brand">热门</span>{{ end }}
+            </div>
+            <p class="entity-desc">{{ .description }}</p>
+            <div class="entity-foot">
+                <span class="entity-price">{{ .pricing | default "查看详情" }}</span>
+                <div class="entity-actions">
+                    <a href="{{ relURL "/tools/" }}{{ .id }}/" class="entity-action-link entity-action-primary">查看评测详情</a>
+                </div>
+            </div>
+        </article>
+        {{ end }}
+    </div>
+</section>
+{{ end }}
+{{ else }}
 <section class="card notfound-card">
     <h1 style="font-size:1.5rem;font-weight:800;margin-block-end:0.5rem">😕 未找到该 AI 工具</h1>
     <p style="color:var(--ink-secondary);margin-block-end:1.25rem">该工具可能已更名或下架，你可以浏览最新工具库或全站搜索。</p>
@@ -11,6 +88,7 @@
         <a href="{{ relURL "/search/" }}" class="btn btn-sm">🔍 全站搜索</a>
     </div>
 </section>
+{{ end }}
 {{ else }}
 {{ $tool := index $matches 0 }}
 {{ $resolvedAlts := slice }}
