@@ -10,10 +10,10 @@
     "rss": "https://aihot.bt199.com/index.xml",
     "sitemap": "https://aihot.bt199.com/sitemap.xml"
   },
-  "generated_at": "2026-12-29 04:36:39",
+  "generated_at": "2026-12-29 05:06:25",
   "last_update": "2026-12-29 04:27:56",
   "stats": {
-    "tools": 180,
+    "tools": 189,
     "models": 421,
     "models_curated": 36,
     "agents": 108,
@@ -1059,6 +1059,51 @@
       "url": "https://wealthfront.com"
     },
     {
+      "id": "suno",
+      "name": "Suno",
+      "category": "音乐",
+      "description": "AI 音乐生成工具，输入文字生成歌曲",
+      "pricing": "免费 + Pro $10/月",
+      "free_quota": "每日 5 首免费",
+      "use_cases": "歌曲创作、背景音乐、短视频配乐、音乐灵感",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 74,
+      "detail_url": "https://aihot.bt199.com/tools/suno/",
+      "url": "https://suno.com"
+    },
+    {
+      "id": "crestgeo",
+      "name": "CrestGeo",
+      "category": "营销",
+      "description": "中文 AI 可见度（GEO）与网站技术信号检测工具，支持抽样查看品牌或店铺在豆包等 AI 回答中的提及情况，并核查 robots.txt、JSON-LD、llms.txt 与 sitemap 等技术配置",
+      "pricing": "基础检测出分免费 + 完整报告与修复包按需付费解锁",
+      "free_quota": "品牌 AI 抽样与网站技术基础评分及主要发现可免费查看",
+      "use_cases": "检查品牌在豆包等中文 AI 中的可见度与表述准确性、审计网站对 AI 爬虫的 robots.txt/JSON-LD/llms.txt 友好度",
+      "pros": [
+        "同时覆盖中文 AI 品牌提及抽样与网站结构化技术信号两类检测",
+        "简体中文界面直接输入品牌名或网址即可出分，定位偏向白帽技术核查",
+        "提供明确的整改对照与可执行优化建议，不做夸大排名承诺"
+      ],
+      "cons": [
+        "完整详细报告与修复包需在出分后付费解锁",
+        "品牌抽样主要聚焦中文主流 AI 回答场景，且结果受模型实时回答波动影响"
+      ],
+      "best_for": [
+        "独立站长与 SEO/GEO 运营人员",
+        "关注 AI 搜索曝光的品牌与店铺运营者"
+      ],
+      "alternatives": [
+        "marketmuse",
+        "perplexity"
+      ],
+      "score": 70,
+      "detail_url": "https://aihot.bt199.com/tools/crestgeo/",
+      "url": "https://crestgeo.com/"
+    },
+    {
       "id": "ollama",
       "name": "Ollama",
       "category": "本地模型",
@@ -1124,22 +1169,6 @@
       "url": "https://github.com/openai/whisper"
     },
     {
-      "id": "suno",
-      "name": "Suno",
-      "category": "音乐",
-      "description": "AI 音乐生成工具，输入文字生成歌曲",
-      "pricing": "免费 + Pro $10/月",
-      "free_quota": "每日 5 首免费",
-      "use_cases": "歌曲创作、背景音乐、短视频配乐、音乐灵感",
-      "pros": [],
-      "cons": [],
-      "best_for": [],
-      "alternatives": [],
-      "score": 74,
-      "detail_url": "https://aihot.bt199.com/tools/suno/",
-      "url": "https://suno.com"
-    },
-    {
       "id": "google-translate",
       "name": "Google Translate",
       "category": "翻译",
@@ -1172,6 +1201,35 @@
       "url": "https://fathom.video"
     },
     {
+      "id": "kite-new",
+      "name": "Kite",
+      "category": "设计",
+      "description": "团队与 AI 智能体实时共用的协作设计画布，支持编程与对话 Agent 通过托管 MCP 直接绘制可编辑图层，并与 Figma 双向复制及导出 React/Tailwind 前端代码",
+      "pricing": "免费版 + Pro $20/编辑者/月（按年付 $16/月）",
+      "free_quota": "免费版不限编辑人数、3 个文件、每日 200 次 Agent 操作（无需 AI 积分）",
+      "use_cases": "让 AI 编程与对话 Agent 直接在团队设计系统中绘制界面、Figma 图层双向迁移、一键复制为 HTML/React/Tailwind",
+      "pros": [
+        "AI Agent 可通过托管 MCP 直接操作 Frame、组件与自动布局，并与团队成员实时同屏协作",
+        "支持读取团队设计系统变量与组件规范，减少生成稿风格偏移",
+        "支持浏览器及 Mac/Windows 桌面端，且无需额外购买平台 AI 积分"
+      ],
+      "cons": [
+        "免费版限制为 3 个文件与每日 200 次 Agent 操作",
+        "需要配合用户已有的 Claude/ChatGPT/Cursor 等外部订阅或模型使用"
+      ],
+      "best_for": [
+        "UI/UX 设计师",
+        "使用 AI 辅助前端与界面原型的产品研发团队"
+      ],
+      "alternatives": [
+        "figma-ai",
+        "canva-ai"
+      ],
+      "score": 70,
+      "detail_url": "https://aihot.bt199.com/tools/kite-new/",
+      "url": "https://kite.new/"
+    },
+    {
       "id": "donotpay",
       "name": "DoNotPay",
       "category": "法律",
@@ -1186,22 +1244,6 @@
       "score": 68,
       "detail_url": "https://aihot.bt199.com/tools/donotpay/",
       "url": "https://donotpay.com"
-    },
-    {
-      "id": "marketmuse",
-      "name": "MarketMuse",
-      "category": "营销",
-      "description": "AI内容策略平台，优化SEO和内容规划",
-      "pricing": "订阅制 $149+/月",
-      "free_quota": "有限免费分析",
-      "use_cases": "SEO优化、内容规划、竞争分析",
-      "pros": [],
-      "cons": [],
-      "best_for": [],
-      "alternatives": [],
-      "score": 68,
-      "detail_url": "https://aihot.bt199.com/tools/marketmuse/",
-      "url": "https://marketmuse.com"
     },
     {
       "id": "intercom-ai",
@@ -1269,6 +1311,22 @@
       "url": "https://perplexity.ai"
     },
     {
+      "id": "quotio",
+      "name": "Quotio",
+      "category": "效率",
+      "description": "macOS菜单栏应用，统一管理Claude/Gemini/OpenAI等AI订阅，实时配额追踪和智能故障转移",
+      "pricing": "开源免费",
+      "free_quota": "N/A",
+      "use_cases": "['AI订阅管理', '配额监控']",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 81,
+      "detail_url": "https://aihot.bt199.com/tools/quotio/",
+      "url": "https://github.com/nguyenphutrong/quotio"
+    },
+    {
       "id": "notion-ai",
       "name": "Notion AI",
       "category": "写作",
@@ -1302,22 +1360,6 @@
       "url": "https://notion.so"
     },
     {
-      "id": "canva-ai",
-      "name": "Canva AI",
-      "category": "设计",
-      "description": "AI设计助手，模板和智能设计建议",
-      "pricing": "免费 + Pro $13/月",
-      "free_quota": "基础功能免费",
-      "use_cases": "平面设计、社交媒体、演示文稿",
-      "pros": [],
-      "cons": [],
-      "best_for": [],
-      "alternatives": [],
-      "score": 68,
-      "detail_url": "https://aihot.bt199.com/tools/canva-ai/",
-      "url": "https://canva.com"
-    },
-    {
       "id": "vllm",
       "name": "vLLM",
       "category": "推理引擎",
@@ -1332,22 +1374,6 @@
       "score": 91,
       "detail_url": "https://aihot.bt199.com/tools/vllm/",
       "url": "https://github.com/vllm-project/vllm"
-    },
-    {
-      "id": "quotio",
-      "name": "Quotio",
-      "category": "效率",
-      "description": "macOS菜单栏应用，统一管理Claude/Gemini/OpenAI等AI订阅，实时配额追踪和智能故障转移",
-      "pricing": "开源免费",
-      "free_quota": "N/A",
-      "use_cases": "['AI订阅管理', '配额监控']",
-      "pros": [],
-      "cons": [],
-      "best_for": [],
-      "alternatives": [],
-      "score": 81,
-      "detail_url": "https://aihot.bt199.com/tools/quotio/",
-      "url": "https://github.com/nguyenphutrong/quotio"
     }
   ],
   "top_agents": [
