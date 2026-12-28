@@ -6,7 +6,7 @@
     "url": "https://huggingface.co/Lightricks/LTX-2.5",
     "author": "Lightricks",
     "pipeline_tag": "image-to-video",
-    "likes": 17747,
+    "likes": 17752,
     "downloads": 3805272,
     "tags": [
       "diffusion-single-file",
@@ -41,7 +41,7 @@
     ],
     "created_at": "2026-07-23T07:55:24.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:03.279046",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 1,
     "is_core": true,
     "link_checked_at": "2026-12-29T04:26:01",
@@ -70,7 +70,7 @@
     ],
     "created_at": "2024-07-31T21:13:44.000Z",
     "source": "hf-text-to-image",
-    "collected_at": "2026-12-29T04:25:02.695417",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 2,
     "is_core": true,
     "link_checked_at": "2026-12-29T04:26:01",
@@ -83,7 +83,7 @@
     "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
     "author": "Qwen",
     "pipeline_tag": "image-text-to-text",
-    "likes": 12103,
+    "likes": 12117,
     "downloads": 582664,
     "tags": [
       "transformers",
@@ -98,7 +98,7 @@
     ],
     "created_at": "2026-12-03T02:45:46.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:01.859579",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 3,
     "is_core": true,
     "link_checked_at": "2026-12-29T04:26:01",
@@ -126,7 +126,7 @@
     "url": "https://huggingface.co/facebook/sam3",
     "author": "facebook",
     "pipeline_tag": "mask-generation",
-    "likes": 9695,
+    "likes": 9699,
     "downloads": 913408,
     "tags": [
       "transformers",
@@ -143,7 +143,7 @@
     ],
     "created_at": "2025-11-07T05:17:48.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:00.056038",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 5,
     "is_core": true,
     "link_checked_at": "2026-12-29T04:26:01",
@@ -214,7 +214,7 @@
     "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
     "author": "black-forest-labs",
     "pipeline_tag": "image-to-image",
-    "likes": 6118,
+    "likes": 6124,
     "downloads": 1201732,
     "tags": [
       "diffusion-single-file",
@@ -233,7 +233,7 @@
     ],
     "created_at": "2026-10-14T12:00:13.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:00.056038",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 9,
     "is_core": true,
     "link_checked_at": "2026-12-29T04:26:01",
@@ -246,7 +246,7 @@
     "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
     "author": "meta-llama",
     "pipeline_tag": "text-generation",
-    "likes": 8561,
+    "likes": 8562,
     "downloads": 3274160,
     "tags": [
       "transformers",
@@ -278,7 +278,7 @@
     ],
     "created_at": "2024-07-18T08:56:00.000Z",
     "source": "hf-text-gen",
-    "collected_at": "2026-12-29T04:25:01.267498",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 10,
     "is_core": true,
     "link_checked_at": "2026-12-29T04:26:01",
@@ -291,7 +291,7 @@
     "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
     "author": "meta-llama",
     "pipeline_tag": "text-generation",
-    "likes": 8320,
+    "likes": 8321,
     "downloads": 429066,
     "tags": [
       "transformers",
@@ -313,7 +313,7 @@
     ],
     "created_at": "2024-04-17T09:35:12.000Z",
     "source": "hf-text-gen",
-    "collected_at": "2026-12-29T04:25:01.267498",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 11,
     "is_core": true,
     "link_checked_at": "2026-12-29T04:26:01",
@@ -404,7 +404,7 @@
     ],
     "created_at": "2024-07-31T19:58:05.000Z",
     "source": "hf-text-to-image",
-    "collected_at": "2026-12-29T04:25:02.695417",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 15,
     "is_core": true,
     "link_checked_at": "2026-12-29T04:26:01",
@@ -421,7 +421,9 @@
     "downloads": 2800000,
     "source": "seed",
     "display_priority": 16,
-    "is_core": true
+    "is_core": true,
+    "link_checked_at": "2026-12-28T21:10:23",
+    "link_status": "ok"
   },
   {
     "id": "hf-deepseek-ai--DeepSeek-V4-Pro",
@@ -446,7 +448,9 @@
     "source": "hf-trending",
     "collected_at": "2026-05-26T14:51:20.000620",
     "display_priority": 17,
-    "is_core": true
+    "is_core": true,
+    "link_checked_at": "2026-12-28T21:10:23",
+    "link_status": "ok"
   },
   {
     "id": "hf-Tongyi-MAI--Z-Image-Turbo",
@@ -472,9 +476,11 @@
     ],
     "created_at": "2025-11-25T15:09:48.000Z",
     "source": "hf-text-to-image",
-    "collected_at": "2026-12-29T04:25:02.695417",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 18,
-    "is_core": true
+    "is_core": true,
+    "link_checked_at": "2026-12-28T21:10:23",
+    "link_status": "ok"
   },
   {
     "id": "hf-Qwen--Qwen-Image-2.1",
@@ -483,7 +489,7 @@
     "url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
     "author": "Qwen",
     "pipeline_tag": "text-to-image",
-    "likes": 3926,
+    "likes": 3927,
     "downloads": 383334,
     "tags": [
       "diffusers",
@@ -500,9 +506,11 @@
     ],
     "created_at": "2026-09-14T03:47:26.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:02.695417",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 19,
-    "is_core": true
+    "is_core": true,
+    "link_checked_at": "2026-12-28T21:10:23",
+    "link_status": "ok"
   },
   {
     "id": "hf-openai--gpt-oss-120b",
@@ -530,7 +538,9 @@
     "source": "hf-text-gen",
     "collected_at": "2026-05-26T14:51:20.129142",
     "display_priority": 20,
-    "is_core": true
+    "is_core": true,
+    "link_checked_at": "2026-12-28T21:10:23",
+    "link_status": "ok"
   },
   {
     "id": "hf-openai--gpt-oss-20b",
@@ -558,7 +568,9 @@
     "source": "hf-text-gen",
     "collected_at": "2026-05-26T14:51:20.129144",
     "display_priority": 21,
-    "is_core": true
+    "is_core": true,
+    "link_checked_at": "2026-12-28T21:10:23",
+    "link_status": "ok"
   },
   {
     "id": "hf-facebook--dinov3-vitl16-pretrain-lvd1689m",
@@ -567,7 +579,7 @@
     "url": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
     "author": "facebook",
     "pipeline_tag": "image-feature-extraction",
-    "likes": 4101,
+    "likes": 4106,
     "downloads": 571187,
     "tags": [
       "transformers",
@@ -586,9 +598,11 @@
     ],
     "created_at": "2025-08-06T06:19:51.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:00.056038",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 22,
-    "is_core": true
+    "is_core": true,
+    "link_checked_at": "2026-12-28T21:10:23",
+    "link_status": "ok"
   },
   {
     "id": "hf-mistralai--NemoChonk-Nano-95B-A7B-Preview",
@@ -597,7 +611,7 @@
     "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
     "author": "mistralai",
     "pipeline_tag": "image-text-to-text",
-    "likes": 3041,
+    "likes": 3044,
     "downloads": 55069,
     "tags": [
       "vLLM",
@@ -658,9 +672,11 @@
     ],
     "created_at": "2026-12-16T13:29:19.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:01.859579",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 23,
-    "is_core": true
+    "is_core": true,
+    "link_checked_at": "2026-12-28T21:10:23",
+    "link_status": "ok"
   },
   {
     "id": "hf-MiniMaxAI--MiniMax-H3-Image",
@@ -687,9 +703,11 @@
     ],
     "created_at": "2026-11-03T06:34:36.000Z",
     "source": "hf-text-to-image",
-    "collected_at": "2026-12-29T04:25:02.695417",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 24,
-    "is_core": true
+    "is_core": true,
+    "link_checked_at": "2026-12-28T21:10:23",
+    "link_status": "ok"
   },
   {
     "id": "hf-Qwen--Qwen3.8-Flash-Next",
@@ -714,7 +732,9 @@
     "source": "hf-trending",
     "collected_at": "2026-08-26T12:35:55.022734",
     "display_priority": 25,
-    "is_core": true
+    "is_core": true,
+    "link_checked_at": "2026-12-28T21:10:23",
+    "link_status": "ok"
   },
   {
     "id": "hf-moonshotai--Kimi-K3.1-Pro",
@@ -723,7 +743,7 @@
     "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
     "author": "moonshotai",
     "pipeline_tag": "image-text-to-text",
-    "likes": 2747,
+    "likes": 2748,
     "downloads": 175893,
     "tags": [
       "transformers",
@@ -742,9 +762,11 @@
     ],
     "created_at": "2026-11-02T04:13:51.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:01.859579",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 26,
-    "is_core": true
+    "is_core": true,
+    "link_checked_at": "2026-12-28T21:10:23",
+    "link_status": "ok"
   },
   {
     "id": "hf-facebook--sam-3d-body-dinov3",
@@ -753,7 +775,7 @@
     "url": "https://huggingface.co/facebook/sam-3d-body-dinov3",
     "author": "facebook",
     "pipeline_tag": "",
-    "likes": 4134,
+    "likes": 4136,
     "downloads": 28484,
     "tags": [
       "sam-3d-body",
@@ -767,9 +789,11 @@
     ],
     "created_at": "2025-11-17T18:44:24.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:00.056038",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 27,
-    "is_core": true
+    "is_core": true,
+    "link_checked_at": "2026-12-28T21:10:23",
+    "link_status": "ok"
   },
   {
     "id": "hf-google--gemma-4-31B-it",
@@ -796,7 +820,9 @@
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733875",
     "display_priority": 28,
-    "is_core": true
+    "is_core": true,
+    "link_checked_at": "2026-12-28T21:10:23",
+    "link_status": "ok"
   },
   {
     "id": "hf-Qwen--Qwen3-TTS-12Hz-1.7B-CustomVoice",
@@ -819,7 +845,9 @@
     "source": "hf-trending",
     "collected_at": "2026-07-18T18:53:19.908224",
     "display_priority": 29,
-    "is_core": true
+    "is_core": true,
+    "link_checked_at": "2026-12-28T21:10:23",
+    "link_status": "ok"
   },
   {
     "id": "hf-Qwen--Qwen3.5-9B",
@@ -848,7 +876,9 @@
     "source": "hf-trending",
     "collected_at": "2026-04-21T13:07:47.733937",
     "display_priority": 30,
-    "is_core": true
+    "is_core": true,
+    "link_checked_at": "2026-12-28T21:10:23",
+    "link_status": "ok"
   },
   {
     "id": "hf-Qwen--Qwen3-Coder-Next",
@@ -898,7 +928,7 @@
     ],
     "created_at": "2026-01-28T03:22:40.000Z",
     "source": "hf-asr",
-    "collected_at": "2026-12-29T04:25:03.892465",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 32,
     "is_core": true
   },
@@ -1162,7 +1192,7 @@
     ],
     "created_at": "2024-10-01T07:39:28.000Z",
     "source": "hf-asr",
-    "collected_at": "2026-12-29T04:25:03.892465",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 36,
     "is_core": true
   },
@@ -1361,7 +1391,7 @@
     "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
     "author": "nvidia",
     "pipeline_tag": "text-generation",
-    "likes": 1259,
+    "likes": 1263,
     "downloads": 23742,
     "tags": [
       "transformers",
@@ -1385,7 +1415,7 @@
     ],
     "created_at": "2026-12-18T05:31:50.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:01.267498",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 43,
     "is_core": true
   },
@@ -1534,7 +1564,7 @@
     "url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
     "author": "Qwen",
     "pipeline_tag": "text-to-image",
-    "likes": 1138,
+    "likes": 1139,
     "downloads": 36117,
     "tags": [
       "diffusers",
@@ -1551,7 +1581,7 @@
     ],
     "created_at": "2026-10-09T04:50:01.000Z",
     "source": "hf-text-to-image",
-    "collected_at": "2026-12-29T04:25:02.695417",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 48,
     "is_core": true
   },
@@ -1562,7 +1592,7 @@
     "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
     "author": "mistralai",
     "pipeline_tag": "image-text-to-text",
-    "likes": 1088,
+    "likes": 1093,
     "downloads": 12994,
     "tags": [
       "vLLM",
@@ -1623,7 +1653,7 @@
     ],
     "created_at": "2026-12-16T13:27:53.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:01.859579",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 49,
     "is_core": true
   },
@@ -2091,7 +2121,7 @@
     ],
     "created_at": "2026-11-25T04:02:44.000Z",
     "source": "hf-text-to-image",
-    "collected_at": "2026-12-29T04:25:02.695417",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 62,
     "is_core": true
   },
@@ -2102,7 +2132,7 @@
     "url": "https://huggingface.co/tencent/Hy4.1-flash",
     "author": "tencent",
     "pipeline_tag": "image-text-to-text",
-    "likes": 506,
+    "likes": 511,
     "downloads": 7959,
     "tags": [
       "transformers",
@@ -2122,7 +2152,7 @@
     ],
     "created_at": "2026-12-22T12:27:47.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:01.859579",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 63,
     "is_core": true
   },
@@ -2251,7 +2281,7 @@
     ],
     "created_at": "2024-10-31T12:36:00.000Z",
     "source": "hf-image-to-video",
-    "collected_at": "2026-12-29T04:25:03.279046",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 66,
     "is_core": true
   },
@@ -2349,7 +2379,7 @@
     ],
     "created_at": "2026-12-10T11:37:44.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:00.056038",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 69,
     "is_core": true
   },
@@ -2360,7 +2390,7 @@
     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
     "author": "nvidia",
     "pipeline_tag": "text-generation",
-    "likes": 344,
+    "likes": 350,
     "downloads": 8549,
     "tags": [
       "transformers",
@@ -2382,7 +2412,7 @@
     ],
     "created_at": "2026-12-20T00:56:37.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:01.267498",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 70,
     "is_core": true
   },
@@ -3009,7 +3039,7 @@
     "url": "https://huggingface.co/zai-org/GLM-5.4-BF16",
     "author": "zai-org",
     "pipeline_tag": "text-generation",
-    "likes": 137,
+    "likes": 139,
     "downloads": 20224,
     "tags": [
       "transformers",
@@ -3026,7 +3056,7 @@
     ],
     "created_at": "2026-12-01T12:45:26.000Z",
     "source": "hf-text-gen",
-    "collected_at": "2026-12-29T04:25:01.267498",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 89,
     "is_core": true
   },
@@ -3165,7 +3195,7 @@
     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
     "author": "nvidia",
     "pipeline_tag": "text-generation",
-    "likes": 98,
+    "likes": 102,
     "downloads": 3765,
     "tags": [
       "transformers",
@@ -3187,7 +3217,7 @@
     ],
     "created_at": "2026-12-20T00:57:35.000Z",
     "source": "hf-text-gen",
-    "collected_at": "2026-12-29T04:25:01.267498",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 94,
     "is_core": true
   },
@@ -4468,7 +4498,7 @@
     ],
     "created_at": "2025-07-24T07:51:43.000Z",
     "source": "hf-image-to-video",
-    "collected_at": "2026-12-29T04:25:03.279046",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 132,
     "is_core": true
   },
@@ -4603,7 +4633,7 @@
     "url": "https://huggingface.co/pyannote/speaker-diarization-community-1",
     "author": "pyannote",
     "pipeline_tag": "automatic-speech-recognition",
-    "likes": 6576,
+    "likes": 6580,
     "downloads": 4800225,
     "tags": [
       "pyannote-audio",
@@ -4627,7 +4657,7 @@
     ],
     "created_at": "2025-04-15T21:31:35.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:03.892465",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 137,
     "is_core": true
   },
@@ -4687,7 +4717,7 @@
     ],
     "created_at": "2023-11-16T08:19:01.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:03.892465",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 139,
     "is_core": true
   },
@@ -4721,7 +4751,7 @@
     "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
     "author": "ideogram-ai",
     "pipeline_tag": "image-to-image",
-    "likes": 1954,
+    "likes": 1957,
     "downloads": 634052,
     "tags": [
       "diffusion-single-file",
@@ -4735,7 +4765,7 @@
     ],
     "created_at": "2026-12-07T17:02:52.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:00.056038",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 141,
     "is_core": true
   },
@@ -4746,7 +4776,7 @@
     "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
     "author": "CohereLabs",
     "pipeline_tag": "automatic-speech-recognition",
-    "likes": 1488,
+    "likes": 1491,
     "downloads": 73796,
     "tags": [
       "transformers",
@@ -4779,7 +4809,7 @@
     ],
     "created_at": "2026-12-04T16:26:20.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:03.892465",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 142,
     "is_core": true
   },
@@ -4898,7 +4928,7 @@
     "url": "https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI",
     "author": "Alissonerdx",
     "pipeline_tag": "",
-    "likes": 972,
+    "likes": 977,
     "downloads": 346307,
     "tags": [
       "minimax-h3",
@@ -4913,7 +4943,7 @@
     ],
     "created_at": "2026-09-06T11:22:02.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:00.056038",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 144,
     "is_core": true
   },
@@ -5633,7 +5663,7 @@
     "url": "https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3",
     "author": "DataifyResearch",
     "pipeline_tag": "image-to-video",
-    "likes": 519,
+    "likes": 523,
     "downloads": 835533,
     "tags": [
       "minimax-h3",
@@ -5649,7 +5679,7 @@
     ],
     "created_at": "2026-12-19T02:54:32.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:03.279046",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 147,
     "is_core": true
   },
@@ -5770,7 +5800,7 @@
     ],
     "created_at": "2026-12-02T06:08:10.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:03.279046",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 151,
     "is_core": true
   },
@@ -5822,7 +5852,7 @@
     ],
     "created_at": "2026-10-29T17:08:44.000Z",
     "source": "hf-image-to-video",
-    "collected_at": "2026-12-29T04:25:03.279046",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 153,
     "is_core": true
   },
@@ -6110,7 +6140,7 @@
     "url": "https://huggingface.co/KamilPyc/gemma-4-E2B-skyfall-coreai",
     "author": "KamilPyc",
     "pipeline_tag": "",
-    "likes": 277,
+    "likes": 279,
     "downloads": 35966,
     "tags": [
       "litert-lm",
@@ -6132,7 +6162,7 @@
     ],
     "created_at": "2026-12-21T20:41:46.000Z",
     "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:00.056038",
+    "collected_at": "2026-12-29T05:09:32+08:00",
     "display_priority": 159,
     "is_core": true
   },
@@ -6413,6 +6443,31 @@
     "is_core": true
   },
   {
+    "id": "hf-sand-ai--MAGI-2",
+    "name": "sand-ai/MAGI-2",
+    "display_name": "MAGI-2",
+    "url": "https://huggingface.co/sand-ai/MAGI-2",
+    "author": "sand-ai",
+    "pipeline_tag": "text-to-video",
+    "likes": 149,
+    "downloads": 0,
+    "tags": [
+      "safetensors",
+      "video-generation",
+      "audio-generation",
+      "text-to-video",
+      "image-to-video",
+      "mixture-of-experts",
+      "license:other",
+      "region:us"
+    ],
+    "created_at": "2026-12-20T10:55:29.000Z",
+    "source": "hf-trending",
+    "collected_at": "2026-12-29T05:09:32+08:00",
+    "display_priority": 169,
+    "is_core": true
+  },
+  {
     "id": "hf-Contrastive-LM--CLM-v0.1-8B",
     "name": "Contrastive-LM/CLM-v0.1-8B",
     "display_name": "CLM-v0.1-8B",
@@ -6438,7 +6493,7 @@
     "created_at": "2026-09-21T20:09:04.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-25T02:44:02.300666",
-    "display_priority": 169,
+    "display_priority": 170,
     "is_core": true
   },
   {
@@ -6470,7 +6525,7 @@
     "created_at": "2026-12-01T14:38:36.000Z",
     "source": "hf-trending",
     "collected_at": "2026-12-03T06:42:15.590414",
-    "display_priority": 170,
+    "display_priority": 171,
     "is_core": true
   },
   {
@@ -6501,31 +6556,6 @@
     "created_at": "2026-09-16T10:02:50.000Z",
     "source": "hf-trending",
     "collected_at": "2026-09-20T10:23:00.969164",
-    "display_priority": 171,
-    "is_core": true
-  },
-  {
-    "id": "hf-sand-ai--MAGI-2",
-    "name": "sand-ai/MAGI-2",
-    "display_name": "MAGI-2",
-    "url": "https://huggingface.co/sand-ai/MAGI-2",
-    "author": "sand-ai",
-    "pipeline_tag": "text-to-video",
-    "likes": 135,
-    "downloads": 0,
-    "tags": [
-      "safetensors",
-      "video-generation",
-      "audio-generation",
-      "text-to-video",
-      "image-to-video",
-      "mixture-of-experts",
-      "license:other",
-      "region:us"
-    ],
-    "created_at": "2026-12-20T10:55:29.000Z",
-    "source": "hf-trending",
-    "collected_at": "2026-12-29T04:25:00.056038",
     "display_priority": 172,
     "is_core": true
   },
@@ -8228,6 +8258,190 @@
     "is_core": true
   },
   {
+    "id": "hf-ManMyl--fashn_pants_parser",
+    "name": "ManMyl/fashn_pants_parser",
+    "display_name": "fashn_pants_parser",
+    "url": "https://huggingface.co/ManMyl/fashn_pants_parser",
+    "author": "ManMyl",
+    "pipeline_tag": "image-segmentation",
+    "likes": 1,
+    "downloads": 0,
+    "tags": [
+      "onnx",
+      "human-parsing",
+      "pants-segmentation",
+      "fashn",
+      "mask",
+      "image-segmentation",
+      "license:mit",
+      "region:us"
+    ],
+    "created_at": "2026-07-14T18:54:45.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-07-14T19:07:46.321212",
+    "display_priority": 225,
+    "is_core": true
+  },
+  {
+    "id": "hf-ishruq--bhela-sar",
+    "name": "ishruq/bhela-sar",
+    "display_name": "bhela-sar",
+    "url": "https://huggingface.co/ishruq/bhela-sar",
+    "author": "ishruq",
+    "pipeline_tag": "image-segmentation",
+    "likes": 1,
+    "downloads": 0,
+    "tags": [
+      "image-segmentation",
+      "sentinel-1",
+      "sar",
+      "flood",
+      "remote-sensing",
+      "license:cc-by-4.0",
+      "region:us"
+    ],
+    "created_at": "2026-12-25T13:20:42.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-12-25T13:24:35.419446",
+    "display_priority": 226,
+    "is_core": true
+  },
+  {
+    "id": "hf-mohamedzair--clients-reviews-classifier",
+    "name": "mohamedzair/clients-reviews-classifier",
+    "display_name": "clients-reviews-classifier",
+    "url": "https://huggingface.co/mohamedzair/clients-reviews-classifier",
+    "author": "mohamedzair",
+    "pipeline_tag": "text-classification",
+    "likes": 1,
+    "downloads": 0,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "distilbert",
+      "text-classification",
+      "arxiv:1910.09700",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "region:us"
+    ],
+    "created_at": "2026-04-29T19:02:58.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-04-29T19:15:02.966320",
+    "display_priority": 227,
+    "is_core": true
+  },
+  {
+    "id": "hf-ceilf6--imdb-sentiment-roberta",
+    "name": "ceilf6/imdb-sentiment-roberta",
+    "display_name": "imdb-sentiment-roberta",
+    "url": "https://huggingface.co/ceilf6/imdb-sentiment-roberta",
+    "author": "ceilf6",
+    "pipeline_tag": "text-classification",
+    "likes": 1,
+    "downloads": 0,
+    "tags": [
+      "safetensors",
+      "roberta",
+      "sentiment-analysis",
+      "imdb",
+      "text-classification",
+      "en",
+      "base_model:textattack/roberta-base-imdb",
+      "base_model:finetune:textattack/roberta-base-imdb",
+      "license:mit",
+      "region:us"
+    ],
+    "created_at": "2026-05-15T13:45:54.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-05-15T13:49:28.031352",
+    "display_priority": 228,
+    "is_core": true
+  },
+  {
+    "id": "hf-umathoram24--sms-spam-detector-distilbert-uma",
+    "name": "umathoram24/sms-spam-detector-distilbert-uma",
+    "display_name": "sms-spam-detector-distilbert-uma",
+    "url": "https://huggingface.co/umathoram24/sms-spam-detector-distilbert-uma",
+    "author": "umathoram24",
+    "pipeline_tag": "text-classification",
+    "likes": 1,
+    "downloads": 0,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "distilbert",
+      "text-classification",
+      "arxiv:1910.09700",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "region:us"
+    ],
+    "created_at": "2026-07-03T08:51:14.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-07-03T08:53:27.956100",
+    "display_priority": 229,
+    "is_core": true
+  },
+  {
+    "id": "hf-Peaceful-user7--sms-spam-detector-distilbert-prasad",
+    "name": "Peaceful-user7/sms-spam-detector-distilbert-prasad",
+    "display_name": "sms-spam-detector-distilbert-prasad",
+    "url": "https://huggingface.co/Peaceful-user7/sms-spam-detector-distilbert-prasad",
+    "author": "Peaceful-user7",
+    "pipeline_tag": "text-classification",
+    "likes": 1,
+    "downloads": 0,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "distilbert",
+      "text-classification",
+      "arxiv:1910.09700",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "region:us"
+    ],
+    "created_at": "2026-07-03T08:45:15.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-07-03T08:53:27.956187",
+    "display_priority": 230,
+    "is_core": true
+  },
+  {
+    "id": "hf-zodumair--sifta-fakenews-xlmr",
+    "name": "zodumair/sifta-fakenews-xlmr",
+    "display_name": "sifta-fakenews-xlmr",
+    "url": "https://huggingface.co/zodumair/sifta-fakenews-xlmr",
+    "author": "zodumair",
+    "pipeline_tag": "text-classification",
+    "likes": 1,
+    "downloads": 0,
+    "tags": [
+      "safetensors",
+      "xlm-roberta",
+      "text-classification",
+      "fake-news-detection",
+      "misinformation",
+      "urdu",
+      "english",
+      "multilingual",
+      "en",
+      "ur",
+      "dataset:liar",
+      "dataset:GonzaloA/fake_news",
+      "dataset:UrduFakeNews-AxToGrind",
+      "license:mit",
+      "model-index",
+      "region:us"
+    ],
+    "created_at": "2026-07-06T02:06:34.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-07-06T02:27:43.318454",
+    "display_priority": 231,
+    "is_core": true
+  },
+  {
     "id": "hf-FlandreS--PixelcopterEnv",
     "name": "FlandreS/PixelcopterEnv",
     "display_name": "PixelcopterEnv",
@@ -8248,7 +8462,7 @@
     "created_at": "2026-05-28T02:08:34.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-28T02:28:34.830474",
-    "display_priority": 225,
+    "display_priority": 232,
     "is_core": true
   },
   {
@@ -8271,7 +8485,7 @@
     "created_at": "2026-07-06T15:04:11.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-06T15:16:59.640951",
-    "display_priority": 226,
+    "display_priority": 233,
     "is_core": true
   },
   {
@@ -8294,7 +8508,7 @@
     "created_at": "2026-07-17T12:53:45.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-17T13:11:12.201794",
-    "display_priority": 227,
+    "display_priority": 234,
     "is_core": true
   },
   {
@@ -8317,7 +8531,7 @@
     "created_at": "2026-09-08T20:32:25.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-08T20:33:49.251448",
-    "display_priority": 228,
+    "display_priority": 235,
     "is_core": true
   },
   {
@@ -8340,7 +8554,7 @@
     "created_at": "2026-09-18T15:21:08.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-18T15:33:24.904050",
-    "display_priority": 229,
+    "display_priority": 236,
     "is_core": true
   },
   {
@@ -8363,7 +8577,7 @@
     "created_at": "2026-12-09T03:16:19.000Z",
     "source": "hf-newest",
     "collected_at": "2026-12-09T03:31:37.585950",
-    "display_priority": 230,
+    "display_priority": 237,
     "is_core": true
   },
   {
@@ -8420,7 +8634,7 @@
     "created_at": "2026-12-22T13:25:33.000Z",
     "source": "hf-newest",
     "collected_at": "2026-12-22T13:45:07.599821",
-    "display_priority": 231,
+    "display_priority": 238,
     "is_core": true
   },
   {
@@ -8443,190 +8657,6 @@
     "created_at": "2026-12-28T15:47:44.000Z",
     "source": "hf-newest",
     "collected_at": "2026-12-28T15:57:59.058586",
-    "display_priority": 232,
-    "is_core": true
-  },
-  {
-    "id": "hf-ManMyl--fashn_pants_parser",
-    "name": "ManMyl/fashn_pants_parser",
-    "display_name": "fashn_pants_parser",
-    "url": "https://huggingface.co/ManMyl/fashn_pants_parser",
-    "author": "ManMyl",
-    "pipeline_tag": "image-segmentation",
-    "likes": 1,
-    "downloads": 0,
-    "tags": [
-      "onnx",
-      "human-parsing",
-      "pants-segmentation",
-      "fashn",
-      "mask",
-      "image-segmentation",
-      "license:mit",
-      "region:us"
-    ],
-    "created_at": "2026-07-14T18:54:45.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-07-14T19:07:46.321212",
-    "display_priority": 233,
-    "is_core": true
-  },
-  {
-    "id": "hf-ishruq--bhela-sar",
-    "name": "ishruq/bhela-sar",
-    "display_name": "bhela-sar",
-    "url": "https://huggingface.co/ishruq/bhela-sar",
-    "author": "ishruq",
-    "pipeline_tag": "image-segmentation",
-    "likes": 1,
-    "downloads": 0,
-    "tags": [
-      "image-segmentation",
-      "sentinel-1",
-      "sar",
-      "flood",
-      "remote-sensing",
-      "license:cc-by-4.0",
-      "region:us"
-    ],
-    "created_at": "2026-12-25T13:20:42.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-12-25T13:24:35.419446",
-    "display_priority": 234,
-    "is_core": true
-  },
-  {
-    "id": "hf-mohamedzair--clients-reviews-classifier",
-    "name": "mohamedzair/clients-reviews-classifier",
-    "display_name": "clients-reviews-classifier",
-    "url": "https://huggingface.co/mohamedzair/clients-reviews-classifier",
-    "author": "mohamedzair",
-    "pipeline_tag": "text-classification",
-    "likes": 1,
-    "downloads": 0,
-    "tags": [
-      "transformers",
-      "safetensors",
-      "distilbert",
-      "text-classification",
-      "arxiv:1910.09700",
-      "text-embeddings-inference",
-      "endpoints_compatible",
-      "region:us"
-    ],
-    "created_at": "2026-04-29T19:02:58.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-04-29T19:15:02.966320",
-    "display_priority": 235,
-    "is_core": true
-  },
-  {
-    "id": "hf-ceilf6--imdb-sentiment-roberta",
-    "name": "ceilf6/imdb-sentiment-roberta",
-    "display_name": "imdb-sentiment-roberta",
-    "url": "https://huggingface.co/ceilf6/imdb-sentiment-roberta",
-    "author": "ceilf6",
-    "pipeline_tag": "text-classification",
-    "likes": 1,
-    "downloads": 0,
-    "tags": [
-      "safetensors",
-      "roberta",
-      "sentiment-analysis",
-      "imdb",
-      "text-classification",
-      "en",
-      "base_model:textattack/roberta-base-imdb",
-      "base_model:finetune:textattack/roberta-base-imdb",
-      "license:mit",
-      "region:us"
-    ],
-    "created_at": "2026-05-15T13:45:54.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-05-15T13:49:28.031352",
-    "display_priority": 236,
-    "is_core": true
-  },
-  {
-    "id": "hf-umathoram24--sms-spam-detector-distilbert-uma",
-    "name": "umathoram24/sms-spam-detector-distilbert-uma",
-    "display_name": "sms-spam-detector-distilbert-uma",
-    "url": "https://huggingface.co/umathoram24/sms-spam-detector-distilbert-uma",
-    "author": "umathoram24",
-    "pipeline_tag": "text-classification",
-    "likes": 1,
-    "downloads": 0,
-    "tags": [
-      "transformers",
-      "safetensors",
-      "distilbert",
-      "text-classification",
-      "arxiv:1910.09700",
-      "text-embeddings-inference",
-      "endpoints_compatible",
-      "region:us"
-    ],
-    "created_at": "2026-07-03T08:51:14.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-07-03T08:53:27.956100",
-    "display_priority": 237,
-    "is_core": true
-  },
-  {
-    "id": "hf-Peaceful-user7--sms-spam-detector-distilbert-prasad",
-    "name": "Peaceful-user7/sms-spam-detector-distilbert-prasad",
-    "display_name": "sms-spam-detector-distilbert-prasad",
-    "url": "https://huggingface.co/Peaceful-user7/sms-spam-detector-distilbert-prasad",
-    "author": "Peaceful-user7",
-    "pipeline_tag": "text-classification",
-    "likes": 1,
-    "downloads": 0,
-    "tags": [
-      "transformers",
-      "safetensors",
-      "distilbert",
-      "text-classification",
-      "arxiv:1910.09700",
-      "text-embeddings-inference",
-      "endpoints_compatible",
-      "region:us"
-    ],
-    "created_at": "2026-07-03T08:45:15.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-07-03T08:53:27.956187",
-    "display_priority": 238,
-    "is_core": true
-  },
-  {
-    "id": "hf-zodumair--sifta-fakenews-xlmr",
-    "name": "zodumair/sifta-fakenews-xlmr",
-    "display_name": "sifta-fakenews-xlmr",
-    "url": "https://huggingface.co/zodumair/sifta-fakenews-xlmr",
-    "author": "zodumair",
-    "pipeline_tag": "text-classification",
-    "likes": 1,
-    "downloads": 0,
-    "tags": [
-      "safetensors",
-      "xlm-roberta",
-      "text-classification",
-      "fake-news-detection",
-      "misinformation",
-      "urdu",
-      "english",
-      "multilingual",
-      "en",
-      "ur",
-      "dataset:liar",
-      "dataset:GonzaloA/fake_news",
-      "dataset:UrduFakeNews-AxToGrind",
-      "license:mit",
-      "model-index",
-      "region:us"
-    ],
-    "created_at": "2026-07-06T02:06:34.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-07-06T02:27:43.318454",
     "display_priority": 239,
     "is_core": true
   },
@@ -10649,33 +10679,6 @@
     "is_core": true
   },
   {
-    "id": "hf-nenuadrian--nanoMMO-creatures",
-    "name": "nenuadrian/nanoMMO-creatures",
-    "display_name": "nanoMMO-creatures",
-    "url": "https://huggingface.co/nenuadrian/nanoMMO-creatures",
-    "author": "nenuadrian",
-    "pipeline_tag": "reinforcement-learning",
-    "likes": 0,
-    "downloads": 0,
-    "tags": [
-      "nanommo",
-      "reinforcement-learning",
-      "ppo",
-      "mujoco",
-      "locomotion",
-      "robotics",
-      "games",
-      "mmorpg",
-      "license:mit",
-      "region:us"
-    ],
-    "created_at": "2026-12-28T20:24:13.000Z",
-    "source": "hf-newest",
-    "collected_at": "2026-12-29T04:25:00.646339",
-    "display_priority": 311,
-    "is_core": true
-  },
-  {
     "id": "hf-OdaxAI--venice-h1",
     "name": "OdaxAI/venice-h1",
     "display_name": "venice-h1",
@@ -10704,7 +10707,7 @@
     "created_at": "2026-06-21T13:38:24.000Z",
     "source": "hf-newest",
     "collected_at": "2026-06-21T13:53:12.110140",
-    "display_priority": 312,
+    "display_priority": 311,
     "is_core": true
   },
   {
@@ -10727,7 +10730,7 @@
     "created_at": "2026-07-01T09:29:07.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-01T09:34:10.007676",
-    "display_priority": 313,
+    "display_priority": 312,
     "is_core": true
   },
   {
@@ -10752,7 +10755,7 @@
     "created_at": "2026-07-10T19:11:59.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-10T19:19:39.955660",
-    "display_priority": 314,
+    "display_priority": 313,
     "is_core": true
   },
   {
@@ -10785,7 +10788,7 @@
     "created_at": "2026-07-18T07:07:26.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-18T07:31:32.405269",
-    "display_priority": 315,
+    "display_priority": 314,
     "is_core": true
   },
   {
@@ -10808,7 +10811,7 @@
     "created_at": "2026-07-19T07:53:30.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-19T08:04:23.513240",
-    "display_priority": 316,
+    "display_priority": 315,
     "is_core": true
   },
   {
@@ -10836,7 +10839,7 @@
     "created_at": "2026-07-21T01:39:38.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-21T01:55:47.510758",
-    "display_priority": 317,
+    "display_priority": 316,
     "is_core": true
   },
   {
@@ -10862,7 +10865,7 @@
     "created_at": "2026-07-21T08:09:28.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-21T08:12:55.712282",
-    "display_priority": 318,
+    "display_priority": 317,
     "is_core": true
   },
   {
@@ -10943,7 +10946,7 @@
     "created_at": "2026-07-06T15:06:52.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-06T15:16:59.640927",
-    "display_priority": 319,
+    "display_priority": 318,
     "is_core": true
   },
   {
@@ -10969,7 +10972,7 @@
     "created_at": "2026-07-14T07:43:26.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-14T07:51:38.527236",
-    "display_priority": 320,
+    "display_priority": 319,
     "is_core": true
   },
   {
@@ -11005,7 +11008,7 @@
     "created_at": "2026-07-15T18:52:08.000Z",
     "source": "hf-newest",
     "collected_at": "2026-07-15T18:59:57.033536",
-    "display_priority": 321,
+    "display_priority": 320,
     "is_core": true
   },
   {
@@ -11042,7 +11045,7 @@
     "created_at": "2026-08-13T18:39:14.000Z",
     "source": "hf-newest",
     "collected_at": "2026-08-13T18:53:47.396448",
-    "display_priority": 322,
+    "display_priority": 321,
     "is_core": true
   },
   {
@@ -11069,7 +11072,7 @@
     "created_at": "2026-09-18T09:56:47.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-18T10:20:22.656879",
-    "display_priority": 323,
+    "display_priority": 322,
     "is_core": true
   },
   {
@@ -11105,7 +11108,7 @@
     "created_at": "2026-12-23T22:14:41.000Z",
     "source": "hf-newest",
     "collected_at": "2026-12-23T22:44:27.327142",
-    "display_priority": 324,
+    "display_priority": 323,
     "is_core": true
   },
   {
@@ -11144,7 +11147,7 @@
     "created_at": "2026-05-24T08:13:45.000Z",
     "source": "hf-newest",
     "collected_at": "2026-05-24T08:22:04.330518",
-    "display_priority": 325,
+    "display_priority": 324,
     "is_core": true
   },
   {
@@ -11176,7 +11179,7 @@
     "created_at": "2026-09-12T02:14:39.000Z",
     "source": "hf-newest",
     "collected_at": "2026-09-12T02:23:04.045949",
-    "display_priority": 326,
+    "display_priority": 325,
     "is_core": true
   },
   {
@@ -11199,6 +11202,33 @@
     "created_at": "2026-11-28T06:49:49.000Z",
     "source": "hf-newest",
     "collected_at": "2026-11-28T07:02:39.214353",
+    "display_priority": 326,
+    "is_core": true
+  },
+  {
+    "id": "hf-nenuadrian--nanoMMO-creatures",
+    "name": "nenuadrian/nanoMMO-creatures",
+    "display_name": "nanoMMO-creatures",
+    "url": "https://huggingface.co/nenuadrian/nanoMMO-creatures",
+    "author": "nenuadrian",
+    "pipeline_tag": "reinforcement-learning",
+    "likes": 0,
+    "downloads": 0,
+    "tags": [
+      "nanommo",
+      "reinforcement-learning",
+      "ppo",
+      "mujoco",
+      "locomotion",
+      "robotics",
+      "games",
+      "mmorpg",
+      "license:mit",
+      "region:us"
+    ],
+    "created_at": "2026-12-28T20:24:13.000Z",
+    "source": "hf-newest",
+    "collected_at": "2026-12-29T04:25:00.646339",
     "display_priority": 327,
     "is_core": true
   },

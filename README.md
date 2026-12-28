@@ -7,7 +7,7 @@
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
 🤖 **AI / LLM 索引**：[llms.txt](https://aihot.bt199.com/llms.txt) · [llms-full.txt](https://aihot.bt199.com/llms-full.txt) · [JSON API](https://aihot.bt199.com/api/summary.json) · [RSS](https://aihot.bt199.com/index.xml)  
-🕐 **最近更新**：2026-12-29 04:27:56
+🕐 **最近更新**：2026-12-29 05:11:26
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -41,25 +41,25 @@
    - IT之家 12 月 28 日消息，摩尔线程今晚公告称，拟在 2026 摩尔线程 MUSA 开发者大会（12 月 29 日至 30 日在北京中关村国际创新中心举行
    - `IT之家 · 2026-12-28`
 
-7. [百度词元所上线 “需求市场”功能](https://aihot.bt199.com/news/1bc90af4eec2/)
+7. [当 OpenAI 发布您的路线图时：2027 年人工智能创始人的 5 堂课](https://aihot.bt199.com/news/3352176bbec7/)
+   - 随着 OpenAI 和 Anthropic 向新市场扩张，一位风险投资家和两位科技高管为希望在 2027 年保持竞争力并取得成功的 AI 初创公司创始人分享了五
+   - `TechCrunch AI · 2026-12-28`
+
+8. [百度词元所上线 “需求市场”功能](https://aihot.bt199.com/news/1bc90af4eec2/)
    - 据百度官方消息，百度词元所已上线“需求市场”功能。用户可在平台发布资源需求，一份需求可触达多家供应商，方便对比模型能力、报价与服务方案。平台会结合模型类型、应用
    - `雷锋网 · 2026-12-28`
 
-8. [一手实测 Claude Opus 5.6，我让它拍了一条史上「AI 味」最冲的视频](https://aihot.bt199.com/news/61f54ba20cc9/)
+9. [一手实测 Claude Opus 5.6，我让它拍了一条史上「AI 味」最冲的视频](https://aihot.bt199.com/news/61f54ba20cc9/)
    - 我们让 Opus 5.6 拍一条全网最有 AI 味的视频，它挑了一把十二块钱的红色塑料凳。#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩
    - `爱范儿 · 2026-12-28`
 
-9. [20%任务吃掉80%Token预算！大模型算账指南来了](https://aihot.bt199.com/news/16ffef41f216/)
+10. [20%任务吃掉80%Token预算！大模型算账指南来了](https://aihot.bt199.com/news/16ffef41f216/)
    - Token用量暴涨不等于业务增长。腾讯云《企业级Token治理实践指南》拆解企业AI消耗来源，探讨如何按任务算账、兼顾成本与业务效果。
    - `量子位 · 2026-12-28`
 
-10. [谷歌将从 2027 年 1 月开始禁止AI Agent访问其广告管理平台](https://aihot.bt199.com/news/8b72498aca46/)
-   - 从 2027 年 1 月开始，AI 代理和自主浏览器将需要 Google 的许可才能访问 Ad Manager。谷歌广告已经有类似的限制，但谷歌表示并没有全面禁
-   - `The Decoder · 2026-12-28`
-
 ## 🤖 AI 简报
 
-> ⚡ 本期追踪近 20 条 AI 一线动态（主要来自 IT之家、Hacker News、The Decoder），核心聚焦前沿模型与开源、算力芯片与政策安全，重点关注：「新基准显示，模糊的提示阻碍了您的人工智能编程 Agent」、「特朗普拒绝签署更严格的人工智能出口管制法案，但将让它成为法律」、「1B DiT＋三项技术创新，昆仑万维将AI人声演唱推向毫秒级生成时代」。
+> ⚡ 本期追踪近 20 条 AI 一线动态（主要来自 Hacker News、IT之家、The Decoder），核心聚焦前沿模型与开源、行业与应用动态，重点关注：「当 OpenAI 发布您的路线图时：2027 年人工智能创始人的 5 堂课」、「检查您的设备上是否运行了克劳德木马」、「特朗普拒绝签署更严格的人工智能出口管制法案，但将让它成为法律」。
 
 `基于 20 条新闻 · 2026-12-29`
 
@@ -67,9 +67,9 @@
 
 ## ⭐ 今日精选
 
-**[秘塔 AI 搜索](https://aihot.bt199.com/tools/%E7%A7%98%E5%A1%94%E6%90%9C%E7%B4%A2/)**
-- 国产 AI 搜索引擎，中文体验优秀
-- `搜索 · 免费`
+**[Text Generation Inference](https://aihot.bt199.com/tools/tgi/)**
+- HuggingFace出品的推理服务器
+- `推理引擎 · 开源免费`
 
 👉 [去网站直接体验更多精选工具 →](https://aihot.bt199.com/tools/)
 
@@ -92,7 +92,7 @@
 - **[Claude Sonnet 5.6](https://openrouter.ai/anthropic/claude-sonnet-5.6)**（`Anthropic · 开发者高频 · 1M 上下文`）：Claude Code 与主流 IDE 的高频工程底座，代码质量与速度平衡极佳（1M 上下文，API $2 / $10 per 1M）
 - **[GPT-6.2 Astra Pro](https://openrouter.ai/openai/gpt-6.2-astra-pro)**（`OpenAI · 重度编码 · 1.1M 上下文`）：OpenAI 最新 Pro 推理线，适合高难度架构设计与复杂工程重构（1.1M 上下文，API $8 / $40 per 1M）
 - **[Muse Glimmer 1.5](https://openrouter.ai/meta/muse-glimmer-1.5)**（`Meta · Meta 多模态新线 · 1M 上下文`）：Meta 最新原生多模态系列，覆盖图文与视频理解工作流（1M 上下文，API $0.3 / $1.2 per 1M）
-- **[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)**（`Qwen · 开源通用王者 · ❤️ 12103`）：Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,103 赞，2026-12 开源）
+- **[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)**（`Qwen · 开源通用王者 · ❤️ 12117`）：Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,117 赞，2026-12 开源）
 
 👉 [去网站查看全部前沿模型精选榜与开源模型 →](https://aihot.bt199.com/models/)
 

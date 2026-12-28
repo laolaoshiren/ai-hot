@@ -10,8 +10,8 @@
     "rss": "https://aihot.bt199.com/index.xml",
     "sitemap": "https://aihot.bt199.com/sitemap.xml"
   },
-  "generated_at": "2026-12-29 05:06:25",
-  "last_update": "2026-12-29 04:27:56",
+  "generated_at": "2026-12-29 05:11:26",
+  "last_update": "2026-12-29 05:11:26",
   "stats": {
     "tools": 189,
     "models": 421,
@@ -22,17 +22,17 @@
   },
   "briefing": {
     "date": "2026-12-29",
-    "content": "本期追踪近 20 条 AI 一线动态（主要来自 IT之家、Hacker News、The Decoder），核心聚焦前沿模型与开源、算力芯片与政策安全，重点关注：「新基准显示，模糊的提示阻碍了您的人工智能编程 Agent」、「特朗普拒绝签署更严格的人工智能出口管制法案，但将让它成为法律」、「1B DiT＋三项技术创新，昆仑万维将AI人声演唱推向毫秒级生成时代」。",
+    "content": "本期追踪近 20 条 AI 一线动态（主要来自 Hacker News、IT之家、The Decoder），核心聚焦前沿模型与开源、行业与应用动态，重点关注：「当 OpenAI 发布您的路线图时：2027 年人工智能创始人的 5 堂课」、「检查您的设备上是否运行了克劳德木马」、「特朗普拒绝签署更严格的人工智能出口管制法案，但将让它成为法律」。",
     "news_count": 20
   },
   "spotlight": {
-    "id": "秘塔搜索",
-    "name": "秘塔 AI 搜索",
+    "id": "tgi",
+    "name": "Text Generation Inference",
     "type": "tool",
-    "category": "搜索",
-    "pricing": "免费",
-    "description": "国产 AI 搜索引擎，中文体验优秀",
-    "url": "https://aihot.bt199.com/tools/%E7%A7%98%E5%A1%94%E6%90%9C%E7%B4%A2/"
+    "category": "推理引擎",
+    "pricing": "开源免费",
+    "description": "HuggingFace出品的推理服务器",
+    "url": "https://aihot.bt199.com/tools/tgi/"
   },
   "rising": [
     {
@@ -132,6 +132,15 @@
       "summary": "IT之家 12 月 28 日消息，摩尔线程今晚公告称，拟在 2026 摩尔线程 MUSA 开发者大会（12 月 29 日至 30 日在北京中关村国际创新中心举行）发布应用于 AI 大模型训练、推理等场景的新产品。IT之家附新产品基本情况及进"
     },
     {
+      "id": "3352176bbec7",
+      "title": "当 OpenAI 发布您的路线图时：2027 年人工智能创始人的 5 堂课",
+      "url": "https://aihot.bt199.com/news/3352176bbec7/",
+      "original_url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+      "source": "TechCrunch AI",
+      "date": "2026-12-28",
+      "summary": "随着 OpenAI 和 Anthropic 向新市场扩张，一位风险投资家和两位科技高管为希望在 2027 年保持竞争力并取得成功的 AI 初创公司创始人分享了五…"
+    },
+    {
       "id": "1bc90af4eec2",
       "title": "百度词元所上线 “需求市场”功能",
       "url": "https://aihot.bt199.com/news/1bc90af4eec2/",
@@ -157,19 +166,10 @@
       "source": "量子位",
       "date": "2026-12-28",
       "summary": "Token用量暴涨不等于业务增长。腾讯云《企业级Token治理实践指南》拆解企业AI消耗来源，探讨如何按任务算账、兼顾成本与业务效果。"
-    },
-    {
-      "id": "8b72498aca46",
-      "title": "谷歌将从 2027 年 1 月开始禁止AI Agent访问其广告管理平台",
-      "url": "https://aihot.bt199.com/news/8b72498aca46/",
-      "original_url": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/",
-      "source": "The Decoder",
-      "date": "2026-12-28",
-      "summary": "从 2027 年 1 月开始，AI 代理和自主浏览器将需要 Google 的许可才能访问 Ad Manager。谷歌广告已经有类似的限制，但谷歌表示并没有全面禁…"
     }
   ],
   "models_curated": {
-    "updated_at": "2026-12-29T04:26:00.919810",
+    "updated_at": "2026-12-28T21:10:22.967722",
     "total": 36,
     "categories": [
       {
@@ -409,14 +409,14 @@
         "badge": "Kimi 编程线",
         "meta": "262K 上下文",
         "freshness": "2026-06-12",
-        "why": "月之暗面面向代码生成与 Agent 工程优化的专用主力线（262K 上下文，API $0.889 / $4.3 per 1M）",
+        "why": "月之暗面面向代码生成与 Agent 工程优化的专用主力线（262K 上下文，API $0.63 / $3.5 per 1M）",
         "tags": [
           "多模态",
           "文本",
           "图像"
         ],
         "url": "https://openrouter.ai/moonshotai/kimi-k2.7-code",
-        "pricing_display": "$0.889 / $4.3 per 1M",
+        "pricing_display": "$0.63 / $3.5 per 1M",
         "context_length": 262144
       },
       {
@@ -495,9 +495,9 @@
         "category": "multimodal",
         "source": "HuggingFace",
         "badge": "具身与空间智能",
-        "meta": "❤️ 9695",
+        "meta": "❤️ 9699",
         "freshness": "2025-11-07",
-        "why": "具身智能与空间感知方向高关注开源代表模型（HF 9,695 赞，2025-11 开源）",
+        "why": "具身智能与空间感知方向高关注开源代表模型（HF 9,699 赞，2025-11 开源）",
         "tags": [
           "开源"
         ],
@@ -546,9 +546,9 @@
         "category": "image",
         "source": "HuggingFace",
         "badge": "开源生图编辑标杆",
-        "meta": "❤️ 6118",
+        "meta": "❤️ 6124",
         "freshness": "2026-10-14",
-        "why": "Black Forest Labs 开源图像生成与编辑主力，工作流生态最成熟（HF 6,118 赞，2026-10 开源）",
+        "why": "Black Forest Labs 开源图像生成与编辑主力，工作流生态最成熟（HF 6,124 赞，2026-10 开源）",
         "tags": [
           "图像编辑",
           "开源"
@@ -562,9 +562,9 @@
         "category": "image",
         "source": "HuggingFace",
         "badge": "国产开源生图主力",
-        "meta": "❤️ 3926",
+        "meta": "❤️ 3927",
         "freshness": "2026-09-14",
-        "why": "国产开源图像生成主力线，出图速度与中文提示词贴合度高（HF 3,926 赞，2026-09 开源）",
+        "why": "国产开源图像生成主力线，出图速度与中文提示词贴合度高（HF 3,927 赞，2026-09 开源）",
         "tags": [
           "图像生成",
           "开源"
@@ -625,9 +625,9 @@
         "category": "video",
         "source": "HuggingFace",
         "badge": "开源视频主力",
-        "meta": "❤️ 17747",
+        "meta": "❤️ 17752",
         "freshness": "2026-07-23",
-        "why": "开源社区热度领先的视频生成模型，支持本地 ComfyUI 与自定义工作流（HF 17,747 赞，2026-07 开源）",
+        "why": "开源社区热度领先的视频生成模型，支持本地 ComfyUI 与自定义工作流（HF 17,752 赞，2026-07 开源）",
         "tags": [
           "视频生成",
           "开源"
@@ -641,9 +641,9 @@
         "category": "open",
         "source": "HuggingFace",
         "badge": "开源通用王者",
-        "meta": "❤️ 12103",
+        "meta": "❤️ 12117",
         "freshness": "2026-12-03",
-        "why": "Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,103 赞，2026-12 开源）",
+        "why": "Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,117 赞，2026-12 开源）",
         "tags": [
           "多模态",
           "开源"
@@ -657,9 +657,9 @@
         "category": "open",
         "source": "HuggingFace",
         "badge": "Kimi 开源旗舰",
-        "meta": "❤️ 2747",
+        "meta": "❤️ 2748",
         "freshness": "2026-11-02",
-        "why": "月之暗面开源主力权重，长上下文推理与多模态表现备受开发者关注（HF 2,747 赞，2026-11 开源）",
+        "why": "月之暗面开源主力权重，长上下文推理与多模态表现备受开发者关注（HF 2,748 赞，2026-11 开源）",
         "tags": [
           "多模态",
           "开源"
@@ -705,9 +705,9 @@
         "category": "open",
         "source": "HuggingFace",
         "badge": "开源语音识别新标杆",
-        "meta": "❤️ 1488",
+        "meta": "❤️ 1491",
         "freshness": "2026-12-04",
-        "why": "新一代高口碑开源语音识别模型，多语种转写与长音频稳定性优秀（HF 1,488 赞，2026-12 开源）",
+        "why": "新一代高口碑开源语音识别模型，多语种转写与长音频稳定性优秀（HF 1,491 赞，2026-12 开源）",
         "tags": [
           "语音识别",
           "开源"
@@ -1099,7 +1099,7 @@
         "marketmuse",
         "perplexity"
       ],
-      "score": 70,
+      "score": 75,
       "detail_url": "https://aihot.bt199.com/tools/crestgeo/",
       "url": "https://crestgeo.com/"
     },
@@ -1169,6 +1169,35 @@
       "url": "https://github.com/openai/whisper"
     },
     {
+      "id": "kite-new",
+      "name": "Kite",
+      "category": "设计",
+      "description": "团队与 AI 智能体实时共用的协作设计画布，支持编程与对话 Agent 通过托管 MCP 直接绘制可编辑图层，并与 Figma 双向复制及导出 React/Tailwind 前端代码",
+      "pricing": "免费版 + Pro $20/编辑者/月（按年付 $16/月）",
+      "free_quota": "免费版不限编辑人数、3 个文件、每日 200 次 Agent 操作（无需 AI 积分）",
+      "use_cases": "让 AI 编程与对话 Agent 直接在团队设计系统中绘制界面、Figma 图层双向迁移、一键复制为 HTML/React/Tailwind",
+      "pros": [
+        "AI Agent 可通过托管 MCP 直接操作 Frame、组件与自动布局，并与团队成员实时同屏协作",
+        "支持读取团队设计系统变量与组件规范，减少生成稿风格偏移",
+        "支持浏览器及 Mac/Windows 桌面端，且无需额外购买平台 AI 积分"
+      ],
+      "cons": [
+        "免费版限制为 3 个文件与每日 200 次 Agent 操作",
+        "需要配合用户已有的 Claude/ChatGPT/Cursor 等外部订阅或模型使用"
+      ],
+      "best_for": [
+        "UI/UX 设计师",
+        "使用 AI 辅助前端与界面原型的产品研发团队"
+      ],
+      "alternatives": [
+        "figma-ai",
+        "canva-ai"
+      ],
+      "score": 75,
+      "detail_url": "https://aihot.bt199.com/tools/kite-new/",
+      "url": "https://kite.new/"
+    },
+    {
       "id": "google-translate",
       "name": "Google Translate",
       "category": "翻译",
@@ -1199,35 +1228,6 @@
       "score": 73,
       "detail_url": "https://aihot.bt199.com/tools/fathom/",
       "url": "https://fathom.video"
-    },
-    {
-      "id": "kite-new",
-      "name": "Kite",
-      "category": "设计",
-      "description": "团队与 AI 智能体实时共用的协作设计画布，支持编程与对话 Agent 通过托管 MCP 直接绘制可编辑图层，并与 Figma 双向复制及导出 React/Tailwind 前端代码",
-      "pricing": "免费版 + Pro $20/编辑者/月（按年付 $16/月）",
-      "free_quota": "免费版不限编辑人数、3 个文件、每日 200 次 Agent 操作（无需 AI 积分）",
-      "use_cases": "让 AI 编程与对话 Agent 直接在团队设计系统中绘制界面、Figma 图层双向迁移、一键复制为 HTML/React/Tailwind",
-      "pros": [
-        "AI Agent 可通过托管 MCP 直接操作 Frame、组件与自动布局，并与团队成员实时同屏协作",
-        "支持读取团队设计系统变量与组件规范，减少生成稿风格偏移",
-        "支持浏览器及 Mac/Windows 桌面端，且无需额外购买平台 AI 积分"
-      ],
-      "cons": [
-        "免费版限制为 3 个文件与每日 200 次 Agent 操作",
-        "需要配合用户已有的 Claude/ChatGPT/Cursor 等外部订阅或模型使用"
-      ],
-      "best_for": [
-        "UI/UX 设计师",
-        "使用 AI 辅助前端与界面原型的产品研发团队"
-      ],
-      "alternatives": [
-        "figma-ai",
-        "canva-ai"
-      ],
-      "score": 70,
-      "detail_url": "https://aihot.bt199.com/tools/kite-new/",
-      "url": "https://kite.new/"
     },
     {
       "id": "donotpay",

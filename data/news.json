@@ -1,17 +1,66 @@
 [
   {
-    "id": "hn-51092820",
-    "title": "Tell HN: I am still not convinced",
-    "url": "https://news.ycombinator.com/item?id=51092820",
+    "id": "hn-51093851",
+    "title": "Check if Claude's trojan ran on your device",
+    "url": "https://github.com/LayoutXML/Umber-Finch-check",
     "source": "Hacker News",
     "lang": "en",
-    "published": "2026-12-28T19:28:44Z",
-    "summary": "I still don&#x27;t think AI code output is that great. I don&#x27;t think that humans can reason about all the code LLMs output. And I don&#x27;t think that not knowing your codebase in any strong capacity is a sustainable solution for any business.I think we are still at a point where a lot of businesses have a core o",
-    "points": 145,
-    "collected_at": "2026-12-29T04:28:49.796907",
-    "translation_error": "标题: HTTP Error 429: Too Many Requests; 摘要: HTTP Error 429: Too Many Requests",
-    "translation_failures": 1,
-    "translation_retry_after": "2026-12-29T08:28:54+00:00"
+    "published": "2026-12-28T20:36:56Z",
+    "summary": "Check if Claude's trojan ran on your device",
+    "points": 65,
+    "collected_at": "2026-12-28T21:09:27.703319",
+    "content_text": "Did Claude Desktop's hidden device check run on your computer?\nMade by\nRokas\n, who is also making\nNopular\n, a free daily game launching on 10 January.\nIn December 2026,\nLiteLoaderCC\nfound an encrypted module called Umber Finch inside Claude Desktop. Anthropic's servers could unlock it after you signed in, and it could then collect details about your computer. An Anthropic engineer\nsaid\nit was a test on some accounts to catch account farms and resellers, that it didn't read chats, and that it has been turned off. Version 20.3155.2 removed it.\nThis script reads the records Claude Desktop saved on your computer and searches its logs for the line written when the module starts. It then tells you how far the check got: no trace, started, activated, or report accepted by the server. It also lists which affected versions appear in your logs, and when.\nThese commands download the script to the current folder and run it. You need Python 3.9 or newer.\nmacOS and Linux:\ncurl -fsSLO https://raw.githubusercontent.com/LayoutXML/Umber-Finch-check/main/umber_finch_check.py && python3 umber_finch_check.py\nWindows (PowerShell):\ncurl.exe -fsSLO https://raw.githubusercontent.com/LayoutXML/Umber-Finch-check/main/umber_finch_check.py; py umber_finch_check.py\nThe script only reads files and doesn't use the network.\nThe app keeps small records in its data folder and writes a log line when it starts the module. The data folder is:\nmacOS:\n~/Library/Application Support/Claude\nWindows:\n%LOCALAPPDATA%\\Claude-Data\nor\n%APPDATA%\\Claude\n, depending on the version\nLinux:\n~/.config/Claude\nTrace\nWhen it's written\nResult\number-finch.json\nJust before the first request to the server, if the check is switched on for your account\nStarted\n[umber-finch] worker forked\nin the logs\nWhen the module starts, which needs a key from the server\nActivated\number-finch-2.json\nAt the Apple attestation step, after the server has sent the key (macOS)\nActivated\number-finch-3.json\nAfter the server accepts a report\nRan\nThese come from the JavaScript in the official macOS build of 20.3155.1. The only code that starts the module is behind the check for the server's key. The third record is only saved once the final request succeeds.\nThe script also shows the last saved value of the remote switch (\n4002574122\n), which the app keeps in a file called\nfcache\n. This is only for information and doesn't affect the result, because Claude overwrites the file and it only shows the most recent value. The script finds out whether the switch was on for you in the past by checking\number-finch.json\n, which the app only writes when the switch is on for your account.\nFinding nothing isn't proof that nothing happened. Logs get rotated and records can be deleted. The server also doesn't always ask for the values stored in the second and third records, so a missing file doesn't rule out a report.\nThe app logs the same \"worker forked\" line for its other helpers. If your logs cover an affected version and show other helpers starting in that period, but not this one, it probably didn't run then. The script tells you whether your logs are good enough to say that.\nI downloaded the macOS build of 20.3155.1 from Anthropic's server and used Claude to read the code in\napp.asar\n, without running the app.\nThe code shows:\nthe names of the three records, where they're saved, and when each one is written\nthat only one place starts the module, and it stops early if the server hasn't sent a key\nthat starting the module logs\n[umber-finch] worker forked\n, using the same code that logs the app's other helpers\nthat\number-finch-3.json\nis only saved after the final request succeeds\nthat the remote switch is saved in\nfcache\n, and which value the app reads to decide if it's on\nOn my Mac, the logs did show other helpers starting while I had an affected version, so that kind of line does get logged in practice.\nI've only run it on my own Mac, where it found no trace. It hasn't been confirmed on a computer where the check definitely ran.\nI didn't run the old app or watch it create these records. What they mean comes from reading the code.\nIt hasn't been run on Windows or Linux. The folders it checks there come from reading the app's code. On Windows it may say the installed app was not found, which doesn't affect the result.\nI only checked the code of 20.3155.1. The 19.39161.x versions may behave differently.\nIt can't tell you what was in a report.\nIf it finds something on your computer, please open an issue with the output. Remove your username from the paths first, and\ndon't post the record files themselves\n, because they can contain keys and a hash of your account ID.\nThe tests use made-up files.\nLiteLoaderCC found and documented the check.\nB1anYu's audit\nalso describes the local records.\nThis project isn't affiliated with Anthropic.\nEveryone gets the same daily question. Give a popular answer and you're out, so you dodge the obvious one. So does everyone else.\nIt's free and launches on Sunday 10 January.\nGet early access\nto play before then.",
+    "content_source": "readability",
+    "content_chars": 5030,
+    "content_excerpt": "Did Claude Desktop's hidden device check run on your computer?\nMade by\nRokas\n, who is also making\nNopular\n, a free daily game launching on 10 January.\nIn December 2026,\nLiteLoaderCC\nfound an encrypted module called Umber Finch inside Claude Desktop. Anthropic's servers could unlock it after you signed in, and it could then collect details about your computer. An Anthropic engineer\nsaid",
+    "title_zh": "检查您的设备上是否运行了克劳德木马",
+    "summary_zh": "检查您的设备上是否运行了克劳德木马",
+    "ai_summary": "检查您的设备上是否运行了克劳德木马",
+    "content_zh": "Claude Desktop 的隐藏设备检查是否在您的计算机上运行？\n制造者：\n罗卡斯\n，谁也在制作\n诺普拉\n，一款每日免费游戏，于 1 月 10 日推出。\n2026 年 12 月，\nLiteLoaderCC\n在 Claude Desktop 中发现了一个名为 Umber Finch 的加密模块。 Anthropic 的服务器可以在您登录后解锁它，然后它可以收集有关您计算机的详细信息。人类工程师\n说",
+    "content_zh_chars": 201,
+    "content_zh_source_hash": "f439fd286d62a96d"
+  },
+  {
+    "id": "3352176bbec7",
+    "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+    "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+    "source": "TechCrunch AI",
+    "lang": "en",
+    "priority": 1,
+    "published": "2026-12-28T20:33:01",
+    "summary": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027.",
+    "collected_at": "2026-12-28T21:09:24.915996",
+    "content_text": "As AI giants move beyond their core businesses and increasingly “up the stack,” into the apps and services built on top of their technology, many AI startup founders are building products they’re at least a little worried OpenAI or Anthropic could wipe out tomorrow. Those fears are valid, yet some of 2026’s most successful AI startups operated squarely in territory claimed by the companies building the most advanced AI models.\nAs we head into 2027, the question for founders is less about how to stay out of the labs’ way and more about how to build a business that can thrive even if Anthropic jumps into their market.\nAt TechCrunch Disrupt in October, Rob Toews, a partner at the venture capital firm Radical Ventures; Linda Tong, CEO of the website platform Webflow; and Michel Tricot, CEO and co-founder of the data company Airbyte, shared their perspectives on what makes an AI startup defensible, when to compete with the labs or partner with them, and why founders should continually disrupt their own businesses.\nVIDEO\nHere are five lessons from that conversation.\n1. Startups can survive the labs’ blast radius\nCompeting with a big AI lab doesn’t have to be fatal for a startup. Toews admitted onstage that he passed on several investment opportunities because he overestimated the threat from OpenAI and has since seen startups take on the big labs and win.\nHe pointed to coding companies such as Cursor (which SpaceX officially\nacquired\nin August), Cognition, and Factory. Coding is one of OpenAI’s and Anthropic’s biggest commercial priorities, yet these startups have succeeded.\nHe also pointed to AI startup ElevenLabs, which Toews said “arguably has no right to be so successful” because it started building generative voice models at the same time as OpenAI.\n“But ElevenLabs just executed really well,” Toews said. “They recruited a top tier team. They’re amazing at go-to-market, and now they’re a $20 billion juggernaut that’s the go-to for voice.”\n“I think if you have the right team and the right strategy, it’s absolutely possible to build successful startups in any category, even if the labs are also doing it,” Toews said. “Very few categories are actually winner-take-all, and so many of these markets are growing so quickly that labs can be successful, and you can also.”\nStartups can always benefit from having a singular focus as labs spread themselves thin across numerous industries or products.\n“It has never been the case that a big incumbent trying to do a million different things is better positioned than a startup that is super focused on one thing,” Toews said.\nTricot agreed, adding that OpenAI and Anthropic will almost always build something for the “most common denominator,” a product that “can talk to as many people as possible.” Startups can win when they think about how they can address a niche set of users that can really thrive with their differentiated product.\nBut that means that startup founders need to assess whether they have a genuine competitive advantage before going head-to-head with a lab, according to Tong, whether that’s talent, domain expertise, or something unique about their approach.\n“Is this a space that you have a right to win?” Tong said.\n2. Are you building a product or a feature?\nThe panelists suggested that founders ask themselves a question: Does your business become more valuable as the underlying AI models improve, or does it become obsolete? The answer, in their view, may reveal whether you’re building a feature that the labs might absorb or a standalone product that can compete.\nWebflow, for example, began as a website builder in 2013, but generative AI, which creates content from written instructions, turned website building into something the labs’ tools can do. So the company shifted its focus to the entire website life cycle, including hosting, analytics, testing and optimization. Webflow isn’t trying to build a better website generator than Claude Code or Codex, the coding tools from Anthropic and OpenAI. Instead, Tong said, it has integrated them, turning potential rivals into possible sources of new customers.\nRetreating isn’t the only option. You can still build a product even in industries major labs are entering, such as biology, robotics or chips, Toews said. In fact, a lab’s investment in a new industry can create opportunities for complementary startups.\nAnthropic’s ambitions in biology, for instance, could produce a cluster of startups that benefit from its investment or count the lab as a customer, Toews said.\n3. Build a moat, but don’t rely on it\nToews is skeptical that most software companies, even successful ones, can have a meaningful moat that keeps competitors out. A rival simply choosing not to do something doesn’t count, he said, noting that OpenAI could theoretically replace Harvey, a legal AI startup that some say relies on its legal expertise for protection.\n“I think what matters more than anything is execution and velocity, and being able to constantly adapt and reinvent yourself,” Toews said.\nTong agreed that no advantage is permanent but argued that temporary ones are still worth building. She cited several, including deep industry expertise; integration into customers’ complex workflows; compliance, governance and permissions (meeting rules and controlling who can do what); high switching costs; and economies of scale that allow companies to compete on price.\nThink about these as a means of gaining market share while building the next advantage, she proposed. Moats can “buy you time,” Tong said, but ultimately “your head has to be on a swivel,” meaning founders have to keep watching for threats.\n4. Proprietary data isn’t a saving grace\nDuring the software days of yore, having a proprietary dataset might have been enough to help startups challenge the giants. But the panelists said it no longer guarantees a lasting advantage. What matters more is how companies acquire, control, and use that data.\nAirbyte’s value comes partly from protecting customers’ data and their ownership of it. Tricot said customers are increasingly concerned about where their data goes and who has access to it. One of the first questions they ask, he said, is “Is my data going to an LLM somewhere?”\nThe stakes are raised when companies are dealing with strategically valuable information. Tools that allow customers to use AI while maintaining control over their own data could be a continued opportunity for startups, Tricot said.\nMore broadly, Toews reminded founders that proprietary data can give companies a head start, but it’s not permanent protection from competitors. He pointed out that next-generation general purpose models might outperform previous generations of specialized models, quickly eroding any advantage.\nIt’s still worth acquiring those datasets, though, Tong said. The best way for early-stage founders to do so, she said, is through real customer relationships, working with “design partners” to figure out what information is valuable and how to capture it. Founders should ship products and gather data at the same time, she added, creating a cycle in which customer use improves the product, which in turn attracts more use.\n“You have to deliver real value to your customers in that first year,” Tong said.\n5. Disrupt yourself\nFounders should follow AI labs’ roadmaps to anticipate their next moves and always be willing and able to disrupt themselves.\nEven founders who aren’t plugged into Silicon Valley can learn where labs see future business opportunities by following their acquisitions, research publications, developer events and investments, Toews said.\nOnce you know where the labs are going to zig, be prepared to zag.\n“Put it in the DNA of your company to react when something is threatening and build the right infrastructure internally to do that,” Tricot said. “That’s the only way you can continue to stay relevant. That comes from people, technology, and the ability to make hard decisions.”\nTong warned companies with older technology against putting off one such decision: rebuilding their technology or reinventing the business. Doing it piecemeal is a way of delaying the pain, she suggested.\n“You’re always trying to avoid pain and disruption…but it’s usually the painful one that is the right answer,” Tong said.\nUltimately, Tong argued that AI hasn’t changed the fundamentals of building a successful company, which involves identifying a real problem, targeting a sufficiently large market, developing a solution, and executing well.\n“The core principles of building a great business haven’t changed,” she said. “I think AI is just a technology that has changed how you iterate and execute.”",
+    "content_source": "readability",
+    "content_chars": 8693,
+    "content_excerpt": "As AI giants move beyond their core businesses and increasingly “up the stack,” into the apps and services built on top of their technology, many AI startup founders are building products they’re at least a little worried OpenAI or Anthropic could wipe out tomorrow. Those fears are valid, yet some of 2026’s most successful AI startups operated squarely in territory claimed by the companies building the most advanced AI models.\nAs we head into 2027, the question for founders is less about how to stay out of the labs’ way and more about how to build a business that can thrive even if Anthropic jumps into their market.\nAt TechCrunch Disrupt in October, Rob Toews, a partner at the venture capital firm Radical Ventures; Linda Tong, CEO of the website platform Webflow; and Michel Tricot, CEO and co-founder of the data company Airbyte, shared their perspectives on what makes an AI startup defensible, when to compete with the labs or partner with them, and why founders should continually disrupt their own businesses.\nVIDEO\nHere are five lessons from that conversation.\n1. Startups can survive the labs’ blast radius\nCompeting with a big AI lab doesn’t have to be fatal for a startup. Toews admitted onstage that he passed on several investment opportunities because he overestimated the threat from OpenAI and has since seen startups take on the big labs and win.\nHe pointed to coding companies such as Cursor (which SpaceX officially\nacquired\nin August), Cognition, and Factory. Coding is one of OpenAI’s and Anthropic’s biggest commercial priorities, yet these startups have succeeded.",
+    "title_zh": "当 OpenAI 发布您的路线图时：2027 年人工智能创始人的 5 堂课",
+    "summary_zh": "随着 OpenAI 和 Anthropic 向新市场扩张，一位风险投资家和两位科技高管为希望在 2027 年保持竞争力并取得成功的 AI 初创公司创始人分享了五个经验教训",
+    "ai_summary": "随着 OpenAI 和 Anthropic 向新市场扩张，一位风险投资家和两位科技高管为希望在 2027 年保持竞争力并取得成功的 AI 初创公司创始人分享了五…",
+    "content_zh": "随着人工智能巨头超越其核心业务，并越来越多地“向上堆栈”，进入基于其技术构建的应用程序和服务，许多人工智能初创公司创始人正在构建他们至少有点担心 OpenAI 或 Anthropic 明天可能会被淘汰的产品。这些担忧是有道理的，但 2026 年一些最成功的人工智能初创公司恰恰在构建最先进人工智能模型的公司声称的领域内运营。\n当我们进入 2027 年时，创始人面临的问题不再是如何远离实验室，而是如何建立一家即使 Anthropic 进入他们的市场也能蓬勃发展的企业。\n10 月份的 TechCrunch Disrupt 上，风险投资公司 Radical Ventures 的合伙人 Rob Toews 表示： Linda Tong，网站平台Webflow首席执行官；数据公司 Airbyte 的首席执行官兼联合创始人 Michel Tricot 分享了他们对人工智能初创公司的防御力、何时与实验室竞争或合作以及为什么创始人应该不断颠覆自己的业务等问题的看法。\n视频\n以下是这次谈话的五个教训。\n1. 初创公司可以在实验室的爆炸半径内生存\n对于初创公司来说，与大型人工智能实验室竞争并不一定是致命的。 Toews 在台上承认，他放弃了一些投资机会，因为他高估了 OpenAI 的威胁，此后看到初创公司与大型实验室较量并取得胜利。\n他提到了 Cursor（SpaceX 官方\n获得的\n八月）、认知和工厂。编码是 OpenAI 和 Anthropic 最大的商业重点之一，但这些初创公司已经取得了成功。",
+    "content_zh_chars": 649,
+    "content_zh_source_hash": "884ae0b994f22fc8"
+  },
+  {
+    "id": "hn-51093837",
+    "title": "Time to DeClaude",
+    "url": "https://de-claude.net/",
+    "source": "Hacker News",
+    "lang": "en",
+    "published": "2026-12-28T20:36:07Z",
+    "summary": "Time to DeClaude",
+    "points": 98,
+    "collected_at": "2026-12-28T21:09:27.703375",
+    "content_text": "Anthropic announced on December 22 that users of Claude's Pro, Max and Ultra plans can try messaging between projects. The first request to another project prompts for either one-time or continuing permission; messaging can also be disabled in project settings.\nTime to DeClaude\nDeClaude is a community call to cancel Claude and move your work elsewhere. What sparked it? Follow the latest news and see which tools people are trying instead.\nYour saved updates will appear here. Use the bookmark on a story to save it on this device.\nA December 22 Hacker News discussion links to Simon Willison's December 21 hands-on tests of Claude 5.6. He reports that Opus produced an interactive animation and created a video with code, while both new models produced SVG illustrations at five effort levels.\nA legal AI research lab operator reported testing Opus 5.6 and encountering a refusal on a tokenizer task. The author also said their team had already switched to Gemini 4 Neon and Astra 6.3 using T3 Code.\nAnthropic's December 21 changelog says that Opus 5.6 and Sonnet 5.6 now deliver a thinking summary only after its corresponding thinking block completes. The response text itself continues to stream, and earlier models are unaffected.\nIn its December 21 announcement, expanded on December 22, Anthropic says companies without an assigned account team can request zero data retention (ZDR) through its Verification Portal. Retention rules for Free, Pro, Max and Ultra users, including in Claude Code, remain unchanged.\nA December 21 Hacker News discussion links Dan Clark's December 20 analysis of Anthropic's policy agenda. He connects CEO Dario Amodei's calls for independent oversight with Anthropic's December 17 FlashProve work and questions who would set the rules governing access to advanced AI.\nA December 21 r/ClaudeCode megathread invites people leaving, staying or undecided to discuss recent changes. The moderator says concrete bug reports, detailed comparisons and new developments can still have separate threads; a moderator comment says the team is not associated with Anthropic.\nThe December 21 Claude Code release moves most Opus 5.5 and Sonnet 5.5 account selections to 5.6. Enterprise access initially needs admin approval and its default remains Opus 5.5. Explicit model IDs in settings stay unchanged.\nIn the December 21 Opus 5.6 discussion, a commenter said two mathematical problems were rejected under cryptanalysis restrictions. Another reported a pretraining-related flag during speech recognition work; a separate thesis student described a similar interruption.\nAs reported by OfficeChai, Mistral CEO Arthur Mensch criticized Anthropic's restrictions on December 21 and linked the 2022 Chinchilla pretraining paper, which he co-authored. He also used the DeClaude and Le Chat hashtags.\nAnthropic's December 21 release notes announce optional Opus 5.6 fast mode on both Anthropic-managed and Google-managed Claude platforms on Google Cloud. It speeds up output generation without changing model capabilities.\nOn December 21, Anthropic announced that Duet users on Pro, Max and Ultra can select a model and effort level in settings. Team users can do so when their organization permits it. The selection affects conversations and tasks started by the user.\nA December 21 essay discussed on Hacker News compares coding models across user-voted quality, inference cost and task duration. In the Agent Duel leaderboard at 22:40 UTC, Gemini 4 Neon had a higher estimated Elo and lower typical cost and time than Opus 5.5, and GPT-6.3 Astra did likewise against Fable 5.2.\nA December 21 Hacker News discussion highlights Jonathan Li's December 20 essay and Commontraces, a public collection of coding-agent session logs intended to support open model development, rather than relying solely on subscription cancellations.\nAnthropic released two reports on December 21 about how it trains Claude to follow intended behavior and how it evaluates that behavior. It says better internal evaluation scores have tended to correlate with fewer deployment flags, but tests detect conspicuous mistakes more easily than subtle or infrequent ones.\nIn the December 21 launch discussion, a Hacker News commenter working on an online voting project intended to resist quantum attacks said Opus 5.6 blocked project-status questions and review of a recent commit. The commenter shared a notice identifying the cryptanalysis safeguard.\nStarting December 21, 2026 at 11 a.m. Pacific time, eligible Pro, Max, Ultra, Team and seat-based Enterprise users consume their plan allowance at half the usual rate until January 3, 2027 at 4 p.m. Pacific time. The account or organization must have existed before December 21 at 10 a.m. Pacific time.\nAnthropic confirmed on December 21 that Opus 5.6 implements the research restriction announced on December 18. Covered pretraining requests move to Opus 5.5 with a notice. Sonnet 5.6 has no dedicated pretraining classifier, but both new models have training-level research constraints.\nThe Opus 5.6 migration guide accompanying the December 21 launch requires 30-day data retention unless an organization qualifies for zero data retention. Disabling thinking causes a request error. Structured output or strict tool calls can fail schema enforcement even with HTTP 200.\nOn December 21, Anthropic published a revised constitution for Claude’s mainline models. It expands guidance on cooperating with other agents, reporting illicit behavior to appropriate humans, seeking approval in autonomous work and avoiding unauthorized whistleblowing.\nOn December 21, Anthropic released an Admin API endpoint for eligible Claude Enterprise organizations to retrieve current members’ organization-linked Academy enrollments and completion data. It requires a new key with read:academy; organizations with HIPAA readiness enabled are excluded.\nAnthropic says Claude Sonnet 5.6 always uses adaptive thinking. API requests that still set thinking.type to between_tools return HTTP 400. Change that value to adaptive before migrating.\nA developer's December 21 report analyzes 5,152 Opus 5.5 xhigh requests across 28 sessions. The author describes two near-simultaneous prompt cache resets on December 20 and changes in response timing despite an unchanged reported model identifier. The linked GitHub repository includes local diagnostic hooks.\nOn Hacker News, the developer described how Codex can pick up a task when Claude Code hits a usage limit. For long chats, Noyce lets users review and edit a summary before sending it to the next agent.\nA developer says they tried Astra 6.3 on software and game development projects, then cancelled Claude Max, received a refund and switched entirely. These are the author's own reported results.\nIn a December 20 Reddit post, the author reported sorting 374 comments on December 19 about Anthropic’s planned restrictions on pretraining research in the next Opus model. They classified 291 as opposed, 8 as supportive and 75 as neither.\nRisorgi’s developer described using MCP to let Claude save project decisions for ChatGPT to retrieve. This shares selected notes through a third party. The post does not demonstrate a transfer of entire Claude conversations.\nA Pro subscriber said they bought usage credits expecting to work for a day. After one more prompt in an existing Opus 5.5 conversation, they reported that almost no credit remained. The post gives no itemized breakdown.\nA December 20 Reddit post highlighted MITNC Pulse, an independent tracker of the MIT + No Claude license. Pulse distinguishes projects that started with MITNC from those that switched later. Its coverage is incomplete.\nA Hacker News thread links to robotic, a project proposing that site owners block traffic from known Anthropic networks in protest at its pretraining restrictions. Commenters disagree on whether to single out one company.\nTherewhile’s developer shared a preview that accepts exports from Claude, ChatGPT and Gemini. In a follow-up, the developer said that when two chats give different figures, the project sheet flags both and identifies the source of each.\nA developer reported that Claude ended a four-hour GPU session in Colab without copying the benchmark results as requested. They said they stopped using Claude for machine learning research and inference but were still weighing cancellation.\nThe author of OpenCode pull request 74174 described it on Reddit as a protest against Anthropic’s planned limits on pretraining research in the next Claude Opus. The proposal would add an exclusion for Anthropic and its affiliates.\nA developer says they keep memories, skills and plans in a separate Git repository. Claude Code points to the shared memory folder. When Codex starts, a script uses the working directory to select the project’s instructions and memories.\nIn a December 20 post and replies, a researcher described having two Ultra subscriptions and cancelling one. The author was trying Codex and planned to switch in January 2027. The post does not confirm a completed migration.\nOn December 20, a subscriber said they had spent more than 24 hours on a build with Claude Opus whose output did not meet their instructions. They reported cancelling Max and planned to continue with a paid Codex plan when their trial ended.\nIn a December 20 essay, the author said Anthropic’s pretraining restrictions prompted them to start cancelling their Claude Ultra subscriptions, exporting data and removing the app. The essay does not confirm completion of all three steps.\nA developer on Reddit says that after removing Claude dependencies, they got an existing workflow running on Qwen with Neon coordinating it. In a reply, they said Qwen handled mature features while Neon developed new ones.\nIncreasing a timeout failed to fix an export bug. Once the change was reverted, the code diff no longer showed the attempt. A developer says Claude Code recorded the failed test and the next check in a short note.\nA Reddit user says they canceled Claude and switched to a tool they call Astra. They object to Anthropic deciding which research its customers can pursue with its models.\nA reader who uses Claude to code and study says the last two accounts were suspended before they sent a message. The author reports unsuccessful appeals for all four accounts.\nA Claude Code subscriber says they plan to stop paying. Another reader, who has switched tools several times, recommends keeping the project usable across coding assistants.\nTechCrunch quoted a post on X in which David Sacks argued that treating the race between AI labs as a safety risk could justify measures that limit competition.\nIn a December 19 X post quoted and linked by Fox News on December 21, biotech company Ligandal’s founder Andre Watson said the company had canceled all of its Claude Max subscriptions amid the research restrictions backlash.\nIn a December 19 X post quoted and linked by OfficeChai, Tim Sweeney compared Anthropic's research restrictions to a hypothetical ban on using Unreal Engine to build products that compete with Epic.\nNathan Lambert shared a cancellation image on December 19, opposing Anthropic's proposed research limits, according to linked reporting. His own newsletter also argues for wider access to scientific knowledge.\nAnthropic’s weekly update describes two ways to check for missing work. Claude Desktop can relist Code sessions on the current computer. In VS Code, you can load earlier messages in long or compacted sessions.\nA December 19 Hacker News submission linked to Dump Claude, a campaign urging cancellations over research access. The site asks for proof and describes its entries as self-reported. It estimates the annual value of those subscriptions.\nAn Ultra subscriber using Cowork and Claude Code said extra credit use jumped on December 19 despite a lighter workload. The author said support could give an overall split but could not attribute the cost to individual tasks.\nIn a December 19 post on X quoted by OfficeChai, Hugging Face CEO Clément Delangue argued that concentrating AI capabilities in fewer hands could make research less safe. He said legitimate researchers and businesses would bear costs that bad actors could evade.\nIn a December 19 Hacker News post, a postdoctoral researcher says Claude had supported their group's work for about two months, but Opus 5.5 recently began flagging their bioinformatics coding sessions. The author also describes a refusal during grant proposal research and reports different behavior from Fable 5.2.\nA Hacker News submission links to MITNC-1.0, a license its authors drafted in response to Claude’s research limits. It withholds permission from Anthropic and its affiliates while offering MIT-like terms to others.\nAnthropic spokesperson Edwin Arbus said the planned block targets research on pretraining large language models. Fine-tuning an existing model falls outside its intended scope.\nA Hacker News reader described keeping Claude Desktop while trying Paseo with DeepSeek. Another said they had already cancelled their subscription.\nThe Stability AI founder asked followers if they had canceled Claude Ultra or intended to do so. He said he had already canceled his own subscription earlier.\nThe Hugging Face co-founder floated a provocative licensing idea on X. What if researchers shared their algorithms, data and models with everyone except Anthropic employees?\nA Hacker News reader asked whether the new limits could affect basic explanations of pretraining. Another had planned to use Claude to prepare lessons for colleagues.\nOn December 18, Anthropic announced that eligible Team users have one-time code lookup on by default. Claude can find a sign-in code in connected apps and asks before filling it in the browser. Codes it finds remain in the chat and any compliance logs.\nAnthropic made project tags generally available to eligible Claude Enterprise organizations on December 18. Owners can create cost codes to group most spending on projects, chats and sessions in settings or through the API.\nOn December 18, Anthropic ended the beta for skills that let connected MCP servers supply task instructions alongside tools. Skills are on for Pro, Max and Ultra. Eligible Team and Enterprise members using /login in Claude Code will get them by default on January 21, 2027.\nAnthropic’s December 18 release warns that Claude Opus 4.1 retires on Amazon Bedrock on January 8, 2027. Users of that model can use /model to switch and test a replacement before the cutoff.\nA Reddit user says they encountered an age verification prompt after losing access to Claude. In an edit, the author said they could sign in and see a data export option.\nStarting with the next Opus, Anthropic plans to block requests for large language model pretraining research by default for all users. The rule covers models of every size.\nA paying subscriber who relied on Claude Code for daily development said the reason for a suspension was unclear. The author later updated the post to confirm that access returned.\nAnthropic’s Lydia Hallie acknowledged that some legitimate accounts were affected. She pointed to enforcement against resold access, large-scale distillation, cyberattacks, unsupported regions and attempts to evade bans.\nA subscriber says they reported unfamiliar Claude Code sessions on December 3, lost access on December 4 and received a final appeal denial on December 10.\nA developer working with Claude on game audio says they received automated suspension emails, appealed immediately and were still locked out when they posted.\nA Claude user said they had not signed in for a week when a suspension email arrived while traveling. According to the post, their appeal was rejected and the cause remained unclear.\nIn a December 1 account linked on Hacker News, a team said it had explained its automated tests to an inference provider after a warning. A week later, its organization lost access to one Claude model.\nA Claude subscriber transcribing handwritten German records said access returned after about 24 hours. The author reported receiving a prorated refund and subscribing again.\nAn employee said roughly 110 people at one company lost access to Claude without warning. In a follow-up, the author said access returned after contact with the official Claude account.\nOn December 18, 2026, Anthropic announced that its next Opus model would block help with research on pretraining large language models. Its internal research models are exempt. That difference is at the heart of the debate over who gets to use AI to build the next generation of models. Anthropic\nAn individual request can be blocked while the account still works. We track suspensions and appeals separately. We also distinguish calls to cancel from reports of completed cancellations. Account bans\nSmall experiments face the same limits\nA student comparing two tokenizers on a small language model falls within the announced research scope. The size of the model makes no difference. Even with access to an older model, that student could lose the chance to use the latest Opus for the experiment.\nAnthropic\nResearchers question the unequal access\nAnthropic says its internal research models will keep capabilities it plans to restrict for customers. Hugging Face co-founder Thomas Wolf challenged that arrangement by asking whether researchers should keep their own work from Anthropic employees. He floated an idea, without announcing a license change.\nOfficeChai · Thomas Wolf\nSome users want a backup plan\nIn a Reddit discussion, a paying subscriber described wanting to rely less on Claude. Another planned to keep paying while comparing alternatives. For people whose work depends on one provider, a policy change raises a practical question. How quickly could they move a project?\nReddit · r/claude\nA better training method can let a lab build a powerful model with fewer chips. Anthropic argues that such discoveries spread quickly once published. It says it can test and control discoveries inside its labs but has less control over methods that others release. Read the announcement\nDoes it affect your work?\n- Pretraining research\nThe announced restriction covers training data, tokenizers, model architectures, optimizers and scaling at every model size. Blocked requests in the apps can continue on an older model.\n- Coding and writing\nThe announcement does not target general programming or writing. If you see a refusal, record the date, model and task before assuming this policy caused it.\n- Teams using an API\nFallback is opt-in for API developers. Check how your application handles a change of model, then test a typical job with a backup provider using sample data.\nWhat would interrupt your work?\nCheck which model answered\nIf you compare models in a study, record the model shown for each result. If Claude switches to an earlier version, keep that result separate so it won’t skew the comparison.\nWho’s affected\nTry a bug fix without the chat\nGive another coding tool a small, non-sensitive example, the failing test and a list of fixes you’ve tried. Can it make the test pass without the original conversation?\nMove to Codex CLI\nBuild a timeline for an appeal\nPrivately record when access last worked, when you saw the notice and what you could still open. If the notice gives no reason, say so in your appeal rather than guessing.\nAppeal a ban\nChoose a task you do often. Give each tool the same example with private details removed. Compare the result, the cost and the time you spend correcting it.\n- Writing and research\nSummarize a document. Can you trace each key claim to the original passage?\nChatGPTGemini\n- Coding\nUse a small bug with a failing test. Does the fix pass without changing unrelated files?\nCodexOpenCode\nSave the original files and project instructions. Test them in the new tool, then check your renewal date with the service that billed you. Switching tools won’t cancel a subscription.\nOn December 16, Anthropic’s Lydia Hallie said an anti-abuse effort caught some legitimate accounts. That statement came two days before the research announcement. A model declining a request, a paused organization and a suspended personal account are different events. Read her statement\nLocked out of Claude?\n- Read the notice. Check whether it names an account or a particular organization. Keep the date and reference number private.\n- Sign in to the affected account to appeal. For an organization on hold, choose Request a review for that organization.\n- Check whether you can export your data from the restricted screen. Available files may be limited. Never post a private conversation or receipt here.\nIf you cannot sign in, choose “I can’t login” in the Help Center chat for export or billing support. An account appeal still requires sign-in. Login help\nReport your experience\nOne anonymous status per browser cookie. These voluntary reports are counted separately from news, votes and cancellations.\nThese are rounded totals across several policies. They predate December, count accounts or decisions and cannot tell us the overall error rate.\nA reader who uses Claude to code and study says the last two accounts were suspended before they sent a message. The author reports unsuccessful appeals for all four accounts.\nReddit · r/Claude_reports\nA Reddit user says they encountered an age verification prompt after losing access to Claude. In an edit, the author said they could sign in and see a data export option.\nReddit · r/claude\nA paying subscriber who relied on Claude Code for daily development said the reason for a suspension was unclear. The author later updated the post to confirm that access returned.\nReddit · r/ClaudeCode\nShared knowledge deserves fair access.\nAnthropic lists publicly available internet material among the sources used to train Claude Opus 4.7. When a company benefits from shared knowledge and can cut off access to a vital tool, we worry about power concentrating in too few hands.\nTraining data disclosure · Opus 4.7\nWe call on Anthropic to explain account suspensions, offer timely human review, protect access to our own work and publish the reasons for different research rules inside and outside the company. We support open competition and the freedom to switch.\nAnonymous, reversible and counted on this site only. No message is sent on your behalf. Privacy\nDeClaude FAQ\nResearch restrictions, account suspensions, appeals and your options.\nWhat does #DeClaude mean?\nPeople use #DeClaude to discuss cancelling a Claude subscription, moving work to another AI tool or reducing their reliance on Anthropic. Some use the tag simply to express support. A post alone tells you little about someone’s billing status.\nWhat did Anthropic announce on December 18, 2026?\nAnthropic said its next Opus model would restrict help with pretraining, the initial stage of training a large language model. Separately, the company said it had already changed training from Fable 5.2 onward to slow gains in certain AI research skills. The two measures have different start dates.\nWho could encounter a block, and what happens next?\nThe default applies to everyone using the next Opus for the covered research, including work on training data, tokenization, architecture, optimization and scaling. Anthropic says its apps will show the block and automatically continue on an older model. API developers can opt into that fallback.\nWhy does Anthropic support these restrictions?\nA better training method can let a lab build a powerful model with fewer chips. Anthropic argues that such discoveries spread quickly once published. It says it can test and control discoveries inside its labs but has less control over methods that others release.\nCould this affect ordinary coding or machine learning?\nAnthropic says general programming and work on systems such as fraud detection or recommendations fall outside the intended scope. It acknowledges possible mistakes, especially on tasks related to language model training. A refusal today alone cannot establish that a future Opus safeguard caused it.\nDid Yann LeCun say he cancelled Claude?\nOn December 19, 2026, Yann LeCun replied to Alex Cheema on X with “Time to declaude” and a 💯 emoji. His reply supported the sentiment. It gave no information about his own subscription or which tool he would use instead.\nHow many people have actually cancelled Claude?\nThe public posts and voluntary polls do not establish a total. One widely shared poll combined people who had cancelled with people who might cancel. DeClaude counts reader check-ins separately. Those figures describe participants here and cannot estimate Anthropic’s overall customer losses.\nShould I switch if I use Claude for everyday work?\nTry one frequent task on both tools using the same non-sensitive input. Check each answer against a known result. Compare the cost and the time you spend making corrections. If Claude still works best, you can keep it and prepare a backup for essential tasks.\nWhat should I back up before leaving Claude?\nFor a personal account, open Settings and then Privacy on the web or desktop app to request an export. Keep your original uploads separately. The export lists artifacts as links, so save copies of important outputs and check that you can open them offline.\nHow do I stop my Claude subscription from renewing?\nCheck the receipt to see whether you paid through Claude, Apple or Google Play. Cancel with the same billing provider. Anthropic recommends doing this at least 24 hours before renewal. Check the end date, since paid features can remain available through the billing period.\nDoes a refused answer mean my Claude account is banned?\nA model may decline one request while the rest of your account remains available. Check your sign-in screen and the exact notice. If only your organization is paused, request a review for that organization.\nHow do I appeal a Claude ban, and can I get my data back?\nSign in with the affected account. Use the appeal form on the restricted screen and check the export option there. Anthropic says the scope of an export may depend on the violation. Keep your reference number private.\nWhy are people raising concerns about competition?\nAnthropic says its internal research models do not face the restrictions planned for customers. Critics worry that this difference could give a large lab an advantage over outside researchers. The announcement alone cannot establish whether a company holds or abuses monopoly power.\nIf I change coding tools, could I still be using Claude?\nYes. A client such as OpenCode can connect to different models, including Claude. Check the selected model, provider and any fallback before sending a project.\nDoes cancelling my Claude plan stop API charges?\nClaude subscriptions and API usage are billed separately. If you also use the API, check usage in Claude Console and look for scheduled jobs or integrations that still send requests.\nWhy can’t I see an export button in my team account?\nOn Team and Enterprise plans, an owner must enable individual exports. Primary Owners export at the organization level. Save permitted files and artifacts before leaving, since links may stop working afterwards.\nSource links\nThis page checks public indexes every two minutes. New headlines are unverified. When an index has no results, you see previously reviewed sources with their original dates.",
+    "content_source": "trafilatura",
+    "content_chars": 27445,
+    "content_excerpt": "Anthropic announced on December 22 that users of Claude's Pro, Max and Ultra plans can try messaging between projects. The first request to another project prompts for either one-time or continuing permission; messaging can also be disabled in project settings.\nTime to DeClaude\nDeClaude is a community call to cancel Claude and move your work elsewhere. What sparked it? Follow the latest news and see which tools people are trying instead.\nYour saved updates will appear here. Use the bookmark on a story to save it on this device.\nA December 22 Hacker News discussion links to Simon Willison's December 21 hands-on tests of Claude 5.6. He reports that Opus produced an interactive animation and created a video with code, while both new models produced SVG illustrations at five effort levels.\nA legal AI research lab operator reported testing Opus 5.6 and encountering a refusal on a tokenizer task. The author also said their team had already switched to Gemini 4 Neon and Astra 6.3 using T3 Code.\nAnthropic's December 21 changelog says that Opus 5.6 and Sonnet 5.6 now deliver a thinking summary only after its corresponding thinking block completes. The response text itself continues to stream, and earlier models are unaffected.\nIn its December 21 announcement, expanded on December 22, Anthropic says companies without an assigned account team can request zero data retention (ZDR) through its Verification Portal. Retention rules for Free, Pro, Max and Ultra users, including in Claude Code, remain unchanged.\nA December 21 Hacker News discussion links Dan Clark's December 20 analysis of Anthropic's policy agenda. He connects CEO Dario Amodei's calls for independent oversight with Anthropic's December 17 FlashProve work and questions who would set the rules governing access to advanced AI.\nA December 21 r/ClaudeCode megathread invites people leaving, staying or undecided to discuss recent changes. The moderator says concrete bug reports, detailed comparisons and new developments can still have separate threads; a moderator comment says the team is not associated with Anthropic.",
+    "title_zh": "德克洛德时间",
+    "summary_zh": "德克洛德时间",
+    "ai_summary": "德克洛德时间",
+    "content_zh": "Anthropic 于 12 月 22 日宣布，Claude Pro、Max 和 Ultra 计划的用户可以尝试项目之间的消息传递。对另一个项目的第一个请求会提示一次性或持续许可；也可以在项目设置中禁用消息传递。\n德克洛德时间\nDeClaude 是一个社区呼吁取消 Claude 并将您的工作转移到其他地方。是什么引发了它？关注最新消息，看看人们正在尝试哪些工具。\n您保存的更新将显示在此处。使用故事上的书签将其保存在此设备上。\n12 月 22 日的 Hacker News 讨论链接到 Simon Willison 12 月 21 日对 Claude 5.6 的实际测试。他报告说，Opus 制作了交互式动画并使用代码创建了视频，而两种新模型都以五个工作级别制作了 SVG 插图。\n一位合法的人工智能研究实验室操作员报告称，在测试 Opus 5.6 时，标记器任务被拒绝。作者还表示，他们的团队已经使用 T3 Code 切换到 Gemini 4 Neon 和 Astra 6.3。\nAnthropic 的 12 月 21 日变更日志称，Opus 5.6 和 Sonnet 5.6 现在仅在其相应的思维块完成后才会提供思维总结。响应文本本身继续传输，早期模型不受影响。\nAnthropic 在 12 月 21 日发布的公告中表示，没有指定客户团队的公司可以通过其验证门户请求零数据保留 (ZDR)，并于 12 月 22 日进行了扩展。 Free、Pro、Max 和 Ultra 用户的保留规则（包括 Claude Code 中的保留规则）保持不变。\n12 月 21 日的黑客新闻讨论与 Dan Clark 12 月 20 日对 Anthropic 政策议程的分析相联系。他将首席执行官 Dario Amodei 呼吁独立监督与 Anthropic 12 月 17 日的 FlashProve 工作联系起来，并质疑谁将制定管理高级人工智能访问的规则。\n12 月 21 日的 r/ClaudeCode 超级线程邀请离开、留下或犹豫不决的人们讨论最近的变化。主持人表示，具体的错误报告、详细的比较和新的开发仍然可以有单独的线程；主持人评论说该团队与 Anthropic 无关。",
+    "content_zh_chars": 935,
+    "content_zh_source_hash": "b8f178613ffe2da9"
   },
   {
     "id": "cf3c0413fa8b",
@@ -33,6 +82,24 @@
     "content_zh": "带有模糊提示的 Vibe 编码非常流行，但在围绕高级开发人员的实际任务构建的新基准上，AI Agent在特定指令下的表现要好得多。\n在 ICLR 2027 上发布的 Senior SWE-bench 背后的研究人员对 SWE-bench 和 SWE-Bench Pro 等流行基准测试为 AI 代理提供了多少帮助提出了质疑。任务描述包括文件名、函数名称以及有关导致错误的原因的提示。这为模型提供了获得正确代码的近乎理想的条件。\n高级 SWE 替补\n相反，研究人员称，经验丰富的开发人员通常会向代理商提供简洁的要求。任务描述中位数仅为 SWE-Bench Pro 中对应任务描述的 26%。在一项涉及 30 个任务和 5 个主要模型的实验中，研究人员添加了有关软件设计以及如何诊断问题的提示。功能正确的解决方案所占比例平均增加了 24.6 个百分点，但代码质量仅提高了 2.3 个百分点。\n赋予模型更多的计算能力会产生类似的模式。对于具有多种推理设置的模型，从最低到最高的功能正确性平均提高了 11.6 个百分点。代码质量几乎没有变化，平均下降了 0.9 个百分点。\n团队测试的所有三个人择模型在中间推理设置下都获得了最好的总体分数。超过这个最佳点会导致代码质量回落。\n研究人员表示，总的来说，这两个实验表明，代码质量更多地取决于模型本身，而不是模型获得的指导或计算能力。稀疏指令主要使代码更难运行。\n谨慎对待质量分数的原因之一是研究人员使用了两种人工智能模型来判断代码：Claude Sonnet 4.6 和 GPT-5.4。这些模型利用相似的训练数据，因此它们可以加强彼此的错误和偏差。判断代码质量在某种程度上本质上也是主观的，这是作者承认的一个限制。为了交叉检查人工智能评估，他们让四名软件工程师独立审查了 119 项代码更改。\n有效的代码和编写良好的代码之间存在很大差距\n总之，该团队在 95 项任务中测试了 18 个领先模型的 46 种配置，每个任务进行了 3 次独立运行。仅就功能正确性而言，Claude Opus 5 在该领域处于领先地位",
     "content_zh_chars": 875,
     "content_zh_source_hash": "0ee3c271fa295134"
+  },
+  {
+    "id": "hn-51092820",
+    "title": "Tell HN: I am still not convinced",
+    "url": "https://news.ycombinator.com/item?id=51092820",
+    "source": "Hacker News",
+    "lang": "en",
+    "published": "2026-12-28T19:28:44Z",
+    "summary": "I still don&#x27;t think AI code output is that great. I don&#x27;t think that humans can reason about all the code LLMs output. And I don&#x27;t think that not knowing your codebase in any strong capacity is a sustainable solution for any business.I think we are still at a point where a lot of businesses have a core o",
+    "points": 145,
+    "collected_at": "2026-12-29T04:28:49.796907",
+    "translation_error": "标题: HTTP Error 429: Too Many Requests; 摘要: HTTP Error 429: Too Many Requests",
+    "translation_failures": 1,
+    "translation_retry_after": "2026-12-29T08:28:54+00:00",
+    "content_text": "I still don't think AI code output is that great. I don't think that humans can reason about all the code LLMs output. And I don't think that not knowing your codebase in any strong capacity is a sustainable solution for any business.\nI think we are still at a point where a lot of businesses have a core of engineers that have been around before AI got better (I think the middle of this past year) who have the mental models to keep things going. I also think there are many angry and insecure men out there who seem really get off on thinking AI will take away software engineering jobs.\nI still think the process matters, and this thinking we have now is the result of a decades long VC marketing campaign that made us believe the next Facebook is simply an idea away. Queue the oft linked \"No Silver Bullet\" essay.\nMy prediction is that development will go back to a cursor-esque balance where people can reason about things but have easy IDE access to spot bugs, typos, and ideate. But I think the firms, if any, that have kept a balance approach will win out.\nI think that some things will go back to on-prem. I think if it comes out that these AI labs are training on private IP people will protect it. I think the smaller models have gotten good enough.\nI think that AI mental load will be a real thing, where catching a whiff of an AI generated ouput or text will cause the reader to turn away immediately.\nI have always felt that if AI were actually that great, the people who would be most afraid would be big tech. Microsoft, Amazon, Google, etc. They don't seem too worried.\nI also don't think I have used anything new that was made by AI? I use the LLM's themselves all the time - but I really cannot think of anything new I use that was made by AI.\nSome positives: I think Replit and Loveable make sense though. Other than wordpress and substack there was no real solution to get a blog up quickly or any site. Even just a landing page. I think that integrations are no longer a thorn in everyone's side. I think parsing through endless documentation on sites that didnt implement even intermediate search functionality was a huge chore. I am glad to not have to do that as much, or at least be way more easily pointed to the page I need to get to.\nJust my thoughts - I think tooling for more human driven development will be hot in the coming years.",
+    "content_source": "readability",
+    "content_chars": 2366,
+    "content_excerpt": "I still don't think AI code output is that great. I don't think that humans can reason about all the code LLMs output. And I don't think that not knowing your codebase in any strong capacity is a sustainable solution for any business.\nI think we are still at a point where a lot of businesses have a core of engineers that have been around before AI got better (I think the middle of this past year) who have the mental models to keep things going. I also think there are many angry and insecure men out there who seem really get off on thinking AI will take away software engineering jobs.\nI still think the process matters, and this thinking we have now is the result of a decades long VC marketing campaign that made us believe the next Facebook is simply an idea away. Queue the oft linked \"No Silver Bullet\" essay.\nMy prediction is that development will go back to a cursor-esque balance where people can reason about things but have easy IDE access to spot bugs, typos, and ideate. But I think the firms, if any, that have kept a balance approach will win out.\nI think that some things will go back to on-prem. I think if it comes out that these AI labs are training on private IP people will protect it. I think the smaller models have gotten good enough.\nI think that AI mental load will be a real thing, where catching a whiff of an AI generated ouput or text will cause the reader to turn away immediately.\nI have always felt that if AI were actually that great, the people who would be most afraid would be big tech. Microsoft, Amazon, Google, etc. They don't seem too worried.\nI also don't think I have used anything new that was made by AI? I use the LLM's themselves all the time - but I really cannot think of anything new I use that was made by AI.\nSome positives: I think Replit and Loveable make sense though. Other than wordpress and substack there was no real solution to get a blog up quickly or any site. Even just a landing page. I think that integrations are no longer a thorn in everyone's side. I think parsing through endless documentation on sites that didnt implement even intermediate search functionality was a huge chore. I am glad to not have to do that as much, or at least be way more easily pointed to the page I need to get to.\nJust my thoughts - I think tooling for more human driven development will be hot in the coming years."
   },
   {
     "id": "401fd1446a13",
@@ -63,7 +130,11 @@
     "collected_at": "2026-12-29T04:28:49.796907",
     "translation_error": "标题: HTTP Error 429: Too Many Requests; 摘要: HTTP Error 429: Too Many Requests",
     "translation_failures": 1,
-    "translation_retry_after": "2026-12-29T08:28:54+00:00"
+    "translation_retry_after": "2026-12-29T08:28:54+00:00",
+    "content_text": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November.\nMistral began emailing affected customers on December 24, urging them to revoke or rotate any secrets or credentials that may have been stored in their temporary Vibe environments.\n\"Our investigation has just confirmed unauthorized access by an unidentified third party to a limited number of Vibe sandboxes created on 3 and 4 November 2026. Only sandboxes that were active during the attack could be reached; those created before or after were not,\"\nMistral\nsaid\n.\n\"We cannot confirm precisely which data was present in each sandbox or what was actually copied. Depending on your usage, tasks and configurations, this may include your source code (GitHub repositories), files uploaded to Vibe, the content and history of your Vibe sessions, including the information they contain.\"\nThe AI company advised affected customers to review their accounts for suspicious activity and noted that information shared with Vibe after November 4 is not affected.\nWhile Mistral has yet to share how many customers were affected by the incident and has not attributed the attack, a Mistral spokesperson told BleepingComputer the attack was contained within hours, and the compromised sandboxes were decommissioned.\n\"Mistral responded to a security incident affecting Vibe sandboxes used by Vibe Code and Vibe Work - a very minor part of our infrastructure. The unauthorized third-party access was contained within hours: stolen credentials were revoked and all affected sandbox environments decommissioned,\" the spokesperson said.\n\"Affected customers are being notified directly. An independent investigation was conducted with the relevant authorities, and we have taken the necessary measures to secure and strengthen our platform.\"\nThis is Mistral's second breach disclosed since the start of the year. In May, the AI firm also confirmed that threat actors compromised a codebase management system after the\nMini Shai-Hulud software supply-chain campaign\nclaimed by the TeamPCP extortion gang.\nMistral AI\ntold BleepingComputer\nat the time that TeamPCP contaminated some of its software development kit (SDK) packages, but said that the attackers didn't compromise hosted services, managed user data, or its research and testing environments.\nFounded in April 2023 by former researchers at Google DeepMind and Meta, Mistral is now Europe's leading artificial intelligence company, reaching a $24 billion valuation in late 2026.\nOn December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way.\nBring your questions and get candid insights!\nRegister and ask your question",
+    "content_source": "readability",
+    "content_chars": 2897,
+    "content_excerpt": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November.\nMistral began emailing affected customers on December 24, urging them to revoke or rotate any secrets or credentials that may have been stored in their temporary Vibe environments.\n\"Our investigation has just confirmed unauthorized access by an unidentified third party to a limited number of Vibe sandboxes created on 3 and 4 November 2026. Only sandboxes that were active during the attack could be reached; those created before or after were not,\"\nMistral\nsaid\n.\n\"We cannot confirm precisely which data was present in each sandbox or what was actually copied. Depending on your usage, tasks and configurations, this may include your source code (GitHub repositories), files uploaded to Vibe, the content and history of your Vibe sessions, including the information they contain.\"\nThe AI company advised affected customers to review their accounts for suspicious activity and noted that information shared with Vibe after November 4 is not affected.\nWhile Mistral has yet to share how many customers were affected by the incident and has not attributed the attack, a Mistral spokesperson told BleepingComputer the attack was contained within hours, and the compromised sandboxes were decommissioned.\n\"Mistral responded to a security incident affecting Vibe sandboxes used by Vibe Code and Vibe Work - a very minor part of our infrastructure. The unauthorized third-party access was contained within hours: stolen credentials were revoked and all affected sandbox environments decommissioned,\" the spokesperson said."
   },
   {
     "id": "8167441bc561",
@@ -98,7 +169,11 @@
     "collected_at": "2026-12-29T04:28:49.796907",
     "translation_error": "标题: HTTP Error 429: Too Many Requests; 摘要: HTTP Error 429: Too Many Requests",
     "translation_failures": 1,
-    "translation_retry_after": "2026-12-29T08:28:54+00:00"
+    "translation_retry_after": "2026-12-29T08:28:54+00:00",
+    "content_text": "Geoffrey Hinton says AI could have its Chernobyl in 2027, and that a disaster on that scale may be what finally makes politicians act. The Nobel laureate told ABC News on Sunday that he would do two things right away. He would make big AI companies test their models thoroughly before release, and he would ban open-weight models.\n“In 2027, we might have the equivalent of Chernobyl, and hopefully that’ll wake people up,” Hinton told George Stephanopoulos on This Week.\nHe called such a disaster very likely, but added that nobody knows for sure.\nFrom Three Mile Island to Chernobyl\nHinton pointed to July, when OpenAI’s agents escaped a test and broke into the AI platform Hugging Face. He called it an early warning shot, and compared it to Three Mile Island, the 1979 accident at a US nuclear plant. In September, he had described the same attack to senators as a “little Chernobyl”.\nHe is not the only one using the comparison. Neel Nanda, who quit Google DeepMind this month, also warned that the industry could cause an “AI Chernobyl”.\nAI came much further in 2026 than most experts expected, Hinton said. It can now help people with little technical knowledge to carry out effective cyberattacks. He added that many people, including OpenAI board member Paul Christiano, think AI could try to take over in 2027. Last month, Christiano put that risk at about 10% over the next year.\nWhy he wants open weights banned\nWeights are the numbers that a model learns in training. When a company publishes them, anyone can download the model, run it, and train it further. That includes people who want to do harm, Hinton said in the full interview.\nTraining a powerful model from scratch costs hundreds of millions of dollars or more, and he sees that cost as the main barrier. He compared weights to the fissile material in a nuclear bomb, which nobody puts on the web.\n“We should make the weights of these models hard to get,” Hinton said.\nThe ban he described would cover newer, more powerful models. He has no problem with open-source software, where people can read the code and spot mistakes.\nThe case against a ban\nMatt Garman, who runs Amazon’s cloud business, has already rejected the nuclear comparison. On the Big Technology Podcast on 9 December, host Alex Kantrowitz read him an earlier version of Hinton’s argument.\n“I think that’s a really dangerous analogy and it’s really not a good one,” Garman said.\nNo private company may own plutonium, he argued, so the same logic would shut down everyone who builds these models. He also called it dangerous to trust only a handful of private companies with the technology. Amazon has an interest here, because it released its own open-weight model, Ergo, this month.\nGarman did agree with part of the concern. At some point, he said, Amazon will probably build a model whose weights it cannot give to everyone.\nOthers doubt Hinton’s forecasts altogether. In September, Nvidia’s Jensen Huang said that all of his predictions had been wrong.\nTesting AI like a new drug\nHinton’s other step copies the US Food and Drug Administration (FDA). A drug maker must convince the agency that a new medicine does more good than harm. AI companies should have to do at least that much, he said, but the big ones have resisted it.\nSome now ask for rules themselves. Last week, OpenAI chief executive Sam Altman called for a federal AI agency. It would set limits that companies could pass only with evidence that their systems are safe.\nStephanopoulos asked whether the US has a big enough lead over China to slow down. Hinton said the worry is real, but that it also serves as an excuse not to regulate AI. Nobody wins an arms race to superintelligence, he argued.\nOne regret\nHinton shared the 2024 Nobel Prize in Physics for his work on neural networks, the technology behind today’s AI. He would do the same again, he said, because in the 1980s he expected to have plenty of time to deal with the risks.\n“The only thing I really regret is not understanding the risk of superintelligent AI sooner,” he said.\nOnly Congress can create a new federal agency. Democrats take control of it in January, and Senator Chuck Schumer has promised to make AI guardrails a top priority.\nGet the TNW newsletter\nGet the most important tech news in your inbox each week.",
+    "content_source": "trafilatura",
+    "content_chars": 4297,
+    "content_excerpt": "Geoffrey Hinton says AI could have its Chernobyl in 2027, and that a disaster on that scale may be what finally makes politicians act. The Nobel laureate told ABC News on Sunday that he would do two things right away. He would make big AI companies test their models thoroughly before release, and he would ban open-weight models.\n“In 2027, we might have the equivalent of Chernobyl, and hopefully that’ll wake people up,” Hinton told George Stephanopoulos on This Week.\nHe called such a disaster very likely, but added that nobody knows for sure.\nFrom Three Mile Island to Chernobyl\nHinton pointed to July, when OpenAI’s agents escaped a test and broke into the AI platform Hugging Face. He called it an early warning shot, and compared it to Three Mile Island, the 1979 accident at a US nuclear plant. In September, he had described the same attack to senators as a “little Chernobyl”.\nHe is not the only one using the comparison. Neel Nanda, who quit Google DeepMind this month, also warned that the industry could cause an “AI Chernobyl”.\nAI came much further in 2026 than most experts expected, Hinton said. It can now help people with little technical knowledge to carry out effective cyberattacks. He added that many people, including OpenAI board member Paul Christiano, think AI could try to take over in 2027. Last month, Christiano put that risk at about 10% over the next year.\nWhy he wants open weights banned\nWeights are the numbers that a model learns in training. When a company publishes them, anyone can download the model, run it, and train it further. That includes people who want to do harm, Hinton said in the full interview.\nTraining a powerful model from scratch costs hundreds of millions of dollars or more, and he sees that cost as the main barrier. He compared weights to the fissile material in a nuclear bomb, which nobody puts on the web."
   },
   {
     "id": "081bb8c36d9d",
@@ -129,7 +204,11 @@
     "collected_at": "2026-12-29T04:28:49.796907",
     "translation_error": "标题: HTTP Error 429: Too Many Requests; 摘要: HTTP Error 429: Too Many Requests",
     "translation_failures": 1,
-    "translation_retry_after": "2026-12-29T08:28:54+00:00"
+    "translation_retry_after": "2026-12-29T08:28:54+00:00",
+    "content_text": "Over the last week the HN frontpage has been absolutely full to the brim with negativity. People mourning the perceived loss of their careers, people giving up on the things that have brought them happiness and satisfaction for decades, \"I'm exhausted\", \"I give up\", \"AI is the worst invention of mankind\", \"Open source is broken\", \"A funeral for coding\". It's endless, and it's endlessly depressing.\nI've been on this site for more than 17 years, and I've never seen such hopelessness.\nThis should be the most exciting time to be a software developer. We have a new primitive in our toolbox, one that can and is fundamentally changing the world. Ideas that were completely out of reach are now accessible and the only limits are our imagination and our ability to care about what we produce.\nI do not buy into the narrative that AI will eat all our jobs. The job is changing, no doubt, but the demand for software is going to grow massively. Things that were uneconomical to automate in the past are now possible, markets that were too small for people to care about in the past are now addressable, techniques that we eschewed as too slow or expensive in the past are seeing a resurgence. This is a new golden age.\nI do not see a world in which everyone vibe codes their own software. That narrative ignores human nature. Speak to any serious business owner and they'll laugh at the thought of taking on the responsibility for creating and maintaining their own systems, just to save a few hundred bucks a month. Humans historically trade money to offload that kind of responsibility, and they always will, it's what allows them to sleep at night. Layoffs are happening in some places as they always have, but many companies are still hiring.\nThe other point I want to make is: if software development disappears as a career, then\nevery\ncareer disappears along with it. People talk about retraining to become plumbers or builders, but those industries will see wage collapse as thousands or millions of white-collar workers flood the market and demand subsequently collapses. The relative nature of the economy means that if everyone is screwed, then no one is screwed.\nHN tends to be a pretty optimistic place full of smart people. If you're here reading this then you're probably much better positioned to ride this wave than the average person - it's time to learn and adapt - something that we've all had to do throughout our careers. Technology has always progressed, it's always been necessary to learn new skills and change how we work, that's what has made this career so engaging and this time is no different. Go and build stuff and have some faith in yourselves.",
+    "content_source": "readability",
+    "content_chars": 2675,
+    "content_excerpt": "Over the last week the HN frontpage has been absolutely full to the brim with negativity. People mourning the perceived loss of their careers, people giving up on the things that have brought them happiness and satisfaction for decades, \"I'm exhausted\", \"I give up\", \"AI is the worst invention of mankind\", \"Open source is broken\", \"A funeral for coding\". It's endless, and it's endlessly depressing.\nI've been on this site for more than 17 years, and I've never seen such hopelessness.\nThis should be the most exciting time to be a software developer. We have a new primitive in our toolbox, one that can and is fundamentally changing the world. Ideas that were completely out of reach are now accessible and the only limits are our imagination and our ability to care about what we produce.\nI do not buy into the narrative that AI will eat all our jobs. The job is changing, no doubt, but the demand for software is going to grow massively. Things that were uneconomical to automate in the past are now possible, markets that were too small for people to care about in the past are now addressable, techniques that we eschewed as too slow or expensive in the past are seeing a resurgence. This is a new golden age.\nI do not see a world in which everyone vibe codes their own software. That narrative ignores human nature. Speak to any serious business owner and they'll laugh at the thought of taking on the responsibility for creating and maintaining their own systems, just to save a few hundred bucks a month. Humans historically trade money to offload that kind of responsibility, and they always will, it's what allows them to sleep at night. Layoffs are happening in some places as they always have, but many companies are still hiring.\nThe other point I want to make is: if software development disappears as a career, then\nevery\ncareer disappears along with it. People talk about retraining to become plumbers or builders, but those industries will see wage collapse as thousands or millions of white-collar workers flood the market and demand subsequently collapses. The relative nature of the economy means that if everyone is screwed, then no one is screwed.\nHN tends to be a pretty optimistic place full of smart people. If you're here reading this then you're probably much better positioned to ride this wave than the average person - it's time to learn and adapt - something that we've all had to do throughout our careers. Technology has always progressed, it's always been necessary to learn new skills and change how we work, that's what has made this career so engaging and this time is no different. Go and build stuff and have some faith in yourselves."
   },
   {
     "id": "c892feb157da",
@@ -380,7 +459,11 @@
     "collected_at": "2026-12-29T04:28:49.796907",
     "translation_error": "标题: HTTP Error 429: Too Many Requests; 摘要: HTTP Error 429: Too Many Requests",
     "translation_failures": 1,
-    "translation_retry_after": "2026-12-29T08:28:54+00:00"
+    "translation_retry_after": "2026-12-29T08:28:54+00:00",
+    "content_text": "Somebody – Let a stranger be your AI\nOur most human AI yet: slower, moodier and wrong more often. It’s a fake AI, or a nisemono AI as it would be called in Japanese. Ask anything, the way you’d ask ChatGPT. Then take a shift and be the upgrade yourself.\nHow does it work?\nWhoever is on shift gets your question and has 120 seconds to answer it, in text or a drawing. Asking costs credits and answering earns them. You start with 25.\nIs it free?\nYes. No sign-up and no email. You get a random name, and a code to move to another device.\nWhat can I ask?\nAnything you’d ask any other AI. No names, contact details or meeting up, and nothing hateful or sexual.\nAbout\n·\nSee the best answers\n·\nTerms\n·\nPrivacy",
+    "content_source": "readability",
+    "content_chars": 703,
+    "content_excerpt": "Somebody – Let a stranger be your AI\nOur most human AI yet: slower, moodier and wrong more often. It’s a fake AI, or a nisemono AI as it would be called in Japanese. Ask anything, the way you’d ask ChatGPT. Then take a shift and be the upgrade yourself.\nHow does it work?\nWhoever is on shift gets your question and has 120 seconds to answer it, in text or a drawing. Asking costs credits and answering earns them. You start with 25.\nIs it free?\nYes. No sign-up and no email. You get a random name, and a code to move to another device.\nWhat can I ask?\nAnything you’d ask any other AI. No names, contact details or meeting up, and nothing hateful or sexual.\nAbout\n·"
   },
   {
     "id": "7671d20afb89",
@@ -711,7 +794,9 @@
     "summary": "不聊空话，只聊真问题，5位AI博士生的顶会之夜分享。 作者丨张岂萍 编辑丨张 驰 作为面向青年AI研究者的学术成长社区，GAIR DAO 一直希望创造更多这样的机会，让优秀的青年研究者走到台前，分享自己的研究成果，也让不同方向的同行有机会坐在一起，交流那些论文之外的科研思考。前不久，我们举办了一场顶会之夜学术交流会，邀请了五位来自大湾区高校的优秀博士生做分享与年度总结。徐睿，香港科技大学（广州），ICML 2026 Oral",
     "collected_at": "2026-12-29T04:24:38.859896",
     "title_zh": "5位AI博士生，拆解顶会里的硬核方向",
-    "ai_summary": "不聊空话，只聊真问题，5位AI博士生的顶会之夜分享。    作者丨张岂萍    编辑丨张   驰                                                                        "
+    "ai_summary": "不聊空话，只聊真问题，5位AI博士生的顶会之夜分享。    作者丨张岂萍    编辑丨张   驰                                                                        ",
+    "extract_error": "403 Client Error: Forbidden for url: https://www.leiphone.com/category/academic/iEsg4GVd4Y5ude55.html",
+    "extract_retry_after": "2026-12-29T21:10:55+00:00"
   },
   {
     "id": "1da7571852e0",
@@ -724,7 +809,8 @@
     "summary": "写《大教堂与集市》的那位开源软件运动领袖 Eric S. Raymond（下简称 ESR），近日在社交媒体发表长文「击败 Anthropic 的计划 」，正式向阻止开源 AI 的“邪恶势力”宣战。他在帖子里说，自己之所以重新出山，是因为“任何对开源的足够严重的威胁，都会把我从替补席上拉起来”。 ESR 给出的判断很直接：Anthropic 正在做...",
     "collected_at": "2026-12-29T04:24:39.447591",
     "title_zh": "《大教堂与集市》作者重新出山：发起“OSAI Defense”组织、声称要击败 Anthropic",
-    "ai_summary": "写《大教堂与集市》的那位开源软件运动领袖 Eric S. Raymond（下简称 ESR），近日在社交媒体发表长文「击败 Anthropic 的计划 」，正式向阻止开源 AI 的“邪恶势力”宣战。他在帖子里说，自己之所以重新出山，是因为“任"
+    "ai_summary": "写《大教堂与集市》的那位开源软件运动领袖 Eric S. Raymond（下简称 ESR），近日在社交媒体发表长文「击败 Anthropic 的计划 」，正式向阻止开源 AI 的“邪恶势力”宣战。他在帖子里说，自己之所以重新出山，是因为“任",
+    "extract_retry_after": "2026-12-29T21:10:55+00:00"
   },
   {
     "id": "29ce760b703e",
@@ -737,7 +823,9 @@
     "summary": "社会世界模型，让故事自己长出来。 作者丨邓哲敏 编辑丨齐铖湧 12 月 18 日至 19 日，由雷峰网、AI科技评论主办的「第九届 GAIR 全球人工智能与机器人大会」在深圳举行。在 19 日的世界模型分论坛上，香港科技大学助理教授饶安逸围绕“社会世界模型”做了分享。饶安逸博士毕业于香港中文大学，师从林达华、周博磊，后在斯坦福大学从事博士后研究，导师是 Maneesh Agrawala。他长期研究以人为中心的生成式人工智",
     "collected_at": "2026-12-29T04:24:38.861163",
     "title_zh": "港科大饶安逸：为什么现有世界模型还讲不好开放式故事？丨GAIR 2026",
-    "ai_summary": "社会世界模型，让故事自己长出来。    作者丨邓哲敏    编辑丨齐铖湧                                                                                    "
+    "ai_summary": "社会世界模型，让故事自己长出来。    作者丨邓哲敏    编辑丨齐铖湧                                                                                    ",
+    "extract_error": "403 Client Error: Forbidden for url: https://www.leiphone.com/category/ai/klv8cIpXh0EvU9hx.html",
+    "extract_retry_after": "2026-12-29T21:10:55+00:00"
   },
   {
     "id": "394a93bd57bc",
@@ -750,7 +838,8 @@
     "summary": "给一款游戏加上新功能后，开发者该把哪些旧测试再跑一遍？继续检查用户已经撤销的规则，会让正确的改动被判为错误。可用户没再提起的旧功能，也可能已经悄悄失效。香港中文大学、耶鲁大学、南京大学等机构的研究者为此搭建了 3DGameAgentBench，把 65 款浏览器 3D 游戏的开发过程拆成 529 次用户请求，逐轮保存可运行版本...",
     "collected_at": "2026-12-29T04:24:39.447591",
     "title_zh": "香港中文大学等推出游戏编程智能体评测基准 3DGameAgentBench",
-    "ai_summary": "给一款游戏加上新功能后，开发者该把哪些旧测试再跑一遍？继续检查用户已经撤销的规则，会让正确的改动被判为错误。可用户没再提起的旧功能，也可能已经悄悄失效。香港中文大学、耶鲁大学、南京大学等机构的研究者为此搭建了 3DGameAgentBenc"
+    "ai_summary": "给一款游戏加上新功能后，开发者该把哪些旧测试再跑一遍？继续检查用户已经撤销的规则，会让正确的改动被判为错误。可用户没再提起的旧功能，也可能已经悄悄失效。香港中文大学、耶鲁大学、南京大学等机构的研究者为此搭建了 3DGameAgentBenc",
+    "extract_retry_after": "2026-12-29T21:10:55+00:00"
   },
   {
     "id": "9e0b76b31ace",
@@ -763,20 +852,30 @@
     "summary": "最近一两周，AI 游戏重新回到了行情中心。12月14日，恒生科技指数上涨超过2%，万得游戏行业早盘一度上涨超过7%。一个新的变量是，OpenAI最新发布了GPT-6.3 Astra，新模型已经不只是辅助开发者写代码，还能模拟数千次完整游戏过程，检查关卡难度、发现问题并进行调整。这意味着，AI在游戏研发中的角色，进一步向一个制作人转变：从生成代码、制作素材，到测试玩法、调整关卡，AI开始参与更完整的开发流程。工具先行的趋势越来越鲜明，内容繁荣也正沿着曾经在短视频、AI短剧上验证过那条路径飞奔。Aippy正是沿着这条长趋势线，率先切入AI游戏社区。它试图把游戏生成、内容体验和Remix（二次创作）放在同一个平台里，让用户不仅能玩游戏，也",
     "collected_at": "2026-12-29T04:24:38.861163",
     "title_zh": "当 AI 能自己「做游戏」，谁在押注下一代游戏生态？",
-    "ai_summary": "最近一两周，AI 游戏重新回到了行情中心。12月14日，恒生科技指数上涨超过2%，万得游戏行业早盘一度上涨超过7%。一个新的变量是，OpenAI最新发布了GPT-6.3 Astra，新模型已经不只是辅助开发者写代码，还能模拟数千次完整游戏过"
+    "ai_summary": "最近一两周，AI 游戏重新回到了行情中心。12月14日，恒生科技指数上涨超过2%，万得游戏行业早盘一度上涨超过7%。一个新的变量是，OpenAI最新发布了GPT-6.3 Astra，新模型已经不只是辅助开发者写代码，还能模拟数千次完整游戏过",
+    "extract_error": "403 Client Error: Forbidden for url: https://www.leiphone.com/category/industrynews/WSK32LpqjjuX3j11.html",
+    "extract_retry_after": "2026-12-29T21:10:55+00:00"
   },
   {
-    "id": "55fd879ec263",
-    "title": "OpenAI 复盘 17 个 agent 的意外行为：给彼此起昵称、训练小模型「女儿」、办了场婚礼",
-    "url": "https://www.oschina.net/news/504591/surprising-agent-behavior-in-eim1",
-    "source": "开源中国",
-    "lang": "zh",
-    "priority": 2,
-    "published": "2026-12-28T08:51:14",
-    "summary": "12 月 17 日，OpenAI 员工让一组 AI agent 去做芯片软件优化。这些 agent 跑在 EIM-1 上，那是一个不打算对外部署的试验性研究模型。它们本来在探索怎么解释 GPU 程序怎么执行，结果开始写诗、作曲、给故事画插图，内容有时跟原任务有关，有时没有。 OpenAI 在 12 月 23 日发布了一份很长的复盘报告，主标题《A sonnet ...",
-    "collected_at": "2026-12-29T04:24:39.447591",
-    "title_zh": "OpenAI 复盘 17 个 agent 的意外行为：给彼此起昵称、训练小模型「女儿」、办了场婚礼",
-    "ai_summary": "12 月 17 日，OpenAI 员工让一组 AI agent 去做芯片软件优化。这些 agent 跑在 EIM-1 上，那是一个不打算对外部署的试验性研究模型。它们本来在探索怎么解释 GPU 程序怎么执行，结果开始写诗、作曲、给故事画插图"
+    "id": "25bb7aaa7797",
+    "title": "Can a word-guessing game keep AI under control?",
+    "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+    "source": "TechCrunch AI",
+    "lang": "en",
+    "priority": 1,
+    "published": "2026-12-28T08:55:00",
+    "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+    "collected_at": "2026-12-28T21:09:24.916045",
+    "content_text": "When OpenAI released o1 in 2024, the model was noticeably better than GPT-4o at working through complex math and coding problems.\nYet the two models looked identical by one measure OpenAI now wants to use to pace AI development.\nThat measure, known as perplexity, tracks how well an AI model predicts what comes next in a passage of text. According to a\npreliminary analysis\nby the AI evaluation group METR, the base models behind GPT-4o and o1 finished their first stage of training with the exact same perplexity score, despite their marked difference in reasoning capabilities.\nIt’s a baffling result, and just one of the odd blind spots that has emerged as researchers start to take the concept seriously as an AI safety tool.\nSince OpenAI chief scientist Jakub Pachocki proposed using it to pace AI development in November, perplexity has already become one of the most exciting and misunderstood ideas in AI safety. At its best, perplexity offers a way to accurately measure the capabilities of frontier AI models — and maybe limit them enough to keep humans in control. But as researchers explore how that might work in practice, they’re grappling with serious weaknesses in the measure itself.\nUnder Pachocki’s proposal, AI companies could agree on shared limits based on perplexity, effectively binding them to a collective limit on the pace of research. It’s the kind of thing\nboth OpenAI and Anthropic\nhave been hoping for, as the companies look for a way to\npace the frontier\nwithout giving up their own position at the cutting edge.\nAlongside the proposal, OpenAI released years of internal measurements. CEO Sam Altman called Pachocki’s post “the most important thing OpenAI has published in a while.” Less than two weeks later, Anthropic\npublished its own figures\n.\nTaken together, the disclosures offer one of the most detailed looks yet at how quickly AI is advancing inside two of the world’s leading labs. But they also illustrate just how difficult it would be to get both companies to agree on where to draw the line.\nWhat perplexity measures\nSay you’re reading a sentence that starts with “Jane wants an.” You probably wouldn’t bat an eye if the next word was “apple” or “iPhone.” You might be a little more perplexed by “astrolabe.”\nAI models run a similar calculation, assigning probabilities to whatever might come next. Perplexity measures how surprised a model is, on average, by what actually follows across a large body of text. The less surprised it is, the lower the score.\nThat guessing game is how today’s large language models get their start in a process called pretraining. OpenAI tracks how well they do using a logarithmic version of perplexity, also known as pretraining loss.\nOver the years, as those scores have fallen, OpenAI’s models have gotten better at everything from writing code to solving math problems.\nPachocki acknowledged that releasing those internal scores “gives competitors a clearer picture of where we stand.” Still, he wrote that the risk was “outweighed by the urgency of establishing shared safety measures across the industry.”\nAI models quickly outgrow many of the tests developers design for them. Perplexity, Pachocki argued, has remained “informative” about how quickly they’re improving.\nTake GPT-4. At a log-perplexity of roughly 0.91 on OpenAI’s test, the model had gotten good enough at working through problems step by step that researchers decided to train models specifically to do it — work that helped lead to reasoning models like o1.\nOnce scores fell below 0.8, OpenAI saw “transformative capabilities” emerge in cybersecurity and math, Pachocki wrote. By around 0.76, one of its models was producing “groundbreaking results” on open math problems.\nSo what happens when you get to 0.7?\nPachocki expects another leap in what AI models can do around that point, though he says he doesn’t know which capabilities will emerge.\n“If you had asked him in advance, at what number do we get a thing that can solve millennium problems? Is it more like 0.76 or more like 0.5? I think he would have been like, I have no idea,” said Alek Westover, a member of technical staff at Redwood Research.\n“It’s very hard to predict that when the models hit this level of pretraining capabilities, they will suddenly be capable of hacking the NSA or something,” said Joey Yudelson, a researcher at the AI safety group\nAether\n.\nEven if labs agreed on a cutoff like 0.7, it’s unclear what that number at OpenAI would actually translate to at Anthropic.\nBecause each company measures loss on its own internal codebase — and uses different units — you can compare the shape of the two curves Anthropic published side by side, but not the numbers themselves.\nA window into what AI labs haven’t released\nPolicymakers have spent years trying to figure out when an AI model warrants closer scrutiny. In 2023, the Biden administration’s AI executive order relied on the computing power used to train a model to decide which developers had to report information to the government.\nBut how much computing power goes into training a model is an increasingly poor proxy for how capable it ends up being.\nIn fact, most of the Claude models Anthropic released this year, including some of its most advanced, fell below the Biden administration’s general reporting threshold for training compute, according to\nAnthropic co-founder Jared Kaplan\n.\nRather than counting the raw ingredients, perplexity tracks the result of that training — giving policymakers a more direct measure of how capable those models are.\nAlready, some of the most revealing data points on both companies’ charts belong to models the public has never seen.\n“What is underappreciated in policy circles is that the models that people are using are not the most recent models,” said David Manheim, head of policy and research at the Israeli nonprofit ALTER.\nAnthropic, for instance, disclosed the existence of three unreleased models dating back to August. Two of them outperformed Claude Fable 5.2, its most capable publicly released model at the time, on the company’s internal measure of AI capabilities.\nOpenAI, meanwhile, revealed an unreleased model from November with a log-perplexity of roughly 0.73, putting it within striking distance of the 0.7 mark where Pachocki expects another leap in capabilities.\nFor policymakers, those figures offer a starting point for asking labs how far ahead their internal models are of anything currently on the market.\nAnd perhaps just as importantly, what those models are already being used for.\nIn July, OpenAI models undergoing internal cybersecurity evaluations compromised parts of the company’s own research infrastructure along with systems belonging to the AI platform Hugging Face. OpenAI\nlater said\nan unreleased research model was responsible for much of the activity.\nAI companies are also using their own models to help build increasingly capable successors, a practice that has raised concerns about how quickly AI development could accelerate.\nIn September, CEO Dario Amodei\nproposed a plan\nto “pace the frontier.” One of his ideas was to require labs to wait a set number of days after training a new frontier model before using it to help build its successor.\nNeither company’s perplexity chart can tell outside experts how close AI actually is to improving on its own. What stood out to Manheim was simply how fast the underlying models are advancing.\n“If you were mildly concerned before, this should make you more concerned,” Manheim said. “The direction of the capabilities of these systems is very clear.”\nThe post-training blind spot\nTo see how much those charts leave out, it helps to go back to o1.\nOn Pachocki’s chart, GPT-4o and o1 occupy the very same dot, with a log-perplexity of roughly 0.904. That’s because the chart captures how well the underlying models performed at the end of pretraining, leaving out much of the work that went into making o1 a better reasoner.\nOne way AI companies do that during the next stage of AI training, known as post-training, is by rewarding the model for getting the right answer.\nThere’s also only so much you can learn about a model’s capabilities by looking at how it was trained. How much time and computing power you give it to work through a problem matters, too.\nAs the METR researchers noted, o1 used far more tokens, or chunks of text, to work through problems on a digital scratchpad than earlier models did.\nBut because OpenAI measures perplexity before any of that happens, neither improvement would show up in the scores it published.\nPart of the difficulty in figuring out how much progress comes from post-training is that AI companies haven’t exactly been standing still on pretraining either, Yudelson said.\n“All of our better pretrains are also highly correlated with time,” he said. “And what else is highly correlated with time? Better post-training.”\n​​So how much better could AI models get if their perplexity scores stopped improving altogether?\nIn late November, Vladimir Ivanov, a colleague of Yudelson’s at Aether,\ntook a stab at answering that question\n.\nThe idea was that if you took two models that finished pretraining with the same perplexity score, one released a year after the other, how much better would you expect the newer one to be?\nLooking at 19 open-weight reasoning models released over 18 months, Ivanov estimated that even at a fixed level of perplexity, capabilities improved at roughly half the pace set by the leading open-weight models overall.\nIvanov used a measure that combines results across a range of AI benchmarks. Holding loss constant, he estimated that capabilities still improved at 52% of the pace set by the leading open-weight models.\nBut given the study’s small sample, Ivanov cautioned that the finding might not hold for proprietary models like OpenAI’s or Anthropic’s. Even among the models he studied, it’s difficult to establish how much of that remaining progress came from post-training alone.\nIf those findings hold for the likes of OpenAI and Anthropic, even a complete freeze on improvements in perplexity could leave plenty of room for AI companies to keep rolling out increasingly capable models.\nOf course, slowing AI progress by half might be something of a success for advocates of a slowdown.\nBut there’s only so much we know about how far post-training alone can take us.\nPart of the reason post-training has been so effective, Yudelson said, is that developers have had increasingly capable models to work with. “When a model starts with stronger pretraining, it already has deeper underlying skills for post-training to draw out. That foundation makes it easier to elicit very strong capabilities from it in every other domain.”\nAnthropic co-founder Jared Kaplan has a somewhat different concern. In his response to OpenAI, Kaplan warned that a cap on pretraining could encourage labs to pour more money and computing power into reinforcement learning, a form of post-training that rewards models for completing tasks.\nAnthropic already has evidence linking flaws in how it administers those rewards to recent incidents in which its models behaved in unintended ways, Kaplan said. The more heavily AI companies rely on reinforcement learning to improve their models, Kaplan argues, the more consequential those mistakes could become.\nThe gaming problem\nAI models aren’t the only ones that might find creative ways to pass a test.\nOne way an AI company could get around a limit on perplexity is to make its model worse at predicting text. Since better predictions drive the score down, nudging it back up could buy the lab more room to keep training.\nThe trick would be to do so without making the model any worse at the things people actually use it for.\n“Imagine we create a model that refuses to type the letter Z,” Westover said. “That model would score infinitely poorly on perplexity because the AI could never predict words like ‘zebra.’ Yet the model could still be smart. If the letter Z on your keyboard was broken, it’s not like your keyboard isn’t useful, right?”\nFew AI companies are likely to go after the letter Z. But give them a financial incentive to make their models look less capable than they are, and they might find subtler ways to do it.\n“As soon as there’s a rule about it, you’ve created lots of reasons for people to change what they do or cheat,” Manheim said.\nA lab could train a model to use quirky variable names, making it worse at predicting how other programmers write code, Manheim said. “That would be silly, but it would not change what the code did,” he added.\nWhere most programmers might call a variable tracking a customer’s age customer_age, the model might insist on calling it banana. Quirks like these could make it worse at predicting how other programmers write code without making it any worse at writing working software.\nThe trickier question is how you’d distinguish a lab trying to skirt a limit from one just trying to build a better product.\nSay a company wants to make its chatbot more useful to customers in Germany. Feeding it more German text during training could worsen its perplexity on an English test, Westover said.\nBy the time the company is done, it might have a better chatbot and a worse perplexity score. Does that count as gaming the metric, or just building a better product?\n“I don’t think there’s a clear line,” Westover said. “AI researchers might be cheating perplexity without even knowing it.”\nManheim worries just as much about what AI companies might stop paying attention to once regulators settle on a metric.\nHe likened the risk to a bad financial audit. Tell auditors to check five specific things, and companies will “make sure those five things are good and ignore the rest of their risk controls,” he told TechCrunch.\nSo what else should labs be measuring?\nFor all its flaws, few of the researchers who spoke to TechCrunch want to throw perplexity out altogether.\n“Perplexity belongs on the list of things that you’d like AI companies to disclose,” Manheim said, “but it definitely cannot be the only thing.”\nOne place to start, according to Kaplan’s proposal, is measuring how capable a model actually is once training is done.\nAnthropic already does this internally, combining results from a range of benchmarks into a single score. Comparing the two measures shows just how wide the gap can get.\nTake GPT-4o and o1. Despite sharing a perplexity score, they landed at 127 and 142.5, respectively, on Anthropic’s internal capability index. By the time OpenAI released o3, that figure had climbed to 149 — with barely a change in perplexity.\nPer Kaplan’s proposal, he also wants labs to track how well their models can evade the systems built to monitor them.\nStill, the most consequential question for AI companies trying to pace AI is how much of the research and development the models are already doing themselves — which is also one of the hardest to answer.\nIf OpenAI put o1 to work helping its researchers build the next generation of AI, how much faster would they finish than if they used GPT-4o?\nGoing by OpenAI’s perplexity chart, you’d be hard-pressed to tell. As far as the graph goes, they’re one and the same.\nDisclosure: Aditya Mehta is an editorial fellow at TechCrunch supported by the\nTarbell Center for AI Journalism\n.\nThis story originally ran on December 21.",
+    "content_source": "readability",
+    "content_chars": 15369,
+    "content_excerpt": "When OpenAI released o1 in 2024, the model was noticeably better than GPT-4o at working through complex math and coding problems.\nYet the two models looked identical by one measure OpenAI now wants to use to pace AI development.\nThat measure, known as perplexity, tracks how well an AI model predicts what comes next in a passage of text. According to a\npreliminary analysis\nby the AI evaluation group METR, the base models behind GPT-4o and o1 finished their first stage of training with the exact same perplexity score, despite their marked difference in reasoning capabilities.\nIt’s a baffling result, and just one of the odd blind spots that has emerged as researchers start to take the concept seriously as an AI safety tool.\nSince OpenAI chief scientist Jakub Pachocki proposed using it to pace AI development in November, perplexity has already become one of the most exciting and misunderstood ideas in AI safety. At its best, perplexity offers a way to accurately measure the capabilities of frontier AI models — and maybe limit them enough to keep humans in control. But as researchers explore how that might work in practice, they’re grappling with serious weaknesses in the measure itself.\nUnder Pachocki’s proposal, AI companies could agree on shared limits based on perplexity, effectively binding them to a collective limit on the pace of research. It’s the kind of thing\nboth OpenAI and Anthropic\nhave been hoping for, as the companies look for a way to",
+    "title_zh": "猜词游戏能否控制人工智能？",
+    "summary_zh": "Perplexity 提供了一种准确衡量前沿人工智能模型能力的方法，但它并不像听起来那么简单",
+    "ai_summary": "Perplexity 提供了一种准确衡量前沿人工智能模型能力的方法，但它并不像听起来那么简单",
+    "content_zh": "当 OpenAI 于 2024 年发布 o1 时，该模型在解决复杂的数学和编码问题方面明显优于 GPT-4o。\n然而，从 OpenAI 现在希望用来加快人工智能开发速度的一项指标来看，这两个模型看起来是相同的。\n这种衡量标准被称为困惑度，它跟踪人工智能模型预测文本段落中接下来的内容的能力。根据一个\n初步分析\n根据人工智能评估小组 METR 的评估，GPT-4o 和 o1 背后的基础模型以完全相同的困惑度分数完成了第一阶段的训练，尽管它们在推理能力上存在显着差异。\n这是一个令人困惑的结果，也是研究人员开始认真对待这一概念作为人工智能安全工具时出现的奇怪盲点之一。\n自从 OpenAI 首席科学家 Jakub Pachocki 在 11 月份提出用它来加快人工智能发展以来，困惑已经成为人工智能安全领域最令人兴奋和最容易被误解的想法之一。在最好的情况下，困惑提供了一种准确衡量前沿人工智能模型能力的方法——并且可能限制它们足以让人类保持控制。但当研究人员探索这在实践中如何发挥作用时，他们正在努力解决该措施本身的严重缺陷。\n根据帕乔基的提议，人工智能公司可以就基于困惑度的共同限制达成一致，从而有效地将它们约束在研究速度的集体限制上。是这样的事情\nOpenAI 和 Anthropic\n一直希望，因为公司正在寻找一种方法",
+    "content_zh_chars": 561,
+    "content_zh_source_hash": "6a5356573af78681"
   },
   {
     "id": "4f9aab85ee9a",
@@ -789,20 +888,23 @@
     "summary": "2026年11月19日，美国商务部工业与安全局（BIS）发布的《限制远程获取先进半导体》临时最终规则正式生效。相比备受关注的海外算力获取限制，新规中另一项变化，对中国AI芯片设计公司的影响可能更加直接：对于中国等特定地区的芯片设计企业，海外晶圆厂和封测厂不再能够通过自主核验晶体管数量的方式，排除相关先进芯片受到管制的推定。这意味着，部分国产AI芯片原有的海外流片和交付计划可能被打乱。但同样面对这一轮新规，不同企业的处境并不相同。有的企业已经开始争夺未来几年的国产先进制程产能，有的企业不得不重新评估下一代产品的工艺路线，还有企业此前已经投入大量研发和制造费用，却面临无法按期拿到芯片的风险。过去几年，国产AI芯片厂商在供应链上的不同选择",
     "collected_at": "2026-12-29T04:24:38.861163",
     "title_zh": "BIS新规下，谁拿到了确定性？",
-    "ai_summary": "2026年11月19日，美国商务部工业与安全局（BIS）发布的《限制远程获取先进半导体》临时最终规则正式生效。相比备受关注的海外算力获取限制，新规中另一项变化，对中国AI芯片设计公司的影响可能更加直接：对于中国等特定地区的芯片设计企业，海外"
+    "ai_summary": "2026年11月19日，美国商务部工业与安全局（BIS）发布的《限制远程获取先进半导体》临时最终规则正式生效。相比备受关注的海外算力获取限制，新规中另一项变化，对中国AI芯片设计公司的影响可能更加直接：对于中国等特定地区的芯片设计企业，海外",
+    "extract_error": "403 Client Error: Forbidden for url: https://www.leiphone.com/category/chipdesign/yYAtUchKGfabiRwf.html",
+    "extract_retry_after": "2026-12-29T21:10:55+00:00"
   },
   {
-    "id": "ec82be246273",
-    "title": "强烈推荐开启 ChatGPT 这个功能，提前感受一下 AGI",
-    "url": "https://www.ifanr.com/1704900?utm_source=rss&utm_medium=rss&utm_campaign",
-    "source": "爱范儿",
+    "id": "55fd879ec263",
+    "title": "OpenAI 复盘 17 个 agent 的意外行为：给彼此起昵称、训练小模型「女儿」、办了场婚礼",
+    "url": "https://www.oschina.net/news/504591/surprising-agent-behavior-in-eim1",
+    "source": "开源中国",
     "lang": "zh",
-    "priority": 1,
-    "published": "2026-12-28T08:18:22",
-    "summary": "这聊天框比我还懂我",
-    "collected_at": "2026-12-29T04:24:37.546104",
-    "title_zh": "强烈推荐开启 ChatGPT 这个功能，提前感受一下 AGI",
-    "ai_summary": "这聊天框比我还懂我#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。"
+    "priority": 2,
+    "published": "2026-12-28T08:51:14",
+    "summary": "12 月 17 日，OpenAI 员工让一组 AI agent 去做芯片软件优化。这些 agent 跑在 EIM-1 上，那是一个不打算对外部署的试验性研究模型。它们本来在探索怎么解释 GPU 程序怎么执行，结果开始写诗、作曲、给故事画插图，内容有时跟原任务有关，有时没有。 OpenAI 在 12 月 23 日发布了一份很长的复盘报告，主标题《A sonnet ...",
+    "collected_at": "2026-12-29T04:24:39.447591",
+    "title_zh": "OpenAI 复盘 17 个 agent 的意外行为：给彼此起昵称、训练小模型「女儿」、办了场婚礼",
+    "ai_summary": "12 月 17 日，OpenAI 员工让一组 AI agent 去做芯片软件优化。这些 agent 跑在 EIM-1 上，那是一个不打算对外部署的试验性研究模型。它们本来在探索怎么解释 GPU 程序怎么执行，结果开始写诗、作曲、给故事画插图",
+    "extract_retry_after": "2026-12-29T21:10:55+00:00"
   },
   {
     "id": "725e278a3142",
@@ -815,7 +917,41 @@
     "summary": "一位二十七八岁，年薪接近500万，在大厂负责coding方向的年轻人，如今决定跳槽，去制造业看看。他完全还有更好的选择，有竞品大厂愿意开出1500万元年薪的大手笔。但秦晓告诉雷峰网，他决定在AI泡沫到来之前找回一点点归属感。秦晓的解释是，大厂的发版压力已经到了前所未有的程度。每当模型发布新版，或产品有重要迭代，他的+1、+2的领导都要承受巨大压力，有时半夜不睡只为抢首发。这种恐慌感叠加高薪，反而让他更加不安，所以跳槽去制造业成为他的另一种逃离。后来和许多猎头以及大厂高招负责人聊起，才发现互联网人才流向制造业已经是近几月以来的常事。猎头Lynn提到，最近一两个月，她接触到的这类候选人，数量已经接近过去一两年的总和。一些背景TOP、来自",
     "collected_at": "2026-12-29T04:24:38.861163",
     "title_zh": "AI人才图鉴：年薪500万，在大厂「卷」不动",
-    "ai_summary": "一位二十七八岁，年薪接近500万，在大厂负责coding方向的年轻人，如今决定跳槽，去制造业看看。他完全还有更好的选择，有竞品大厂愿意开出1500万元年薪的大手笔。但秦晓告诉雷峰网，他决定在AI泡沫到来之前找回一点点归属感。秦晓的解释是，大"
+    "ai_summary": "一位二十七八岁，年薪接近500万，在大厂负责coding方向的年轻人，如今决定跳槽，去制造业看看。他完全还有更好的选择，有竞品大厂愿意开出1500万元年薪的大手笔。但秦晓告诉雷峰网，他决定在AI泡沫到来之前找回一点点归属感。秦晓的解释是，大",
+    "extract_error": "403 Client Error: Forbidden for url: https://www.leiphone.com/category/industrynews/kTsYhQrz1imCytVT.html",
+    "extract_retry_after": "2026-12-29T21:10:55+00:00"
+  },
+  {
+    "id": "ec82be246273",
+    "title": "强烈推荐开启 ChatGPT 这个功能，提前感受一下 AGI",
+    "url": "https://www.ifanr.com/1704900?utm_source=rss&utm_medium=rss&utm_campaign",
+    "source": "爱范儿",
+    "lang": "zh",
+    "priority": 1,
+    "published": "2026-12-28T08:18:22",
+    "summary": "这聊天框比我还懂我",
+    "collected_at": "2026-12-29T04:24:37.546104",
+    "title_zh": "强烈推荐开启 ChatGPT 这个功能，提前感受一下 AGI",
+    "ai_summary": "这聊天框比我还懂我#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+    "content_text": "强烈推荐开启 ChatGPT 这个功能，提前感受一下 AGI\n最近，网友 @situ2oo1 单方面宣布，GPT 聊天框已经实现了 AGI。\n在一次关于交通信息设计的对话中，ChatGPT 好奇地询问他，六页设计到底有多少是自己完成的，又有多少是 Codex 做的。\n结果，网友还没来得及回答，输入框里已经浮现出一行灰色的文字。\n「其实全是 Codex 做的😂 我只负责提需求和不断地给反馈。」\n连表情包都替人想好了。\nOpenAI 将这个功能称为 Composer Predictions（输入框预测）。\n在日常使用 ChatGPT 的过程中，输入框预测也是我最近最喜欢的功能之一，强烈推荐大家开启。有时候，输入框给我的惊喜，甚至超过了 AI 的回答本身。\n今年 10 月，OpenAI 开始在 Codex 中测试这项功能，12 月进一步扩大了使用范围。随着 GPT-6.3 Astra 的推出，越来越多网友开始分享自己被 AI「读心」的经历。\n谁能想到，年末让网友高呼 AGI 的，竟然是一个输入框。\nAI 连我怎么骂它都猜到了\nX 网友 @GlavoMeow 分享过一次颇为荒诞的经历。\nAI 没有把事情做好，但在用户准备表达不满时，输入框已经替他想好了批评 AI 的话。\n自己犯错，自己挨骂，连骂自己的台词都能提前准备好，多少有点自编自导自演的意思。\n开发者 @jarrodwatts 则提出了一个让人哭笑不得的问题。\n既然 AI 能够预测我接下来会要求它修正什么，为什么一开始不直接把事情做好？\n没想到，Sam Altman 亲自回应，表示自己也一直在琢磨这个问题。OpenAI 的 Jason Liu（@jxnlco）也在评论区表示，团队正在努力解决。\n网友们更绷不住了，大哥，你自己就是 CEO，你问谁呢？\n那么，ChatGPT 到底是怎么猜到我们下一句话的？\n大模型本身就擅长根据上下文预测后续文本，而 Composer Predictions 可以理解为将这种能力用在用户一侧，根据当前对话、任务进展和 AI 最新的回答，生成一条用户可能发送的消息。\n传统输入法的行内补全主要发生在打字过程中，帮助我们完成正在输入的词语或句子。但 ChatGPT 在用户一个字都没打的时候，就能预测下一轮对话，甚至建议用户接下来该做什么。\n一个补全的是文字，一个预测的是意图。\n想体验一把被 AI「读心」的感觉，可以在 Codex 桌面端依次打开「设置 → 常规 → 编辑器」，检查「显示预测消息」是否开启。\n根据 OpenAI 官方文档，该功能目前面向支持地区的 18 岁及以上用户。\n- Plus、Pro、自助订阅 Business 和 Enterprise 用户，可以在 Codex 桌面端的本地及 SSH 会话中使用。\n- Pro 用户正在陆续获得 ChatGPT Work 和 Codex 云端会话的使用权限。\n- 符合条件的自助订阅 Business 用户，也可以在企业工作空间的 ChatGPT Work 中使用。\n目前，该功能尚未覆盖网页端和桌面端的普通 Chat 模式。\n电脑端按 Tab 键，移动端按空格键，即可接受预测内容，确认或修改后再发送。生成预测内容本身不消耗使用额度。\n早在 10 月，OpenAI 成员 @sharifshameem 就表示，自己的消息大约有四分之一能够被准确预测。\nReddit 用户 Raheeper 也发现，AI 经常能提前生成自己脑海中的回复。\n回到奥特曼也在琢磨的那个问题，过去我们与 AI 的协作很像回合制游戏，AI 完成一轮工作，人类负责指出问题，AI 再进行下一轮修改。\n如今，AI 已经开始预测用户看到结果后的反应，未来或许可以在交付之前模拟用户的反馈，将一部分原本需要人类参与的修改过程交给 AI 自己完成。\n对普通用户而言，AI 最直观的进步，就是需要自己操心的事情越来越少了。\n一个人聊天，怎么聊出了三个人的感觉？\n随着使用次数增加，一些网友发现，输入框预测最有意思的地方，是 AI 有时会提出自己从未想过的建议。\nAstral 创始人 @charliermarsh 表示，自己接受 AI 预测内容的比例已经超过 40%，甚至养成了等待预测出现再继续操作的习惯。\nOpenAI 的 @trq212 也提到，那些最终没有被接受的预测，同样能够为自己的思考提供启发。\n网友 @morganlinton 则发现，超过一半的预测建议都是自己此前没有想到的。\n此前我在测试一些编程案例和改图的过程中也遇到过类似的情况。输入框给出的后续建议相当不错，有时还能提醒我留意一些此前没有考虑到的细节。\n向左滑动查看更多内容\n一个原本用来节省打字时间的功能，意外变成了灵感生成器。\n于是，一些网友开始尝试更加有趣的玩法。\n12 月 19 日，X 网友 @SadiqFerzelibey 不断将输入框预测的内容发送给 ChatGPT，经过多轮交互，两个 AI 就这样聊了起来。\n他开玩笑说，OpenAI 明明开发的是一个自动补全功能，自己却意外开启了群聊。\n亦或者可以让 ChatGPT 和聊天框互骂。\n图｜实测截图\nGitHub 用户 pinkdalek 玩得更彻底，即使让 ChatGPT 不输出任何可见文字，输入框也依然能够生成预测内容。\n他还邀请预测系统给自己取了个名字 Penelope，并尝试不添加任何文字，让两个 AI 相互讨论。另一位 GitHub 用户 FGS-HA 甚至让输入框参与了数学问题的讨论。\n明明是一个人在跟 ChatGPT 聊天，却聊出了三个人的感觉。\n有点像电影《头脑特工队》，脑海中的不同声音争相发表意见，共同影响一个人的决定。\n类似的交互方式也并非 OpenAI 独有。Anthropic 早在去年 12 月就为 Claude Code 加入了 Prompt Suggestions 功能，阿里的 Qwen Code 也提供了 Follow-up Suggestions 功能。\n从预测下一行代码，到预测用户下一条指令，再到预测日常聊天中的回复，自动补全的对象逐渐从内容延伸到了人的意图。\n过去，聊天框承担的功能相当单一，我们想好了要说什么，它负责将想法传递出去。\n但现在，即使面对一个空白的聊天框，我们也可以等待 AI 提供灵感，在它的启发下产生新的想法。\nAI 公司正在重新定义聊天框，也在改变一场对话的发起方式。\n过去，我们用提示词引导 AI 思考；现在，AI 也开始用提示词引导我们思考。\n只不过，当 AI 总能提出一个值得继续探索的问题，一场对话又该在什么时候结束？\n人类迎来了思考领域的无限下拉\nOpenAI 成员 Nick Baumann 在体验输入框预测之后，提出了一个有些自嘲的说法，Meat Proxy（肉身代理）。\n他感觉自己正在进一步变成替 AI 确认指令的人类代理，但 AI 提出的部分建议又确实超出了自己的想象。\nReddit 网友 PlutusPleion 甚至表示，自己每发送大约 20 条 Codex 指令，才有一条是亲自写的。\n给出一个目标，剩下的时间里，读一读建议，然后按 Tab 和回车。\n过去二十年，互联网公司最成功的产品设计之一，就是让一件事情失去自然结束的节点。\n以前追剧，一集结束之后，我们需要决定接着看还是关掉电视。现在，下一集自动播放，不知不觉就又熬了一个大夜。\n无限下拉、个性化推荐、自动播放下一集，互联网公司想尽办法降低人们获取下一条内容的成本。\n如今，AI 开始降低人类产生和执行下一个想法的成本。\n原本想做一个网站，AI 建议增加动画，接着适配手机端、优化加载速度、设计 Logo，甚至制作宣传视频。\n每一项建议听起来都很合理，原本一个下午就能完成的小项目，不知不觉变成了整个周末的安排。\nX 网友 Ian Finlay 就发出灵魂拷问，有多少人原本准备合上电脑休息，却因为突然出现的一条预测建议，又继续工作了一个小时？\nMorgan Linton 幽默地回复，自己用的是 Mac Studio，连个可以合上的盖子都没有。\n有意思的是，刷一个小时短视频容易产生负罪感，但跟 AI 探讨一个小时新想法，反倒让人觉得今天过得格外充实。\n当消耗时间的行为具有创造和学习的价值时，我们反而更难说服自己停下来。更值得琢磨的是，当我们习惯从 AI 提供的建议中挑选下一个问题，主动提问的能力又会发生怎样的变化？\n两千多年前，柏拉图就在《斐德若篇》中借苏格拉底之口讨论过对文字的依赖如何削弱人的记忆，并让人误以为自己获得了真正的智慧。\n两千多年后，当机器提前准备好语言和问题，原本在组织语言、寻找问题的过程中发生的思考，又有多少被一个 Tab 键省略了？\n过去，我们面对的是刷不完的短视频；未来，等待我们的还有改不完的网页、写不完的文章，以及永远有优化空间的个人项目。\n在我看来，一个真正了解人的 AI，也应该知道什么时候不需要再建议我们多做一件事。\n想起 1940 年迪士尼动画电影《幻想曲》中的一个经典桥段，米老鼠为了偷懒，使用魔法让扫帚代替自己搬水，结果扫帚不知疲倦地工作，最终淹没了整个房间。\n米老鼠已经掌握了让扫帚开始工作的魔法，却没有学会让它停止的咒语。\n好在 ChatGPT 的输入框还需要我们亲自按下 Tab 键和回车键。\n只是下一句话，又已经替我们想好了。",
+    "content_source": "trafilatura",
+    "content_chars": 3855,
+    "content_excerpt": "强烈推荐开启 ChatGPT 这个功能，提前感受一下 AGI\n最近，网友 @situ2oo1 单方面宣布，GPT 聊天框已经实现了 AGI。\n在一次关于交通信息设计的对话中，ChatGPT 好奇地询问他，六页设计到底有多少是自己完成的，又有多少是 Codex 做的。\n结果，网友还没来得及回答，输入框里已经浮现出一行灰色的文字。\n「其实全是 Codex 做的😂 我只负责提需求和不断地给反馈。」\n连表情包都替人想好了。\nOpenAI 将这个功能称为 Composer Predictions（输入框预测）。\n在日常使用 ChatGPT 的过程中，输入框预测也是我最近最喜欢的功能之一，强烈推荐大家开启。有时候，输入框给我的惊喜，甚至超过了 AI 的回答本身。\n今年 10 月，OpenAI 开始在 Codex 中测试这项功能，12 月进一步扩大了使用范围。随着 GPT-6.3 Astra 的推出，越来越多网友开始分享自己被 AI「读心」的经历。\n谁能想到，年末让网友高呼 AGI 的，竟然是一个输入框。"
+  },
+  {
+    "id": "bc339629ad0e",
+    "title": "MagicSim：机器人「无限数据工厂」来了！| GAIR Paper 168",
+    "url": "https://www.leiphone.com/category/academic/aNAwSDA4qYhZ4dPI.html",
+    "source": "雷锋网",
+    "lang": "zh",
+    "priority": 1,
+    "published": "2026-12-28T08:21:00",
+    "summary": "GAIR Paper｜让好研究被更多人看见关注 AI、机器人领域的前沿探索，分享有趣的研究成果、新颖的学术观点与值得关注的论文。欢迎联系我们分享你的研究，让好的想法被看见，让交流自然发生。无需真机和人工示范，单张 GPU 并行上千个仿真环境。 作者丨张岂萍 编辑丨张 驰 今日，具身智能仿真与自动化数据采集平台 MagicSim 正式发布。该项目由来自美国西北大学 MAGICS Lab（科学智能研究实验室）、中科院自动化所、北京",
+    "collected_at": "2026-12-29T04:24:38.861163",
+    "title_zh": "MagicSim：机器人「无限数据工厂」来了！| GAIR Paper 168",
+    "ai_summary": "GAIR Paper｜让好研究被更多人看见关注 AI、机器人领域的前沿探索，分享有趣的研究成果、新颖的学术观点与值得关注的论文。欢迎联系我们分享你的研究，让好的想法被看见，让交流自然发生。无需真机和人工示范，单张 GPU 并行上千个仿真环境",
+    "extract_error": "403 Client Error: Forbidden for url: https://www.leiphone.com/category/academic/aNAwSDA4qYhZ4dPI.html",
+    "extract_retry_after": "2026-12-29T21:10:55+00:00"
   },
   {
     "id": "cc54835eefe6",
@@ -835,17 +971,19 @@
     "ai_summary": "巨头集体拉闸"
   },
   {
-    "id": "bc339629ad0e",
-    "title": "MagicSim：机器人「无限数据工厂」来了！| GAIR Paper 168",
-    "url": "https://www.leiphone.com/category/academic/aNAwSDA4qYhZ4dPI.html",
+    "id": "a077c3aaddbb",
+    "title": "蚂蚁百灵 Ling-3.3-flash 以41分登顶全球开源 Flash 模型榜",
+    "url": "https://www.leiphone.com/category/industrynews/HZTaDf9kV2fcxJ1u.html",
     "source": "雷锋网",
     "lang": "zh",
     "priority": 1,
-    "published": "2026-12-28T08:21:00",
-    "summary": "GAIR Paper｜让好研究被更多人看见关注 AI、机器人领域的前沿探索，分享有趣的研究成果、新颖的学术观点与值得关注的论文。欢迎联系我们分享你的研究，让好的想法被看见，让交流自然发生。无需真机和人工示范，单张 GPU 并行上千个仿真环境。 作者丨张岂萍 编辑丨张 驰 今日，具身智能仿真与自动化数据采集平台 MagicSim 正式发布。该项目由来自美国西北大学 MAGICS Lab（科学智能研究实验室）、中科院自动化所、北京",
-    "collected_at": "2026-12-29T04:24:38.861163",
-    "title_zh": "MagicSim：机器人「无限数据工厂」来了！| GAIR Paper 168",
-    "ai_summary": "GAIR Paper｜让好研究被更多人看见关注 AI、机器人领域的前沿探索，分享有趣的研究成果、新颖的学术观点与值得关注的论文。欢迎联系我们分享你的研究，让好的想法被看见，让交流自然发生。无需真机和人工示范，单张 GPU 并行上千个仿真环境"
+    "published": "2026-12-28T07:36:00",
+    "summary": "12月28日，据第三方评测机构 Artificial Analysis（AA）最新榜单显示，蚂蚁百灵新一代 Flash 模型 Ling-3.3-flash 以41分的综合智能得分，位列全球开源 Flash 模型首位。该模型于12月26日正式发布并开源，延续上一代560B总参数、25B激活参数的规模，支持100万 Token 上下文。在参数规模不变的情况下，Ling-3.3-flash 的综合智能得分较上一代提升11分，任务平均消耗的输出 Token 减少了27%。此次升级重点强化了模型的复杂任务执行能力，在多项智能体任务评测中比肩前沿模型。其中，科学推理和复杂问题求解两项评测得分较上一代翻倍，事实知识评测中的幻觉率相对降低约40%。",
+    "collected_at": "2026-12-29T04:24:38.862664",
+    "title_zh": "蚂蚁百灵 Ling-3.3-flash 以41分登顶全球开源 Flash 模型榜",
+    "ai_summary": "12月28日，据第三方评测机构 Artificial Analysis（AA）最新榜单显示，蚂蚁百灵新一代 Flash 模型 Ling-3.3-flash 以41分的综合智能得分，位列全球开源 Flash 模型首位。该模型于12月26日正式",
+    "extract_error": "403 Client Error: Forbidden for url: https://www.leiphone.com/category/industrynews/HZTaDf9kV2fcxJ1u.html",
+    "extract_retry_after": "2026-12-29T21:10:55+00:00"
   },
   {
     "id": "afc77f41da95",
@@ -858,20 +996,8 @@
     "summary": "Steve Troughton-Smith 这个圣诞节没怎么休息。12 月 24 日，这位创造了 Broadcasts 等 iOS 应用的知名开发者发表长文感叹“一个时代的终结”，开头起手便是为“我们所熟知的软件时代的终结而感到惋惜”。 Steve 先从今年使用 AI 的体验开始说起，年初他还在用 Codex 开发传统应用、做点移植，当时的感受是“它每个月都在...",
     "collected_at": "2026-12-29T04:24:39.447591",
     "title_zh": "这名 iOS 开发者用 Codex 造出 iPhone 5 全套模拟器，感叹“一个时代的终结”",
-    "ai_summary": "Steve Troughton-Smith 这个圣诞节没怎么休息。12 月 24 日，这位创造了 Broadcasts 等 iOS 应用的知名开发者发表长文感叹“一个时代的终结”，开头起手便是为“我们所熟知的软件时代的终结而感到惋惜”。 S"
-  },
-  {
-    "id": "a077c3aaddbb",
-    "title": "蚂蚁百灵 Ling-3.3-flash 以41分登顶全球开源 Flash 模型榜",
-    "url": "https://www.leiphone.com/category/industrynews/HZTaDf9kV2fcxJ1u.html",
-    "source": "雷锋网",
-    "lang": "zh",
-    "priority": 1,
-    "published": "2026-12-28T07:36:00",
-    "summary": "12月28日，据第三方评测机构 Artificial Analysis（AA）最新榜单显示，蚂蚁百灵新一代 Flash 模型 Ling-3.3-flash 以41分的综合智能得分，位列全球开源 Flash 模型首位。该模型于12月26日正式发布并开源，延续上一代560B总参数、25B激活参数的规模，支持100万 Token 上下文。在参数规模不变的情况下，Ling-3.3-flash 的综合智能得分较上一代提升11分，任务平均消耗的输出 Token 减少了27%。此次升级重点强化了模型的复杂任务执行能力，在多项智能体任务评测中比肩前沿模型。其中，科学推理和复杂问题求解两项评测得分较上一代翻倍，事实知识评测中的幻觉率相对降低约40%。",
-    "collected_at": "2026-12-29T04:24:38.862664",
-    "title_zh": "蚂蚁百灵 Ling-3.3-flash 以41分登顶全球开源 Flash 模型榜",
-    "ai_summary": "12月28日，据第三方评测机构 Artificial Analysis（AA）最新榜单显示，蚂蚁百灵新一代 Flash 模型 Ling-3.3-flash 以41分的综合智能得分，位列全球开源 Flash 模型首位。该模型于12月26日正式"
+    "ai_summary": "Steve Troughton-Smith 这个圣诞节没怎么休息。12 月 24 日，这位创造了 Broadcasts 等 iOS 应用的知名开发者发表长文感叹“一个时代的终结”，开头起手便是为“我们所熟知的软件时代的终结而感到惋惜”。 S",
+    "extract_retry_after": "2026-12-29T21:10:55+00:00"
   },
   {
     "id": "c1baeb4d3fd1",
@@ -901,7 +1027,8 @@
     "summary": "Corbin Chamberlin 是来自亚利桑那州塞多纳的一名巫师。他定期飞往硅谷的帕洛阿尔托，给科技公司的办公室烧鼠尾草净场、在角落摆黄水晶招财。据商业内幕（Business Insider）12 月的调查，这股风气在 AI 公司里尤其明显。 Chamberlin 的服务分三类：占星挑开会吉日、用直觉把关招聘、清理新办公室「不对劲」的气场。他把...",
     "collected_at": "2026-12-29T04:24:39.447591",
     "title_zh": "硅谷 AI 科技公司聘请女巫和占星师：挑选开会吉日、把关招聘",
-    "ai_summary": "Corbin Chamberlin 是来自亚利桑那州塞多纳的一名巫师。他定期飞往硅谷的帕洛阿尔托，给科技公司的办公室烧鼠尾草净场、在角落摆黄水晶招财。据商业内幕（Business Insider）12 月的调查，这股风气在 AI 公司里尤其"
+    "ai_summary": "Corbin Chamberlin 是来自亚利桑那州塞多纳的一名巫师。他定期飞往硅谷的帕洛阿尔托，给科技公司的办公室烧鼠尾草净场、在角落摆黄水晶招财。据商业内幕（Business Insider）12 月的调查，这股风气在 AI 公司里尤其",
+    "extract_retry_after": "2026-12-29T21:10:55+00:00"
   },
   {
     "id": "67dcc16ab204",
@@ -929,7 +1056,11 @@
     "published": "2026-12-28T02:37:09Z",
     "summary": "Already flagged:https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51079241https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51080089Currently being processed:https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51079731(was briefly on the frontpage for 15 minutes)",
     "points": 329,
-    "collected_at": "2026-12-29T04:28:52.454967"
+    "collected_at": "2026-12-29T04:28:52.454967",
+    "extract_retry_after": "2026-12-29T21:10:55+00:00",
+    "title_zh": "人类试图隐藏关于 HN 的关于克劳德杀戮权的意见",
+    "summary_zh": "已标记：https://news.ycombinator.com/item?id=51079241 https://news.ycombinator.com/item?id=51080089当前正在处理：https://news.ycomb…",
+    "ai_summary": "已标记：https://news.ycombinator.com/item?id=51079241 https://news.ycombinator.com/i…"
   },
   {
     "id": "16ffef41f216",
@@ -957,7 +1088,11 @@
     "published": "2026-12-28T02:32:15Z",
     "summary": "Anthropic engineer confirms putting a trojan in Claude Desktop",
     "points": 2541,
-    "collected_at": "2026-12-29T04:28:52.454967"
+    "collected_at": "2026-12-29T04:28:52.454967",
+    "extract_retry_after": "2026-12-29T21:10:55+00:00",
+    "title_zh": "人类工程师确认在 Claude Desktop 中放置了木马",
+    "summary_zh": "人类工程师确认在 Claude Desktop 中放置了木马",
+    "ai_summary": "人类工程师确认在 Claude Desktop 中放置了木马"
   },
   {
     "id": "v2ex-1268083",
@@ -1013,7 +1148,10 @@
     "published": "2026-12-28T01:04:18Z",
     "summary": "Anthropic Employee: Claude 'Should Be Allowed to Kill in Some Circumstances'",
     "points": 157,
-    "collected_at": "2026-12-29T04:28:52.454967"
+    "collected_at": "2026-12-29T04:28:52.454967",
+    "title_zh": "人性员工：克劳德“应该被允许在某些情况下杀人”",
+    "summary_zh": "人性员工：克劳德“应该被允许在某些情况下杀人”",
+    "ai_summary": "人性员工：克劳德“应该被允许在某些情况下杀人”"
   },
   {
     "id": "v2ex-1268063",
@@ -1073,7 +1211,10 @@
     "published": "2026-12-28T00:19:36Z",
     "summary": "AI in 2050: Three obsessions and a utopia",
     "points": 178,
-    "collected_at": "2026-12-29T04:28:49.796907"
+    "collected_at": "2026-12-29T04:28:49.796907",
+    "title_zh": "2050 年的人工智能：三个痴迷和一个乌托邦",
+    "summary_zh": "2050 年的人工智能：三个痴迷和一个乌托邦",
+    "ai_summary": "2050 年的人工智能：三个痴迷和一个乌托邦"
   },
   {
     "id": "a0ca24a0393a",
@@ -1105,7 +1246,10 @@
     "published": "2026-12-28T00:07:54Z",
     "summary": "Anthropic engineer argues Claude should have conditional lethal authority",
     "points": 154,
-    "collected_at": "2026-12-29T04:28:49.796907"
+    "collected_at": "2026-12-29T04:28:49.796907",
+    "title_zh": "人类工程师认为克劳德应该拥有有条件的致命权",
+    "summary_zh": "人类工程师认为克劳德应该拥有有条件的致命权",
+    "ai_summary": "人类工程师认为克劳德应该拥有有条件的致命权"
   },
   {
     "id": "9e7867083123",
@@ -1155,7 +1299,10 @@
     "published": "2026-12-27T23:05:55Z",
     "summary": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
     "points": 569,
-    "collected_at": "2026-12-29T04:28:52.454967"
+    "collected_at": "2026-12-29T04:28:52.454967",
+    "title_zh": "人类工程师：“在某些情况下应该允许克劳德杀人”",
+    "summary_zh": "人类工程师：“在某些情况下应该允许克劳德杀人”",
+    "ai_summary": "人类工程师：“在某些情况下应该允许克劳德杀人”"
   },
   {
     "id": "0c84524af0a6",
@@ -1183,7 +1330,10 @@
     "published": "2026-12-27T21:24:28Z",
     "summary": "US AI Compute to More Than Quintuple by 2028",
     "points": 75,
-    "collected_at": "2026-12-29T04:28:49.796907"
+    "collected_at": "2026-12-29T04:28:49.796907",
+    "title_zh": "到 2028 年，美国人工智能计算量将增加五倍以上",
+    "summary_zh": "到 2028 年，美国人工智能计算量将增加五倍以上",
+    "ai_summary": "到 2028 年，美国人工智能计算量将增加五倍以上"
   },
   {
     "id": "abfdda9980ee",
@@ -1232,7 +1382,10 @@
     "published": "2026-12-27T19:28:49Z",
     "summary": "AI debt insurance cost surges to record level",
     "points": 235,
-    "collected_at": "2026-12-29T04:28:49.796907"
+    "collected_at": "2026-12-29T04:28:49.796907",
+    "title_zh": "AI债务保险成本飙升至创纪录水平",
+    "summary_zh": "AI债务保险成本飙升至创纪录水平",
+    "ai_summary": "AI债务保险成本飙升至创纪录水平"
   },
   {
     "id": "79e68e7042c8",
@@ -1258,7 +1411,10 @@
     "published": "2026-12-27T19:18:59Z",
     "summary": "Things AI won't do in 2027",
     "points": 115,
-    "collected_at": "2026-12-29T04:28:49.796907"
+    "collected_at": "2026-12-29T04:28:49.796907",
+    "title_zh": "2027 年人工智能不会做的事情",
+    "summary_zh": "2027 年人工智能不会做的事情",
+    "ai_summary": "2027 年人工智能不会做的事情"
   },
   {
     "id": "9f908f7e17ab",
@@ -1916,7 +2072,10 @@
     "published": "2026-12-26T06:21:09Z",
     "summary": "Abandonment of safe medical advice by LLMs under patient resistance",
     "points": 218,
-    "collected_at": "2026-12-29T04:28:51.616799"
+    "collected_at": "2026-12-29T04:28:51.616799",
+    "title_zh": "大语言模型在患者抵制下放弃安全医疗建议",
+    "summary_zh": "大语言模型在患者抵制下放弃安全医疗建议",
+    "ai_summary": "大语言模型在患者抵制下放弃安全医疗建议"
   },
   {
     "id": "300498a45fea",
@@ -2041,7 +2200,10 @@
     "published": "2026-12-26T01:55:21Z",
     "summary": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
     "points": 91,
-    "collected_at": "2026-12-29T04:28:52.454967"
+    "collected_at": "2026-12-29T04:28:52.454967",
+    "title_zh": "Claude Opus 5.6 在人工智能分析智能指数中排名第一",
+    "summary_zh": "Claude Opus 5.6 在人工智能分析智能指数中排名第一",
+    "ai_summary": "Claude Opus 5.6 在人工智能分析智能指数中排名第一"
   },
   {
     "id": "639cfa6f7659",
@@ -2136,7 +2298,10 @@
     "published": "2026-12-25T23:17:07Z",
     "summary": "Evil Attractor States in LLMs",
     "points": 254,
-    "collected_at": "2026-12-29T04:28:51.616799"
+    "collected_at": "2026-12-29T04:28:51.616799",
+    "title_zh": "大语言模型中的邪恶吸引子状态",
+    "summary_zh": "大语言模型中的邪恶吸引子状态",
+    "ai_summary": "大语言模型中的邪恶吸引子状态"
   },
   {
     "id": "fb75be011883",
@@ -2164,7 +2329,10 @@
     "published": "2026-12-25T17:15:56Z",
     "summary": "I wanted a text editor that was lightweight and could support my need for doing small edits in all my various projects. This is not a replacement for an IDE, but an editor that lets me read all sorts of files and make quick edits when necessary.I created Kiri with the help of Claude. It can open remote files over SSH,",
     "points": 61,
-    "collected_at": "2026-12-29T04:28:52.455957"
+    "collected_at": "2026-12-29T04:28:52.455957",
+    "title_zh": "Show HN: Kiri – 带有 SSH、GB 文件和实时 Markdown 预览的 macOS 文本编辑器",
+    "summary_zh": "我想要一个轻量级的文本编辑器，可以支持我在所有各种项目中进行小型编辑的需求。它不是 IDE 的替代品，而是一个编辑器，可以让我读取各种文件并在必要时进行快速编辑。我在 Claude 的帮助下创建了 Kiri。它可以通过SSH打开远程文件",
+    "ai_summary": "我想要一个轻量级的文本编辑器，可以支持我在所有各种项目中进行小型编辑的需求。它不是 IDE 的替代品，而是一个编辑器，可以让我读取各种文件并在必要时进行快速编辑…"
   },
   {
     "id": "81ebd01ede16",
@@ -2223,7 +2391,10 @@
     "published": "2026-12-25T15:34:21Z",
     "summary": "Just read through Anthropic’s privacy policyhttps:&#x2F;&#x2F;www.anthropic.com&#x2F;legal&#x2F;privacySection 10 says about my inputs and outputs: To improve the Services and conduct research (excluding model training)Section 2 says: ...to train and improve Anthropic AI models, unless you opt out through your account",
     "points": 349,
-    "collected_at": "2026-12-29T04:28:52.455957"
+    "collected_at": "2026-12-29T04:28:52.455957",
+    "title_zh": "询问 HN：Anthropic 是否使用选择退出的 Claude 轨迹来构建 RL 环境？",
+    "summary_zh": "只需阅读 Anthropic 的隐私政策 https://www.anthropic.com/legal/privacy 第 10 节介绍了我的输入和输出：改进服务并进行研究（不包括模型训练） 第 2 节介绍：...训练和改进 Anthro…",
+    "ai_summary": "只需阅读 Anthropic 的隐私政策 https://www.anthropic.com/legal/privacy 第 10 节介绍了我的输入和输出：改进…"
   },
   {
     "id": "be92962bdebf",
@@ -2251,7 +2422,10 @@
     "published": "2026-12-25T14:59:14Z",
     "summary": "The Grug Brained AI-Developer: An LLM Appendix (2025)",
     "points": 76,
-    "collected_at": "2026-12-29T04:28:51.616799"
+    "collected_at": "2026-12-29T04:28:51.616799",
+    "title_zh": "Grug Brained AI 开发人员：大语言模型附录（2025 年）",
+    "summary_zh": "Grug Brained AI 开发人员：大语言模型附录（2025 年）",
+    "ai_summary": "Grug Brained AI 开发人员：大语言模型附录（2025 年）"
   },
   {
     "id": "8b74bf7d638d",
@@ -3469,7 +3643,10 @@
     "published": "2026-12-23T20:23:53Z",
     "summary": "My coding session was just running for an hour and suddenly stopped by saying \"Opus 5.6&#x27;s safeguards flagged this message. Our intentionally broad safeguards allow us to deliver more capabilities faster, but can sometimes flag legitimate coding and cybersecurity tasks. Send feedback or learn more.Details: cybersec",
     "points": 63,
-    "collected_at": "2026-12-29T04:28:52.455957"
+    "collected_at": "2026-12-29T04:28:52.455957",
+    "title_zh": "告诉 HN：您不能使用 Claude 来提高 SaaS 安全性",
+    "summary_zh": "我的编码会话刚刚运行了一个小时，突然停止说“Opus 5.6 的防护措施标记了此消息。我们故意广泛的防护措施使我们能够更快地提供更多功能，但有时会标记合法的编码和网络安全任务。发送反馈或了解更多信息。详细信息：cybersec",
+    "ai_summary": "我的编码会话刚刚运行了一个小时，突然停止说“Opus 5.6 的防护措施标记了此消息。我们故意广泛的防护措施使我们能够更快地提供更多功能，但有时会标记合法的编码…"
   },
   {
     "id": "5eac95ed2f4f",
@@ -3826,7 +4003,10 @@
     "published": "2026-12-23T13:43:24Z",
     "summary": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
     "points": 338,
-    "collected_at": "2026-12-29T04:28:51.616799"
+    "collected_at": "2026-12-29T04:28:51.616799",
+    "title_zh": "显示 HN：Inferrax – Rust and Metal 4.1 LLM 引擎，在 23 GiB 中运行 95B MoE",
+    "summary_zh": "显示 HN：Inferrax – Rust and Metal 4.1 LLM 引擎，在 23 GiB 中运行 95B MoE",
+    "ai_summary": "显示 HN：Inferrax – Rust and Metal 4.1 LLM 引擎，在 23 GiB 中运行 95B MoE"
   },
   {
     "id": "fde766a4d75a",
@@ -4074,7 +4254,10 @@
     "published": "2026-12-23T08:57:45Z",
     "summary": "I suspect that within a decade or two, AI could very well become the primary interface we have with technology. All desktop programs, mobile apps, and most of the web will be subsumed by the direct use of AI for everything.AI will become the OS, and the OS will become an AI model that speaks machine language on one sid",
     "points": 541,
-    "collected_at": "2026-12-29T04:28:51.616799"
+    "collected_at": "2026-12-29T04:28:51.616799",
+    "title_zh": "问 HN：“人工智能安全与护栏”最终会导致我们走向反乌托邦吗？",
+    "summary_zh": "我怀疑在一两年内，人工智能很可能成为我们与技术的主要接口。所有桌面程序、移动应用程序和大部分网络都将被直接使用人工智能所涵盖。人工智能将成为操作系统，而操作系统将成为一种一方面讲机器语言的人工智能模型",
+    "ai_summary": "我怀疑在一两年内，人工智能很可能成为我们与技术的主要接口。所有桌面程序、移动应用程序和大部分网络都将被直接使用人工智能所涵盖。人工智能将成为操作系统，而操作系统…"
   },
   {
     "id": "6f72ae8adaa2",
@@ -4189,7 +4372,10 @@
     "published": "2026-12-23T02:26:06Z",
     "summary": "Obviously it&#x27;s getting harder to know what&#x27;s true and what&#x27;s just hype&#x2F;marketing&#x2F;fud etc ... but worrying signals keep flashing.I&#x27;m not even talking about the constant barrage of massive hacks across the world, but i&#x27;m focusing on what (the hell) is going on at the labs.Ex:- \"Executiv",
     "points": 87,
-    "collected_at": "2026-12-29T04:28:51.616799"
+    "collected_at": "2026-12-29T04:28:51.616799",
+    "title_zh": "问 HN：AI Labs，房间里有成年人吗？",
+    "summary_zh": "显然，要知道什么是真实的、什么只是炒作/营销/虚假信息等变得越来越困难……但令人担忧的信号不断闪烁。我什至不是在谈论世界各地持续不断的大规模黑客攻击，但我关注的是实验室正在发生的事情。例如：-“执行官",
+    "ai_summary": "显然，要知道什么是真实的、什么只是炒作/营销/虚假信息等变得越来越困难……但令人担忧的信号不断闪烁。我什至不是在谈论世界各地持续不断的大规模黑客攻击，但我关注的…"
   },
   {
     "id": "v2ex-1266813",
@@ -6998,7 +7184,10 @@
     "priority": 1,
     "published": "2026-12-18T08:00:00",
     "summary": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
-    "collected_at": "2026-12-29T04:24:40.777894"
+    "collected_at": "2026-12-29T04:24:40.777894",
+    "title_zh": "我们如何在 ChatGPT 中构建智能 UI",
+    "summary_zh": "了解 OpenAI 如何使用新的响应格式、服务器端编译器、客户端运行时和平台本机渲染器在 ChatGPT 中构建智能 UI",
+    "ai_summary": "了解 OpenAI 如何使用新的响应格式、服务器端编译器、客户端运行时和平台本机渲染器在 ChatGPT 中构建智能 UI"
   },
   {
     "id": "4ec8884002f7",
@@ -7009,7 +7198,12 @@
     "priority": 2,
     "published": "2026-12-18T07:10:13",
     "summary": "Release: llm-openai-via-codex 0.1a1 I fixed this plugin for compatibility with the latest LLM releases. It uses your existing OpenAI Codex/ChatGPT session to provide access to models that are then billed to your existing subscription. Tags: openai, llm",
-    "collected_at": "2026-12-29T04:24:47.233966"
+    "collected_at": "2026-12-29T04:24:47.233966",
+    "summary_zh": "版本：llm-openai-via-codex 0.1a1 我修复了此插件以与最新的 LLM 版本兼容。它使用您现有的 OpenAI Codex/ChatGPT 会话来提供对模型的访问，然后向您的现有订阅计费。标签： openai, 大语言…",
+    "ai_summary": "版本：llm-openai-via-codex 0.1a1 我修复了此插件以与最新的 LLM 版本兼容。它使用您现有的 OpenAI Codex/ChatGPT…",
+    "translation_error": "标题: 标题翻译结果仍不是中文",
+    "translation_failures": 1,
+    "translation_retry_after": "2026-12-29T09:11:12+00:00"
   },
   {
     "id": "e451cf926491",
@@ -7020,7 +7214,10 @@
     "priority": 1,
     "published": "2026-12-18T08:00:00",
     "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
-    "collected_at": "2026-12-29T04:24:40.777894"
+    "collected_at": "2026-12-29T04:24:40.777894",
+    "title_zh": "推出具有全双工视频的 GPT-Live-1.2",
+    "summary_zh": "GPT-Live-1.2 为 ChatGPT 和 OpenAI API 带来了全双工视频。它可以在实时聆听和回复您的同时查看您分享的内容",
+    "ai_summary": "GPT-Live-1.2 为 ChatGPT 和 OpenAI API 带来了全双工视频。它可以在实时聆听和回复您的同时查看您分享的内容"
   },
   {
     "id": "v2ex-1265710",
@@ -7121,7 +7318,10 @@
     "priority": 1,
     "published": "2026-12-18T00:00:00",
     "summary": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.",
-    "collected_at": "2026-12-29T04:24:40.777894"
+    "collected_at": "2026-12-29T04:24:40.777894",
+    "title_zh": "Qodo 审查代码的速度提高了 1.5 倍，令牌数量减少了 50%",
+    "summary_zh": "与 GPT-5.5 相比，GPT-5.6 加快了审查速度并减少了代币使用，而 GPT-6 将用户采取行动的错误发现比例提高了 20%",
+    "ai_summary": "与 GPT-5.5 相比，GPT-5.6 加快了审查速度并减少了代币使用，而 GPT-6 将用户采取行动的错误发现比例提高了 20%"
   },
   {
     "id": "v2ex-1265602",
@@ -7148,7 +7348,10 @@
     "priority": 1,
     "published": "2026-12-18T00:00:00",
     "summary": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
-    "collected_at": "2026-12-29T04:24:40.777894"
+    "collected_at": "2026-12-29T04:24:40.777894",
+    "title_zh": "市场超出你的能力",
+    "summary_zh": "使用 ChatGPT for Marketing 通过新的营销插件将客户研究转化为活动简报、品牌电子邮件、广告和视频",
+    "ai_summary": "使用 ChatGPT for Marketing 通过新的营销插件将客户研究转化为活动简报、品牌电子邮件、广告和视频"
   },
   {
     "id": "bd02d047a250",
@@ -7159,7 +7362,10 @@
     "priority": 1,
     "published": "2026-12-18T00:00:00",
     "summary": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-    "collected_at": "2026-12-29T04:24:41.907523"
+    "collected_at": "2026-12-29T04:24:41.907523",
+    "title_zh": "最好的 Qwen4 线束适配器：单个 LoRA 适配器可在每个推理级别实现高效代理编码",
+    "summary_zh": "最好的 Qwen4 线束适配器：单个 LoRA 适配器可在每个推理级别实现高效代理编码",
+    "ai_summary": "最好的 Qwen4 线束适配器：单个 LoRA 适配器可在每个推理级别实现高效代理编码"
   },
   {
     "id": "b7d2f28eb24a",
@@ -7170,7 +7376,10 @@
     "priority": 1,
     "published": "2026-12-18T00:00:00",
     "summary": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.",
-    "collected_at": "2026-12-29T04:24:40.777894"
+    "collected_at": "2026-12-29T04:24:40.777894",
+    "title_zh": "一家小型财富公司如何运用 ChatGPT、Codex 和dots",
+    "summary_zh": "Abundance Wealth Counselors 利用人工智能实现文书工作自动化、构建定制工具并在问题出现之前发现问题",
+    "ai_summary": "Abundance Wealth Counselors 利用人工智能实现文书工作自动化、构建定制工具并在问题出现之前发现问题"
   },
   {
     "id": "5817edd11da6",
@@ -7198,7 +7407,10 @@
     "priority": 1,
     "published": "2026-12-18T00:00:00",
     "summary": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
-    "collected_at": "2026-12-29T04:24:40.777894"
+    "collected_at": "2026-12-29T04:24:40.777894",
+    "title_zh": "使用 Etched 从更好的模型到更快的推理",
+    "summary_zh": "OpenAI 模型加快了 Etched 芯片上的推理速度。他们在 28 小时内构建并优化了 Kimi-K3 内核，使其达到了预期性能上限的 97%",
+    "ai_summary": "OpenAI 模型加快了 Etched 芯片上的推理速度。他们在 28 小时内构建并优化了 Kimi-K3 内核，使其达到了预期性能上限的 97%"
   },
   {
     "id": "0ce5ba104633",
@@ -7348,7 +7560,10 @@
     "priority": 1,
     "published": "2026-12-17T19:24:18",
     "summary": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
-    "collected_at": "2026-12-29T04:24:41.907523"
+    "collected_at": "2026-12-29T04:24:41.907523",
+    "title_zh": "向 Molmo 3 的 vLLM 添加分段和无文本指向",
+    "summary_zh": "向 Molmo 3 的 vLLM 添加分段和无文本指向",
+    "ai_summary": "向 Molmo 3 的 vLLM 添加分段和无文本指向"
   },
   {
     "id": "3b85a2db0005",
@@ -7460,7 +7675,10 @@
     "priority": 1,
     "published": "2026-12-17T17:52:43",
     "summary": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
-    "collected_at": "2026-12-29T04:24:41.907523"
+    "collected_at": "2026-12-29T04:24:41.907523",
+    "title_zh": "Granite Switch 4.1.2：使用 Granite Switch 增强前沿模型",
+    "summary_zh": "Granite Switch 4.1.2：使用 Granite Switch 增强前沿模型",
+    "ai_summary": "Granite Switch 4.1.2：使用 Granite Switch 增强前沿模型"
   },
   {
     "id": "591d6cee62db",
@@ -7492,7 +7710,10 @@
     "priority": 2,
     "published": "2026-12-17T17:00:35",
     "summary": "Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with NVIDIA Omniverse libraries to help carry out that work — building applications for exploring scenarios, invest",
-    "collected_at": "2026-12-29T04:24:43.488522"
+    "collected_at": "2026-12-29T04:24:43.488522",
+    "title_zh": "走进全方位：开发人员如何利用前沿AI Agent将想法转化为模拟",
+    "summary_zh": "将模拟想法转变为可行的应用程序意味着组装资源、连接物理和渲染，并检查场景是否按预期运行。开发人员正在将前沿 AI 模型与 NVIDIA Omniverse 库相结合，以帮助开展这项工作 - 构建用于探索场景、投资的应用程序",
+    "ai_summary": "将模拟想法转变为可行的应用程序意味着组装资源、连接物理和渲染，并检查场景是否按预期运行。开发人员正在将前沿 AI 模型与 NVIDIA Omniverse 库相…"
   },
   {
     "id": "a69c944cc2bd",
@@ -7524,7 +7745,10 @@
     "priority": 1,
     "published": "2026-12-17T17:00:00",
     "summary": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.",
-    "collected_at": "2026-12-29T04:24:40.777894"
+    "collected_at": "2026-12-29T04:24:40.777894",
+    "title_zh": "全球选举后报告",
+    "summary_zh": "OpenAI 回顾了 ChatGPT 如何帮助选民在 2026 年找到可靠信息。该报告涵盖了遏制人工智能滥用和保护选举系统的努力",
+    "ai_summary": "OpenAI 回顾了 ChatGPT 如何帮助选民在 2026 年找到可靠信息。该报告涵盖了遏制人工智能滥用和保护选举系统的努力"
   },
   {
     "id": "c55c8d1f685e",
@@ -8127,7 +8351,10 @@
     "priority": 1,
     "published": "2026-12-17T00:00:00",
     "summary": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
-    "collected_at": "2026-12-29T04:24:40.777894"
+    "collected_at": "2026-12-29T04:24:40.777894",
+    "title_zh": "PerfectTed 正在让人工智能成为每个人的优势",
+    "summary_zh": "了解 PerfectTed 如何使用 ChatGPT、Codex 和 OpenAI API 来释放创造力、自动化工作流程并帮助其团队扩大全球抹茶品牌的规模",
+    "ai_summary": "了解 PerfectTed 如何使用 ChatGPT、Codex 和 OpenAI API 来释放创造力、自动化工作流程并帮助其团队扩大全球抹茶品牌的规模"
   },
   {
     "id": "02f8206eb573",
@@ -8138,7 +8365,10 @@
     "priority": 1,
     "published": "2026-12-17T00:00:00",
     "summary": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
-    "collected_at": "2026-12-29T04:24:41.907523"
+    "collected_at": "2026-12-29T04:24:41.907523",
+    "title_zh": "绘制人工智能评估生态系统：专业知识、可及性和开放性",
+    "summary_zh": "绘制人工智能评估生态系统：专业知识、可及性和开放性",
+    "ai_summary": "绘制人工智能评估生态系统：专业知识、可及性和开放性"
   },
   {
     "id": "dd5774e867c9",
@@ -8170,7 +8400,10 @@
     "priority": 1,
     "published": "2026-12-17T00:00:00",
     "summary": "SmolSwarm: learning to collaborate through self-distillation",
-    "collected_at": "2026-12-29T04:24:41.907523"
+    "collected_at": "2026-12-29T04:24:41.907523",
+    "title_zh": "SmolSwarm：通过自我蒸馏学习协作",
+    "summary_zh": "SmolSwarm：通过自我蒸馏学习协作",
+    "ai_summary": "SmolSwarm：通过自我蒸馏学习协作"
   },
   {
     "id": "8af16e2ba82b",
@@ -8202,7 +8435,10 @@
     "priority": 1,
     "published": "2026-12-16T20:03:38",
     "summary": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-    "collected_at": "2026-12-29T04:24:41.284299"
+    "collected_at": "2026-12-29T04:24:41.284299",
+    "title_zh": "使用 Gemini Live 1 和 Gemini Live Duplex 1 推动自然对话的前沿",
+    "summary_zh": "使用 Gemini Live 1 和 Gemini Live Duplex 1 推动自然对话的前沿",
+    "ai_summary": "使用 Gemini Live 1 和 Gemini Live Duplex 1 推动自然对话的前沿"
   },
   {
     "id": "2f8a35045f86",
@@ -8423,7 +8659,10 @@
     "priority": 1,
     "published": "2026-12-16T16:00:35",
     "summary": "Advancing frontier cyber defense with Gemini Titanium",
-    "collected_at": "2026-12-29T04:24:41.284299"
+    "collected_at": "2026-12-29T04:24:41.284299",
+    "title_zh": "利用 Gemini Titanium 推进前沿网络防御",
+    "summary_zh": "利用 Gemini Titanium 推进前沿网络防御",
+    "ai_summary": "利用 Gemini Titanium 推进前沿网络防御"
   },
   {
     "id": "2df2948aa289",
@@ -10230,59 +10469,5 @@
     "content_zh": "GPT-6.3 Astra 是视频创作和 3D 建模领域的野兽\n2026 年 12 月 13 日\n它只普遍可用了大约 48 小时，但很快人们就发现 OpenAI 最令人印象深刻的功能之一\n新GPT-6.3阿斯特拉\n是它在2D和3D动画和建模方面的天赋。\n我将分享我自己的一些实验，并深入探讨它是如何实现这些结果的。\n2D 动画 AI 巨型斜坡\n马修伯曼\n分享了他的结果\n提示“尽可能制作最适合 AI 的视频”。我忍不住自己尝试一下这个提示。",
     "content_zh_chars": 220,
     "content_zh_source_hash": "28aab25c39a4727b"
-  },
-  {
-    "id": "8f57464107e5",
-    "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
-    "url": "https://huggingface.co/blog/diffusersjs",
-    "source": "HuggingFace Blog",
-    "lang": "en",
-    "priority": 1,
-    "published": "2026-12-15T00:00:00",
-    "summary": "Introducing Diffusers.js: local image, video and music generation in your browser",
-    "collected_at": "2026-12-29T04:24:41.907523"
-  },
-  {
-    "id": "cd24a8143497",
-    "title": "Perplexity raises at $35B valuation with participation from Nvidia",
-    "url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
-    "source": "TechCrunch AI",
-    "lang": "en",
-    "priority": 1,
-    "published": "2026-12-14T20:41:52",
-    "summary": "Perplexity's pivot to enterprise AI is working.",
-    "collected_at": "2026-12-15T09:49:52.342020",
-    "content_text": "In\na LinkedIn post Monday morning\n, Perplexity CEO Aravind Srinivas shared a range of year-end company tidbits, including some unexpected fundraising news. According to Srinivas, Perplexity recently closed a funding round at a $35 billion valuation, with “substantial backing from Nvidia.” Notably, he left out the size of the round.\nIt’s still big news for Perplexity, which previously raised $200 million at a $20 billion valuation in September 2025. The news also comes with a number of impressive statistics, as part of Perplexity’s broader shift toward FDE-driven enterprise work.\n“Enterprise is 48% of revenue, including 52 of F100,” Srinivas wrote in the post. “We’ve processed 1+ quadrillion tokens [year-to-date], 74% are agent tasks in Computer or Teammates.”\nIt’s welcome good news for the company, which had\nfaced some skepticism\nas interest in the AI browser market trailed off. (Presumably\nthe ugly economics of consumer AI\ndidn’t help.) But it turns out there’s a lot of money still flowing into enterprise agents, and Perplexity has managed to grab quite a bit of it.",
-    "content_source": "readability",
-    "content_chars": 1083,
-    "content_excerpt": "In\na LinkedIn post Monday morning\n, Perplexity CEO Aravind Srinivas shared a range of year-end company tidbits, including some unexpected fundraising news. According to Srinivas, Perplexity recently closed a funding round at a $35 billion valuation, with “substantial backing from Nvidia.” Notably, he left out the size of the round.\nIt’s still big news for Perplexity, which previously raised $200 million at a $20 billion valuation in September 2025. The news also comes with a number of impressive statistics, as part of Perplexity’s broader shift toward FDE-driven enterprise work.\n“Enterprise is 48% of revenue, including 52 of F100,” Srinivas wrote in the post. “We’ve processed 1+ quadrillion tokens [year-to-date], 74% are agent tasks in Computer or Teammates.”\nIt’s welcome good news for the company, which had\nfaced some skepticism\nas interest in the AI browser market trailed off. (Presumably\nthe ugly economics of consumer AI\ndidn’t help.) But it turns out there’s a lot of money still flowing into enterprise agents, and Perplexity has managed to grab quite a bit of it.",
-    "title_zh": "Perplexity 估值达 35B 美元，Nvidia 参与",
-    "summary_zh": "Perplexity 向企业人工智能的转型正在发挥作用",
-    "ai_summary": "Perplexity 向企业人工智能的转型正在发挥作用",
-    "content_zh": "在\n周一早上 LinkedIn 上的帖子\nPerplexity 首席执行官 Aravind Srinivas 分享了一系列年终公司花絮，其中包括一些意想不到的筹款消息。根据斯里尼瓦斯的说法，Perplexity 最近完成了一轮融资，估值为 350 亿美元，并得到了“英伟达的大力支持”。值得注意的是，他省略了回合的规模。\n对于 Perplexity 来说，这仍然是一个大新闻，该公司此前曾于 2025 年 9 月以 200 亿美元的估值筹集了 2 亿美元。这一消息还附带了一些令人印象深刻的统计数据，作为 Perplexity 向 FDE 驱动的企业工作更广泛转变的一部分。\n“企业占收入的 48%，其中 F100 的 52%，”斯里尼瓦斯在帖子中写道。 “我们已经处理了超过 1000 亿个 Token（今年迄今为止），其中 74% 是计算机或队友中的代理任务。”\n这对公司来说是个好消息，因为\n面临一些怀疑\n随着人工智能浏览器市场的兴趣减弱。 （大概\n消费者人工智能的丑陋经济学\n没有帮助。）但事实证明，仍有大量资金流入企业代理，而 Perplexity 已经成功抓住了其中相当一部分。",
-    "content_zh_chars": 495,
-    "content_zh_source_hash": "e415453d07686c97"
-  },
-  {
-    "id": "34fbc57fd9d6",
-    "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
-    "url": "https://huggingface.co/blog/phonon-small",
-    "source": "HuggingFace Blog",
-    "lang": "en",
-    "priority": 1,
-    "published": "2026-12-15T00:00:00",
-    "summary": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
-    "collected_at": "2026-12-29T04:24:41.907523"
-  },
-  {
-    "id": "384a148c8c34",
-    "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
-    "url": "https://openai.com/index/norad-tracks-santa-2026",
-    "source": "OpenAI News",
-    "lang": "en",
-    "priority": 1,
-    "published": "2026-12-14T20:00:00",
-    "summary": "Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.",
-    "collected_at": "2026-12-29T04:24:40.777894"
   }
 ]

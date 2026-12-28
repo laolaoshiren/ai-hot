@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T04:26:00.919810",
+  "updated_at": "2026-12-28T21:10:22.967722",
   "total": 36,
   "categories": [
     {
@@ -249,7 +249,7 @@
       "url": "https://openrouter.ai/moonshotai/kimi-k2.7-code",
       "freshness": "2026-06-12",
       "badge": "Kimi 编程线",
-      "why": "月之暗面面向代码生成与 Agent 工程优化的专用主力线（262K 上下文，API $0.889 / $4.3 per 1M）",
+      "why": "月之暗面面向代码生成与 Agent 工程优化的专用主力线（262K 上下文，API $0.63 / $3.5 per 1M）",
       "meta": "262K 上下文",
       "tags": [
         "多模态",
@@ -257,7 +257,7 @@
         "图像"
       ],
       "context_length": 262144,
-      "pricing_display": "$0.889 / $4.3 per 1M",
+      "pricing_display": "$0.63 / $3.5 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=moonshot.cn&sz=64"
     },
     {
@@ -342,8 +342,8 @@
       "url": "https://huggingface.co/facebook/sam3",
       "freshness": "2025-11-07",
       "badge": "具身与空间智能",
-      "why": "具身智能与空间感知方向高关注开源代表模型（HF 9,695 赞，2025-11 开源）",
-      "meta": "❤️ 9695",
+      "why": "具身智能与空间感知方向高关注开源代表模型（HF 9,699 赞，2025-11 开源）",
+      "meta": "❤️ 9699",
       "pricing_display": "开源免费",
       "tags": [
         "开源"
@@ -396,8 +396,8 @@
       "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
       "freshness": "2026-10-14",
       "badge": "开源生图编辑标杆",
-      "why": "Black Forest Labs 开源图像生成与编辑主力，工作流生态最成熟（HF 6,118 赞，2026-10 开源）",
-      "meta": "❤️ 6118",
+      "why": "Black Forest Labs 开源图像生成与编辑主力，工作流生态最成熟（HF 6,124 赞，2026-10 开源）",
+      "meta": "❤️ 6124",
       "pricing_display": "开源免费",
       "tags": [
         "图像编辑",
@@ -413,8 +413,8 @@
       "url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
       "freshness": "2026-09-14",
       "badge": "国产开源生图主力",
-      "why": "国产开源图像生成主力线，出图速度与中文提示词贴合度高（HF 3,926 赞，2026-09 开源）",
-      "meta": "❤️ 3926",
+      "why": "国产开源图像生成主力线，出图速度与中文提示词贴合度高（HF 3,927 赞，2026-09 开源）",
+      "meta": "❤️ 3927",
       "pricing_display": "开源免费",
       "tags": [
         "图像生成",
@@ -480,8 +480,8 @@
       "url": "https://huggingface.co/Lightricks/LTX-2.5",
       "freshness": "2026-07-23",
       "badge": "开源视频主力",
-      "why": "开源社区热度领先的视频生成模型，支持本地 ComfyUI 与自定义工作流（HF 17,747 赞，2026-07 开源）",
-      "meta": "❤️ 17747",
+      "why": "开源社区热度领先的视频生成模型，支持本地 ComfyUI 与自定义工作流（HF 17,752 赞，2026-07 开源）",
+      "meta": "❤️ 17752",
       "pricing_display": "开源免费",
       "tags": [
         "视频生成",
@@ -497,8 +497,8 @@
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "freshness": "2026-12-03",
       "badge": "开源通用王者",
-      "why": "Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,103 赞，2026-12 开源）",
-      "meta": "❤️ 12103",
+      "why": "Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,117 赞，2026-12 开源）",
+      "meta": "❤️ 12117",
       "pricing_display": "开源免费",
       "tags": [
         "多模态",
@@ -514,8 +514,8 @@
       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
       "freshness": "2026-11-02",
       "badge": "Kimi 开源旗舰",
-      "why": "月之暗面开源主力权重，长上下文推理与多模态表现备受开发者关注（HF 2,747 赞，2026-11 开源）",
-      "meta": "❤️ 2747",
+      "why": "月之暗面开源主力权重，长上下文推理与多模态表现备受开发者关注（HF 2,748 赞，2026-11 开源）",
+      "meta": "❤️ 2748",
       "pricing_display": "开源免费",
       "tags": [
         "多模态",
@@ -565,8 +565,8 @@
       "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
       "freshness": "2026-12-04",
       "badge": "开源语音识别新标杆",
-      "why": "新一代高口碑开源语音识别模型，多语种转写与长音频稳定性优秀（HF 1,488 赞，2026-12 开源）",
-      "meta": "❤️ 1488",
+      "why": "新一代高口碑开源语音识别模型，多语种转写与长音频稳定性优秀（HF 1,491 赞，2026-12 开源）",
+      "meta": "❤️ 1491",
       "pricing_display": "开源免费",
       "tags": [
         "语音识别",

@@ -30267,9 +30267,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.0000008892",
-        "completion": "0.0000043",
-        "input_cache_read": "0.0000002099"
+        "prompt": "0.00000063",
+        "completion": "0.0000035",
+        "input_cache_read": "0.00000015"
       },
       "top_provider": {
         "context_length": 262144,
@@ -51837,8 +51837,8 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.0000002",
-        "completion": "0.0000009"
+        "prompt": "0.0000001",
+        "completion": "0.00000045"
       },
       "top_provider": {
         "context_length": 128000,
@@ -57073,5 +57073,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-28T20:26:00.855209+00:00"
+  "updated_at": "2026-12-28T21:10:22.895475+00:00"
 }

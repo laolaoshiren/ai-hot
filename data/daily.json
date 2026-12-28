@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-29T04:26:55.327157+08:00",
+  "updated_at": "2026-12-29T05:10:54.953857+08:00",
   "date": "2026-12-29",
   "spotlight": {
-    "id": "秘塔搜索",
-    "name": "秘塔 AI 搜索",
-    "url": "https://metaso.cn",
-    "internal_url": "/tools/秘塔搜索/",
+    "id": "tgi",
+    "name": "Text Generation Inference",
+    "url": "https://github.com/huggingface/text-generation-inference",
+    "internal_url": "/tools/tgi/",
     "type": "tool",
-    "description": "国产 AI 搜索引擎，中文体验优秀",
-    "pricing": "免费",
-    "category": "搜索",
-    "icon_url": "https://www.google.com/s2/favicons?domain=metaso.cn&sz=64",
-    "score": 76
+    "description": "HuggingFace出品的推理服务器",
+    "pricing": "开源免费",
+    "category": "推理引擎",
+    "icon_url": "https://github.com/huggingface.png?size=128",
+    "score": 82
   },
   "alternates": [
     {
@@ -25,27 +25,27 @@
       "icon_url": "https://www.google.com/s2/favicons?domain=anthropic.com&sz=64"
     },
     {
-      "id": "swarm",
-      "name": "Swarm",
-      "url": "https://github.com/openai/swarm",
+      "id": "agency-agents-zh",
+      "name": "Agency Agents 中文版",
+      "url": "https://github.com/jnMetaCode/agency-agents-zh",
       "type": "agent",
-      "description": "探索符合人体工程学、轻量级多代理编排的教育框架。由 OpenAI 解决方案团队管理。",
-      "pricing": "开源免费",
-      "category": "自动化 Agent",
-      "icon_url": "https://github.com/openai.png?size=128",
-      "stars": 22397
+      "description": "211 个即插即用的 AI 专家角色，支持 16 种工具（Hermes/Claude Code/Cursor/Copilot 等），覆盖 18 个部门，含 46 个中国市场原创智能体",
+      "pricing": "免费开源",
+      "category": "平台 Agent",
+      "icon_url": "https://github.com/jnMetaCode.png?size=128",
+      "stars": 7542
     },
     {
-      "id": "豆包",
-      "name": "豆包",
-      "url": "https://www.doubao.com",
-      "internal_url": "/tools/豆包/",
+      "id": "9router",
+      "name": "9Router",
+      "url": "https://github.com/decolua/9router",
+      "internal_url": "/tools/9router/",
       "type": "tool",
-      "description": "字节跳动出品的 AI 助手，功能全面",
-      "pricing": "免费",
-      "category": "对话",
-      "icon_url": "https://www.google.com/s2/favicons?domain=doubao.com&sz=64",
-      "score": 76
+      "description": "连接所有AI编程工具到40+AI提供商和100+模型的统一路由器，支持Claude Code、Cursor、Copilot等",
+      "pricing": "开源免费",
+      "category": "编程",
+      "icon_url": "https://github.com/decolua.png?size=128",
+      "score": 85
     }
   ]
 }
