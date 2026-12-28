@@ -2,37 +2,93 @@
 """生成面向 AI 搜索引擎与大模型的 GEO 发现产物。
 
 输出三份自动维护的静态文件（均在 site/static/ 下，纯 Python 标准库实现）：
-  site/static/llms.txt          遵循 llmstxt.org 规范的站点核心索引（中英双语）
-  site/static/llms-full.txt     结构化全站知识摘要（模型对比表、分类工具、Agent、提供商、热点），严格限制 < 500KB
-  site/static/api/summary.json  机器可读的结构化 JSON 快照（统计、热点、精选模型、精选工具、提供商、飙升榜）
+  site/static/llms.txt          遵循 llmstxt.org 规范的站点核心索引（6 大场景推荐、USD/RMB 报价、30 天上新、国内直连）
+  site/static/llms-full.txt     结构化全站知识摘要（模型对比表、场景推荐、分类工具、Agent、提供商、热点），严格 < 500KB
+  site/static/api/summary.json  机器可读的结构化 JSON 快照（含 6 场景推荐、30 天上新、国内直连 API 指南）
 """
+
+from __future__ import annotations
 
 import json
 import re
-import sys
 from collections import defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 from pathlib import Path
+from typing import Any
 from urllib.parse import quote
 
-if hasattr(sys.stdout, 'reconfigure'):
-    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+try:
+    from scripts import common as _common
+except ModuleNotFoundError:
+    import common as _common
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / 'data'
+_common.configure_utf8_stdout()
+
+ROOT = _common.ROOT
+DATA_DIR = _common.DATA_DIR
 SITE_STATIC = ROOT / 'site' / 'static'
 LLMS_TXT = SITE_STATIC / 'llms.txt'
 LLMS_FULL_TXT = SITE_STATIC / 'llms-full.txt'
 SUMMARY_JSON = SITE_STATIC / 'api' / 'summary.json'
 
 BASE_URL = 'https://aihot.bt199.com'
-SH_TZ = timezone(timedelta(hours=8))
+SH_TZ = _common.SH_TZ
+DEFAULT_USD_CNY = 7.25
 
 # llms-full.txt 硬体积预算（严格小于 500KB，留足安全余量便于 LLM 抓取器一次完整读取）
 MAX_FULL_BYTES = 450 * 1024
 
+_PRICE_PAIR_RE = re.compile(r'\$([\d.]+)\s*/\s*\$([\d.]+)')
+_PLACEHOLDERS = getattr(_common, 'PLACEHOLDER_SUMMARIES', frozenset({
+    '点击查看原文>', '点击查看原文', '阅读全文', '查看全文', 'Read more', 'read more',
+}))
+_BOILERPLATE_RE = re.compile(
+    r'(?:#欢迎关注[^\n]*$|欢迎关注[^\n]*公众号[^\n]*$|点击查看原文>?\s*$|阅读全文\s*$|查看全文\s*$)',
+    re.IGNORECASE,
+)
 
-def _load_json(filename, default):
+CN_PROVIDERS = frozenset({
+    'DeepSeek', 'Qwen', 'Z.ai', 'MiniMax', 'MoonshotAI', 'Tencent', 'StepFun',
+    'Xiaomi', 'InclusionAI', 'ByteDance Seed', '快手可灵', 'deepseek-ai', 'moonshotai',
+    'deepseek', 'qwen', 'z-ai', 'minimax', 'tencent', 'stepfun', 'xiaomi', 'inclusionai',
+})
+
+# 严禁丢失或篡改的 4 条核心合作直连渠道 + OpenRouter 全球路由
+CHINA_DIRECT_PARTNERS: tuple[dict[str, str], ...] = (
+    {
+        'id': 'zenmux',
+        'name': 'ZenMux',
+        'default_url': 'https://zenmux.ai/invite/16U6FF',
+        'highlight': '国内一站式直连 Claude / GPT / Gemini / DeepSeek 等全球与国产旗舰，支持免费额度上手零门槛',
+    },
+    {
+        'id': 'siliconflow',
+        'name': '硅基流动 SiliconFlow',
+        'default_url': 'https://cloud.siliconflow.cn/i/Ngl1oB14',
+        'highlight': 'DeepSeek / Qwen / GLM / Kimi 等国产与开源大模型高性价比直连与免费额度',
+    },
+    {
+        'id': 'volcengine',
+        'name': '火山引擎 Volcengine',
+        'default_url': 'https://volcengine.com/L/A3Cm9GB_3J4/',
+        'highlight': '字节跳动 Seed / 豆包及主流开源大模型企业级低延迟 API 托管',
+    },
+    {
+        'id': 'xiaomi',
+        'name': '小米 MiMo 开放平台',
+        'default_url': 'https://platform.xiaomimimo.com?ref=A3JKSD',
+        'highlight': '小米 MiMo 原厂多模态高速 API 接口',
+    },
+    {
+        'id': 'openrouter',
+        'name': 'OpenRouter',
+        'default_url': 'https://openrouter.ai',
+        'highlight': '全球 300+ 活跃模型统一路由与实时美元报价源',
+    },
+)
+
+
+def _load_json(filename: str, default: Any) -> Any:
     path = DATA_DIR / filename
     if not path.exists():
         return default
@@ -42,7 +98,18 @@ def _load_json(filename, default):
         return default
 
 
-def _load_list(filename):
+def _load_models_live() -> dict[str, Any]:
+    path = SITE_STATIC / 'models-live.json'
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        return data if isinstance(data, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def _load_list(filename: str) -> list:
     data = _load_json(filename, [])
     if isinstance(data, dict):
         data = data.get('items') or []
@@ -61,24 +128,19 @@ def _news_canonical_url(news_id: str) -> str:
     return f'{BASE_URL}/news/{_encode_segment(news_id)}/'
 
 
-def _clean_text(text, max_len: int = 0) -> str:
-    value = '' if text is None else str(text)
-    value = re.sub(r'[\x00-\x1f\x7f]+', ' ', value)
-    value = re.sub(r'\s+', ' ', value).strip()
+def _clean_text(text: Any, max_len: int = 0) -> str:
+    value = _common.clean_line(text)
     if max_len > 0 and len(value) > max_len:
         return value[: max_len - 1].rstrip() + '…'
     return value
 
 
-def _md_cell(text, max_len: int = 0) -> str:
+def _md_cell(text: Any, max_len: int = 0) -> str:
     return _clean_text(text, max_len=max_len).replace('|', '\\|')
 
 
 def _zh_ratio(text: str) -> float:
-    text = str(text or '')
-    letters = sum(ch.isalpha() or ('\u4e00' <= ch <= '\u9fff') for ch in text)
-    zh = sum('\u4e00' <= ch <= '\u9fff' for ch in text)
-    return zh / max(letters, 1)
+    return _common.zh_ratio(text)
 
 
 def _looks_chinese(text: str) -> bool:
@@ -87,34 +149,397 @@ def _looks_chinese(text: str) -> bool:
     return zh >= 2 and _zh_ratio(text) >= 0.15
 
 
-def _extract_date(raw: str) -> str:
+def _extract_date(raw: Any) -> str:
     match = re.search(r'(\d{4}-\d{2}-\d{2})', str(raw or ''))
     return match.group(1) if match else ''
 
 
-def _tool_rank_key(tool: dict):
+def _fmt_num(val: float) -> str:
+    if val == 0:
+        return '0'
+    if val >= 10:
+        return f'{val:.1f}'.rstrip('0').rstrip('.')
+    if val >= 0.1:
+        return f'{val:.2f}'.rstrip('0').rstrip('.')
+    return f'{val:.3f}'.rstrip('0').rstrip('.')
+
+
+def _fmt_ctx(ctx: Any) -> str:
+    if not ctx:
+        return ''
+    try:
+        n = int(ctx)
+    except (TypeError, ValueError):
+        return ''
+    if n >= 1_000_000:
+        val = n / 1_000_000
+        return f'{val:.1f}M'.replace('.0M', 'M')
+    if n >= 1000:
+        return f'{round(n / 1000)}K'
+    return str(n)
+
+
+def _extract_usd_prices(model: dict[str, Any]) -> tuple[float | None, float | None]:
+    in_raw = model.get('in_usd')
+    out_raw = model.get('out_usd')
+    if in_raw is None and 'in' in model:
+        in_raw = model.get('in')
+    if out_raw is None and 'out' in model:
+        out_raw = model.get('out')
+    if in_raw is not None and out_raw is not None:
+        try:
+            in_f = float(in_raw)
+            out_f = float(out_raw)
+            if in_f >= 0 and out_f >= 0:
+                return in_f, out_f
+        except (TypeError, ValueError):
+            pass
+    pricing_text = str(model.get('pricing_display') or '')
+    m = _PRICE_PAIR_RE.search(pricing_text)
+    if m:
+        try:
+            return float(m.group(1)), float(m.group(2))
+        except ValueError:
+            pass
+    return None, None
+
+
+def _format_price_usd_rmb(
+    model: dict[str, Any],
+    usd_cny: float = DEFAULT_USD_CNY,
+    *,
+    compact: bool = False,
+) -> str:
+    in_usd, out_usd = _extract_usd_prices(model)
+    has_free = bool(model.get('has_free') or model.get('fr'))
+    if in_usd is not None and out_usd is not None:
+        if in_usd == 0 and out_usd == 0:
+            return '免费 ($0 / ¥0)'
+        in_cny = in_usd * usd_cny
+        out_cny = out_usd * usd_cny
+        unit = '' if compact else ' / 1M'
+        base = f'${_fmt_num(in_usd)}/${_fmt_num(out_usd)} (¥{_fmt_num(in_cny)}/¥{_fmt_num(out_cny)}){unit}'
+        if has_free:
+            base += ' · 含免费版'
+        return base
+    fallback = _clean_text(model.get('pricing_display') or '')
+    return fallback or '-'
+
+
+def _format_benchmarks(model: dict[str, Any]) -> str:
+    iq = model.get('iq')
+    ca = model.get('ca')
+    bits = []
+    if iq is not None:
+        bits.append(f'IQ {iq}')
+    if ca is not None:
+        bits.append(f'Coding {ca}')
+    return ' / '.join(bits)
+
+
+def _normalize_model_record(raw: dict[str, Any], *, from_live: bool = False) -> dict[str, Any]:
+    """将 models-live.json 或 models_curated.json 统一为标准结构供 6 场景推荐与上新雷达使用。"""
+    if from_live:
+        mid = _clean_text(raw.get('id'))
+        provider = _clean_text(raw.get('pl') or raw.get('p'))
+        ctx = raw.get('ctx')
+        in_usd = raw.get('in')
+        out_usd = raw.get('out')
+        return {
+            'model_id': mid,
+            'name': _clean_text(raw.get('n') or mid),
+            'provider': provider,
+            'url': f'https://openrouter.ai/{mid}' if mid else f'{BASE_URL}/models/',
+            'date': _extract_date(raw.get('d')),
+            'context_length': ctx,
+            'meta': f'{_fmt_ctx(ctx)} 上下文' if ctx else '',
+            'in_usd': float(in_usd) if in_usd is not None else None,
+            'out_usd': float(out_usd) if out_usd is not None else None,
+            'cache_read_usd': float(raw['cr']) if raw.get('cr') is not None else None,
+            'iq': raw.get('iq'),
+            'ca': raw.get('ca'),
+            'is_open_weight': bool(raw.get('ow')),
+            'is_cn': bool(raw.get('cn')) or provider in CN_PROVIDERS or str(raw.get('p') or '').lower() in CN_PROVIDERS,
+            'has_free': bool(raw.get('fr')) or (in_usd == 0 and out_usd == 0),
+            'caps': list(raw.get('caps') or []),
+            'om': list(raw.get('om') or []),
+            'im': list(raw.get('im') or []),
+            'category': '',
+            'pricing_display': '',
+            'why': '',
+        }
+
+    in_usd, out_usd = _extract_usd_prices(raw)
+    provider = _clean_text(raw.get('provider'))
+    tags = [str(t) for t in (raw.get('tags') or [])]
+    cat = _clean_text(raw.get('category'))
+    is_open = bool(raw.get('is_open_weight')) or cat == 'open' or '开源' in tags
+    is_cn = bool(raw.get('is_cn')) or provider in CN_PROVIDERS
+    has_free = bool(raw.get('has_free')) or (in_usd == 0 and out_usd == 0)
+    return {
+        'model_id': _clean_text(raw.get('model_id')),
+        'name': _clean_text(raw.get('name')),
+        'provider': provider,
+        'url': _clean_text(raw.get('url')) or f'{BASE_URL}/models/',
+        'date': _extract_date(raw.get('freshness')),
+        'context_length': raw.get('context_length'),
+        'meta': _clean_text(raw.get('meta')),
+        'in_usd': in_usd,
+        'out_usd': out_usd,
+        'cache_read_usd': raw.get('cache_read_usd'),
+        'iq': raw.get('iq'),
+        'ca': raw.get('ca'),
+        'is_open_weight': is_open,
+        'is_cn': is_cn,
+        'has_free': has_free,
+        'caps': list(raw.get('caps') or []),
+        'om': ['image'] if cat == 'image' else (['video'] if cat == 'video' else []),
+        'im': [],
+        'category': cat,
+        'pricing_display': _clean_text(raw.get('pricing_display')),
+        'why': _clean_text(raw.get('why'), max_len=90),
+    }
+
+
+def _dedupe_models(models: list[dict[str, Any]], limit: int = 5) -> list[dict[str, Any]]:
+    seen = set()
+    out = []
+    for m in models:
+        key = (m.get('name') or '').lower()
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        out.append(m)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _build_scenario_recommendations(
+    models_live: dict[str, Any],
+    models_curated: dict[str, Any],
+    usd_cny: float,
+) -> list[dict[str, Any]]:
+    """动态构建 6 大核心选型场景推荐（零硬编码具体版本号）。"""
+    live_pool = [
+        {**_normalize_model_record(m, from_live=True), '_idx': idx}
+        for idx, m in enumerate(models_live.get('models') or [])
+        if isinstance(m, dict)
+    ]
+    curated_pool = [
+        {**_normalize_model_record(m, from_live=False), '_idx': idx}
+        for idx, m in enumerate(models_curated.get('items') or [])
+        if isinstance(m, dict)
+    ]
+    primary_pool = live_pool if live_pool else curated_pool
+
+    def _pack(m: dict[str, Any]) -> dict[str, Any]:
+        in_u, out_u = m.get('in_usd'), m.get('out_usd')
+        entry: dict[str, Any] = {
+            'name': m['name'],
+            'provider': m['provider'],
+            'url': m['url'],
+            'meta': m['meta'] or (_fmt_ctx(m.get('context_length')) + ' 上下文' if m.get('context_length') else ''),
+            'price': _format_price_usd_rmb(m, usd_cny=usd_cny),
+            'date': m.get('date') or '',
+        }
+        if m.get('model_id'):
+            entry['model_id'] = m['model_id']
+        if in_u is not None and out_u is not None:
+            entry['in_usd'] = in_u
+            entry['out_usd'] = out_u
+            entry['in_cny'] = round(in_u * usd_cny, 2)
+            entry['out_cny'] = round(out_u * usd_cny, 2)
+        if m.get('iq') is not None:
+            entry['iq'] = m['iq']
+        if m.get('ca') is not None:
+            entry['ca'] = m['ca']
+        return entry
+
+    # 1. 写代码 / Agent
+    coding_cands = [m for m in primary_pool if m.get('ca') is not None or m.get('category') == 'coding' or 'tools' in m.get('caps', [])]
+    if live_pool:
+        coding_cands.sort(key=lambda m: (int(m.get('ca') or 0), int(m.get('iq') or 0), m.get('date') or ''), reverse=True)
+    else:
+        coding_cands.sort(key=lambda m: (1 if m.get('category') == 'coding' else 0, int(m.get('ca') or 0), int(m.get('iq') or 0), m.get('date') or ''), reverse=True)
+    coding_top = _dedupe_models(coding_cands, 5)
+
+    # 2. 最强复杂推理
+    reasoning_cands = [m for m in primary_pool if m.get('iq') is not None or 'reasoning' in m.get('caps', []) or m.get('category') == 'top']
+    reasoning_cands.sort(key=lambda m: (int(m.get('iq') or 0), 1 if m.get('category') == 'top' else 0, -int(m.get('_idx') or 0)), reverse=True)
+    reasoning_top = _dedupe_models(reasoning_cands, 5)
+
+    # 3. 极致低价 / 免费主力
+    budget_cands = [
+        m for m in primary_pool
+        if m.get('has_free') or (m.get('in_usd') is not None and m.get('out_usd') is not None and m['in_usd'] <= 0.35 and m['out_usd'] <= 1.5)
+    ]
+    budget_cands.sort(
+        key=lambda m: (
+            int(m.get('iq') or 0),
+            1 if m.get('has_free') else 0,
+            -(float(m['in_usd']) + float(m['out_usd'])) if (m.get('in_usd') is not None and m.get('out_usd') is not None) else -999.0,
+            m.get('date') or '',
+        ),
+        reverse=True,
+    )
+    budget_top = _dedupe_models(budget_cands, 5)
+
+    # 4. 国产最强直连
+    cn_cands = [m for m in primary_pool if m.get('is_cn')]
+    cn_cands.sort(key=lambda m: (int(m.get('iq') or 0), int(m.get('ca') or 0), 1 if m.get('category') == 'top' else 0, m.get('date') or ''), reverse=True)
+    cn_top = _dedupe_models(cn_cands, 5)
+
+    # 5. 开源可自部署
+    open_cands = [m for m in primary_pool if m.get('is_open_weight')]
+    if len(open_cands) < 5:
+        open_cands.extend([m for m in curated_pool if m.get('is_open_weight')])
+    open_cands.sort(key=lambda m: (int(m.get('iq') or 0), int(m.get('ca') or 0), 1 if m.get('category') == 'open' else 0, -int(m.get('_idx') or 0)), reverse=True)
+    open_top = _dedupe_models(open_cands, 5)
+
+    # 6. 多模态 / 生图 / 视频
+    mm_cands = [m for m in curated_pool if m.get('category') in {'multimodal', 'image', 'video'}]
+    if live_pool:
+        mm_live = [m for m in live_pool if any(x in (m.get('om') or []) for x in ('image', 'video', 'audio'))]
+        mm_live.sort(key=lambda m: (m.get('date') or '', int(m.get('iq') or 0)), reverse=True)
+        mm_cands = mm_live[:3] + mm_cands
+    mm_top = _dedupe_models(mm_cands, 5)
+
+    return [
+        {
+            'id': 'coding',
+            'title': '💻 写代码 / Agent 推荐',
+            'url': f'{BASE_URL}/models/?tab=coding',
+            'models': [_pack(m) for m in coding_top],
+        },
+        {
+            'id': 'reasoning',
+            'title': '🧠 最强复杂推理',
+            'url': f'{BASE_URL}/models/?tab=reasoning',
+            'models': [_pack(m) for m in reasoning_top],
+        },
+        {
+            'id': 'budget',
+            'title': '💸 极致低价 / 免费主力',
+            'url': f'{BASE_URL}/models/?tab=budget',
+            'models': [_pack(m) for m in budget_top],
+        },
+        {
+            'id': 'cn',
+            'title': '🇨🇳 国产最强直连',
+            'url': f'{BASE_URL}/models/?tab=cn',
+            'models': [_pack(m) for m in cn_top],
+        },
+        {
+            'id': 'open',
+            'title': '🌍 开源可自部署',
+            'url': f'{BASE_URL}/models/?tab=open',
+            'models': [_pack(m) for m in open_top],
+        },
+        {
+            'id': 'multimodal',
+            'title': '🎨 多模态 / 生图 / 视频',
+            'url': f'{BASE_URL}/models/?tab=multimodal',
+            'models': [_pack(m) for m in mm_top],
+        },
+    ]
+
+
+def _build_recent_launches(
+    models_live: dict[str, Any],
+    models_curated: dict[str, Any],
+    usd_cny: float,
+    limit: int = 10,
+) -> list[dict[str, Any]]:
+    live_pool = [_normalize_model_record(m, from_live=True) for m in (models_live.get('models') or []) if isinstance(m, dict)]
+    curated_pool = [_normalize_model_record(m, from_live=False) for m in (models_curated.get('items') or []) if isinstance(m, dict)]
+    pool = live_pool if live_pool else curated_pool
+    dated = [m for m in pool if m.get('date')]
+    if not dated:
+        return []
+    ref_date_str = max(m['date'] for m in dated)
+    try:
+        ref_dt = datetime.strptime(ref_date_str, '%Y-%m-%d')
+    except ValueError:
+        return []
+
+    recent = []
+    for m in dated:
+        try:
+            dt = datetime.strptime(m['date'], '%Y-%m-%d')
+        except ValueError:
+            continue
+        if 0 <= (ref_dt - dt).days <= 30:
+            recent.append(m)
+    recent.sort(key=lambda m: (m['date'], int(m.get('iq') or 0), int(m.get('ca') or 0)), reverse=True)
+    picked = _dedupe_models(recent, limit)
+    out = []
+    for m in picked:
+        entry: dict[str, Any] = {
+            'name': m['name'],
+            'provider': m['provider'],
+            'date': m['date'],
+            'url': m['url'],
+            'meta': m['meta'],
+            'price': _format_price_usd_rmb(m, usd_cny=usd_cny),
+        }
+        if m.get('model_id'):
+            entry['model_id'] = m['model_id']
+        if m.get('iq') is not None:
+            entry['iq'] = m['iq']
+        if m.get('ca') is not None:
+            entry['ca'] = m['ca']
+        out.append(entry)
+    return out
+
+
+def _build_china_api_access(providers: list[dict[str, Any]]) -> list[dict[str, str]]:
+    by_id = {str(p.get('id') or '').strip(): p for p in providers if isinstance(p, dict)}
+    result = []
+    for spec in CHINA_DIRECT_PARTNERS:
+        live = by_id.get(spec['id']) or {}
+        url = _clean_text(live.get('url')) or spec['default_url']
+        # 守住 4 条核心合作链接不被空值或失效字段覆盖
+        if spec['id'] in {'zenmux', 'siliconflow', 'volcengine', 'xiaomi'} and spec['default_url'].split('?')[0].split('/')[-1] not in url:
+            url = spec['default_url']
+        result.append({
+            'id': spec['id'],
+            'name': _clean_text(live.get('name')) or spec['name'],
+            'url': url,
+            'highlight': spec['highlight'],
+        })
+    return result
+
+
+def _tool_rank_key(tool: dict[str, Any]):
     is_dead = str(tool.get('link_status') or '').lower() == 'dead'
+    is_legacy = bool(tool.get('legacy'))
+    is_dir = bool(tool.get('is_directory'))
     return (
         0 if is_dead else 1,
+        0 if is_dir else 1,
+        0 if is_legacy else 1,
+        int(tool.get('heat_score') or tool.get('score') or 0),
         1 if tool.get('featured') else 0,
         1 if tool.get('trending') else 0,
-        int(tool.get('score') or 0),
         int(tool.get('stars') or 0),
         1 if tool.get('use_cases') else 0,
     )
 
 
-def _agent_rank_key(agent: dict):
+def _agent_rank_key(agent: dict[str, Any]):
     is_dead = str(agent.get('link_status') or '').lower() == 'dead'
     return (
         0 if is_dead else 1,
+        int(agent.get('rank_score') or 0),
+        1 if agent.get('featured_flagship') else 0,
         1 if agent.get('trending') else 0,
         int(agent.get('stars') or 0),
     )
 
 
 def _select_featured_tools(tools: list, limit: int = 24) -> list:
-    """按分类均衡挑选代表性工具，同时优先展示精选、热门与高分产品。"""
+    """按分类均衡挑选代表性工具，优先展示高热度旗舰产品并避开遗留/导航站。"""
     ranked = sorted(tools, key=_tool_rank_key, reverse=True)
     selected = []
     seen = set()
@@ -123,7 +548,6 @@ def _select_featured_tools(tools: list, limit: int = 24) -> list:
         cat = _clean_text(tool.get('category') or '其他')
         by_category[cat].append(tool)
 
-    # 先按分类轮询，确保每个主流分类都有代表工具
     categories = sorted(by_category.keys(), key=lambda c: len(by_category[c]), reverse=True)
     depth = 0
     while len(selected) < limit:
@@ -145,7 +569,7 @@ def _select_featured_tools(tools: list, limit: int = 24) -> list:
     return selected
 
 
-def _pick_news_summary(item: dict, max_len: int = 160) -> str:
+def _pick_news_summary(item: dict[str, Any], max_len: int = 160) -> str:
     lang = str(item.get('lang') or '').lower()
     candidates = [
         item.get('ai_summary'),
@@ -156,12 +580,12 @@ def _pick_news_summary(item: dict, max_len: int = 160) -> str:
     if lang != 'en':
         candidates.append(item.get('summary'))
     for raw in candidates:
-        cleaned = _clean_text(raw, max_len=max_len)
-        if not cleaned or cleaned in {'点击查看原文>', '点击查看原文', '阅读全文', 'Read more'}:
+        cleaned = _BOILERPLATE_RE.sub('', _clean_text(raw)).strip()
+        if not cleaned or cleaned in _PLACEHOLDERS or cleaned.lower() in {'read more', 'click to read'}:
             continue
         if lang == 'en' and not _looks_chinese(cleaned):
             continue
-        return cleaned
+        return _clean_text(cleaned, max_len=max_len)
     return ''
 
 
@@ -218,23 +642,27 @@ def _normalize_hot_items(hot_data: dict, news_items: list, limit: int = 10) -> l
     return result
 
 
-def _format_model_spec(model: dict) -> str:
+def _format_model_spec(model: dict[str, Any], usd_cny: float = DEFAULT_USD_CNY) -> str:
     parts = []
     meta = _clean_text(model.get('meta') or '')
     if meta:
         parts.append(meta)
     ctx = model.get('context_length')
     if ctx and '上下文' not in meta and str(ctx) not in meta:
-        parts.append(f'{ctx} ctx')
-    pricing = _clean_text(model.get('pricing_display') or '')
-    if pricing:
-        parts.append(pricing)
+        parts.append(f'{_fmt_ctx(ctx)} 上下文')
+    price = _format_price_usd_rmb(model, usd_cny=usd_cny)
+    if price and price != '-':
+        parts.append(price)
+    bench = _format_benchmarks(model)
+    if bench:
+        parts.append(bench)
     return ' / '.join(parts)
 
 
-def _build_llms_txt(ctx: dict) -> str:
+def _build_llms_txt(ctx: dict[str, Any]) -> str:
     stats = ctx['stats']
     last_update = ctx['last_update']
+    usd_cny = ctx['usd_cny']
     models_curated = ctx['models_curated']
     category_map = {
         c.get('id'): _clean_text(c.get('name') or c.get('id'))
@@ -246,41 +674,77 @@ def _build_llms_txt(ctx: dict) -> str:
         '# AI热榜 (aihot.bt199.com)',
         '',
         (
-            '> 中文 AI 世界实时热榜与结构化导航站，每 6 小时自动同步更新。'
+            '> 中文 AI 前沿大模型实时雷达、API 价格对比台（美元/人民币实时换算）与结构化导航站，每 6 小时自动同步更新。'
             f'持续追踪 {stats["models_curated"]} 款精选前沿大模型（全库 {stats["models"]} 款）、'
             f'{stats["tools"]} 款 AI 工具、{stats["agents"]} 个 AI Agent、'
-            f'{stats["providers"]} 家模型与 API 提供商，以及 {stats["news"]} 条最新 AI 行业资讯。 / '
-            'Real-time Chinese AI radar & structured directory updated every 6 hours, covering flagship LLMs, '
-            'categorized AI tools with pricing & alternatives, AI Agents, API providers, and curated AI news.'
+            f'{stats["providers"]} 家模型与 API 提供商，以及 {stats["news"]} 条高信噪比 AI 行业资讯。 / '
+            'Authoritative Chinese LLM leaderboard, real-time USD/RMB API pricing workbench, and AI directory updated every 6 hours.'
         ),
         '',
         f'- **Canonical URL**: {BASE_URL}/',
+        f'- **Primary Model Workbench (Authoritative Pricing & Leaderboard)**: {BASE_URL}/models/',
         f'- **Last Updated (Asia/Shanghai)**: {last_update}',
         '- **Update Cadence**: Every 6 hours (automated pipeline)',
-        '- **Primary Language**: Chinese (zh-CN), with bilingual model/tool names and English source tracking',
-        f'- **Live Coverage**: {stats["tools"]} tools · {stats["models_curated"]} curated flagship models ({stats["models"]} indexed) · {stats["agents"]} agents · {stats["providers"]} providers · {stats["news"]} recent news articles',
+        f'- **Exchange Rate Reference**: 1 USD ≈ ¥{usd_cny:.2f} RMB (per 1M tokens)',
+        '- **Primary Language**: Chinese (zh-CN), with bilingual model/tool names and official AI lab source tracking',
+        f'- **Live Coverage**: {stats["models_curated"]} curated flagship models ({stats["models"]} indexed) · {stats["tools"]} tools · {stats["agents"]} agents · {stats["providers"]} providers · {stats["news"]} recent news articles',
         '',
         '## Core Sections / 核心栏目',
         '',
-        f'- [首页与今日热榜]({BASE_URL}/): 实时 AI 行业热点 Top 10、每日动态速览、今日精选、热度飙升项目与前沿模型速览。',
-        f'- [AI模型精选榜]({BASE_URL}/models/): 覆盖通用旗舰、编程最强、多模态、图像生成、视频生成、开源旗舰与新锐模型的实时榜单（{stats["models_curated"]} 款精选 / {stats["models"]} 款全库）。',
-        f'- [AI工具大全]({BASE_URL}/tools/): {stats["tools"]} 款 AI 工具结构化目录，含分类、价格、免费额度、优缺点、适用人群与替代方案详情页。',
-        f'- [AI Agent 导航]({BASE_URL}/agents/): {stats["agents"]} 个热门编程 Agent、浏览器 Agent、多 Agent 框架与工作流平台。',
-        f'- [AI 提供商与 API 平台]({BASE_URL}/providers/): {stats["providers"]} 家国内外大模型厂商与 API 聚合平台，含实时模型列表与计费方式。',
-        f'- [AI 实时新闻]({BASE_URL}/news/): {stats["news"]} 条站内中文解读 AI 行业资讯，追踪模型发布、开源突破、投融资与技术论文。',
+        f'- [最新大模型排行榜与 API 价格选型台]({BASE_URL}/models/): 核心决策工作台——支持 6 大场景一键筛选、美元/人民币（¥）实时换算、智能/编码基准指数、交互式 API 月费成本计算器、30 天上新雷达与 4 模型并排对比（{stats["models_curated"]} 款精选 / {stats["models"]} 款全库）。',
+        f'- [首页与今日热榜]({BASE_URL}/): 前沿模型决策速览、实时 AI 热点 Top 10、每日动态速览、今日精选与热度飙升项目。',
+        f'- [AI工具大全]({BASE_URL}/tools/): {stats["tools"]} 款 AI 工具结构化目录，按热度排序，含定价、免费额度、优缺点、适用人群与替代方案详情页。',
+        f'- [AI Agent 导航]({BASE_URL}/agents/): {stats["agents"]} 个热门商业旗舰与开源编程 Agent、浏览器 Agent、多 Agent 框架与工作流平台。',
+        f'- [AI 提供商与 API 平台]({BASE_URL}/providers/): {stats["providers"]} 家国内外大模型厂商与直连 API 聚合平台，含实时模型列表与计费方式。',
+        f'- [AI 实时新闻]({BASE_URL}/news/): {stats["news"]} 条站内中文解读 AI 行业资讯，支持 7 大主题标签筛选与实体模型/工具交叉链接。',
         f'- [AI 工具横向对比]({BASE_URL}/compare/): 支持自定义多款 AI 工具并排对比价格、免费额度、优缺点与适用人群。',
-        f'- [全站实时搜索]({BASE_URL}/search/): 跨工具、精选模型、Agent、提供商与新闻的统一检索入口（支持 `?q=<keyword>`）。',
+        f'- [全站实时搜索]({BASE_URL}/search/): 跨模型、工具、Agent、提供商与新闻的统一检索入口（支持 `?q=<keyword>`）。',
+        '',
+        '## 6-Scenario LLM Recommendations / 6 大开发场景大模型实时推荐',
+        '',
+        f'完整实时报价与成本计算器：{BASE_URL}/models/（按 1 USD ≈ ¥{usd_cny:.2f} 换算）',
+        '',
+    ]
+
+    for sc in ctx['scenarios']:
+        if not sc['models']:
+            continue
+        lines.append(f'### [{sc["title"]}]({sc["url"]})')
+        for m in sc['models'][:4]:
+            bench = _format_benchmarks(m)
+            bits = [x for x in [m.get('provider'), m.get('meta'), m.get('price'), bench, m.get('date')] if x and x != '-']
+            lines.append(f'- [{m["name"]}]({m["url"]}): {" · ".join(bits)}')
+        lines.append('')
+
+    if ctx['recent_launches']:
+        lines.extend([
+            '## 30-Day New Model Launches / 近 30 天重磅上新模型',
+            '',
+        ])
+        for m in ctx['recent_launches'][:8]:
+            bench = _format_benchmarks(m)
+            bits = [x for x in [m.get('date'), m.get('provider'), m.get('meta'), m.get('price'), bench] if x and x != '-']
+            lines.append(f'- [{m["name"]}]({m["url"]}): {" · ".join(bits)}')
+        lines.append('')
+
+    lines.extend([
+        '## China Direct API Access / 国内开发者直连前沿大模型 API 推荐',
+        '',
+    ])
+    for partner in ctx['china_api_access']:
+        lines.append(f'- [{partner["name"]}]({partner["url"]}): {partner["highlight"]}')
+
+    lines.extend([
         '',
         '## Flagship AI Models / 前沿大模型精选',
         '',
-    ]
+    ])
 
     curated_items = models_curated.get('items') or []
     selected_models = []
     by_cat = defaultdict(list)
     for m in curated_items:
         by_cat[m.get('category') or 'top'].append(m)
-    # 顶级通用多取几款，其他每个分类取前 2-3 款，保持简洁高信噪比
     cat_quotas = [('top', 7), ('coding', 3), ('multimodal', 2), ('image', 2), ('video', 2), ('open', 3), ('watch', 2)]
     for cat_id, quota in cat_quotas:
         for m in by_cat.get(cat_id, [])[:quota]:
@@ -294,7 +758,7 @@ def _build_llms_txt(ctx: dict) -> str:
         provider = _clean_text(m.get('provider'))
         badge = _clean_text(m.get('badge'))
         cat_label = category_map.get(m.get('category'), m.get('category') or '')
-        spec = _format_model_spec(m)
+        spec = _format_model_spec(m, usd_cny=usd_cny)
         freshness = _clean_text(m.get('freshness'))
         why = _clean_text(m.get('why'), max_len=100)
         meta_bits = [x for x in [cat_label, provider, badge, spec, freshness] if x]
@@ -342,24 +806,6 @@ def _build_llms_txt(ctx: dict) -> str:
 
     lines.extend([
         '',
-        '## Major AI API Providers / 主流模型与 API 提供商',
-        '',
-    ])
-    for prov in ctx['top_providers'][:12]:
-        name = _clean_text(prov.get('name'))
-        url = _clean_text(prov.get('url')) or f'{BASE_URL}/providers/'
-        ptype = _clean_text(prov.get('type'))
-        pricing = _clean_text(prov.get('pricing'))
-        models_preview = [
-            _clean_text(x) for x in (prov.get('latest_models') or prov.get('models') or [])[:3] if _clean_text(x)
-        ]
-        summary = _clean_text(prov.get('live_summary'), max_len=80)
-        bits = [x for x in [ptype, pricing] if x]
-        detail = summary or (f'代表模型: {", ".join(models_preview)}' if models_preview else '')
-        lines.append(f'- [{name}]({url}): {" · ".join(bits)}{" — " + detail if detail else ""}')
-
-    lines.extend([
-        '',
         '## Latest AI Hot News / 最新 AI 热点资讯',
         '',
     ])
@@ -372,19 +818,21 @@ def _build_llms_txt(ctx: dict) -> str:
         '',
         '## Optional',
         '',
-        f'- [Full Structured Knowledge Digest (llms-full.txt)]({BASE_URL}/llms-full.txt): 完整结构化知识库（精选模型对比表、全量分类工具详解、Agent 目录、提供商与近期热点，单文件 < 500KB）。',
+        f'- [Full Structured Knowledge Digest (llms-full.txt)]({BASE_URL}/llms-full.txt): 完整结构化知识库（6 场景推荐、美元/人民币模型对比表、全量分类工具详解、Agent 目录、国内直连 API 与近期热点，单文件 < 500KB）。',
+        f'- [Live Models Pricing & Benchmark JSON (models-live.json)]({BASE_URL}/models-live.json): 全库活跃模型实时美元报价、缓存读取价、上下文与智能/编码指数 JSON。',
         f'- [Machine-Readable JSON Summary API]({BASE_URL}/api/summary.json): 结构化 JSON 快照，适合 AI Agent、脚本与第三方应用直接引用实时事实。',
         f'- [RSS Feed]({BASE_URL}/index.xml): 最新 AI 资讯与更新订阅源。',
-        f'- [Sitemap Index]({BASE_URL}/sitemap.xml): 全站 XML Sitemap 索引（页面、工具详情页、新闻文章页）。',
+        f'- [Sitemap Index]({BASE_URL}/sitemap.xml): 全站 XML Sitemap 索引（页面、工具详情页、高质量新闻文章页）。',
         f'- [Search Index JSON]({BASE_URL}/search-index.json): 站内全量轻量检索索引。',
         '',
     ])
     return '\n'.join(lines)
 
 
-def _build_llms_full_txt(ctx: dict) -> str:
+def _build_llms_full_txt(ctx: dict[str, Any]) -> str:
     stats = ctx['stats']
     last_update = ctx['last_update']
+    usd_cny = ctx['usd_cny']
     briefing = ctx['briefing']
     daily = ctx['daily']
     rising = ctx['rising']
@@ -416,14 +864,14 @@ def _build_llms_full_txt(ctx: dict) -> str:
     header = [
         '# AI热榜 (aihot.bt199.com) — Full Structured Knowledge Digest',
         '',
-        f'> Last Updated (Asia/Shanghai): {last_update} | Canonical Site: {BASE_URL}/ | Compact Index: {BASE_URL}/llms.txt | JSON API: {BASE_URL}/api/summary.json',
+        f'> Last Updated (Asia/Shanghai): {last_update} | Model Workbench: {BASE_URL}/models/ | Compact Index: {BASE_URL}/llms.txt | JSON API: {BASE_URL}/api/summary.json | Live Models JSON: {BASE_URL}/models-live.json',
         '',
         '## 0. Site Overview & Live Snapshot / 站点概览与实时快照',
         '',
+        f'- **精选前沿模型**: {stats["models_curated"]} 款（全库追踪 {stats["models"]} 款，每 6 小时同步实时美元/人民币报价与智能/编码指数，汇率参考 1 USD ≈ ¥{usd_cny:.2f}）',
         f'- **工具总量**: {stats["tools"]} 款（均有独立静态评测页 `{BASE_URL}/tools/<id>/`）',
-        f'- **精选前沿模型**: {stats["models_curated"]} 款（覆盖 OpenRouter / HuggingFace / 官方旗舰；全库收录 {stats["models"]} 款模型）',
         f'- **AI Agent**: {stats["agents"]} 个',
-        f'- **AI 提供商与 API 平台**: {stats["providers"]} 家',
+        f'- **AI 提供商与 API 平台**: {stats["providers"]} 家（含国内直连与免费额度渠道）',
         f'- **近期 AI 新闻**: {stats["news"]} 篇（站内中文快读与深度解读）',
     ]
     if briefing.get('content'):
@@ -451,13 +899,46 @@ def _build_llms_full_txt(ctx: dict) -> str:
             header.append(f'- [{r_name}]({r_url}){r_stars}：{r_reason}')
     sections.append('\n'.join(header))
 
-    # 1. Curated Models Comparison Table
+    # 1. 6-Scenario Decision Guide + 30-Day New Launches + Curated Models Comparison Table
     model_lines = [
-        '## 1. Curated Flagship AI Models Comparison / 前沿大模型对比表',
+        '## 1. Curated Flagship AI Models Comparison & 6-Scenario Guide / 前沿大模型对比表与场景推荐',
         '',
-        f'完整页面：{BASE_URL}/models/（更新时间：{_clean_text(models_curated.get("updated_at") or last_update)}）',
+        f'完整实时交互选型台与 API 成本计算器：{BASE_URL}/models/（更新时间：{_clean_text(models_curated.get("updated_at") or last_update)}，汇率参考 1 USD ≈ ¥{usd_cny:.2f}）',
+        '',
+        '### 6 大开发场景快速选型',
         '',
     ]
+    for sc in ctx['scenarios']:
+        if not sc['models']:
+            continue
+        model_lines.append(f'- **[{sc["title"]}]({sc["url"]})**：')
+        for m in sc['models'][:4]:
+            bench = _format_benchmarks(m)
+            bits = [x for x in [m.get('provider'), m.get('meta'), m.get('price'), bench] if x and x != '-']
+            model_lines.append(f'  - [{m["name"]}]({m["url"]})（{" · ".join(bits)}）')
+    model_lines.append('')
+
+    if ctx['recent_launches']:
+        model_lines.extend([
+            '### 近 30 天重磅上新模型雷达',
+            '',
+            '| 发布日期 | 模型 | 厂商 | 规格/上下文 | API 价格（USD / RMB per 1M） | 基准指数 | 链接 |',
+            '| --- | --- | --- | --- | --- | --- | --- |',
+        ])
+        for m in ctx['recent_launches'][:10]:
+            model_lines.append(
+                '| {date} | {name} | {prov} | {meta} | {price} | {bench} | [详情]({url}) |'.format(
+                    date=_md_cell(m.get('date') or '-'),
+                    name=_md_cell(m.get('name')),
+                    prov=_md_cell(m.get('provider')),
+                    meta=_md_cell(m.get('meta') or '-'),
+                    price=_md_cell(m.get('price') or '-'),
+                    bench=_md_cell(_format_benchmarks(m) or '-'),
+                    url=_clean_text(m.get('url') or f'{BASE_URL}/models/'),
+                )
+            )
+        model_lines.append('')
+
     cat_list = models_curated.get('categories') or []
     curated_items = models_curated.get('items') or []
     by_cat = defaultdict(list)
@@ -478,26 +959,70 @@ def _build_llms_full_txt(ctx: dict) -> str:
         if csub:
             model_lines.append(f'_{csub}_')
         model_lines.append('')
-        model_lines.append('| 模型 | 厂商 | 定位标签 | 规格/上下文 | 发布/刷新 | 推荐理由 | 链接 |')
-        model_lines.append('| --- | --- | --- | --- | --- | --- | --- |')
+        model_lines.append('| 模型 | 厂商 | 定位标签 | 规格/上下文 | API 价格 (USD/RMB) | 基准指数 | 发布/刷新 | 推荐理由 | 链接 |')
+        model_lines.append('| --- | --- | --- | --- | --- | --- | --- | --- | --- |')
         for m in items:
+            spec_ctx = _clean_text(m.get('meta') or '') or (_fmt_ctx(m.get('context_length')) + ' 上下文' if m.get('context_length') else '-')
+            price_col = _format_price_usd_rmb(m, usd_cny=usd_cny, compact=True)
+            bench_col = _format_benchmarks(m) or '-'
             model_lines.append(
-                '| {name} | {provider} | {badge} | {spec} | {fresh} | {why} | [详情]({url}) |'.format(
+                '| {name} | {provider} | {badge} | {spec} | {price} | {bench} | {fresh} | {why} | [详情]({url}) |'.format(
                     name=_md_cell(m.get('name')),
                     provider=_md_cell(m.get('provider')),
                     badge=_md_cell(m.get('badge')),
-                    spec=_md_cell(_format_model_spec(m) or '-'),
+                    spec=_md_cell(spec_ctx),
+                    price=_md_cell(price_col),
+                    bench=_md_cell(bench_col),
                     fresh=_md_cell(m.get('freshness') or '-'),
-                    why=_md_cell(m.get('why'), max_len=110),
+                    why=_md_cell(m.get('why'), max_len=100),
                     url=_clean_text(m.get('url') or f'{BASE_URL}/models/'),
                 )
             )
         model_lines.append('')
     sections.append('\n'.join(model_lines).rstrip())
 
-    # 2. Categorized AI Tools Directory (with pricing, free_quota, use_cases, pros, cons, alternatives)
+    # 2. China Direct API Access & Providers
+    provider_lines = [
+        '## 2. China Direct API Access & AI Providers / 国内直连 API 接入与模型厂商',
+        '',
+        f'完整页面：{BASE_URL}/providers/ ｜ 模型价格对比：{BASE_URL}/models/',
+        '',
+        '### 国内开发者直连推荐渠道',
+        '',
+    ]
+    for partner in ctx['china_api_access']:
+        provider_lines.append(f'- **[{partner["name"]}]({partner["url"]})**：{partner["highlight"]}')
+    provider_lines.append('')
+
+    authors = [p for p in providers if p.get('provider_kind') == 'model_author']
+    platforms = [p for p in providers if p.get('provider_kind') != 'model_author']
+    for group_title, group_items in (('模型原生厂商', authors), ('聚合平台与基础设施', platforms)):
+        if not group_items:
+            continue
+        provider_lines.append(f'### {group_title}（{len(group_items)} 家）')
+        provider_lines.append('')
+        for p in group_items:
+            name = _clean_text(p.get('name'))
+            url = _clean_text(p.get('url') or f'{BASE_URL}/providers/')
+            ptype = _clean_text(p.get('type'))
+            pricing = _clean_text(p.get('pricing'))
+            models = [_clean_text(x) for x in (p.get('latest_models') or p.get('models') or [])[:5] if _clean_text(x)]
+            summary = _clean_text(p.get('live_summary'), max_len=100)
+            bits = ' · '.join(x for x in [ptype, pricing] if x)
+            extras = []
+            if summary:
+                extras.append(summary)
+            if models:
+                extras.append(f'代表模型：{", ".join(models)}')
+            provider_lines.append(
+                f'- **[{name}]({url})**{f" ({bits})" if bits else ""}{" — " + " | ".join(extras) if extras else ""}'
+            )
+        provider_lines.append('')
+    sections.append('\n'.join(provider_lines).rstrip())
+
+    # 3. Categorized AI Tools Directory
     tool_lines = [
-        '## 2. AI Tools Directory & Reviews / 分类 AI 工具完整库',
+        '## 3. AI Tools Directory & Reviews / 分类 AI 工具完整库',
         '',
         f'完整目录：{BASE_URL}/tools/ ｜ 并排对比：{BASE_URL}/compare/',
         '',
@@ -553,9 +1078,9 @@ def _build_llms_full_txt(ctx: dict) -> str:
         tool_lines.append('')
     sections.append('\n'.join(tool_lines).rstrip())
 
-    # 3. AI Agents Directory
+    # 4. AI Agents Directory
     agent_lines = [
-        '## 3. AI Agents Directory / AI Agent 导航目录',
+        '## 4. AI Agents Directory / AI Agent 导航目录',
         '',
         f'完整页面：{BASE_URL}/agents/',
         '',
@@ -576,39 +1101,6 @@ def _build_llms_full_txt(ctx: dict) -> str:
             agent_lines.append(f'- **[{name}]({url})**{f" ({bits})" if bits else ""}：{desc}')
         agent_lines.append('')
     sections.append('\n'.join(agent_lines).rstrip())
-
-    # 4. AI Providers & API Platforms
-    provider_lines = [
-        '## 4. AI Providers & API Platforms / AI 模型厂商与 API 平台',
-        '',
-        f'完整页面：{BASE_URL}/providers/',
-        '',
-    ]
-    authors = [p for p in providers if p.get('provider_kind') == 'model_author']
-    platforms = [p for p in providers if p.get('provider_kind') != 'model_author']
-    for group_title, group_items in (('模型原生厂商', authors), ('聚合平台与基础设施', platforms)):
-        if not group_items:
-            continue
-        provider_lines.append(f'### {group_title}（{len(group_items)} 家）')
-        provider_lines.append('')
-        for p in group_items:
-            name = _clean_text(p.get('name'))
-            url = _clean_text(p.get('url') or f'{BASE_URL}/providers/')
-            ptype = _clean_text(p.get('type'))
-            pricing = _clean_text(p.get('pricing'))
-            models = [_clean_text(x) for x in (p.get('latest_models') or p.get('models') or [])[:5] if _clean_text(x)]
-            summary = _clean_text(p.get('live_summary'), max_len=100)
-            bits = ' · '.join(x for x in [ptype, pricing] if x)
-            extras = []
-            if summary:
-                extras.append(summary)
-            if models:
-                extras.append(f'代表模型：{", ".join(models)}')
-            provider_lines.append(
-                f'- **[{name}]({url})**{f" ({bits})" if bits else ""}{" — " + " | ".join(extras) if extras else ""}'
-            )
-        provider_lines.append('')
-    sections.append('\n'.join(provider_lines).rstrip())
 
     # 5. Recent AI Hot News Digest (trimmed cleanly to stay strictly under MAX_FULL_BYTES)
     news_header = [
@@ -670,11 +1162,13 @@ def _build_llms_full_txt(ctx: dict) -> str:
     return full_text
 
 
-def _build_summary_json(ctx: dict) -> dict:
+def _build_summary_json(ctx: dict[str, Any]) -> dict[str, Any]:
+    usd_cny = ctx['usd_cny']
     models_curated = ctx['models_curated']
     curated_items = []
     for m in (models_curated.get('items') or []):
-        entry = {
+        in_usd, out_usd = _extract_usd_prices(m)
+        entry: dict[str, Any] = {
             'name': _clean_text(m.get('name')),
             'provider': _clean_text(m.get('provider')),
             'category': _clean_text(m.get('category')),
@@ -686,10 +1180,27 @@ def _build_summary_json(ctx: dict) -> dict:
             'tags': m.get('tags') or [],
             'url': _clean_text(m.get('url')),
         }
+        if m.get('model_id'):
+            entry['model_id'] = _clean_text(m.get('model_id'))
         if m.get('pricing_display'):
             entry['pricing_display'] = _clean_text(m.get('pricing_display'))
         if m.get('context_length'):
             entry['context_length'] = m.get('context_length')
+        if in_usd is not None and out_usd is not None:
+            entry['in_usd'] = in_usd
+            entry['out_usd'] = out_usd
+            entry['in_cny'] = round(in_usd * usd_cny, 2)
+            entry['out_cny'] = round(out_usd * usd_cny, 2)
+        if m.get('iq') is not None:
+            entry['iq'] = m.get('iq')
+        if m.get('ca') is not None:
+            entry['ca'] = m.get('ca')
+        if m.get('is_open_weight'):
+            entry['is_open_weight'] = True
+        if m.get('is_cn'):
+            entry['is_cn'] = True
+        if m.get('has_free'):
+            entry['has_free'] = True
         curated_items.append(entry)
 
     featured_tools = []
@@ -707,14 +1218,14 @@ def _build_summary_json(ctx: dict) -> dict:
             'cons': (t.get('cons') or [])[:3],
             'best_for': (t.get('best_for') or [])[:4],
             'alternatives': (t.get('alternatives') or [])[:4],
-            'score': int(t.get('score') or 0),
+            'score': int(t.get('heat_score') or t.get('score') or 0),
             'detail_url': _tool_canonical_url(tid) if tid else f'{BASE_URL}/tools/',
             'url': _clean_text(t.get('url')),
         })
 
     top_agents = []
     for a in ctx['top_agents'][:20]:
-        top_agents.append({
+        agent_entry = {
             'id': _clean_text(a.get('id')),
             'name': _clean_text(a.get('name')),
             'type': _clean_text(a.get('type')),
@@ -723,7 +1234,10 @@ def _build_summary_json(ctx: dict) -> dict:
             'stars': a.get('stars'),
             'trending': bool(a.get('trending')),
             'url': _clean_text(a.get('url')),
-        })
+        }
+        if a.get('rank_score'):
+            agent_entry['rank_score'] = a.get('rank_score')
+        top_agents.append(agent_entry)
 
     providers_out = []
     for p in ctx['top_providers'][:20]:
@@ -774,17 +1288,23 @@ def _build_summary_json(ctx: dict) -> dict:
         'site': {
             'name': 'AI热榜',
             'url': f'{BASE_URL}/',
-            'description': '中文 AI 世界实时热榜与结构化目录：每 6 小时自动更新大模型、AI 工具、AI Agent、API 提供商与行业新闻。',
+            'models_workbench': f'{BASE_URL}/models/',
+            'description': '中文 AI 前沿大模型实时雷达、API 价格对比台（美元/人民币实时换算）与结构化导航站：每 6 小时自动更新大模型、AI 工具、AI Agent、API 提供商与行业新闻。',
             'language': 'zh-CN',
             'update_frequency': 'every_6_hours',
             'llms_txt': f'{BASE_URL}/llms.txt',
             'llms_full_txt': f'{BASE_URL}/llms-full.txt',
+            'models_live_json': f'{BASE_URL}/models-live.json',
             'rss': f'{BASE_URL}/index.xml',
             'sitemap': f'{BASE_URL}/sitemap.xml',
         },
         'generated_at': ctx['generated_at'],
         'last_update': ctx['last_update'],
+        'usd_cny': usd_cny,
         'stats': ctx['stats'],
+        'model_scenarios': ctx['scenarios'],
+        'recent_model_launches': ctx['recent_launches'],
+        'china_api_access': ctx['china_api_access'],
         'briefing': {
             'date': _clean_text(ctx['briefing'].get('date')),
             'content': _clean_text(ctx['briefing'].get('content')),
@@ -817,6 +1337,9 @@ def generate_llms_txt() -> str:
     models_curated = _load_json('models_curated.json', {})
     if not isinstance(models_curated, dict):
         models_curated = {'items': []}
+    models_live = _load_models_live()
+    usd_cny = float(models_live.get('usd_cny') or models_curated.get('usd_cny') or DEFAULT_USD_CNY)
+
     agents = _load_list('agents.json')
     providers = _load_list('providers.json')
     news_items = _load_list('news.json')
@@ -836,16 +1359,20 @@ def generate_llms_txt() -> str:
     if not isinstance(seo, dict):
         seo = {}
 
-    # 提供商排序：保留 providers.json 的策展顺序（前排为重点/合作厂商）并优先模型作者
     featured_tools = _select_featured_tools(tools, limit=24)
     top_agents = sorted(agents, key=_agent_rank_key, reverse=True)
     top_providers = providers
     hot_news = _normalize_hot_items(hot_data, news_items, limit=10)
+    scenarios = _build_scenario_recommendations(models_live, models_curated, usd_cny)
+    recent_launches = _build_recent_launches(models_live, models_curated, usd_cny, limit=10)
+    china_api_access = _build_china_api_access(providers)
 
     stats = {
         'tools': len(tools),
         'models': len(models),
         'models_curated': len(models_curated.get('items') or []),
+        'models_live': int(models_live.get('total_clean') or len(models_live.get('models') or []) or len(models_curated.get('items') or [])),
+        'new_30d_models': int(models_live.get('new_30d_count') or len(recent_launches)),
         'agents': len(agents),
         'providers': len(providers),
         'news': len(news_items),
@@ -854,10 +1381,15 @@ def generate_llms_txt() -> str:
     ctx = {
         'generated_at': now_str,
         'last_update': last_update,
+        'usd_cny': usd_cny,
         'stats': stats,
         'tools': tools,
         'models': models,
         'models_curated': models_curated,
+        'models_live': models_live,
+        'scenarios': scenarios,
+        'recent_launches': recent_launches,
+        'china_api_access': china_api_access,
         'agents': agents,
         'providers': providers,
         'news_items': news_items,

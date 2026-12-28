@@ -71,14 +71,14 @@ class ReadmeCountSyncTests(unittest.TestCase):
         self.assertIn('badge/工具-2-orange', text)
         self.assertIn('AI工具（2）', text)
 
-    def test_auto_syncs_daily_models_tools_and_keywords_sections(self):
+    def test_auto_syncs_model_radar_table_daily_tools_and_keywords_sections(self):
         template = (
             '🕐 **最近更新**：2026-01-01 00:00:00\n\n'
+            '## 🏆 前沿大模型实时雷达 & 选型决策台\n\nold\n\n'
             '## 🔥 今日热点\n\nold\n\n'
             '## 🤖 AI 简报\n\nold\n\n'
             '## ⭐ 今日精选\n\n文心一言\n\n'
             '## 📈 热度飙升\n\nold\n\n'
-            '## 🧠 前沿模型速览\n\nold\n\n'
             '## 🛠️ 值得先看的工具\n\nCodeium\n\n'
             '## 🔑 热搜关键词\n\nold\n'
         )
@@ -89,14 +89,35 @@ class ReadmeCountSyncTests(unittest.TestCase):
             readme = root / 'README.md'
             readme.write_text(template, encoding='utf-8')
             (data_dir / 'meta.json').write_text(json.dumps({'last_update': '2026-12-29 08:00:00'}), encoding='utf-8')
-            (data_dir / 'hot.json').write_text(json.dumps({'items': [{'type': 'news', 'title_zh': '热点新闻', 'internal_url': 'https://aihot.bt199.com/news/1/'}]}), encoding='utf-8')
+            (data_dir / 'hot.json').write_text(json.dumps({'items': [{
+                'type': 'news',
+                'title_zh': '热点新闻',
+                'ai_summary': '有效热点摘要内容。#欢迎关注某公众号',
+                'internal_url': 'https://aihot.bt199.com/news/1/',
+            }]}, ensure_ascii=False), encoding='utf-8')
             (data_dir / 'briefing.json').write_text(json.dumps({'date': '2026-12-29', 'content': '今日简报', 'news_count': 10, 'emoji': '⚡'}), encoding='utf-8')
             (data_dir / 'rising.json').write_text(json.dumps({'items': [{'name': 'RiseRepo', 'url': 'https://github.com/a/b', 'reason': '飙升'}]}), encoding='utf-8')
             (data_dir / 'daily.json').write_text(json.dumps({'spotlight': {'id': 'cursor', 'name': 'Cursor', 'type': 'tool', 'category': '编程', 'pricing': '免费+Pro', 'description': 'AI 编辑器'}}), encoding='utf-8')
-            (data_dir / 'models_curated.json').write_text(json.dumps({'items': [{'category': 'top', 'name': 'Model-X', 'provider': 'OpenAI', 'badge': '旗舰', 'meta': '1M', 'why': '综合最强', 'url': 'https://example.com/m'}]}), encoding='utf-8')
+            (data_dir / 'models_curated.json').write_text(json.dumps({
+                'usd_cny': 7.25,
+                'items': [{
+                    'category': 'top',
+                    'name': 'Model-X',
+                    'provider': 'OpenAI',
+                    'badge': '旗舰',
+                    'meta': '1M 上下文',
+                    'in_usd': 4.0,
+                    'out_usd': 20.0,
+                    'iq': 65,
+                    'ca': 60,
+                    'freshness': '2026-12-25',
+                    'why': '综合最强',
+                    'url': 'https://example.com/m',
+                }],
+            }, ensure_ascii=False), encoding='utf-8')
             (data_dir / 'tools.json').write_text(json.dumps([
-                {'id': 'dead-tool', 'name': 'DeadTool', 'category': '编程', 'description': '死链工具', 'pricing': '免费', 'featured': True, 'score': 999, 'link_status': 'dead'},
-                {'id': 'windsurf', 'name': 'Windsurf', 'category': '编程', 'description': 'AI IDE', 'pricing': '免费 + Pro', 'featured': True, 'score': 90},
+                {'id': 'dead-tool', 'name': 'DeadTool', 'category': '编程', 'description': '死链工具', 'pricing': '免费', 'featured': True, 'heat_score': 999, 'score': 999, 'link_status': 'dead'},
+                {'id': 'windsurf', 'name': 'Windsurf', 'category': '编程', 'description': 'AI IDE', 'pricing': '免费 + Pro', 'featured': True, 'heat_score': 90, 'score': 90},
             ]), encoding='utf-8')
             (data_dir / 'seo.json').write_text(json.dumps({'hot_keywords': ['claude code', '豆包']}), encoding='utf-8')
 
@@ -110,17 +131,27 @@ class ReadmeCountSyncTests(unittest.TestCase):
 
             result = readme.read_text(encoding='utf-8')
 
+        self.assertIn('## 🏆 前沿大模型实时雷达 & 选型决策台', result)
+        self.assertIn('[Model-X](https://example.com/m)', result)
+        self.assertIn('$4/$20 (¥29/¥145)', result)
+        self.assertIn('IQ 65 / 编码 60', result)
+        self.assertIn('https://aihot.bt199.com/models/?tab=coding', result)
         self.assertIn('[Cursor](https://aihot.bt199.com/tools/cursor/)', result)
         self.assertNotIn('文心一言', result)
-        self.assertIn('[Model-X](https://example.com/m)', result)
+        self.assertNotIn('#欢迎关注', result)
         self.assertIn('[Windsurf](https://aihot.bt199.com/tools/windsurf/)', result)
         self.assertIn('[claude code](https://aihot.bt199.com/search/?q=claude%20code)', result)
         self.assertIn('[豆包](https://aihot.bt199.com/search/?q=%E8%B1%86%E5%8C%85)', result)
         # 活链优先于死链排在前面
         self.assertLess(result.index('Windsurf'), result.index('DeadTool'))
 
-    def test_shipped_readme_preserves_affiliate_links_and_llms_txt(self):
+    def test_shipped_readme_leads_with_model_radar_and_preserves_affiliate_links(self):
         readme_text = (Path(__file__).resolve().parents[1] / 'README.md').read_text(encoding='utf-8')
+        self.assertIn('## 🏆 前沿大模型实时雷达 & 选型决策台', readme_text)
+        self.assertLess(
+            readme_text.index('## 🏆 前沿大模型实时雷达 & 选型决策台'),
+            readme_text.index('## 🔥 今日热点'),
+        )
         for url in (
             'https://platform.xiaomimimo.com?ref=A3JKSD',
             'https://zenmux.ai/invite/16U6FF',
@@ -129,10 +160,12 @@ class ReadmeCountSyncTests(unittest.TestCase):
             'https://aihot.bt199.com/llms.txt',
             'https://aihot.bt199.com/llms-full.txt',
             'https://aihot.bt199.com/api/summary.json',
+            'https://aihot.bt199.com/models-live.json',
         ):
             self.assertIn(url, readme_text)
         self.assertNotIn('**[文心一言]', readme_text)
         self.assertNotIn('[Codeium](https://aihot.bt199.com/tools/codeium/)', readme_text)
+        self.assertNotIn('#欢迎关注', readme_text)
 
 
 if __name__ == '__main__':

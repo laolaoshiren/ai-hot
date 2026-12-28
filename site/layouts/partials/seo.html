@@ -5,6 +5,7 @@
 {{- $isSection := eq .Kind "section" -}}
 {{- $isToolPage := and .IsPage (eq .Type "tools") -}}
 {{- $isNewsPage := and .IsPage (eq .Type "news") -}}
+{{- $isModelsSection := and $isSection (eq .Section "models") -}}
 
 {{- $fullTitle := printf "%s | AI热榜" $pageTitle -}}
 {{- if or $isHome (in $pageTitle "AI热榜") }}{{ $fullTitle = $pageTitle }}{{ end -}}
@@ -55,13 +56,18 @@
 <meta property="og:image" content="{{ $ogImage }}">
 <meta property="og:locale" content="zh_CN">
 {{- if $isNewsPage }}
+{{- $articleSection := .Params.primary_tag | default "AI新闻" -}}
 {{- with $publishedIso }}
 <meta property="article:published_time" content="{{ . }}">
 <meta property="article:modified_time" content="{{ . }}">
 {{- end }}
-<meta property="article:section" content="AI新闻">
+<meta property="article:section" content="{{ $articleSection }}">
+{{- if .Params.tags }}
 {{- range .Params.tags }}
 <meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- else if .Params.primary_tag }}
+<meta property="article:tag" content="{{ .Params.primary_tag }}">
 {{- end }}
 {{- end }}
 
@@ -194,6 +200,7 @@
   {{- end -}}
 {{- else if $isNewsPage -}}
   {{- $sourceName := .Params.source | default "AI热榜" -}}
+  {{- $articleSection := .Params.primary_tag | default "AI新闻" -}}
   {{- $newsLd := dict
     "@context" "https://schema.org"
     "@type" "NewsArticle"
@@ -201,12 +208,39 @@
     "description" $description
     "url" $canonical
     "mainEntityOfPage" (dict "@type" "WebPage" "@id" $canonical)
+    "articleSection" $articleSection
     "inLanguage" "zh-CN"
     "author" (dict "@type" "Organization" "name" $sourceName)
     "publisher" $publisher
     "image" (slice $ogImage)
     "keywords" $keywords
   -}}
+  {{- with .Params.word_count -}}
+    {{- if gt (int .) 0 }}{{ $newsLd = merge $newsLd (dict "wordCount" (int .)) }}{{ end -}}
+  {{- end -}}
+  {{- $aboutEntities := slice -}}
+  {{- range .Params.related_models -}}
+    {{- $parts := split (printf "%s" .) "|" -}}
+    {{- $mName := index $parts 0 -}}
+    {{- $mUrl := "https://aihot.bt199.com/models/" -}}
+    {{- if gt (len $parts) 1 -}}
+      {{- with index $parts 1 }}{{ $mUrl = . }}{{ end -}}
+    {{- end -}}
+    {{- if $mName -}}
+      {{- $aboutEntities = $aboutEntities | append (dict "@type" "Thing" "name" $mName "url" $mUrl) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range .Params.related_tools -}}
+    {{- $parts := split (printf "%s" .) "|" -}}
+    {{- $tId := index $parts 0 -}}
+    {{- $tName := cond (gt (len $parts) 1) (index $parts 1) $tId -}}
+    {{- if and $tId $tName -}}
+      {{- $aboutEntities = $aboutEntities | append (dict "@type" "SoftwareApplication" "name" $tName "url" (printf "https://aihot.bt199.com/tools/%s/" $tId)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if gt (len $aboutEntities) 0 -}}
+    {{- $newsLd = merge $newsLd (dict "about" $aboutEntities) -}}
+  {{- end -}}
   {{- with .Params.title_en -}}
     {{- if ne . $.Title }}{{ $newsLd = merge $newsLd (dict "alternativeHeadline" .) }}{{ end -}}
   {{- end -}}
@@ -279,6 +313,120 @@
 <script type="application/ld+json">
 {{ $collectionLd | jsonify | safeJS }}
 </script>
+  {{- if $isModelsSection -}}
+    {{- $year := now.Year -}}
+    {{- $curated := hugo.Data.models_curated -}}
+    {{- $curatedItems := slice -}}
+    {{- $usdCny := 7.25 -}}
+    {{- $updatedAt := "" -}}
+    {{- with $curated -}}
+      {{- with .items }}{{ $curatedItems = . }}{{ end -}}
+      {{- with .usd_cny }}{{ $usdCny = float . }}{{ end -}}
+      {{- with .updated_at }}{{ $updatedAt = . }}{{ end -}}
+    {{- end -}}
+    {{- $topModels := where $curatedItems "category" "top" -}}
+    {{- $codingModels := where $curatedItems "category" "coding" -}}
+    {{- $openModels := where $curatedItems "category" "open" -}}
+    {{- $topSummary := slice -}}
+    {{- range first 5 $topModels -}}
+      {{- $itemLabel := printf "%s（%s）" (.name | default "") (.provider | default "") -}}
+      {{- if .name }}{{ $topSummary = $topSummary | append $itemLabel }}{{ end -}}
+    {{- end -}}
+    {{- $pricePool := slice -}}
+    {{- range first 4 $topModels -}}{{- $pricePool = $pricePool | append . -}}{{- end -}}
+    {{- range first 2 $codingModels -}}{{- $pricePool = $pricePool | append . -}}{{- end -}}
+    {{- $priceSamples := slice -}}
+    {{- range $pricePool -}}
+      {{- $m := . -}}
+      {{- if and (isset $m "in_usd") (isset $m "out_usd") -}}
+        {{- $inRaw := index $m "in_usd" -}}
+        {{- $outRaw := index $m "out_usd" -}}
+        {{- if and (ne $inRaw nil) (ne $outRaw nil) -}}
+          {{- $inF := float $inRaw -}}
+          {{- $outF := float $outRaw -}}
+          {{- $inCny := mul $inF $usdCny -}}
+          {{- $outCny := mul $outF $usdCny -}}
+          {{- $priceSamples = $priceSamples | append (printf "%s 输入 $%v(¥%.2f) / 输出 $%v(¥%.2f) per 1M" $m.name $inF $inCny $outF $outCny) -}}
+        {{- else if $m.pricing_display -}}
+          {{- $priceSamples = $priceSamples | append (printf "%s（%s）" $m.name $m.pricing_display) -}}
+        {{- end -}}
+      {{- else if $m.pricing_display -}}
+        {{- $priceSamples = $priceSamples | append (printf "%s（%s）" $m.name $m.pricing_display) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $codingSummary := slice -}}
+    {{- range first 5 $codingModels -}}
+      {{- if .name -}}
+        {{- $cLabel := printf "%s（%s" .name (.provider | default "") -}}
+        {{- if and (isset . "ca") (ne (index . "ca") nil) -}}
+          {{- $cLabel = printf "%s · 编码指数 %v" $cLabel (index . "ca") -}}
+        {{- end -}}
+        {{- with .pricing_display }}{{ $cLabel = printf "%s · %s" $cLabel . }}{{ end -}}
+        {{- $codingSummary = $codingSummary | append (printf "%s）" $cLabel) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $openSummary := slice -}}
+    {{- range first 5 $openModels -}}
+      {{- if .name -}}
+        {{- $openSummary = $openSummary | append (printf "%s（%s）" .name (.provider | default "")) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $cnProviders := slice "DeepSeek" "Qwen" "Z.ai" "MiniMax" "MoonshotAI" "Tencent" "StepFun" "Xiaomi" "InclusionAI" -}}
+    {{- $cnSummary := slice -}}
+    {{- range $curatedItems -}}
+      {{- if lt (len $cnSummary) 5 -}}
+        {{- $isCn := false -}}
+        {{- if and (isset . "is_cn") (eq (index . "is_cn") true) -}}{{- $isCn = true -}}{{- end -}}
+        {{- if in $cnProviders (.provider | default "") -}}{{- $isCn = true -}}{{- end -}}
+        {{- if and $isCn .name (not (in $cnSummary .name)) -}}{{- $cnSummary = $cnSummary | append .name -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $q1Ans := cond (gt (len $topSummary) 0) (printf "%d 年当前综合能力领先的通用旗舰模型包括：%s。AI热榜每 6 小时自动同步 OpenRouter、HuggingFace 与各官方发布，按智能指数、上下文长度、多模态能力与实时 API 报价动态更新榜单，无写死旧版本。" $year (delimit $topSummary "、")) (printf "AI热榜每 6 小时自动追踪 %d 年全球与国产一线通用大模型，实时对比上下文、智能指数与 API 报价。" $year) -}}
+    {{- $q2Ans := cond (gt (len $priceSamples) 0) (printf "按 1 USD ≈ ¥%.2f 实时换算，当前主流模型每百万 Token 报价参考：%s。你可以在本页一键切换美元（$）与人民币（¥），筛选免费主力模型，并用内置 API 成本计算器按日/月调用量估算费用。" $usdCny (delimit $priceSamples "；")) (printf "本页支持按 1 USD ≈ ¥%.2f 实时切换美元与人民币价格，覆盖旗舰模型、高性价比 Flash 模型与免费主力，并提供交互式 API 月费计算器。" $usdCny) -}}
+    {{- $q3Ans := cond (gt (len $codingSummary) 0) (printf "针对 Claude Code、Cursor、Windsurf 等 AI 编程与 Agent 工程场景，当前推荐：%s。重度架构重构与多文件任务优先选择高编码指数旗舰，高频日常补全与批量 Agent 推荐切换高性价比高速模型。" (delimit $codingSummary "、")) "AI 编程与 Agent 场景建议结合编码基准指数、长上下文与工具调用（Tools）能力选型，可在本页直接切换到「写代码 / Agent」场景标签对比最强编码与极致性价比模型。" -}}
+    {{- $q4Ans := printf "国内开发者可通过多家直连与聚合平台低延迟接入前沿与国产大模型 API（如 %s）：ZenMux（一站式直连全球与国产旗舰，含免费额度）、硅基流动 SiliconFlow（国产与开源大模型高性价比直连与免费额度）、火山引擎 Volcengine（企业级低延迟托管与豆包/开源模型）、小米 MiMo 开放平台（原厂多模态高速 API），海外环境亦可搭配 OpenRouter 统一路由。" (cond (gt (len $cnSummary) 0) (delimit $cnSummary "、") "国产旗舰与主流开源模型") -}}
+    {{- $q5Ans := cond (gt (len $openSummary) 0) (printf "当前社区采用度高、适合自部署与私有化的开源旗舰权重包括：%s。可结合 Ollama、LM Studio、vLLM 或 SGLang 在本地工作站或私有 GPU 集群部署运行。" (delimit $openSummary "、")) "本页持续追踪 HuggingFace 与 OpenRouter 上最新的开放权重模型，支持筛选开源可自部署模型并搭配 Ollama、vLLM、SGLang 等引擎运行。" -}}
+    {{- $modelsFaqs := slice
+      (dict "@type" "Question" "name" (printf "%d 年最新大模型排行榜与综合最强模型是哪些？" $year) "acceptedAnswer" (dict "@type" "Answer" "text" $q1Ans))
+      (dict "@type" "Question" "name" (printf "%d 年主流大模型 API 价格对比（美元与人民币）及性价比推荐" $year) "acceptedAnswer" (dict "@type" "Answer" "text" $q2Ans))
+      (dict "@type" "Question" "name" "AI 编程与 Agent（Claude Code / Cursor）最推荐用哪个模型？" "acceptedAnswer" (dict "@type" "Answer" "text" $q3Ans))
+      (dict "@type" "Question" "name" "国内开发者如何低延迟直连前沿大模型 API？" "acceptedAnswer" (dict "@type" "Answer" "text" $q4Ans))
+      (dict "@type" "Question" "name" "目前最强的开源可自部署大模型有哪些？" "acceptedAnswer" (dict "@type" "Answer" "text" $q5Ans))
+    -}}
+    {{- $modelsFaqLd := dict
+      "@context" "https://schema.org"
+      "@type" "FAQPage"
+      "mainEntity" $modelsFaqs
+    -}}
+<script type="application/ld+json">
+{{ $modelsFaqLd | jsonify | safeJS }}
+</script>
+    {{- $datasetLd := dict
+      "@context" "https://schema.org"
+      "@type" "Dataset"
+      "name" (printf "AI热榜前沿大模型排行榜与 API 实时价格数据集（%d）" $year)
+      "description" "每 6 小时自动更新的全球与国产大模型基准与 API 实时报价数据集，覆盖上下文长度、最大输出、输入/输出/缓存读取美元与人民币价格、智能指数、编程 Agent 指数、多模态能力、30 天上新雷达与开源权重标记。"
+      "url" "https://aihot.bt199.com/models/"
+      "inLanguage" "zh-CN"
+      "isAccessibleForFree" true
+      "creator" $publisher
+      "publisher" $publisher
+      "temporalCoverage" (printf "%d/.." $year)
+      "keywords" (slice "大模型排行榜" "LLM API 价格对比" "美元人民币换算" "AI 编程模型" "开源大模型" "OpenRouter" "HuggingFace")
+      "variableMeasured" (slice "Input API Price (USD/CNY per 1M tokens)" "Output API Price (USD/CNY per 1M tokens)" "Cache Read API Price" "Context Window" "Intelligence Index" "Coding Agent Index" "Open Weight Availability")
+      "distribution" (slice
+        (dict "@type" "DataDownload" "name" "AI热榜结构化数据摘要 API (summary.json)" "encodingFormat" "application/json" "contentUrl" "https://aihot.bt199.com/api/summary.json")
+        (dict "@type" "DataDownload" "name" "AI热榜实时模型全库 JSON (models-live.json)" "encodingFormat" "application/json" "contentUrl" "https://aihot.bt199.com/models-live.json")
+        (dict "@type" "DataDownload" "name" "AI热榜 LLM 站点核心索引 (llms.txt)" "encodingFormat" "text/plain" "contentUrl" "https://aihot.bt199.com/llms.txt")
+      )
+    -}}
+    {{- if $updatedAt -}}
+      {{- $datasetLd = merge $datasetLd (dict "dateModified" $updatedAt) -}}
+    {{- end -}}
+<script type="application/ld+json">
+{{ $datasetLd | jsonify | safeJS }}
+</script>
+  {{- end -}}
 {{- else -}}
   {{- $webPageLd := dict
     "@context" "https://schema.org"
