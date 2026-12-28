@@ -381,7 +381,7 @@
         {{- if and $isCn .name (not (in $cnSummary .name)) -}}{{- $cnSummary = $cnSummary | append .name -}}{{- end -}}
       {{- end -}}
     {{- end -}}
-    {{- $q1Ans := cond (gt (len $topSummary) 0) (printf "%d 年当前综合能力领先的通用旗舰模型包括：%s。AI热榜每 6 小时自动同步 OpenRouter、HuggingFace 与各官方发布，按智能指数、上下文长度、多模态能力与实时 API 报价动态更新榜单，无写死旧版本。" $year (delimit $topSummary "、")) (printf "AI热榜每 6 小时自动追踪 %d 年全球与国产一线通用大模型，实时对比上下文、智能指数与 API 报价。" $year) -}}
+    {{- $q1Ans := cond (gt (len $topSummary) 0) (printf "%d 年当前综合能力领先的通用旗舰模型包括：%s。AI热榜每日自动同步 OpenRouter、HuggingFace 与各官方发布，按智能指数、上下文长度、多模态能力与实时 API 报价动态更新榜单，无写死旧版本。" $year (delimit $topSummary "、")) (printf "AI热榜每日自动追踪 %d 年全球与国产一线通用大模型，实时对比上下文、智能指数与 API 报价。" $year) -}}
     {{- $q2Ans := cond (gt (len $priceSamples) 0) (printf "按 1 USD ≈ ¥%.2f 实时换算，当前主流模型每百万 Token 报价参考：%s。你可以在本页一键切换美元（$）与人民币（¥），筛选免费主力模型，并用内置 API 成本计算器按日/月调用量估算费用。" $usdCny (delimit $priceSamples "；")) (printf "本页支持按 1 USD ≈ ¥%.2f 实时切换美元与人民币价格，覆盖旗舰模型、高性价比 Flash 模型与免费主力，并提供交互式 API 月费计算器。" $usdCny) -}}
     {{- $q3Ans := cond (gt (len $codingSummary) 0) (printf "针对 Claude Code、Cursor、Windsurf 等 AI 编程与 Agent 工程场景，当前推荐：%s。重度架构重构与多文件任务优先选择高编码指数旗舰，高频日常补全与批量 Agent 推荐切换高性价比高速模型。" (delimit $codingSummary "、")) "AI 编程与 Agent 场景建议结合编码基准指数、长上下文与工具调用（Tools）能力选型，可在本页直接切换到「写代码 / Agent」场景标签对比最强编码与极致性价比模型。" -}}
     {{- $q4Ans := printf "国内开发者可通过多家直连与聚合平台低延迟接入前沿与国产大模型 API（如 %s）：ZenMux（一站式直连全球与国产旗舰，含免费额度）、硅基流动 SiliconFlow（国产与开源大模型高性价比直连与免费额度）、火山引擎 Volcengine（企业级低延迟托管与豆包/开源模型）、小米 MiMo 开放平台（原厂多模态高速 API），海外环境亦可搭配 OpenRouter 统一路由。" (cond (gt (len $cnSummary) 0) (delimit $cnSummary "、") "国产旗舰与主流开源模型") -}}
@@ -405,7 +405,7 @@
       "@context" "https://schema.org"
       "@type" "Dataset"
       "name" (printf "AI热榜前沿大模型排行榜与 API 实时价格数据集（%d）" $year)
-      "description" "每 6 小时自动更新的全球与国产大模型基准与 API 实时报价数据集，覆盖上下文长度、最大输出、输入/输出/缓存读取美元与人民币价格、智能指数、编程 Agent 指数、多模态能力、30 天上新雷达与开源权重标记。"
+      "description" "每日自动更新的全球与国产大模型基准与 API 实时报价数据集，覆盖上下文长度、最大输出、输入/输出/缓存读取美元与人民币价格、智能指数、编程 Agent 指数、多模态能力、30 天上新雷达与开源权重标记。"
       "url" "https://aihot.bt199.com/models/"
       "inLanguage" "zh-CN"
       "isAccessibleForFree" true

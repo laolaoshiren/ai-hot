@@ -511,15 +511,35 @@ def _build_china_api_access(providers: list[dict[str, Any]]) -> list[dict[str, s
     return result
 
 
+def _is_stale_push(item: dict[str, Any], threshold_days: float = 180.0) -> bool:
+    dsp = item.get('days_since_push')
+    if dsp is not None:
+        try:
+            if float(dsp) > threshold_days:
+                return True
+        except (TypeError, ValueError):
+            pass
+    return str(item.get('activity_status') or '').lower() in {'cooling', 'archived'}
+
+
+def _is_archived_item(item: dict[str, Any]) -> bool:
+    return bool(item.get('is_archived')) or str(item.get('activity_status') or '').lower() == 'archived'
+
+
 def _tool_rank_key(tool: dict[str, Any]):
     is_dead = str(tool.get('link_status') or '').lower() == 'dead'
+    is_archived = _is_archived_item(tool)
     is_legacy = bool(tool.get('legacy'))
     is_dir = bool(tool.get('is_directory'))
+    is_stale = _is_stale_push(tool)
     return (
         0 if is_dead else 1,
+        0 if is_archived else 1,
         0 if is_dir else 1,
         0 if is_legacy else 1,
-        int(tool.get('heat_score') or tool.get('score') or 0),
+        0 if is_stale else 1,
+        float(tool.get('heat_score') or tool.get('score') or 0),
+        float(tool.get('stars_per_day') or 0),
         1 if tool.get('featured') else 0,
         1 if tool.get('trending') else 0,
         int(tool.get('stars') or 0),
@@ -529,18 +549,69 @@ def _tool_rank_key(tool: dict[str, Any]):
 
 def _agent_rank_key(agent: dict[str, Any]):
     is_dead = str(agent.get('link_status') or '').lower() == 'dead'
+    is_archived = _is_archived_item(agent)
+    is_eco = str(agent.get('agent_role') or '').lower() == 'ecosystem'
+    is_stale = _is_stale_push(agent)
     return (
         0 if is_dead else 1,
-        int(agent.get('rank_score') or 0),
+        0 if is_archived else 1,
+        0 if is_eco else 1,
+        0 if is_stale else 1,
+        float(agent.get('rank_score') or 0),
+        float(agent.get('stars_per_day') or 0),
         1 if agent.get('featured_flagship') else 0,
         1 if agent.get('trending') else 0,
         int(agent.get('stars') or 0),
     )
 
 
+def _provider_author_rank_key(provider: dict[str, Any]):
+    return (
+        float(provider.get('provider_score') or 0),
+        float(provider.get('max_iq_180d') or 0),
+        float(provider.get('max_ca_180d') or 0),
+        int(provider.get('launches_90d') or 0),
+        int(provider.get('model_count') or 0),
+    )
+
+
+def _provider_platform_rank_key(provider: dict[str, Any]):
+    return (
+        float(provider.get('provider_score') or 0),
+        1 if provider.get('affiliate') else 0,
+        int(provider.get('model_count') or 0),
+    )
+
+
+def _rank_providers(providers: list) -> list:
+    valid = [p for p in providers if isinstance(p, dict)]
+    authors = sorted(
+        [p for p in valid if p.get('provider_kind') == 'model_author'],
+        key=_provider_author_rank_key,
+        reverse=True,
+    )
+    platforms = sorted(
+        [p for p in valid if p.get('provider_kind') == 'platform'],
+        key=_provider_platform_rank_key,
+        reverse=True,
+    )
+    others = [p for p in valid if p.get('provider_kind') not in {'model_author', 'platform'}]
+    return authors + platforms + others
+
+
 def _select_featured_tools(tools: list, limit: int = 24) -> list:
-    """按分类均衡挑选代表性工具，优先展示高热度旗舰产品并避开遗留/导航站。"""
-    ranked = sorted(tools, key=_tool_rank_key, reverse=True)
+    """按动量与活跃度挑选代表性工具，优先展示高热度活跃旗舰并避开归档/僵尸/遗留/导航站。"""
+    active = [
+        t for t in tools
+        if isinstance(t, dict)
+        and str(t.get('link_status') or '').lower() != 'dead'
+        and not _is_archived_item(t)
+        and not t.get('legacy')
+        and not t.get('is_directory')
+        and not _is_stale_push(t)
+    ]
+    pool = active if active else [t for t in tools if isinstance(t, dict)]
+    ranked = sorted(pool, key=_tool_rank_key, reverse=True)
     selected = []
     seen = set()
     by_category = defaultdict(list)
@@ -548,7 +619,7 @@ def _select_featured_tools(tools: list, limit: int = 24) -> list:
         cat = _clean_text(tool.get('category') or '其他')
         by_category[cat].append(tool)
 
-    categories = sorted(by_category.keys(), key=lambda c: len(by_category[c]), reverse=True)
+    categories = sorted(by_category.keys(), key=lambda c: _tool_rank_key(by_category[c][0]), reverse=True)
     depth = 0
     while len(selected) < limit:
         added = False
@@ -567,6 +638,20 @@ def _select_featured_tools(tools: list, limit: int = 24) -> list:
             break
         depth += 1
     return selected
+
+
+def _select_core_agents(agents: list) -> list:
+    valid = [a for a in agents if isinstance(a, dict)]
+    core_active = [
+        a for a in valid
+        if str(a.get('link_status') or '').lower() != 'dead'
+        and not _is_archived_item(a)
+        and str(a.get('agent_role') or '').lower() != 'ecosystem'
+        and not _is_stale_push(a)
+    ]
+    core_ids = {id(a) for a in core_active}
+    rest = [a for a in valid if id(a) not in core_ids]
+    return sorted(core_active, key=_agent_rank_key, reverse=True) + sorted(rest, key=_agent_rank_key, reverse=True)
 
 
 def _pick_news_summary(item: dict[str, Any], max_len: int = 160) -> str:
@@ -674,17 +759,17 @@ def _build_llms_txt(ctx: dict[str, Any]) -> str:
         '# AI热榜 (aihot.bt199.com)',
         '',
         (
-            '> 中文 AI 前沿大模型实时雷达、API 价格对比台（美元/人民币实时换算）与结构化导航站，每 6 小时自动同步更新。'
+            '> 中文 AI 前沿大模型实时雷达、API 价格对比台（美元/人民币实时换算）与结构化导航站，每日自动更新。'
             f'持续追踪 {stats["models_curated"]} 款精选前沿大模型（全库 {stats["models"]} 款）、'
             f'{stats["tools"]} 款 AI 工具、{stats["agents"]} 个 AI Agent、'
             f'{stats["providers"]} 家模型与 API 提供商，以及 {stats["news"]} 条高信噪比 AI 行业资讯。 / '
-            'Authoritative Chinese LLM leaderboard, real-time USD/RMB API pricing workbench, and AI directory updated every 6 hours.'
+            'Authoritative Chinese LLM leaderboard, real-time USD/RMB API pricing workbench, and AI directory updated daily.'
         ),
         '',
         f'- **Canonical URL**: {BASE_URL}/',
         f'- **Primary Model Workbench (Authoritative Pricing & Leaderboard)**: {BASE_URL}/models/',
         f'- **Last Updated (Asia/Shanghai)**: {last_update}',
-        '- **Update Cadence**: Every 6 hours (automated pipeline)',
+        '- **Update Cadence**: Daily (automated pipeline)',
         f'- **Exchange Rate Reference**: 1 USD ≈ ¥{usd_cny:.2f} RMB (per 1M tokens)',
         '- **Primary Language**: Chinese (zh-CN), with bilingual model/tool names and official AI lab source tracking',
         f'- **Live Coverage**: {stats["models_curated"]} curated flagship models ({stats["models"]} indexed) · {stats["tools"]} tools · {stats["agents"]} agents · {stats["providers"]} providers · {stats["news"]} recent news articles',
@@ -733,6 +818,32 @@ def _build_llms_txt(ctx: dict[str, Any]) -> str:
     ])
     for partner in ctx['china_api_access']:
         lines.append(f'- [{partner["name"]}]({partner["url"]}): {partner["highlight"]}')
+
+    top_authors = [p for p in ctx['top_providers'] if p.get('provider_kind') == 'model_author'][:10]
+    if top_authors:
+        lines.extend([
+            '',
+            '## Top Model Authors / 前沿模型原厂实力榜',
+            '',
+        ])
+        for p in top_authors:
+            pname = _clean_text(p.get('name'))
+            or_slug = _clean_text(p.get('openrouter_slug') or '')
+            purl = f'{BASE_URL}/models/?provider={_encode_segment(or_slug)}' if or_slug else (_clean_text(p.get('url')) or f'{BASE_URL}/providers/')
+            bits = []
+            if p.get('max_iq_180d') is not None:
+                bits.append(f'IQ {p["max_iq_180d"]}')
+            if p.get('max_ca_180d') is not None:
+                bits.append(f'Coding {p["max_ca_180d"]}')
+            if p.get('launches_90d'):
+                bits.append(f'近90天发新 {p["launches_90d"]}')
+            if p.get('best_model_name'):
+                bits.append(f'旗舰: {_clean_text(p["best_model_name"])}')
+            elif p.get('model_count'):
+                bits.append(f'{p["model_count"]} 款模型')
+            summary = _clean_text(p.get('live_summary'), max_len=80)
+            detail = ' · '.join(bits) if bits else summary
+            lines.append(f'- [{pname}]({purl}): {detail}' if detail else f'- [{pname}]({purl})')
 
     lines.extend([
         '',
@@ -783,25 +894,46 @@ def _build_llms_txt(ctx: dict[str, Any]) -> str:
             extras.append(f'价格: {pricing}')
         if free_quota:
             extras.append(f'免费额度: {free_quota}')
+        spd = tool.get('stars_per_day')
+        if spd is not None:
+            try:
+                if float(spd) >= 10:
+                    extras.append(f'增速: +{float(spd):.0f}★/天')
+            except (TypeError, ValueError):
+                pass
         lines.append(f'- [{name}]({detail_url}): {desc}（{" | ".join(extras)}）')
 
     lines.extend([
         '',
-        '## Top AI Agents / 热门 AI Agent',
+        '## Top AI Agents / 热门核心 AI Agent',
         '',
     ])
-    for agent in ctx['top_agents'][:12]:
+    highlight_agents = [
+        a for a in ctx['top_agents']
+        if str(a.get('link_status') or '').lower() != 'dead'
+        and not _is_archived_item(a)
+        and str(a.get('agent_role') or '').lower() != 'ecosystem'
+        and not _is_stale_push(a)
+    ][:12] or ctx['top_agents'][:12]
+    for agent in highlight_agents:
         name = _clean_text(agent.get('name'))
         url = _clean_text(agent.get('url')) or f'{BASE_URL}/agents/'
         atype = _clean_text(agent.get('type') or 'AI Agent')
         pricing = _clean_text(agent.get('pricing'))
         stars = agent.get('stars')
+        spd = agent.get('stars_per_day')
         desc = _clean_text(agent.get('description'), max_len=90)
         bits = [atype]
         if pricing:
             bits.append(pricing)
         if stars:
             bits.append(f'★ {stars}')
+        if spd is not None:
+            try:
+                if float(spd) >= 20:
+                    bits.append(f'+{float(spd):.0f}/天')
+            except (TypeError, ValueError):
+                pass
         lines.append(f'- [{name}]({url}): [{" · ".join(bits)}] {desc}')
 
     lines.extend([
@@ -868,7 +1000,7 @@ def _build_llms_full_txt(ctx: dict[str, Any]) -> str:
         '',
         '## 0. Site Overview & Live Snapshot / 站点概览与实时快照',
         '',
-        f'- **精选前沿模型**: {stats["models_curated"]} 款（全库追踪 {stats["models"]} 款，每 6 小时同步实时美元/人民币报价与智能/编码指数，汇率参考 1 USD ≈ ¥{usd_cny:.2f}）',
+        f'- **精选前沿模型**: {stats["models_curated"]} 款（全库追踪 {stats["models"]} 款，每日自动同步实时美元/人民币报价与智能/编码指数，汇率参考 1 USD ≈ ¥{usd_cny:.2f}）',
         f'- **工具总量**: {stats["tools"]} 款（均有独立静态评测页 `{BASE_URL}/tools/<id>/`）',
         f'- **AI Agent**: {stats["agents"]} 个',
         f'- **AI 提供商与 API 平台**: {stats["providers"]} 家（含国内直连与免费额度渠道）',
@@ -994,9 +1126,18 @@ def _build_llms_full_txt(ctx: dict[str, Any]) -> str:
         provider_lines.append(f'- **[{partner["name"]}]({partner["url"]})**：{partner["highlight"]}')
     provider_lines.append('')
 
-    authors = [p for p in providers if p.get('provider_kind') == 'model_author']
-    platforms = [p for p in providers if p.get('provider_kind') != 'model_author']
-    for group_title, group_items in (('模型原生厂商', authors), ('聚合平台与基础设施', platforms)):
+    authors = sorted(
+        [p for p in providers if p.get('provider_kind') == 'model_author'],
+        key=_provider_author_rank_key,
+        reverse=True,
+    )
+    platforms = sorted(
+        [p for p in providers if p.get('provider_kind') == 'platform'],
+        key=_provider_platform_rank_key,
+        reverse=True,
+    )
+    others_p = [p for p in providers if p.get('provider_kind') not in {'model_author', 'platform'}]
+    for group_title, group_items in (('前沿模型原厂实力榜', authors), ('聚合平台与基础设施', platforms + others_p)):
         if not group_items:
             continue
         provider_lines.append(f'### {group_title}（{len(group_items)} 家）')
@@ -1008,14 +1149,23 @@ def _build_llms_full_txt(ctx: dict[str, Any]) -> str:
             pricing = _clean_text(p.get('pricing'))
             models = [_clean_text(x) for x in (p.get('latest_models') or p.get('models') or [])[:5] if _clean_text(x)]
             summary = _clean_text(p.get('live_summary'), max_len=100)
-            bits = ' · '.join(x for x in [ptype, pricing] if x)
+            bits = [x for x in [ptype, pricing] if x]
+            if p.get('max_iq_180d') is not None:
+                bits.append(f'IQ {p["max_iq_180d"]}')
+            if p.get('max_ca_180d') is not None:
+                bits.append(f'Coding {p["max_ca_180d"]}')
+            if p.get('launches_90d'):
+                bits.append(f'近90天发新 {p["launches_90d"]}')
+            bits_str = ' · '.join(bits)
             extras = []
+            if p.get('best_model_name'):
+                extras.append(f'代表旗舰：{_clean_text(p["best_model_name"])}')
             if summary:
                 extras.append(summary)
             if models:
                 extras.append(f'代表模型：{", ".join(models)}')
             provider_lines.append(
-                f'- **[{name}]({url})**{f" ({bits})" if bits else ""}{" — " + " | ".join(extras) if extras else ""}'
+                f'- **[{name}]({url})**{f" ({bits_str})" if bits_str else ""}{" — " + " | ".join(extras) if extras else ""}'
             )
         provider_lines.append('')
     sections.append('\n'.join(provider_lines).rstrip())
@@ -1206,7 +1356,7 @@ def _build_summary_json(ctx: dict[str, Any]) -> dict[str, Any]:
     featured_tools = []
     for t in ctx['featured_tools'][:24]:
         tid = t.get('id') or ''
-        featured_tools.append({
+        tool_entry: dict[str, Any] = {
             'id': tid,
             'name': _clean_text(t.get('name') or tid),
             'category': _clean_text(t.get('category')),
@@ -1221,11 +1371,18 @@ def _build_summary_json(ctx: dict[str, Any]) -> dict[str, Any]:
             'score': int(t.get('heat_score') or t.get('score') or 0),
             'detail_url': _tool_canonical_url(tid) if tid else f'{BASE_URL}/tools/',
             'url': _clean_text(t.get('url')),
-        })
+        }
+        if t.get('stars'):
+            tool_entry['stars'] = t['stars']
+        if t.get('stars_per_day') is not None:
+            tool_entry['stars_per_day'] = t['stars_per_day']
+        if t.get('activity_status'):
+            tool_entry['activity_status'] = _clean_text(t['activity_status'])
+        featured_tools.append(tool_entry)
 
     top_agents = []
     for a in ctx['top_agents'][:20]:
-        agent_entry = {
+        agent_entry: dict[str, Any] = {
             'id': _clean_text(a.get('id')),
             'name': _clean_text(a.get('name')),
             'type': _clean_text(a.get('type')),
@@ -1237,11 +1394,17 @@ def _build_summary_json(ctx: dict[str, Any]) -> dict[str, Any]:
         }
         if a.get('rank_score'):
             agent_entry['rank_score'] = a.get('rank_score')
+        if a.get('stars_per_day') is not None:
+            agent_entry['stars_per_day'] = a.get('stars_per_day')
+        if a.get('agent_role'):
+            agent_entry['agent_role'] = _clean_text(a.get('agent_role'))
+        if a.get('activity_status'):
+            agent_entry['activity_status'] = _clean_text(a.get('activity_status'))
         top_agents.append(agent_entry)
 
     providers_out = []
     for p in ctx['top_providers'][:20]:
-        providers_out.append({
+        p_entry: dict[str, Any] = {
             'id': _clean_text(p.get('id')),
             'name': _clean_text(p.get('name')),
             'type': _clean_text(p.get('type')),
@@ -1250,7 +1413,14 @@ def _build_summary_json(ctx: dict[str, Any]) -> dict[str, Any]:
             'live_summary': _clean_text(p.get('live_summary')),
             'latest_models': (p.get('latest_models') or p.get('models') or [])[:5],
             'url': _clean_text(p.get('url')),
-        })
+        }
+        for opt_k in ('provider_score', 'max_iq_180d', 'max_ca_180d', 'launches_90d'):
+            if p.get(opt_k) is not None:
+                p_entry[opt_k] = p[opt_k]
+        for opt_s in ('best_model_name', 'openrouter_slug'):
+            if p.get(opt_s):
+                p_entry[opt_s] = _clean_text(p[opt_s])
+        providers_out.append(p_entry)
 
     spotlight = ctx['daily'].get('spotlight') or {}
     spotlight_out = {}
@@ -1289,9 +1459,9 @@ def _build_summary_json(ctx: dict[str, Any]) -> dict[str, Any]:
             'name': 'AI热榜',
             'url': f'{BASE_URL}/',
             'models_workbench': f'{BASE_URL}/models/',
-            'description': '中文 AI 前沿大模型实时雷达、API 价格对比台（美元/人民币实时换算）与结构化导航站：每 6 小时自动更新大模型、AI 工具、AI Agent、API 提供商与行业新闻。',
+            'description': '中文 AI 前沿大模型实时雷达、API 价格对比台（美元/人民币实时换算）与结构化导航站：每日自动更新大模型、AI 工具、AI Agent、API 提供商与行业新闻。',
             'language': 'zh-CN',
-            'update_frequency': 'every_6_hours',
+            'update_frequency': 'daily',
             'llms_txt': f'{BASE_URL}/llms.txt',
             'llms_full_txt': f'{BASE_URL}/llms-full.txt',
             'models_live_json': f'{BASE_URL}/models-live.json',
@@ -1360,8 +1530,8 @@ def generate_llms_txt() -> str:
         seo = {}
 
     featured_tools = _select_featured_tools(tools, limit=24)
-    top_agents = sorted(agents, key=_agent_rank_key, reverse=True)
-    top_providers = providers
+    top_agents = _select_core_agents(agents)
+    top_providers = _rank_providers(providers)
     hot_news = _normalize_hot_items(hot_data, news_items, limit=10)
     scenarios = _build_scenario_recommendations(models_live, models_curated, usd_cny)
     recent_launches = _build_recent_launches(models_live, models_curated, usd_cny, limit=10)

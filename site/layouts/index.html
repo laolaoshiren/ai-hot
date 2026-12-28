@@ -18,7 +18,7 @@
 <!-- Hero Radar Banner -->
 <section class="hero-radar" aria-labelledby="home-hero-title">
     <div class="hero-meta-bar">
-        <span class="pill pill-brand"><span class="live-dot" aria-hidden="true"></span> 每 6 小时自动同步</span>
+        <span class="pill pill-brand"><span class="live-dot" aria-hidden="true"></span> 每日自动更新</span>
         {{ with $meta.last_update }}
         <span class="tabular">最近更新：<time datetime="{{ replace . " " "T" }}+08:00">{{ . }}</time></span>
         {{ end }}
@@ -411,7 +411,10 @@
                             </div>
                             {{ with .reason }}<p class="compact-row-sub">{{ . }}</p>{{ end }}
                         </div>
-                        {{ if .stars }}
+                        {{ $rSpd := float (or .stars_per_day 0) }}
+                        {{ if ge $rSpd 20.0 }}
+                        <span class="pill pill-vel tabular">⚡ +{{ printf "%.0f" $rSpd }}/天</span>
+                        {{ else if .stars }}
                         <span class="pill pill-success tabular">★ {{ if ge .stars 100000 }}{{ printf "%.0fK" (div (float .stars) 1000.0) }}{{ else if ge .stars 1000 }}{{ printf "%.1fK" (div (float .stars) 1000.0) }}{{ else }}{{ .stars }}{{ end }}</span>
                         {{ end }}
                     </div>

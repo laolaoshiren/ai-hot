@@ -281,20 +281,40 @@ def _build_curated_models_block(curated: dict) -> str:
     return '\n'.join(lines)
 
 
-def _build_featured_tools_block(tools_raw) -> str:
+def _is_stale_push(item: dict[str, Any], threshold_days: float = 180.0) -> bool:
+    dsp = item.get('days_since_push')
+    if dsp is not None:
+        try:
+            if float(dsp) > threshold_days:
+                return True
+        except (TypeError, ValueError):
+            pass
+    return str(item.get('activity_status') or '').lower() in {'cooling', 'archived'}
+
+
+def _is_archived_item(item: dict[str, Any]) -> bool:
+    return bool(item.get('is_archived')) or str(item.get('activity_status') or '').lower() == 'archived'
+
+
+def _build_featured_tools_block(tools_raw, agents_raw=None, providers_raw=None) -> str:
     tools = tools_raw.get('items') if isinstance(tools_raw, dict) else tools_raw
     if not isinstance(tools, list) or not tools:
         return ''
 
     def rank_key(t):
         is_dead = str(t.get('link_status') or '').lower() == 'dead'
+        is_archived = _is_archived_item(t)
         is_legacy = bool(t.get('legacy'))
         is_dir = bool(t.get('is_directory'))
+        is_stale = _is_stale_push(t)
         return (
             0 if is_dead else 1,
+            0 if is_archived else 1,
             0 if is_dir else 1,
             0 if is_legacy else 1,
-            int(t.get('heat_score') or t.get('score') or 0),
+            0 if is_stale else 1,
+            float(t.get('heat_score') or t.get('score') or 0),
+            float(t.get('stars_per_day') or 0),
             1 if t.get('featured') else 0,
             1 if t.get('trending') else 0,
             int(t.get('stars') or 0),
@@ -334,9 +354,72 @@ def _build_featured_tools_block(tools_raw) -> str:
         desc = _clean_text(t.get('description'), max_len=70)
         pricing = _clean_text(t.get('pricing'))
         entry = f'- [{name}]({url})：{desc}' if desc else f'- [{name}]({url})'
+        badges = []
         if pricing:
-            entry += f' · `{pricing}`'
+            badges.append(f'`{pricing}`')
+        spd = t.get('stars_per_day')
+        if spd is not None and not _is_archived_item(t):
+            try:
+                if float(spd) >= 10:
+                    badges.append(f'`⚡+{float(spd):.0f}★/天`')
+            except (TypeError, ValueError):
+                pass
+        if badges:
+            entry += ' · ' + ' '.join(badges)
         lines.append(entry)
+
+    # 动态附带核心高动量 Agent 与前沿模型原厂 Top 5 速览（数据存在时自动渲染）
+    agents = agents_raw.get('items') if isinstance(agents_raw, dict) else (agents_raw or [])
+    if isinstance(agents, list) and agents:
+        core_agents = [
+            a for a in agents
+            if isinstance(a, dict)
+            and a.get('name')
+            and str(a.get('link_status') or '').lower() != 'dead'
+            and not _is_archived_item(a)
+            and str(a.get('agent_role') or '').lower() != 'ecosystem'
+            and not _is_stale_push(a)
+        ]
+        core_agents.sort(
+            key=lambda a: (
+                float(a.get('rank_score') or 0),
+                float(a.get('stars_per_day') or 0),
+                int(a.get('stars') or 0),
+            ),
+            reverse=True,
+        )
+        if core_agents:
+            a_links = [
+                f'[{_clean_text(a["name"])}]({_clean_text(a.get("url") or f"{BASE_URL}/agents/")})'
+                for a in core_agents[:5]
+            ]
+            lines.extend(['', f'**🤖 核心高动量 Agent：** {" · ".join(a_links)}'])
+
+    providers = providers_raw.get('items') if isinstance(providers_raw, dict) else (providers_raw or [])
+    if isinstance(providers, list) and providers:
+        authors = [
+            p for p in providers
+            if isinstance(p, dict) and p.get('provider_kind') == 'model_author' and p.get('name')
+        ]
+        authors.sort(
+            key=lambda p: (
+                float(p.get('provider_score') or 0),
+                float(p.get('max_iq_180d') or 0),
+                int(p.get('model_count') or 0),
+            ),
+            reverse=True,
+        )
+        if authors:
+            p_links = []
+            for p in authors[:5]:
+                pname = _clean_text(p['name'])
+                or_slug = _clean_text(p.get('openrouter_slug') or '')
+                purl = f'{BASE_URL}/models/?provider={quote(or_slug, safe="-._~")}' if or_slug else _clean_text(p.get('url') or f'{BASE_URL}/providers/')
+                iq = p.get('max_iq_180d')
+                label = f'{pname} (IQ {iq})' if iq is not None else pname
+                p_links.append(f'[{label}]({purl})')
+            lines.extend(['', f'**🏆 前沿模型原厂 Top 5：** {" · ".join(p_links)}'])
+
     lines.extend(['', f'👉 [去网站看更多工具详情、对比和相关推荐 →]({BASE_URL}/tools/)'])
     return '\n'.join(lines)
 
@@ -367,12 +450,17 @@ def update_readme_links() -> str:
     daily = _load_json(DATA_DIR / 'daily.json', {})
     models_curated = _load_json(DATA_DIR / 'models_curated.json', {})
     tools = _load_json(DATA_DIR / 'tools.json', [])
+    agents = _load_json(DATA_DIR / 'agents.json', [])
+    providers = _load_json(DATA_DIR / 'providers.json', [])
     seo = _load_json(DATA_DIR / 'seo.json', {})
     items = hot.get('items') or hot.get('top_20') or hot.get('hot_list') or []
 
     meta = _load_json(META, {})
     last_update = meta.get('last_update') or datetime.now(SH_TZ).strftime('%Y-%m-%d %H:%M:%S')
     text = re.sub(r'🕐 \*\*最近更新\*\*：.*', f'🕐 **最近更新**：{last_update}', text)
+    text = re.sub(r'badge/更新频率-每\s*6\s*小时-', 'badge/更新频率-每日自动更新-', text)
+    text = re.sub(r'每\s*6\s*小时自动(?:同步|更新)', '每日自动更新', text)
+    text = re.sub(r'每\s*6\s*小时自动生成', '每日自动生成', text)
     text = _sync_counts(text)
 
     models_block = _build_curated_models_block(models_curated)
@@ -422,7 +510,7 @@ def update_readme_links() -> str:
     )
     text = _replace_section(text, r'## 📈 热度飙升', rising_block)
 
-    tools_block = _build_featured_tools_block(tools)
+    tools_block = _build_featured_tools_block(tools, agents, providers)
     if tools_block:
         text = _replace_section(text, r'## 🛠️ 值得先看的工具', tools_block)
 

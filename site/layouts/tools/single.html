@@ -126,10 +126,15 @@
                 {{ end }}
             </div>
             <div style="min-inline-size:0;flex:1">
+                {{ $act := or $tool.activity_status .Params.activity_status "" }}
+                {{ $isArch := or $tool.is_archived .Params.is_archived false }}
+                {{ if and (not $act) $isArch }}{{ $act = "archived" }}{{ end }}
+                {{ $spd := float (or $tool.stars_per_day .Params.stars_per_day 0) }}
                 <div class="flex-wrap-gap" style="margin-block-end:0.35rem">
                     {{ with $tool.category }}<span class="pill">{{ . }}</span>{{ end }}
-                    {{ if $tool.trending }}<span class="pill pill-brand">🔥 热门工具</span>{{ end }}
+                    {{ if or $isArch (eq $act "archived") }}<span class="pill pill-muted">📦 已归档</span>{{ else if eq $act "cooling" }}<span class="pill pill-muted">⏸ 更新放缓</span>{{ else if eq $act "hot" }}<span class="pill pill-brand">🔥 近期高热</span>{{ else if $tool.trending }}<span class="pill pill-brand">🔥 热门工具</span>{{ end }}
                     {{ with $tool.stars }}<span class="pill pill-info tabular">★ {{ if ge . 100000 }}{{ printf "%.0fK" (div (float .) 1000.0) }}{{ else if ge . 1000 }}{{ printf "%.1fK" (div (float .) 1000.0) }}{{ else }}{{ . }}{{ end }}</span>{{ end }}
+                    {{ if and (ge $spd 10.0) (not $isArch) (ne $act "archived") }}<span class="pill pill-vel tabular">⚡ +{{ printf "%.0f" $spd }}★/天</span>{{ end }}
                 </div>
                 <h1 class="tool-detail-h1">{{ $tool.name }}</h1>
                 <p style="margin-block-start:0.55rem;font-size:0.98rem;color:var(--ink-secondary);line-height:1.7">{{ $tool.description }}</p>
@@ -140,11 +145,20 @@
             {{ with $tool.url }}
             <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">访问官网 ↗</a>
             {{ end }}
+            {{ if and $tool.github_url (ne $tool.github_url ($tool.url | default "")) }}
+            <a href="{{ $tool.github_url }}" target="_blank" rel="noopener noreferrer" class="btn">GitHub ↗</a>
+            {{ end }}
             <a href="{{ $compareHref }}" class="btn">⚔️ 加入对比</a>
             <button type="button" class="btn btn-ghost" data-copy-link="current" data-copy-status="toolCopyStatus">📋 复制链接</button>
             <span id="toolCopyStatus" class="visually-hidden" aria-live="polite"></span>
         </div>
     </div>
+
+    {{ if or $isArch (eq $act "archived") }}
+    <div class="tool-archive-banner" role="note" style="margin-block-end:1.15rem;padding:0.8rem 1rem;border-radius:var(--radius-md);background:var(--amber-soft);border:1px solid var(--border-subtle);color:var(--ink-secondary);font-size:0.9rem;line-height:1.65">
+        📦 <strong>开源仓库已归档</strong>：该项目的 GitHub 仓库已标记为只读归档，建议优先评估下方活跃替代方案。
+    </div>
+    {{ end }}
 
     <!-- Key KPI Pills -->
     <div class="kpi-grid">
@@ -185,6 +199,19 @@
                     <th scope="row">价格与免费额度</th>
                     <td>{{ $tool.pricing | default "—" }}{{ with $tool.free_quota }}（免费额度：{{ . }}）{{ end }}</td>
                 </tr>
+                {{ if or $tool.stars (ne $tool.days_since_push nil) (ne .Params.days_since_push nil) }}
+                {{ $dspVal := $tool.days_since_push }}
+                {{ if eq $dspVal nil }}{{ $dspVal = .Params.days_since_push }}{{ end }}
+                <tr>
+                    <th scope="row">开源活跃度</th>
+                    <td class="tabular">
+                        {{ with $tool.stars }}GitHub ★ {{ if ge . 100000 }}{{ printf "%.0fK" (div (float .) 1000.0) }}{{ else if ge . 1000 }}{{ printf "%.1fK" (div (float .) 1000.0) }}{{ else }}{{ . }}{{ end }}{{ end }}
+                        {{ if ge $spd 10.0 }} · 增速 +{{ printf "%.0f" $spd }}★/天{{ end }}
+                        {{ if ne $dspVal nil }} · 最近更新 {{ printf "%.0f" (float $dspVal) }} 天前{{ end }}
+                        {{ if or $isArch (eq $act "archived") }}（已归档）{{ else if eq $act "cooling" }}（更新放缓）{{ else if eq $act "hot" }}（近期高热）{{ end }}
+                    </td>
+                </tr>
+                {{ end }}
                 {{ with $tool.use_cases }}
                 <tr>
                     <th scope="row">核心适用场景</th>
@@ -257,8 +284,21 @@
     {{ end }}
 </article>
 
-<!-- Related Tools in Same Category -->
-{{ $related := first 6 (where (where $tools "category" $tool.category) "id" "ne" $tool.id) }}
+<!-- Related Tools in Same Category (Active Momentum First) -->
+{{ $relatedRaw := where (where $tools "category" $tool.category) "id" "ne" $tool.id }}
+{{ $relatedWrapped := slice }}
+{{ range $relatedRaw }}
+    {{ if and (not .legacy) (not .is_archived) (ne (.activity_status | default "") "archived") }}
+        {{ $h := float (or .heat_score .score 0) }}
+        {{ $s := float (or .stars_per_day 0) }}
+        {{ $relatedWrapped = $relatedWrapped | append (dict "tool" . "skey" (add (mul $h 1000.0) $s)) }}
+    {{ end }}
+{{ end }}
+{{ $related := slice }}
+{{ range first 6 (sort $relatedWrapped "skey" "desc") }}
+    {{ $related = $related | append .tool }}
+{{ end }}
+{{ if eq (len $related) 0 }}{{ $related = first 6 $relatedRaw }}{{ end }}
 {{ if gt (len $related) 0 }}
 <section class="card" aria-labelledby="related-tools-h">
     <div class="card-head">

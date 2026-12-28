@@ -112,6 +112,31 @@ def _build_body(tool: dict, tools_by_id: dict) -> list:
         facts.append(f'- **定价方式**：{pricing}')
     if free_quota:
         facts.append(f'- **免费额度**：{free_quota}')
+    stars_val = tool.get('stars')
+    spd_val = tool.get('stars_per_day')
+    act_status = single_line(tool.get('activity_status') or '')
+    is_arch = bool(tool.get('is_archived'))
+    if stars_val:
+        try:
+            st_num = int(stars_val)
+        except (TypeError, ValueError):
+            st_num = 0
+        if st_num > 0:
+            oss_bits = [f'★ {st_num:,}']
+            if spd_val is not None:
+                try:
+                    spd_f = float(spd_val)
+                    if spd_f >= 10:
+                        oss_bits.append(f'近期增速 +{spd_f:.0f}★/天')
+                except (TypeError, ValueError):
+                    pass
+            if is_arch or act_status == 'archived':
+                oss_bits.append('仓库已归档')
+            elif act_status == 'hot':
+                oss_bits.append('近期高热')
+            elif act_status == 'cooling':
+                oss_bits.append('更新放缓')
+            facts.append(f'- **开源活跃度**：{" · ".join(oss_bits)}')
     if official_url:
         facts.append(f'- **官方网站**：[{official_url}]({official_url})')
     if tags:
@@ -202,6 +227,21 @@ def build_page(tool: dict, tools_by_id: dict = None, aliases: list = None) -> st
     ]
     if alias_paths:
         lines.append(f'aliases = {toml_array(alias_paths)}')
+    activity_status = single_line(tool.get('activity_status') or '')
+    is_archived = bool(tool.get('is_archived'))
+    if not activity_status and is_archived:
+        activity_status = 'archived'
+    try:
+        spd_num = round(float(tool.get('stars_per_day')), 2) if tool.get('stars_per_day') is not None else 0.0
+    except (TypeError, ValueError):
+        spd_num = 0.0
+    dsp_num = None
+    if tool.get('days_since_push') is not None:
+        try:
+            dsp_num = round(float(tool.get('days_since_push')), 1)
+        except (TypeError, ValueError):
+            dsp_num = None
+
     lines.extend([
         '',
         '[params]',
@@ -214,6 +254,13 @@ def build_page(tool: dict, tools_by_id: dict = None, aliases: list = None) -> st
         f'difficulty = {int(tool.get("difficulty", 0) or 0)}',
         f'trending = {str(bool(tool.get("trending"))).lower()}',
         f'featured = {str(bool(tool.get("featured"))).lower()}',
+        f'activity_status = "{esc(activity_status)}"',
+        f'is_archived = {str(is_archived).lower()}',
+        f'stars_per_day = {spd_num}',
+    ])
+    if dsp_num is not None:
+        lines.append(f'days_since_push = {dsp_num}')
+    lines.extend([
         f'use_cases = "{esc(single_line(tool.get("use_cases", "")))}"',
         f'score = {int(tool.get("score", 0) or 0)}',
         f'tags = {toml_array(tool.get("tags") or [])}',

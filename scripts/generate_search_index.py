@@ -37,7 +37,8 @@ SH_TZ = _common.SH_TZ
 FIELD_KEYS = {
     'tools': (
         'id', 'name', 'description', 'category', 'pricing', 'free_quota',
-        'tags', 'stars', 'url', 'heat_score', 'legacy',
+        'tags', 'stars', 'stars_per_day', 'url', 'heat_score', 'legacy',
+        'activity_status', 'is_archived',
     ),
     'models': ('name', 'display_name', 'author', 'pipeline_tag', 'url', 'likes'),
     'models_curated': (
@@ -45,10 +46,14 @@ FIELD_KEYS = {
         'freshness', 'tags', 'source', 'pricing_display', 'context_length',
         'in_usd', 'out_usd', 'iq', 'ca', 'is_open_weight', 'is_cn', 'has_free',
     ),
-    'agents': ('name', 'description', 'type', 'pricing', 'url', 'stars', 'rank_score'),
+    'agents': (
+        'name', 'description', 'type', 'pricing', 'url', 'stars',
+        'stars_per_day', 'rank_score', 'agent_role', 'activity_status', 'is_archived',
+    ),
     'providers': (
         'id', 'name', 'type', 'provider_kind', 'live_summary', 'url',
-        'pricing', 'models', 'latest_models',
+        'pricing', 'models', 'latest_models', 'provider_score', 'max_iq_180d',
+        'openrouter_slug',
     ),
     # 新闻列表页翻页与主题标签筛选均依赖这份索引，字段与模板输出对齐
     'news': ('id', 'title', 'title_zh', 'summary', 'source', 'published', 'url', 'ai_summary', 'tags'),
@@ -166,6 +171,63 @@ def compact_news(items):
     return records
 
 
+def _sort_tools_momentum(items: list) -> list:
+    valid = [x for x in items if isinstance(x, dict)]
+    return [
+        t for _, t in sorted(
+            enumerate(valid),
+            key=lambda pair: (
+                0 if str(pair[1].get('link_status') or '').lower() == 'dead' else 1,
+                0 if (pair[1].get('is_archived') or str(pair[1].get('activity_status') or '').lower() == 'archived') else 1,
+                0 if pair[1].get('legacy') else 1,
+                0 if pair[1].get('is_directory') else 1,
+                float(pair[1].get('heat_score') or pair[1].get('score') or 0),
+                float(pair[1].get('stars_per_day') or 0),
+                int(pair[1].get('stars') or 0),
+                -pair[0],
+            ),
+            reverse=True,
+        )
+    ]
+
+
+def _sort_agents_momentum(items: list) -> list:
+    valid = [x for x in items if isinstance(x, dict)]
+    return [
+        a for _, a in sorted(
+            enumerate(valid),
+            key=lambda pair: (
+                0 if str(pair[1].get('link_status') or '').lower() == 'dead' else 1,
+                0 if (pair[1].get('is_archived') or str(pair[1].get('activity_status') or '').lower() == 'archived') else 1,
+                float(pair[1].get('rank_score') or 0),
+                float(pair[1].get('stars_per_day') or 0),
+                int(pair[1].get('stars') or 0),
+                -pair[0],
+            ),
+            reverse=True,
+        )
+    ]
+
+
+def _sort_providers_momentum(items: list) -> list:
+    valid = [x for x in items if isinstance(x, dict)]
+    if not any(p.get('provider_score') is not None for p in valid):
+        return valid
+    return [
+        p for _, p in sorted(
+            enumerate(valid),
+            key=lambda pair: (
+                1 if str(pair[1].get('provider_kind') or '') in ('model_author', 'platform') else 0,
+                float(pair[1].get('provider_score') or 0),
+                float(pair[1].get('max_iq_180d') or 0),
+                int(pair[1].get('model_count') or 0),
+                -pair[0],
+            ),
+            reverse=True,
+        )
+    ]
+
+
 def generate_search_index() -> str:
     news_items = compact_news(load_items('news.json'))
     # 索引由前端异步加载，必须有个恒定上限：否则新闻累积会让它无限变大。
@@ -174,12 +236,12 @@ def generate_search_index() -> str:
 
     index = {
         'generated_at': datetime.now(SH_TZ).strftime('%Y-%m-%d %H:%M:%S'),
-        'tools': compact(load_items('tools.json'), FIELD_KEYS['tools']),
+        'tools': compact(_sort_tools_momentum(load_items('tools.json')), FIELD_KEYS['tools']),
         'models': compact(load_items('models.json'), FIELD_KEYS['models']),
         'models_curated': compact(load_items('models_curated.json'), FIELD_KEYS['models_curated']),
-        'agents': compact(load_items('agents.json'), FIELD_KEYS['agents']),
+        'agents': compact(_sort_agents_momentum(load_items('agents.json')), FIELD_KEYS['agents']),
         'providers': compact(
-            load_items('providers.json'),
+            _sort_providers_momentum(load_items('providers.json')),
             FIELD_KEYS['providers'],
             list_limits={'models': PROVIDER_MODELS_MAX_ITEMS, 'latest_models': PROVIDER_MODELS_MAX_ITEMS},
         ),

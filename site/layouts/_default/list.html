@@ -62,7 +62,7 @@
     <header class="page-hero mw-hero">
         <div class="page-hero-top">
             <h1>🧠 AI 前沿模型雷达与选型工作台</h1>
-            <span class="pill pill-brand" id="mwLiveBadge"><span class="live-dot" aria-hidden="true"></span> 每 6 小时自动同步</span>
+            <span class="pill pill-brand" id="mwLiveBadge"><span class="live-dot" aria-hidden="true"></span> 每日自动更新</span>
         </div>
         <p class="page-hero-desc">覆盖全球主流大模型实时 API 报价（美元 / 人民币实时换算）、Artificial Analysis 智能与编码基准、上下文窗口、开源权重与国内直连渠道——按真实开发场景 10 秒锁定最优模型。</p>
         <p class="mw-hero-note">旗舰排名基于 OpenRouter 实时数据 + Artificial Analysis 基准自动重算（不依赖人工维护），点击任意厂商可看该厂全系模型。</p>
@@ -500,13 +500,13 @@
     <section class="card mw-faq" id="models-faq" aria-labelledby="modelsFaqTitle">
         <div class="card-head">
             <h2 id="modelsFaqTitle" class="card-title">❓ 大模型选型与 API 价格常见问题</h2>
-            <span class="pill tabular">随榜单每 6 小时同步</span>
+            <span class="pill tabular">随榜单每日自动更新</span>
         </div>
 
         <details open>
             <summary>{{ now.Year }} 年最新大模型排行榜与综合最强模型是哪些？</summary>
             <div class="mw-faq-body">
-                <p>根据本站每 6 小时同步的 OpenRouter 实时数据与 Artificial Analysis 基准指数，当前综合第一梯队主力模型包括：
+                <p>根据本站每日自动同步的 OpenRouter 实时数据与 Artificial Analysis 基准指数，当前综合第一梯队主力模型包括：
                 {{ range $i, $m := $faqTop }}{{ if gt $i 0 }}、{{ end }}<strong>{{ $m.name }}</strong>（{{ $m.provider }}{{ with $m.meta }}，{{ . }}{{ end }}{{ with $m.iq }}，智能指数 {{ . }}{{ end }}）{{ end }}。可在上方工作台按「最强复杂推理」或「综合推荐」实时排序查看。</p>
             </div>
         </details>
@@ -624,14 +624,32 @@
     <p class="page-hero-desc">覆盖编程、对话、绘画、视频、办公与本地部署等全场景，按综合热度自动排序；点击任意工具查看优缺点、免费额度与替代方案评测。</p>
 </header>
 
-{{ $githubTools := where $allTools "stars" "ne" nil }}
-{{ $hotGithubTools := first 5 (sort $githubTools "stars" "desc") }}
+{{ $hotGhWrapped := slice }}
+{{ range $allTools }}
+    {{ $st := int (or .stars 0) }}
+    {{ $dspOk := true }}
+    {{ if ne .days_since_push nil }}
+        {{ if gt (float .days_since_push) 180.0 }}{{ $dspOk = false }}{{ end }}
+    {{ end }}
+    {{ $actSt := .activity_status | default "" }}
+    {{ if and (gt $st 0) (not .legacy) (not .is_archived) (not .is_directory) (ne $actSt "archived") $dspOk }}
+        {{ $spd := float (or .stars_per_day 0) }}
+        {{ $heat := float (or .heat_score .score 0) }}
+        {{ $mKey := add (mul $heat 1000000.0) (add (mul $spd 100.0) (div (float $st) 10000.0)) }}
+        {{ $hotGhWrapped = $hotGhWrapped | append (dict "tool" . "mkey" $mKey) }}
+    {{ end }}
+{{ end }}
+{{ $hotGithubTools := first 6 (sort $hotGhWrapped "mkey" "desc") }}
 {{ if gt (len $hotGithubTools) 0 }}
-<div class="hot-strip" aria-label="GitHub 热门开源工具">
-    <span class="pill pill-brand">🔥 GitHub 热门开源</span>
+<div class="hot-strip" aria-label="GitHub 高速增长开源工具">
+    <span class="pill pill-brand">🚀 GitHub 高速增长开源工具</span>
     {{ range $hotGithubTools }}
-    <a href="{{ relURL "/tools/" }}{{ .id }}/" class="chip">
-        {{ .name }} <span class="chip-count">★ {{ if ge .stars 100000 }}{{ printf "%.0fK" (div (float .stars) 1000.0) }}{{ else if ge .stars 1000 }}{{ printf "%.1fK" (div (float .stars) 1000.0) }}{{ else }}{{ .stars }}{{ end }}</span>
+    {{ $ht := .tool }}
+    {{ $hSpd := float (or $ht.stars_per_day 0) }}
+    <a href="{{ relURL "/tools/" }}{{ $ht.id }}/" class="chip">
+        {{ $ht.name }}
+        <span class="chip-count">★ {{ if ge $ht.stars 100000 }}{{ printf "%.0fK" (div (float $ht.stars) 1000.0) }}{{ else if ge $ht.stars 1000 }}{{ printf "%.1fK" (div (float $ht.stars) 1000.0) }}{{ else }}{{ $ht.stars }}{{ end }}</span>
+        {{ if ge $hSpd 10.0 }}<span class="chip-vel tabular">⚡ +{{ printf "%.0f" $hSpd }}/天</span>{{ end }}
     </a>
     {{ end }}
 </div>
@@ -646,17 +664,18 @@
         </div>
         <div class="chip-group" role="group" aria-label="快捷筛选">
             <button type="button" class="chip" data-dir-filter="all" aria-pressed="true">全部</button>
+            <button type="button" class="chip" data-dir-filter="hot" aria-pressed="false">🔥 近期高热</button>
             <button type="button" class="chip" data-dir-filter="free" aria-pressed="false">🎁 有免费额度</button>
             <button type="button" class="chip" data-dir-filter="opensource" aria-pressed="false">💻 开源项目</button>
-            <button type="button" class="chip" data-dir-filter="hot" aria-pressed="false">🔥 热门</button>
         </div>
         <label for="toolsSort" class="visually-hidden">工具排序方式</label>
         <select id="toolsSort" class="field-select" data-dir-sort>
-            <option value="default">热度优先（默认）</option>
-            <option value="stars">GitHub Stars ↓</option>
-            <option value="score">综合评分 ↓</option>
+            <option value="heat">🔥 综合热度</option>
+            <option value="spd">⚡ 增长最快</option>
+            <option value="stars">★ GitHub Stars</option>
         </select>
         <span class="filter-status tabular" data-dir-status aria-live="polite">当前显示 {{ len $allTools }} 项</span>
+        <span class="visually-hidden" role="status" data-dir-sort-status></span>
     </div>
     <div class="jump-strip" aria-label="按分类快速跳转">
         {{ range $cat := $orderedCats }}
@@ -671,11 +690,17 @@
 {{ range $cat := $orderedCats }}
 {{ $catTools := where $allTools "category" $cat.name }}
 {{ if gt (len $catTools) 0 }}
-{{ $sortedCatTools := $catTools }}
-{{ if eq (len (where $catTools "heat_score" "ne" nil)) (len $catTools) }}
-    {{ $sortedCatTools = sort $catTools "heat_score" "desc" }}
-{{ else if eq (len (where $catTools "score" "ne" nil)) (len $catTools) }}
-    {{ $sortedCatTools = sort $catTools "score" "desc" }}
+{{ $catWrapped := slice }}
+{{ range $catTools }}
+    {{ $hVal := float (or .heat_score .score 0) }}
+    {{ $spdVal := float (or .stars_per_day 0) }}
+    {{ $stVal := float (or .stars 0) }}
+    {{ $sKey := add (mul $hVal 1000000.0) (add (mul $spdVal 100.0) (div $stVal 10000.0)) }}
+    {{ $catWrapped = $catWrapped | append (dict "tool" . "skey" $sKey) }}
+{{ end }}
+{{ $sortedCatTools := slice }}
+{{ range sort $catWrapped "skey" "desc" }}
+    {{ $sortedCatTools = $sortedCatTools | append .tool }}
 {{ end }}
 <section class="card dir-section" id="cat-{{ $cat.name }}" data-dir-section>
     <div class="card-head">
@@ -687,19 +712,28 @@
         {{ $toolIcon := or $t.icon $t.emoji $cat.emoji "🛠️" }}
         {{ $pricingStr := printf "%v %v" ($t.pricing | default "") ($t.free_quota | default "") }}
         {{ $hasFree := or (in $pricingStr "免费") (in (lower $pricingStr) "free") }}
-        {{ $isOpen := or (in $pricingStr "开源") (in (lower ($t.url | default "")) "github.com") (gt ($t.stars | default 0) 0) }}
+        {{ $isOpen := or (in $pricingStr "开源") (in (lower ($t.url | default "")) "github.com") (ne ($t.github_url | default "") "") (gt (int (or $t.stars 0)) 0) }}
         {{ $searchBlob := printf "%s %s %s %s %s %s" $t.name $t.description $t.category ($t.pricing | default "") ($t.free_quota | default "") (delimit ($t.tags | default (slice)) " ") }}
         {{ $heatVal := or $t.heat_score $t.score 0 }}
-        <article class="entity-card{{ if $t.legacy }} is-legacy{{ end }}"
+        {{ $spd := float (or $t.stars_per_day 0) }}
+        {{ $act := $t.activity_status | default "" }}
+        {{ if and (not $act) $t.is_archived }}{{ $act = "archived" }}{{ end }}
+        {{ $isArch := or $t.is_archived (eq $act "archived") }}
+        {{ $isHot := or (eq $act "hot") (and $t.trending (not $t.legacy) (not $isArch) (ne $act "cooling")) }}
+        {{ $isMuted := or $t.legacy $isArch }}
+        <article class="entity-card tool-card{{ if $isMuted }} is-legacy{{ end }}"
                  data-dir-item
                  data-idx="{{ $idx }}"
                  data-name="{{ $t.name }}"
                  data-free="{{ if $hasFree }}1{{ else }}0{{ end }}"
                  data-opensource="{{ if $isOpen }}1{{ else }}0{{ end }}"
-                 data-hot="{{ if $t.trending }}1{{ else }}0{{ end }}"
+                 data-hot="{{ if $isHot }}1{{ else }}0{{ end }}"
                  data-legacy="{{ if $t.legacy }}1{{ else }}0{{ end }}"
                  data-stars="{{ $t.stars | default 0 }}"
+                 data-heat="{{ $heatVal }}"
                  data-score="{{ $heatVal }}"
+                 data-spd="{{ printf "%.2f" $spd }}"
+                 data-activity="{{ $act }}"
                  data-search="{{ $searchBlob }}">
             <div class="entity-head">
                 <div class="entity-avatar">
@@ -712,9 +746,9 @@
                 </div>
                 <div class="entity-title-wrap">
                     <h3 class="entity-name"><a href="{{ relURL "/tools/" }}{{ $t.id }}/">{{ $t.name }}</a></h3>
-                    <div class="entity-sub">{{ $t.category }}{{ with $t.stars }} · ★ {{ if ge . 100000 }}{{ printf "%.0fK" (div (float .) 1000.0) }}{{ else if ge . 1000 }}{{ printf "%.1fK" (div (float .) 1000.0) }}{{ else }}{{ . }}{{ end }}{{ end }}</div>
+                    <div class="entity-sub tabular">{{ $t.category }}{{ with $t.stars }} · ★ {{ if ge . 100000 }}{{ printf "%.0fK" (div (float .) 1000.0) }}{{ else if ge . 1000 }}{{ printf "%.1fK" (div (float .) 1000.0) }}{{ else }}{{ . }}{{ end }}{{ end }}{{ if and (ge $spd 10.0) (lt $spd 30.0) (not $isArch) }} <span class="vel-inline">· ⚡+{{ printf "%.0f" $spd }}/天</span>{{ end }}</div>
                 </div>
-                {{ if $t.legacy }}<span class="pill pill-muted">经典</span>{{ else if $t.trending }}<span class="pill pill-brand">热门</span>{{ end }}
+                {{ if $isArch }}<span class="pill pill-muted">📦 已归档</span>{{ else if $t.legacy }}<span class="pill pill-muted">经典</span>{{ else if eq $act "cooling" }}<span class="pill pill-muted">⏸ 更新放缓</span>{{ else if and (eq $act "hot") (ge $spd 30.0) }}<span class="pill pill-vel tabular">⚡ +{{ printf "%.0f" $spd }}★/天</span>{{ else if eq $act "hot" }}<span class="pill pill-brand">🔥 近期高热</span>{{ else if ge $spd 30.0 }}<span class="pill pill-vel tabular">⚡ +{{ printf "%.0f" $spd }}★/天</span>{{ else if $t.trending }}<span class="pill pill-brand">热门</span>{{ end }}
             </div>
             <p class="entity-desc">{{ $t.description }}</p>
             <div class="entity-tags">
@@ -754,26 +788,39 @@
 {{ end }}
 {{ $hasAgentRank := and (gt (len $allAgents) 0) (eq (len (where $allAgents "rank_score" "ne" nil)) (len $allAgents)) }}
 
+{{ $coreAgentCount := 0 }}
+{{ $ecoAgentCount := 0 }}
+{{ $hotAgentWrapped := slice }}
+{{ range $allAgents }}
+    {{ $r := .agent_role | default "core" }}
+    {{ if eq $r "ecosystem" }}{{ $ecoAgentCount = add $ecoAgentCount 1 }}{{ else }}{{ $coreAgentCount = add $coreAgentCount 1 }}{{ end }}
+    {{ $actSt := .activity_status | default "" }}
+    {{ if and (ne $r "ecosystem") (not .is_archived) (ne $actSt "archived") }}
+        {{ $rk := float (or .rank_score .stars 0) }}
+        {{ $spd := float (or .stars_per_day 0) }}
+        {{ $mKey := add (mul $rk 1000.0) $spd }}
+        {{ $hotAgentWrapped = $hotAgentWrapped | append (dict "agent" . "mkey" $mKey) }}
+    {{ end }}
+{{ end }}
+{{ $hotTopAgents := first 6 (sort $hotAgentWrapped "mkey" "desc") }}
+
 <header class="page-hero">
     <div class="page-hero-top">
         <h1>🤖 AI Agent 导航 <span class="pill pill-brand tabular">{{ len $allAgents }} 个项目</span></h1>
     </div>
-    <p class="page-hero-desc">按任务类型聚合编程、自动化、浏览器、研究与多智能体旗舰，综合商业产品热度与 GitHub Stars 实时排序，快速锁定真正好用的 Agent。</p>
+    <p class="page-hero-desc">按任务类型聚合编程、自动化、浏览器、研究与多智能体旗舰，结合实时动量增速、活跃度衰减与社区讨论度自动排序，区分核心 Agent 与配套生态工具。</p>
 </header>
 
-{{ $hotTopAgents := slice }}
-{{ if $hasAgentRank }}
-    {{ $hotTopAgents = first 6 (sort $allAgents "rank_score" "desc") }}
-{{ else }}
-    {{ $hotTopAgents = first 6 (sort (where $allAgents "stars" "ne" nil) "stars" "desc") }}
-{{ end }}
 {{ if gt (len $hotTopAgents) 0 }}
 <div class="hot-strip" aria-label="热门旗舰 Agent">
-    <span class="pill pill-brand">🔥 旗舰热榜 Agent</span>
+    <span class="pill pill-brand">🚀 旗舰高动量 Agent</span>
     {{ range $hotTopAgents }}
-    <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="chip">
-        {{ .name }}
-        {{ if .stars }}<span class="chip-count">★ {{ if ge .stars 100000 }}{{ printf "%.0fK" (div (float .stars) 1000.0) }}{{ else if ge .stars 1000 }}{{ printf "%.1fK" (div (float .stars) 1000.0) }}{{ else }}{{ .stars }}{{ end }}</span>{{ else if .featured_flagship }}<span class="chip-count">旗舰</span>{{ end }}
+    {{ $ha := .agent }}
+    {{ $haSpd := float (or $ha.stars_per_day 0) }}
+    <a href="{{ $ha.url }}" target="_blank" rel="noopener noreferrer" class="chip">
+        {{ $ha.name }}
+        {{ if $ha.stars }}<span class="chip-count">★ {{ if ge $ha.stars 100000 }}{{ printf "%.0fK" (div (float $ha.stars) 1000.0) }}{{ else if ge $ha.stars 1000 }}{{ printf "%.1fK" (div (float $ha.stars) 1000.0) }}{{ else }}{{ $ha.stars }}{{ end }}</span>{{ else if $ha.featured_flagship }}<span class="chip-count">旗舰</span>{{ end }}
+        {{ if ge $haSpd 20.0 }}<span class="chip-vel tabular">⚡ +{{ printf "%.0f" $haSpd }}/天</span>{{ end }}
     </a>
     {{ end }}
 </div>
@@ -784,24 +831,32 @@
         <div class="filter-search-wrap">
             <svg class="filter-search-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <label for="agentsSearch" class="visually-hidden">筛选 AI Agent 名称、类型或简介</label>
-            <input id="agentsSearch" type="search" class="field-input" placeholder="筛选 Agent 名称、用途（如 Claude Code、MCP、浏览器…）" data-dir-search>
+            <input id="agentsSearch" type="search" class="field-input" placeholder="筛选 Agent 名称、用途（如 Claude Code、OpenCode、MCP、浏览器…）" data-dir-search>
         </div>
-        <div class="chip-group" role="group" aria-label="快捷筛选">
-            <button type="button" class="chip" data-dir-filter="all" aria-pressed="true">全部</button>
+        <div class="chip-group" role="group" aria-label="按角色筛选 Agent">
+            <button type="button" class="chip is-active" data-dir-role="all" aria-pressed="true">全部 <span class="chip-count">{{ len $allAgents }}</span></button>
+            <button type="button" class="chip" data-dir-role="core" aria-pressed="false">🎯 仅看核心 Agent{{ if gt $coreAgentCount 0 }} <span class="chip-count">{{ $coreAgentCount }}</span>{{ end }}</button>
+            <button type="button" class="chip" data-dir-role="ecosystem" aria-pressed="false">🧩 技能与生态{{ if gt $ecoAgentCount 0 }} <span class="chip-count">{{ $ecoAgentCount }}</span>{{ end }}</button>
+        </div>
+        <label for="agentsSort" class="visually-hidden">Agent 排序方式</label>
+        <select id="agentsSort" class="field-select" data-dir-sort>
+            <option value="rank">🔥 综合动量</option>
+            <option value="spd">⚡ 增长最快</option>
+            <option value="stars">★ GitHub Stars</option>
+            <option value="name">名称 A-Z</option>
+        </select>
+        <span class="filter-status tabular" data-dir-status aria-live="polite">当前显示 {{ len $allAgents }} 项</span>
+        <span class="visually-hidden" role="status" data-dir-sort-status></span>
+    </div>
+    <div class="filter-row">
+        <div class="chip-group" role="group" aria-label="按任务类型快捷筛选">
+            <button type="button" class="chip" data-dir-filter="all" aria-pressed="true">全部分类</button>
             <button type="button" class="chip" data-dir-filter="编程 Agent" aria-pressed="false">🛠️ 编程</button>
             <button type="button" class="chip" data-dir-filter="自动化 Agent" aria-pressed="false">⚡ 自动化</button>
             <button type="button" class="chip" data-dir-filter="浏览器 Agent" aria-pressed="false">🌐 浏览器</button>
             <button type="button" class="chip" data-dir-filter="多 Agent" aria-pressed="false">👥 多 Agent</button>
-            <button type="button" class="chip" data-dir-filter="hot" aria-pressed="false">🔥 热门</button>
+            <button type="button" class="chip" data-dir-filter="hot" aria-pressed="false">🔥 近期高热</button>
         </div>
-        <label for="agentsSort" class="visually-hidden">Agent 排序方式</label>
-        <select id="agentsSort" class="field-select" data-dir-sort>
-            <option value="default">综合热度（默认）</option>
-            <option value="stars">GitHub Stars ↓</option>
-            <option value="hot">热门优先</option>
-            <option value="name">名称 A-Z</option>
-        </select>
-        <span class="filter-status tabular" data-dir-status aria-live="polite">当前显示 {{ len $allAgents }} 项</span>
     </div>
     <div class="jump-strip" aria-label="按类型快速跳转">
         {{ range $type := $orderedTypes }}
@@ -818,9 +873,17 @@
 {{ $emoji := index $types $type | default "🤖" }}
 {{ $agents := where $allAgents "type" $type }}
 {{ if gt (len $agents) 0 }}
-{{ $sortedAgents := sort $agents "stars" "desc" }}
-{{ if eq (len (where $agents "rank_score" "ne" nil)) (len $agents) }}
-    {{ $sortedAgents = sort $agents "rank_score" "desc" }}
+{{ $agentWrapped := slice }}
+{{ range $agents }}
+    {{ $rk := float (or .rank_score .stars 0) }}
+    {{ $spd := float (or .stars_per_day 0) }}
+    {{ $st := float (or .stars 0) }}
+    {{ $sKey := add (mul $rk 10000.0) (add (mul $spd 10.0) (div $st 100000.0)) }}
+    {{ $agentWrapped = $agentWrapped | append (dict "agent" . "skey" $sKey) }}
+{{ end }}
+{{ $sortedAgents := slice }}
+{{ range sort $agentWrapped "skey" "desc" }}
+    {{ $sortedAgents = $sortedAgents | append .agent }}
 {{ end }}
 <section class="card dir-section" id="agent-{{ $type }}" data-dir-section>
     <div class="card-head">
@@ -830,15 +893,25 @@
         {{ range $idx, $a := $sortedAgents }}
         {{ $toolIconUrl := $a.icon_url }}
         {{ $toolIcon := or $a.icon $a.emoji $emoji "🤖" }}
-        {{ $searchBlob := printf "%s %s %s %s" $a.name $a.description $a.type ($a.pricing | default "") }}
-        <article class="entity-card"
+        {{ $rankVal := float (or $a.rank_score $a.stars 0) }}
+        {{ $spd := float (or $a.stars_per_day 0) }}
+        {{ $role := $a.agent_role | default "core" }}
+        {{ $act := $a.activity_status | default "" }}
+        {{ if and (not $act) $a.is_archived }}{{ $act = "archived" }}{{ end }}
+        {{ $isArch := or $a.is_archived (eq $act "archived") }}
+        {{ $isHot := or (eq $act "hot") (and (or $a.trending $a.featured_flagship) (not $isArch) (ne $act "cooling")) }}
+        {{ $searchBlob := printf "%s %s %s %s %s" $a.name $a.description $a.type ($a.pricing | default "") (cond (eq $role "ecosystem") "生态工具 技能" "核心") }}
+        <article class="entity-card agent-card{{ if $isArch }} is-legacy{{ end }}"
                  data-dir-item
                  data-idx="{{ $idx }}"
                  data-name="{{ $a.name }}"
                  data-type="{{ $a.type }}"
-                 data-hot="{{ if or $a.trending $a.featured_flagship }}1{{ else }}0{{ end }}"
+                 data-role="{{ $role }}"
+                 data-activity="{{ $act }}"
+                 data-hot="{{ if $isHot }}1{{ else }}0{{ end }}"
                  data-stars="{{ $a.stars | default 0 }}"
-                 data-rank="{{ or $a.rank_score $a.stars 0 }}"
+                 data-rank="{{ printf "%.0f" $rankVal }}"
+                 data-spd="{{ printf "%.2f" $spd }}"
                  data-search="{{ $searchBlob }}">
             <div class="entity-head">
                 <div class="entity-avatar">
@@ -853,12 +926,15 @@
                     <h3 class="entity-name"><a href="{{ $a.url }}" target="_blank" rel="noopener noreferrer">{{ $a.name }}</a></h3>
                     <div class="entity-sub tabular">{{ $a.type }}{{ if $a.stars }} · ★ {{ if ge $a.stars 100000 }}{{ printf "%.0fK" (div (float $a.stars) 1000.0) }}{{ else if ge $a.stars 1000 }}{{ printf "%.1fK" (div (float $a.stars) 1000.0) }}{{ else }}{{ $a.stars }}{{ end }}{{ else if $a.featured_flagship }} · 商业旗舰{{ end }}</div>
                 </div>
-                {{ if $a.featured_flagship }}<span class="pill pill-brand">旗舰</span>{{ else if $a.trending }}<span class="pill pill-brand">热门</span>{{ end }}
+                {{ if $isArch }}<span class="pill pill-muted">📦 已归档</span>{{ else if eq $act "cooling" }}<span class="pill pill-muted">⏸ 更新放缓</span>{{ else if eq $role "ecosystem" }}<span class="pill pill-purple">生态工具</span>{{ else if $a.featured_flagship }}<span class="pill pill-brand">旗舰</span>{{ else if eq $act "hot" }}<span class="pill pill-brand">🔥 近期高热</span>{{ else if $a.trending }}<span class="pill pill-brand">热门</span>{{ end }}
             </div>
             <p class="entity-desc">{{ $a.description }}</p>
             <div class="entity-tags">
-                {{ with $a.free_quota }}<span class="pill pill-success">{{ . }}</span>{{ end }}
                 {{ if $a.stars }}<span class="pill pill-info tabular">★ {{ if ge $a.stars 100000 }}{{ printf "%.0fK" (div (float $a.stars) 1000.0) }}{{ else if ge $a.stars 1000 }}{{ printf "%.1fK" (div (float $a.stars) 1000.0) }}{{ else }}{{ $a.stars }}{{ end }}</span>{{ end }}
+                {{ if and (ge $spd 20.0) (not $isArch) }}<span class="pill pill-vel tabular">⚡ +{{ printf "%.0f" $spd }}/天</span>{{ end }}
+                {{ if and (eq $act "hot") (or $a.featured_flagship (eq $role "ecosystem")) (lt $spd 20.0) (not $isArch) }}<span class="pill pill-brand">🔥 近期高热</span>{{ end }}
+                {{ if and (eq $role "ecosystem") (or $isArch (eq $act "cooling")) }}<span class="pill pill-purple">生态工具</span>{{ end }}
+                {{ with $a.free_quota }}<span class="pill pill-success">{{ . }}</span>{{ end }}
             </div>
             <div class="entity-foot">
                 <span class="entity-price">{{ $a.pricing | default "开源" }}</span>
@@ -1129,23 +1205,102 @@
 <!-- ==================== AI 提供商 (/providers/) ==================== -->
 {{ else if in $slug "/providers/" }}
 {{ $allProviders := hugo.Data.providers }}
-{{ $authors := where $allProviders "provider_kind" "model_author" }}
-{{ $platforms := where $allProviders "provider_kind" "platform" }}
+{{ $authorsRaw := where $allProviders "provider_kind" "model_author" }}
+{{ $platformsRaw := where $allProviders "provider_kind" "platform" }}
 {{ $others := where (where $allProviders "provider_kind" "ne" "model_author") "provider_kind" "ne" "platform" }}
+
+{{/* 按 provider_score 降序排列模型原厂（缺失时回退至 model_count 降序） */}}
+{{ $authorsWrapped := slice }}
+{{ range $i, $p := $authorsRaw }}
+    {{ $ps := float (or $p.provider_score 0) }}
+    {{ $mc := float (or $p.model_count 0) }}
+    {{ $key := add $mc (div (sub 1000.0 (float $i)) 10000.0) }}
+    {{ if gt $ps 0.0 }}
+        {{ $key = add (mul $ps 100000.0) $mc }}
+    {{ end }}
+    {{ $authorsWrapped = $authorsWrapped | append (dict "p" $p "skey" $key) }}
+{{ end }}
+{{ $authors := slice }}
+{{ range sort $authorsWrapped "skey" "desc" }}
+    {{ $authors = $authors | append .p }}
+{{ end }}
+
+{{/* 按 provider_score 降序排列平台（缺失时回退至 affiliate / 原始顺序） */}}
+{{ $platWrapped := slice }}
+{{ range $i, $p := $platformsRaw }}
+    {{ $ps := float (or $p.provider_score 0) }}
+    {{ $aff := 0.0 }}{{ if $p.affiliate }}{{ $aff = 1.0 }}{{ end }}
+    {{ $key := add (mul $ps 100000.0) (add (mul $aff 1000.0) (sub 1000.0 (float $i))) }}
+    {{ $platWrapped = $platWrapped | append (dict "p" $p "skey" $key) }}
+{{ end }}
+{{ $platforms := slice }}
+{{ range sort $platWrapped "skey" "desc" }}
+    {{ $platforms = $platforms | append .p }}
+{{ end }}
+
+{{ $chinaChannelSpecs := slice
+    (dict "id" "zenmux" "fallbackName" "ZenMux" "fallbackUrl" "https://zenmux.ai/invite/16U6FF" "badge" "海外旗舰直连" "desc" "国内一站式直连 Claude / GPT / Gemini / DeepSeek，免费体验额度上手零门槛")
+    (dict "id" "siliconflow" "fallbackName" "硅基流动 SiliconFlow" "fallbackUrl" "https://cloud.siliconflow.cn/i/Ngl1oB14" "badge" "国产与开源首选" "desc" "DeepSeek / Qwen / GLM / Kimi 高性价比推理直连，含新人免费额度")
+    (dict "id" "volcengine" "fallbackName" "火山引擎 Volcengine" "fallbackUrl" "https://volcengine.com/L/A3Cm9GB_3J4/" "badge" "企业级低延迟" "desc" "字节 Seed / 豆包与主流开源模型高并发企业托管，合规稳定")
+    (dict "id" "xiaomi" "fallbackName" "小米 MiMo 开放平台" "fallbackUrl" "https://platform.xiaomimimo.com?ref=A3JKSD" "badge" "原厂高速 API" "desc" "小米 MiMo 原厂多模态与轻量化推理高速接口")
+    (dict "id" "openrouter" "fallbackName" "OpenRouter" "fallbackUrl" "https://openrouter.ai" "badge" "全球 300+ 路由" "desc" "全球 300+ 活跃模型统一 OpenAI 接口与实时报价源")
+}}
+{{ $domesticIds := slice "zenmux" "siliconflow" "volcengine" "xiaomi" "alibaba" "aliyun-bailian" "dashscope" "modelscope" "baidu" "tencent" "zhipu" "moonshot" "deepseek" "minimax" "stepfun" "inclusionai" "bytedance" }}
 
 <header class="page-hero">
     <div class="page-hero-top">
         <h1>🏢 AI 模型与 API 提供商 <span class="pill pill-brand tabular">{{ len $allProviders }} 家</span></h1>
+        <a href="{{ relURL "/models/" }}" class="btn btn-sm">🧠 模型选型与比价台 →</a>
     </div>
-    <p class="page-hero-desc">清晰区分「模型作者」与「聚合/云平台」：选作者看一线模型上新节奏，选平台看多模型路由、计费灵活性与国内直连体验。</p>
+    <p class="page-hero-desc">清晰区分「前沿模型原厂」与「聚合/云与高速推理平台」：原厂榜按近 180 天基准实力与上新自动排序，一键下钻查看该厂全系模型实时报价。</p>
 </header>
+
+<!-- 🇨🇳 国内直连与高性价比 API 通道 (Protected Partner URLs Preserved Verbatim) -->
+<section class="card card-accent providers-highlight" id="china-direct-strip" aria-labelledby="providersChinaTitle">
+    <div class="card-head" style="margin-block-end:0.65rem">
+        <h2 id="providersChinaTitle" class="card-title">🇨🇳 国内直连与高性价比 API 通道</h2>
+        <span class="pill pill-brand">免代理 · OpenAI SDK 兼容</span>
+    </div>
+    <div class="mw-partners-grid">
+        {{ range $cs := $chinaChannelSpecs }}
+        {{ $pm := where $allProviders "id" $cs.id }}
+        {{ $pUrl := $cs.fallbackUrl }}
+        {{ $pName := $cs.fallbackName }}
+        {{ $pIcon := "" }}
+        {{ if gt (len $pm) 0 }}
+            {{ $rec := index $pm 0 }}
+            {{ if $rec.url }}{{ $pUrl = $rec.url }}{{ end }}
+            {{ if $rec.name }}{{ $pName = $rec.name }}{{ end }}
+            {{ $pIcon = or $rec.icon_url $rec.logo_url }}
+        {{ end }}
+        <a href="{{ $pUrl }}" target="_blank" rel="noopener noreferrer" class="mw-partner-card">
+            <div class="entity-head">
+                <div class="entity-avatar" style="inline-size:34px;block-size:34px;border-radius:8px">
+                    {{ if $pIcon }}
+                    <img src="{{ $pIcon }}" alt="" width="34" height="34" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                    <span class="entity-avatar-fallback" hidden aria-hidden="true">⚡</span>
+                    {{ else }}
+                    <span class="entity-avatar-fallback" aria-hidden="true">⚡</span>
+                    {{ end }}
+                </div>
+                <div class="entity-title-wrap">
+                    <div class="entity-name">{{ $pName }}</div>
+                    <span class="pill pill-brand">{{ $cs.badge }}</span>
+                </div>
+                <span style="color:var(--ink-muted)" aria-hidden="true">↗</span>
+            </div>
+            <p class="mw-partner-desc">{{ $cs.desc }}</p>
+        </a>
+        {{ end }}
+    </div>
+</section>
 
 <div class="filter-toolbar" data-dir-scope="providers">
     <div class="filter-row">
         <div class="chip-group" role="group" aria-label="提供商类型切换">
             <button type="button" class="chip is-active" data-dir-tab="all" aria-pressed="true">全部 <span class="chip-count">{{ len $allProviders }}</span></button>
-            <button type="button" class="chip" data-dir-tab="model_author" aria-pressed="false">🧠 模型作者 <span class="chip-count">{{ len $authors }}</span></button>
-            <button type="button" class="chip" data-dir-tab="platform" aria-pressed="false">🏗️ 聚合 / 云平台 <span class="chip-count">{{ len $platforms }}</span></button>
+            <button type="button" class="chip" data-dir-tab="model_author" aria-pressed="false">🏆 模型原厂 <span class="chip-count">{{ len $authors }}</span></button>
+            <button type="button" class="chip" data-dir-tab="platform" aria-pressed="false">☁️ 聚合 / 云平台 <span class="chip-count">{{ len $platforms }}</span></button>
             {{ if gt (len $others) 0 }}
             <button type="button" class="chip" data-dir-tab="other" aria-pressed="false">🌐 更多生态 <span class="chip-count">{{ len $others }}</span></button>
             {{ end }}
@@ -1156,11 +1311,11 @@
         <div class="filter-search-wrap">
             <svg class="filter-search-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <label for="providersSearch" class="visually-hidden">搜索提供商名称或支持的模型</label>
-            <input id="providersSearch" type="search" class="field-input" placeholder="搜索提供商名称、模型名（如 DeepSeek、MiMo、硅基流动…）" data-dir-search>
+            <input id="providersSearch" type="search" class="field-input" placeholder="搜索提供商名称、旗舰模型（如 Anthropic、DeepSeek、MiMo、硅基流动…）" data-dir-search>
         </div>
         <div class="chip-group" role="group" aria-label="地区与接口筛选">
             <button type="button" class="chip" data-dir-filter="all" aria-pressed="true">全部</button>
-            <button type="button" class="chip" data-dir-filter="domestic" aria-pressed="false">🇨🇳 国产</button>
+            <button type="button" class="chip" data-dir-filter="domestic" aria-pressed="false">🇨🇳 国产/直连</button>
             <button type="button" class="chip" data-dir-filter="global" aria-pressed="false">🌍 国际</button>
             <button type="button" class="chip" data-dir-filter="api" aria-pressed="false">⚡ 支持 API</button>
         </div>
@@ -1168,9 +1323,9 @@
 </div>
 
 {{ $providerGroups := slice
-    (dict "id" "provider-authors" "kind" "model_author" "title" "🧠 模型作者型提供商" "subtitle" "一线大模型原厂，重点关注最新模型发布节奏与模态覆盖。" "items" $authors)
-    (dict "id" "provider-platforms" "kind" "platform" "title" "🏗️ 聚合 / 云平台型提供商" "subtitle" "一站式多模型 API 路由、国内直连加速与企业云托管平台。" "items" $platforms)
-    (dict "id" "provider-others" "kind" "other" "title" "🌐 更多模型实验室与生态" "subtitle" "海外垂直模型实验室、推理加速与开放模型生态。" "items" $others) }}
+    (dict "id" "provider-authors" "kind" "model_author" "title" "🏆 前沿模型原厂实力榜（按近180天基准与上新自动排序）" "subtitle" "基于 Artificial Analysis 智能/编码基准、近 90/180 天发新节奏与活跃模型覆盖度动态重算，点击即可查看该厂全系模型。" "items" $authors)
+    (dict "id" "provider-platforms" "kind" "platform" "title" "☁️ API 聚合、云厂商与高速推理平台" "subtitle" "一站式多模型路由、国内直连加速、企业级云托管与极速推理引擎平台。" "items" $platforms)
+    (dict "id" "provider-others" "kind" "other" "title" "🌐 更多模型实验室与生态" "subtitle" "海外垂直模型实验室、历史模型归档与开放模型生态。" "items" $others) }}
 
 {{ range $grp := $providerGroups }}
 {{ if gt (len $grp.items) 0 }}
@@ -1184,14 +1339,19 @@
         {{ $providerIcon := or $p.icon_url $p.logo_url }}
         {{ $modelsList := or $p.latest_models $p.models }}
         {{ $typeStr := $p.type | default "" }}
-        {{ $isDomestic := or (in $typeStr "国产") (in $typeStr "云平台") }}
-        {{ $searchBlob := printf "%s %s %s %s %s" $p.name $typeStr ($p.live_summary | default "") ($p.pricing | default "") (delimit ($modelsList | default (slice)) " ") }}
-        <article class="entity-card"
+        {{ $isDomestic := or (in $typeStr "国产") (in $typeStr "国内") (in $typeStr "直连") (in $domesticIds ($p.id | default "")) }}
+        {{ $maxIq := float (or $p.max_iq_180d 0) }}
+        {{ $maxCa := float (or $p.max_ca_180d 0) }}
+        {{ $l90 := int (or $p.launches_90d 0) }}
+        {{ $orSlug := $p.openrouter_slug | default "" }}
+        {{ $searchBlob := printf "%s %s %s %s %s %s" $p.name $typeStr ($p.best_model_name | default "") ($p.live_summary | default "") ($p.pricing | default "") (delimit ($modelsList | default (slice)) " ") }}
+        <article class="entity-card provider-card"
                  data-dir-item
                  data-idx="{{ $idx }}"
                  data-name="{{ $p.name }}"
                  data-region="{{ if $isDomestic }}domestic{{ else }}global{{ end }}"
                  data-api="{{ if $p.api }}1{{ else }}0{{ end }}"
+                 data-score="{{ printf "%.2f" (float (or $p.provider_score 0)) }}"
                  data-search="{{ $searchBlob }}">
             <div class="entity-head">
                 <div class="entity-avatar">
@@ -1204,10 +1364,20 @@
                 </div>
                 <div class="entity-title-wrap">
                     <h3 class="entity-name"><a href="{{ $p.url }}" target="_blank" rel="noopener noreferrer">{{ $p.name }}</a></h3>
-                    <div class="entity-sub tabular">{{ $p.type }}{{ with $p.last_updated }} · 更新 {{ . }}{{ end }}</div>
+                    <div class="entity-sub tabular">{{ $p.type }}{{ with (or $p.latest_launch_date $p.last_updated) }} · 上新 {{ . }}{{ end }}</div>
                 </div>
                 {{ if $p.model_count }}<span class="pill pill-info tabular">{{ $p.model_count }} 模型</span>{{ end }}
             </div>
+            {{ with $p.best_model_name }}
+            <div class="provider-flagship">代表旗舰：<strong>{{ . }}</strong></div>
+            {{ end }}
+            {{ if or (gt $maxIq 0.0) (gt $maxCa 0.0) (gt $l90 0) }}
+            <div class="entity-tags">
+                {{ if gt $maxIq 0.0 }}<span class="pill pill-brand tabular">🧠 最高 IQ {{ printf "%.0f" $maxIq }}</span>{{ end }}
+                {{ if gt $maxCa 0.0 }}<span class="pill pill-info tabular">💻 Coding {{ printf "%.0f" $maxCa }}</span>{{ end }}
+                {{ if gt $l90 0 }}<span class="pill pill-success tabular">✨ 近90天发新 {{ $l90 }}</span>{{ end }}
+            </div>
+            {{ end }}
             <p class="entity-desc">{{ with $p.live_summary }}{{ . }}{{ else }}{{ $p.pricing }}{{ end }}</p>
             {{ with $modelsList }}
             <div class="entity-tags">
@@ -1222,7 +1392,12 @@
             <div class="entity-foot">
                 <span class="entity-price">{{ $p.pricing | default "按量计费" }}</span>
                 <div class="entity-actions">
+                    {{ if $orSlug }}
+                    <a href="{{ relURL "/models/" }}?provider={{ $orSlug | urlquery }}" class="entity-action-link entity-action-primary">查看全系模型 →</a>
+                    <a href="{{ $p.url }}" target="_blank" rel="noopener noreferrer" class="entity-action-link" aria-label="访问 {{ $p.name }} 官网">官网 ↗</a>
+                    {{ else }}
                     <a href="{{ $p.url }}" target="_blank" rel="noopener noreferrer" class="entity-action-link entity-action-primary" aria-label="访问 {{ $p.name }} 官网">前往平台 ↗</a>
+                    {{ end }}
                 </div>
             </div>
         </article>
