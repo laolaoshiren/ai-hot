@@ -17,6 +17,7 @@ TOOLS_PATH = os.path.join(DATA_DIR, "tools.json")
 AGENTS_PATH = os.path.join(DATA_DIR, "agents.json")
 MODELS_PATH = os.path.join(DATA_DIR, "models.json")
 CURATED_MODELS_PATH = os.path.join(DATA_DIR, "models_curated.json")
+MODELS_LIVE_PATH = os.path.join(os.path.dirname(__file__), "..", "site", "static", "models-live.json")
 DEFAULT_WINDOWS = (7, 14, 30)
 
 NOISY_MODEL_TERMS = (
@@ -208,7 +209,9 @@ def score_model_candidate(item: Dict[str, Any]) -> float:
     if age is not None:
         age_factor = max(0.4, min(1.6, window_days / max(age, 1.0)))
     openrouter_bonus = 180.0 if item.get("openrouter_available") else 0.0
-    return (likes * 1.5 + math.sqrt(downloads + 1) * 2.5 + openrouter_bonus) * age_factor
+    bench_bonus = (float(item.get("iq") or 0) * 18.0) + (float(item.get("ca") or 0) * 14.0)
+    mainstream_bonus = 450.0 if item.get("mainstream_provider") else 0.0
+    return (likes * 1.5 + math.sqrt(downloads + 1) * 2.5 + openrouter_bonus + bench_bonus + mainstream_bonus) * age_factor
 
 
 def clean_intro(text: str, limit: int = 44) -> str:
@@ -325,7 +328,7 @@ def normalize_project(item: Dict[str, Any], now_dt: datetime, preferred_days: in
 
 
 def normalize_tool(item: Dict[str, Any], now_dt: datetime, preferred_days: int) -> Optional[Dict[str, Any]]:
-    if item.get("link_status") == "dead":
+    if item.get("link_status") == "dead" or item.get("legacy") or item.get("is_directory"):
         return None
     created = item.get("added_at") or item.get("created_at") or item.get("collected_at")
     age = age_days(created, now_dt)
@@ -413,6 +416,9 @@ def normalize_model(item: Dict[str, Any], now_dt: datetime, preferred_days: int)
             if not any(keyword in haystack for keyword in MAINSTREAM_MODEL_KEYWORDS):
                 return None
 
+    or_prefix = url.split("openrouter.ai/", 1)[1].split("/", 1)[0].lower() if "openrouter.ai/" in url else ""
+    is_mainstream = (author in MAINSTREAM_MODEL_AUTHORS) or (or_prefix in MAINSTREAM_MODEL_AUTHORS)
+
     return {
         "id": item.get("id") or re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"),
         "name": name,
@@ -425,8 +431,46 @@ def normalize_model(item: Dict[str, Any], now_dt: datetime, preferred_days: int)
         "created_at": created,
         "window_days": window,
         "openrouter_available": is_openrouter,
+        "mainstream_provider": is_mainstream,
+        "iq": item.get("iq"),
+        "ca": item.get("ca"),
         "score": 0,
     }
+
+
+def _convert_live_models_to_candidates(live_models: Optional[List[Dict[str, Any]]]) -> List[Dict[str, Any]]:
+    converted: List[Dict[str, Any]] = []
+    for row in (live_models or []):
+        mid = str(row.get("id") or "").strip()
+        name = str(row.get("n") or "").strip()
+        date_str = str(row.get("d") or "").strip()
+        if not mid or not name or not date_str:
+            continue
+        pl = str(row.get("pl") or row.get("p") or "").strip()
+        ctx = int(row.get("ctx") or 0)
+        ctx_label = f"{round(ctx / 1_000_000)}M 上下文" if ctx >= 1_000_000 else (f"{ctx // 1000}K 上下文" if ctx >= 1000 else "")
+        in_p = row.get("in")
+        out_p = row.get("out")
+        if in_p == 0 and out_p == 0:
+            price_label = "免费可用"
+        elif in_p is not None and out_p is not None:
+            price_label = f"API ${in_p}/${out_p}/1M"
+        else:
+            price_label = ""
+        badges = [x for x in (ctx_label, price_label) if x]
+        why = f"{pl} 新发布主力模型" + (f"（{'，'.join(badges)}）" if badges else "")
+        converted.append({
+            "id": re.sub(r"[^a-z0-9]+", "-", mid.split("/")[-1].lower()).strip("-"),
+            "name": name,
+            "url": f"https://openrouter.ai/{mid}",
+            "provider": pl,
+            "source": "openrouter",
+            "freshness": date_str,
+            "why": why,
+            "iq": row.get("iq"),
+            "ca": row.get("ca"),
+        })
+    return converted
 
 
 def dedupe_items(items: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -451,10 +495,17 @@ def build_rising_candidates(
     display_limit: int = 5,
     now_iso: Optional[str] = None,
     curated_models: Optional[List[Dict[str, Any]]] = None,
+    live_models: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     now_dt = parse_dt(now_iso) if now_iso else datetime.now().astimezone()
     if now_dt is None:
         now_dt = datetime.now().astimezone()
+
+    live_candidates = _convert_live_models_to_candidates(live_models)
+    curated_urls = {str(x.get("url") or "") for x in (curated_models or [])}
+    merged_models = list(models) + list(curated_models or []) + [
+        m for m in live_candidates if m["url"] not in curated_urls
+    ]
 
     candidates: List[Dict[str, Any]] = []
     for row in projects:
@@ -472,7 +523,7 @@ def build_rising_candidates(
         if item:
             item["score"] = score_github_candidate(item)
             candidates.append(item)
-    for row in list(models) + list(curated_models or []):
+    for row in merged_models:
         item = normalize_model(row, now_dt, preferred_days)
         if item:
             item["score"] = score_model_candidate(item)
@@ -518,7 +569,7 @@ def build_rising_candidates(
             return pool
 
         if kind == "model":
-            for row in list(curated_models or []) + list(models):
+            for row in list(curated_models or []) + live_candidates + list(models):
                 url = str(row.get("url") or "")
                 name = row.get("display_name") or row.get("name") or ""
                 if not name or not url or any(t in f"{name} {url}".lower() for t in NOISY_MODEL_TERMS):
@@ -540,7 +591,9 @@ def build_rising_candidates(
                     "likes": likes or (1000 if is_or else 0),
                     "created_at": created,
                     "openrouter_available": is_or,
-                    "score": (likes + (2000 if is_or else 0)),
+                    "iq": row.get("iq"),
+                    "ca": row.get("ca"),
+                    "score": (likes + (2000 if is_or else 0) + float(row.get("iq") or 0) * 30),
                     "window_days": active_window,
                 })
             pool.sort(key=lambda x: (x.get("created_at", "")[:10], x.get("score", 0)), reverse=True)
@@ -573,9 +626,10 @@ def build_rising_candidates(
 
         if kind == "tool":
             for row in tools:
-                if row.get("link_status") == "dead":
+                if row.get("link_status") == "dead" or row.get("legacy") or row.get("is_directory"):
                     continue
-                if not (row.get("trending") or row.get("featured")):
+                heat = int(row.get("heat_score") or row.get("score") or 50)
+                if not (row.get("trending") or row.get("featured") or heat >= 78):
                     continue
                 pool.append({
                     "id": row.get("id"),
@@ -584,7 +638,7 @@ def build_rising_candidates(
                     "description": row.get("description") or "",
                     "type": "tool",
                     "stars": int(row.get("stars") or 0),
-                    "score": int(row.get("score") or 50) + (30 if row.get("trending") else 0),
+                    "score": heat + (20 if row.get("trending") else 0),
                     "window_days": active_window,
                 })
             pool.sort(key=lambda x: (x.get("score", 0), x.get("stars", 0)), reverse=True)
@@ -634,28 +688,34 @@ def build_rising_candidates(
             preferred = fb[0] if fb else None
         try_add(preferred, max_per_type=2)
 
-    # 2. 按热度分补满 display_limit，同类型上限 2 条保持多元
+    # 2. 按热度分补满 display_limit，保持每厂商最多 1 条模型且同类型上限 2 条
     for item in filtered:
         if len(final_items) >= display_limit:
             break
-        try_add(item, max_per_type=2)
+        try_add(item, max_per_type=2, unique_provider=True)
 
-    # 3. 若 30 天窗口内仍不足 display_limit，从新鲜候选之外的近期高热池按多元顺序兜底补齐 5 条
+    # 3. 若活跃窗口内仍不足 display_limit，先跨窗口从多维高热池补齐（严格保持 unique_provider=True）
     if len(final_items) < display_limit:
-        for item in filtered:
+        for item in candidates:
             if len(final_items) >= display_limit:
                 break
-            try_add(item, max_per_type=display_limit, unique_provider=False)
+            try_add(item, max_per_type=2, unique_provider=True)
 
     if len(final_items) < display_limit:
-        for kind in ("model", "project", "agent", "tool"):
+        for kind in ("model", "tool", "project", "agent"):
             for item in fallback_pool(kind):
                 if len(final_items) >= display_limit:
                     break
-                if try_add(item, max_per_type=2):
+                if try_add(item, max_per_type=2, unique_provider=True):
                     break
             if len(final_items) >= display_limit:
                 break
+
+    if len(final_items) < display_limit:
+        for item in candidates:
+            if len(final_items) >= display_limit:
+                break
+            try_add(item, max_per_type=display_limit, unique_provider=True)
 
     final_items = with_reason(final_items[:display_limit])
 
@@ -674,6 +734,8 @@ def generate_rising(preferred_days: int = 7, candidate_limit: int = 12, display_
     models = load_json(MODELS_PATH)
     curated_raw = load_json(CURATED_MODELS_PATH)
     curated_models = curated_raw.get("items", []) if isinstance(curated_raw, dict) else []
+    live_raw = load_json(MODELS_LIVE_PATH)
+    live_models = live_raw.get("models", []) if isinstance(live_raw, dict) else []
 
     rising = build_rising_candidates(
         projects=projects,
@@ -681,6 +743,7 @@ def generate_rising(preferred_days: int = 7, candidate_limit: int = 12, display_
         agents=agents,
         models=models,
         curated_models=curated_models,
+        live_models=live_models,
         preferred_days=preferred_days,
         candidate_limit=candidate_limit,
         display_limit=display_limit,

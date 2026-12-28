@@ -1,6 +1,9 @@
 {
-  "updated_at": "2026-12-28T21:10:22.967722",
-  "total": 36,
+  "updated_at": "2026-12-29T06:12:08.621654",
+  "usd_cny": 7.25,
+  "total_clean": 337,
+  "new_30d_count": 26,
+  "total": 37,
   "categories": [
     {
       "id": "top",
@@ -12,7 +15,7 @@
       "id": "coding",
       "name": "💻 编程最强模型",
       "subtitle": "写代码、改代码、做 Agent 开发最常用的一批模型",
-      "count": 4
+      "count": 5
     },
     {
       "id": "multimodal",
@@ -62,6 +65,21 @@
         "图像",
         "音频"
       ],
+      "model_id": "openai/gpt-6.3-astra",
+      "in_usd": 8,
+      "out_usd": 40,
+      "cache_read_usd": 0.4,
+      "max_output": 128000,
+      "iq": 61,
+      "ca": 55,
+      "is_open_weight": false,
+      "is_cn": false,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
+      ],
       "context_length": 1050000,
       "pricing_display": "$8 / $40 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64"
@@ -80,6 +98,21 @@
         "多模态",
         "文本",
         "图像"
+      ],
+      "model_id": "anthropic/claude-opus-5.6",
+      "in_usd": 4,
+      "out_usd": 20,
+      "cache_read_usd": 0.2,
+      "max_output": 128000,
+      "iq": 65,
+      "ca": 60,
+      "is_open_weight": false,
+      "is_cn": false,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
       ],
       "context_length": 1000000,
       "pricing_display": "$4 / $20 per 1M",
@@ -101,6 +134,21 @@
         "图像",
         "视频"
       ],
+      "model_id": "google/gemini-helium",
+      "in_usd": 1.5,
+      "out_usd": 7.5,
+      "cache_read_usd": 0.075,
+      "max_output": 65536,
+      "iq": 55,
+      "ca": 50,
+      "is_open_weight": false,
+      "is_cn": false,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
+      ],
       "context_length": 1048576,
       "pricing_display": "$1.5 / $7.5 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=google.com&sz=64"
@@ -119,6 +167,21 @@
         "多模态",
         "文本",
         "图像"
+      ],
+      "model_id": "deepseek/deepseek-v4.1-flash-1214",
+      "in_usd": 0.02,
+      "out_usd": 0.1,
+      "cache_read_usd": 0.018,
+      "max_output": 943718,
+      "iq": 40,
+      "ca": 49,
+      "is_open_weight": true,
+      "is_cn": true,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
       ],
       "context_length": 1048576,
       "pricing_display": "$0.02 / $0.1 per 1M",
@@ -140,6 +203,21 @@
         "图像",
         "视频"
       ],
+      "model_id": "qwen/qwen4-max",
+      "in_usd": 1.425,
+      "out_usd": 4.275,
+      "cache_read_usd": 0.0713,
+      "max_output": 131072,
+      "iq": 39,
+      "ca": null,
+      "is_open_weight": false,
+      "is_cn": true,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
+      ],
       "context_length": 1000000,
       "pricing_display": "$1.42 / $4.27 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=qwenlm.github.io&sz=64"
@@ -159,6 +237,21 @@
         "文本",
         "图像",
         "视频"
+      ],
+      "model_id": "z-ai/glm-5.4",
+      "in_usd": 1.4,
+      "out_usd": 4.4,
+      "cache_read_usd": 0.26,
+      "max_output": 943718,
+      "iq": 37,
+      "ca": null,
+      "is_open_weight": true,
+      "is_cn": true,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
       ],
       "context_length": 1048576,
       "pricing_display": "$1.4 / $4.4 per 1M",
@@ -180,6 +273,21 @@
         "图像",
         "视频"
       ],
+      "model_id": "minimax/minimax-m4",
+      "in_usd": 0.8,
+      "out_usd": 3.1,
+      "cache_read_usd": 0.05,
+      "max_output": 524288,
+      "iq": 43,
+      "ca": null,
+      "is_open_weight": false,
+      "is_cn": true,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
+      ],
       "context_length": 1048576,
       "pricing_display": "$0.8 / $3.1 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=minimax.io&sz=64"
@@ -198,6 +306,21 @@
         "多模态",
         "文本",
         "图像"
+      ],
+      "model_id": "x-ai/grok-4.7",
+      "in_usd": 2,
+      "out_usd": 6,
+      "cache_read_usd": 0.5,
+      "max_output": 450000,
+      "iq": 34,
+      "ca": 42,
+      "is_open_weight": false,
+      "is_cn": false,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
       ],
       "context_length": 500000,
       "pricing_display": "$2 / $6 per 1M",
@@ -218,6 +341,21 @@
         "文本",
         "图像"
       ],
+      "model_id": "anthropic/claude-sonnet-5.6",
+      "in_usd": 2,
+      "out_usd": 10,
+      "cache_read_usd": 0.1,
+      "max_output": 128000,
+      "iq": 59,
+      "ca": 57,
+      "is_open_weight": false,
+      "is_cn": false,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
+      ],
       "context_length": 1000000,
       "pricing_display": "$2 / $10 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=anthropic.com&sz=64"
@@ -225,56 +363,138 @@
     {
       "category": "coding",
       "source": "OpenRouter",
-      "name": "GPT-6.2 Astra Pro",
-      "provider": "OpenAI",
-      "url": "https://openrouter.ai/openai/gpt-6.2-astra-pro",
-      "freshness": "2026-11-17",
-      "badge": "重度编码",
-      "why": "OpenAI 最新 Pro 推理线，适合高难度架构设计与复杂工程重构（1.1M 上下文，API $8 / $40 per 1M）",
-      "meta": "1.1M 上下文",
+      "name": "Gemini 4 Neon",
+      "provider": "Google",
+      "url": "https://openrouter.ai/google/gemini-4-neon",
+      "freshness": "2026-11-18",
+      "badge": "谷歌编码主力",
+      "why": "Google 编码与 Agent 基准领先线，长上下文多文件重构表现出色（1M 上下文，API $3 / $15 per 1M）",
+      "meta": "1M 上下文",
       "tags": [
         "多模态",
         "文本",
-        "图像"
+        "图像",
+        "视频"
       ],
-      "context_length": 1050000,
-      "pricing_display": "$8 / $40 per 1M",
-      "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64"
+      "model_id": "google/gemini-4-neon",
+      "in_usd": 3,
+      "out_usd": 15,
+      "cache_read_usd": 0.15,
+      "max_output": 943718,
+      "iq": 59,
+      "ca": 59,
+      "is_open_weight": false,
+      "is_cn": false,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
+      ],
+      "context_length": 1048576,
+      "pricing_display": "$3 / $15 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=google.com&sz=64"
     },
     {
       "category": "coding",
       "source": "OpenRouter",
-      "name": "Kimi K2.7 Code",
+      "name": "Kimi K3.1 Pro",
       "provider": "MoonshotAI",
-      "url": "https://openrouter.ai/moonshotai/kimi-k2.7-code",
-      "freshness": "2026-06-12",
-      "badge": "Kimi 编程线",
-      "why": "月之暗面面向代码生成与 Agent 工程优化的专用主力线（262K 上下文，API $0.63 / $3.5 per 1M）",
-      "meta": "262K 上下文",
+      "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
+      "freshness": "2026-10-23",
+      "badge": "Kimi 编程主力",
+      "why": "月之暗面长上下文代码生成与 Agent 工程主力线，开源开放权重友好（1M 上下文，API $0.3 / $8 per 1M）",
+      "meta": "1M 上下文",
+      "tags": [
+        "多模态",
+        "文本",
+        "图像",
+        "视频"
+      ],
+      "model_id": "moonshotai/kimi-k3.1-pro",
+      "in_usd": 0.3,
+      "out_usd": 8,
+      "cache_read_usd": 0.15,
+      "max_output": 943718,
+      "iq": 43,
+      "ca": 49,
+      "is_open_weight": true,
+      "is_cn": true,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
+      ],
+      "context_length": 1048576,
+      "pricing_display": "$0.3 / $8 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=moonshot.cn&sz=64"
+    },
+    {
+      "category": "coding",
+      "source": "OpenRouter",
+      "name": "Mistral 5 Flash",
+      "provider": "Mistral",
+      "url": "https://openrouter.ai/mistralai/mistral-5-flash",
+      "freshness": "2026-12-17",
+      "badge": "高性价比编码",
+      "why": "Mistral 最新高性价比开源权重编码主力，Agent 工具调用与响应速度俱佳（1M 上下文，API $0.084 / $0.24 per 1M）",
+      "meta": "1M 上下文",
       "tags": [
         "多模态",
         "文本",
         "图像"
       ],
-      "context_length": 262144,
-      "pricing_display": "$0.63 / $3.5 per 1M",
-      "icon_url": "https://www.google.com/s2/favicons?domain=moonshot.cn&sz=64"
+      "model_id": "mistralai/mistral-5-flash",
+      "in_usd": 0.084,
+      "out_usd": 0.24,
+      "cache_read_usd": 0.01,
+      "max_output": 262144,
+      "iq": 37,
+      "ca": 47,
+      "is_open_weight": true,
+      "is_cn": false,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
+      ],
+      "context_length": 1048576,
+      "pricing_display": "$0.084 / $0.24 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=mistral.ai&sz=64"
     },
     {
       "category": "coding",
       "source": "HuggingFace",
-      "name": "Qwen3-Coder-Next",
+      "name": "Qwen3.8-27B",
       "provider": "Qwen",
-      "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
-      "freshness": "2026-01-30",
-      "badge": "开源代码旗舰",
-      "why": "开源社区实用度与关注度领先的代码大模型，适合本地与私有化部署（HF 1,317 赞，2026-01 开源）",
-      "meta": "❤️ 1317",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "freshness": "2026-08-05",
+      "badge": "开源代码主力",
+      "why": "开源社区近期高关注的可自部署代码与推理主力，适合本地与私有化编码环境（HF 8,612 赞，2026-08 开源）",
+      "meta": "❤️ 8612",
       "pricing_display": "开源免费",
       "tags": [
-        "文本",
+        "多模态",
         "开源"
       ],
+      "model_id": "qwen/qwen3.8-27b",
+      "in_usd": 0.06,
+      "out_usd": 1.96,
+      "cache_read_usd": 0.059,
+      "max_output": 235929,
+      "iq": null,
+      "ca": null,
+      "is_open_weight": true,
+      "is_cn": true,
+      "has_free": true,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
+      ],
+      "context_length": 1024000,
       "icon_url": "https://huggingface.co/Qwen.png"
     },
     {
@@ -293,6 +513,21 @@
         "图像",
         "视频"
       ],
+      "model_id": "meta/muse-glimmer-1.5",
+      "in_usd": 0.3,
+      "out_usd": 1.2,
+      "cache_read_usd": 0.04,
+      "max_output": 943718,
+      "iq": 31,
+      "ca": 36,
+      "is_open_weight": true,
+      "is_cn": false,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
+      ],
       "context_length": 1048576,
       "pricing_display": "$0.3 / $1.2 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=ai.meta.com&sz=64"
@@ -300,22 +535,70 @@
     {
       "category": "multimodal",
       "source": "OpenRouter",
-      "name": "GLM 5V Turbo",
-      "provider": "Z.ai",
-      "url": "https://openrouter.ai/z-ai/glm-5v-turbo",
-      "freshness": "2026-04-01",
-      "badge": "视觉国产主力",
-      "why": "智谱视觉多模态专用线，擅长图表解析、GUI 理解与多图推理（202K 上下文，API $1.2 / $4 per 1M）",
-      "meta": "202K 上下文",
+      "name": "Gemini Omni 1.2 Flash",
+      "provider": "Google",
+      "url": "https://openrouter.ai/google/gemini-omni-1.2-flash",
+      "freshness": "2026-11-05",
+      "badge": "原生全模态交互",
+      "why": "Google 原生全模态旗舰线，支持图文视频多模态输入与实时视频输出（131K 上下文，API $1.5 / $9 per 1M）",
+      "meta": "131K 上下文",
       "tags": [
         "多模态",
         "文本",
         "图像",
         "视频"
       ],
-      "context_length": 202752,
-      "pricing_display": "$1.2 / $4 per 1M",
-      "icon_url": "https://www.google.com/s2/favicons?domain=z.ai&sz=64"
+      "model_id": "google/gemini-omni-1.2-flash",
+      "in_usd": 1.5,
+      "out_usd": 9,
+      "cache_read_usd": null,
+      "max_output": 65536,
+      "iq": null,
+      "ca": null,
+      "is_open_weight": false,
+      "is_cn": false,
+      "has_free": false,
+      "caps": [
+        "reasoning"
+      ],
+      "context_length": 131072,
+      "pricing_display": "$1.5 / $9 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=google.com&sz=64"
+    },
+    {
+      "category": "multimodal",
+      "source": "OpenRouter",
+      "name": "Qwen3.8 Omni Flash",
+      "provider": "Qwen",
+      "url": "https://openrouter.ai/qwen/qwen3.8-omni-flash",
+      "freshness": "2026-09-21",
+      "badge": "通义全模态主力",
+      "why": "通义千问原生全模态理解线，原生覆盖文本、图像、音频与视频多源输入（1M 上下文，API $0.15 / $0.47 per 1M）",
+      "meta": "1M 上下文",
+      "tags": [
+        "多模态",
+        "文本",
+        "图像",
+        "视频"
+      ],
+      "model_id": "qwen/qwen3.8-omni-flash",
+      "in_usd": 0.15,
+      "out_usd": 0.47,
+      "cache_read_usd": 0.016,
+      "max_output": 131072,
+      "iq": null,
+      "ca": null,
+      "is_open_weight": false,
+      "is_cn": true,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
+      ],
+      "context_length": 1000000,
+      "pricing_display": "$0.15 / $0.47 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=qwenlm.github.io&sz=64"
     },
     {
       "category": "multimodal",
@@ -332,23 +615,23 @@
         "多模态",
         "开源"
       ],
-      "icon_url": "https://huggingface.co/google.png"
-    },
-    {
-      "category": "multimodal",
-      "source": "HuggingFace",
-      "name": "sam3",
-      "provider": "facebook",
-      "url": "https://huggingface.co/facebook/sam3",
-      "freshness": "2025-11-07",
-      "badge": "具身与空间智能",
-      "why": "具身智能与空间感知方向高关注开源代表模型（HF 9,699 赞，2025-11 开源）",
-      "meta": "❤️ 9699",
-      "pricing_display": "开源免费",
-      "tags": [
-        "开源"
+      "model_id": "google/gemma-4-31b-it",
+      "in_usd": 0.2,
+      "out_usd": 0.4,
+      "cache_read_usd": null,
+      "max_output": 16384,
+      "iq": null,
+      "ca": null,
+      "is_open_weight": true,
+      "is_cn": false,
+      "has_free": true,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
       ],
-      "icon_url": "https://huggingface.co/facebook.png"
+      "context_length": 262144,
+      "icon_url": "https://huggingface.co/google.png"
     },
     {
       "category": "image",
@@ -364,6 +647,20 @@
         "多模态",
         "文本",
         "图像"
+      ],
+      "model_id": "google/gemini-nano-banana-3",
+      "in_usd": 1.5,
+      "out_usd": 7.5,
+      "cache_read_usd": null,
+      "max_output": 65536,
+      "iq": null,
+      "ca": null,
+      "is_open_weight": false,
+      "is_cn": false,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools"
       ],
       "context_length": 131072,
       "pricing_display": "$1.5 / $7.5 per 1M",
@@ -384,6 +681,20 @@
         "文本",
         "图像"
       ],
+      "model_id": "openai/gpt-5.4-image-2",
+      "in_usd": 8,
+      "out_usd": 15,
+      "cache_read_usd": 2,
+      "max_output": 128000,
+      "iq": null,
+      "ca": null,
+      "is_open_weight": false,
+      "is_cn": false,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "structured_outputs"
+      ],
       "context_length": 272000,
       "pricing_display": "$8 / $15 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=openai.com&sz=64"
@@ -403,6 +714,17 @@
         "图像编辑",
         "开源"
       ],
+      "model_id": "black-forest-labs/flux-3-image-klein-comfy",
+      "in_usd": null,
+      "out_usd": null,
+      "cache_read_usd": null,
+      "max_output": null,
+      "iq": null,
+      "ca": null,
+      "is_open_weight": true,
+      "is_cn": false,
+      "has_free": true,
+      "caps": [],
       "icon_url": "https://huggingface.co/black-forest-labs.png"
     },
     {
@@ -420,6 +742,17 @@
         "图像生成",
         "开源"
       ],
+      "model_id": "Qwen/Qwen-Image-2.1",
+      "in_usd": null,
+      "out_usd": null,
+      "cache_read_usd": null,
+      "max_output": null,
+      "iq": null,
+      "ca": null,
+      "is_open_weight": true,
+      "is_cn": true,
+      "has_free": true,
+      "caps": [],
       "icon_url": "https://huggingface.co/Qwen.png"
     },
     {
@@ -436,6 +769,17 @@
         "视频生成",
         "原生音频"
       ],
+      "model_id": "",
+      "in_usd": null,
+      "out_usd": null,
+      "cache_read_usd": null,
+      "max_output": null,
+      "iq": null,
+      "ca": null,
+      "is_open_weight": false,
+      "is_cn": true,
+      "has_free": false,
+      "caps": [],
       "pricing_display": "官网体验 / API",
       "icon_url": "https://www.google.com/s2/favicons?domain=seed.bytedance.com&sz=64"
     },
@@ -453,6 +797,17 @@
         "视频生成",
         "原生音频"
       ],
+      "model_id": "",
+      "in_usd": null,
+      "out_usd": null,
+      "cache_read_usd": null,
+      "max_output": null,
+      "iq": null,
+      "ca": null,
+      "is_open_weight": false,
+      "is_cn": true,
+      "has_free": true,
+      "caps": [],
       "pricing_display": "每日免费额度 + 订阅",
       "icon_url": "https://www.google.com/s2/favicons?domain=kling.ai&sz=64"
     },
@@ -469,6 +824,17 @@
       "tags": [
         "视频生成"
       ],
+      "model_id": "",
+      "in_usd": null,
+      "out_usd": null,
+      "cache_read_usd": null,
+      "max_output": null,
+      "iq": null,
+      "ca": null,
+      "is_open_weight": false,
+      "is_cn": false,
+      "has_free": false,
+      "caps": [],
       "pricing_display": "订阅制",
       "icon_url": "https://www.google.com/s2/favicons?domain=runway.com&sz=64"
     },
@@ -487,6 +853,17 @@
         "视频生成",
         "开源"
       ],
+      "model_id": "Lightricks/LTX-2.5",
+      "in_usd": null,
+      "out_usd": null,
+      "cache_read_usd": null,
+      "max_output": null,
+      "iq": null,
+      "ca": null,
+      "is_open_weight": true,
+      "is_cn": false,
+      "has_free": true,
+      "caps": [],
       "icon_url": "https://huggingface.co/Lightricks.png"
     },
     {
@@ -504,6 +881,22 @@
         "多模态",
         "开源"
       ],
+      "model_id": "qwen/qwen4-35b-a3b",
+      "in_usd": 0.02,
+      "out_usd": 0.15,
+      "cache_read_usd": null,
+      "max_output": 65536,
+      "iq": 24,
+      "ca": null,
+      "is_open_weight": true,
+      "is_cn": true,
+      "has_free": true,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
+      ],
+      "context_length": 1048576,
       "icon_url": "https://huggingface.co/Qwen.png"
     },
     {
@@ -521,41 +914,84 @@
         "多模态",
         "开源"
       ],
+      "model_id": "moonshotai/kimi-k3.1-pro",
+      "in_usd": 0.3,
+      "out_usd": 8,
+      "cache_read_usd": 0.15,
+      "max_output": 943718,
+      "iq": 43,
+      "ca": 49,
+      "is_open_weight": true,
+      "is_cn": true,
+      "has_free": true,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
+      ],
+      "context_length": 1048576,
       "icon_url": "https://huggingface.co/moonshotai.png"
     },
     {
       "category": "open",
       "source": "HuggingFace",
-      "name": "DeepSeek-V4-Pro",
-      "provider": "deepseek-ai",
-      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
-      "freshness": "2026-04-22",
-      "badge": "DeepSeek 开源主力",
-      "why": "DeepSeek 最新开源权重主力，推理效率与私有化部署性价比突出（HF 4,297 赞，2026-04 开源）",
-      "meta": "❤️ 4297",
+      "name": "NemoChonk-Nano-95B-A7B-Preview",
+      "provider": "mistralai",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "freshness": "2026-12-16",
+      "badge": "Mistral 开源旗舰",
+      "why": "Mistral 最新一代开放权重主力，高吞吐推理与多语种能力兼备（HF 3,044 赞，2026-12 开源）",
+      "meta": "❤️ 3044",
       "pricing_display": "开源免费",
       "tags": [
-        "文本",
+        "多模态",
         "开源"
       ],
-      "icon_url": "https://huggingface.co/deepseek-ai.png"
+      "model_id": "mistralai/mistral-5-nano",
+      "in_usd": 0.042,
+      "out_usd": 0.12,
+      "cache_read_usd": 0.005,
+      "max_output": 262144,
+      "iq": 34,
+      "ca": 42,
+      "is_open_weight": true,
+      "is_cn": false,
+      "has_free": true,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
+      ],
+      "context_length": 1048576,
+      "icon_url": "https://huggingface.co/mistralai.png"
     },
     {
       "category": "open",
       "source": "HuggingFace",
-      "name": "gpt-oss-120b",
-      "provider": "openai",
-      "url": "https://huggingface.co/openai/gpt-oss-120b",
-      "freshness": "2025-08-04",
-      "badge": "OpenAI 开放权重",
-      "why": "OpenAI 官方开放权重系列，开源社区适配广泛、本地推理友好（HF 4,806 赞，2025-08 开源）",
-      "meta": "❤️ 4806",
+      "name": "Nemotron-Labs-Cascade-3-30B-A3B",
+      "provider": "nvidia",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "freshness": "2026-12-18",
+      "badge": "开源推理新旗舰",
+      "why": "近半年社区热度领先的开源推理权重，适合 vLLM/SGLang 私有化部署（HF 1,263 赞，2026-12 开源）",
+      "meta": "❤️ 1263",
       "pricing_display": "开源免费",
       "tags": [
         "文本",
         "开源"
       ],
-      "icon_url": "https://huggingface.co/openai.png"
+      "model_id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "in_usd": null,
+      "out_usd": null,
+      "cache_read_usd": null,
+      "max_output": null,
+      "iq": null,
+      "ca": null,
+      "is_open_weight": true,
+      "is_cn": false,
+      "has_free": true,
+      "caps": [],
+      "icon_url": "https://huggingface.co/nvidia.png"
     },
     {
       "category": "open",
@@ -572,6 +1008,17 @@
         "语音识别",
         "开源"
       ],
+      "model_id": "CohereLabs/cohere-transcribe-2.0",
+      "in_usd": null,
+      "out_usd": null,
+      "cache_read_usd": null,
+      "max_output": null,
+      "iq": null,
+      "ca": null,
+      "is_open_weight": true,
+      "is_cn": false,
+      "has_free": true,
+      "caps": [],
       "icon_url": "https://huggingface.co/CohereLabs.png"
     },
     {
@@ -590,6 +1037,21 @@
         "图像",
         "视频"
       ],
+      "model_id": "moonshotai/kimi-k3.2-flash",
+      "in_usd": 0.3,
+      "out_usd": 1.2,
+      "cache_read_usd": 0.006,
+      "max_output": 943718,
+      "iq": 44,
+      "ca": null,
+      "is_open_weight": false,
+      "is_cn": true,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
+      ],
       "context_length": 1048576,
       "pricing_display": "$0.3 / $1.2 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=moonshot.cn&sz=64"
@@ -597,21 +1059,34 @@
     {
       "category": "watch",
       "source": "OpenRouter",
-      "name": "Mistral 5 Flash",
-      "provider": "Mistral",
-      "url": "https://openrouter.ai/mistralai/mistral-5-flash",
-      "freshness": "2026-12-17",
-      "badge": "欧洲主力新代际",
-      "why": "Mistral 最新主力线，兼顾高速推理、多语种理解与低 API 成本（1M 上下文，API $0.084 / $0.24 per 1M）",
+      "name": "Amazon Ergo",
+      "provider": "Amazon",
+      "url": "https://openrouter.ai/amazon/ergo-1.0",
+      "freshness": "2026-12-01",
+      "badge": "AWS 开源新锐",
+      "why": "Amazon 最新百万上下文开放权重主力，推理性价比与企业集成度突出（1M 上下文，API $1 / $3 per 1M）",
       "meta": "1M 上下文",
       "tags": [
-        "多模态",
-        "文本",
-        "图像"
+        "文本"
+      ],
+      "model_id": "amazon/ergo-1.0",
+      "in_usd": 1,
+      "out_usd": 3,
+      "cache_read_usd": 0.03,
+      "max_output": 131072,
+      "iq": 35,
+      "ca": null,
+      "is_open_weight": true,
+      "is_cn": false,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
       ],
       "context_length": 1048576,
-      "pricing_display": "$0.084 / $0.24 per 1M",
-      "icon_url": "https://www.google.com/s2/favicons?domain=mistral.ai&sz=64"
+      "pricing_display": "$1 / $3 per 1M",
+      "icon_url": "https://www.google.com/s2/favicons?domain=aws.amazon.com&sz=64"
     },
     {
       "category": "watch",
@@ -628,6 +1103,21 @@
         "文本",
         "图像",
         "视频"
+      ],
+      "model_id": "stepfun/step-5",
+      "in_usd": 1,
+      "out_usd": 2.7,
+      "cache_read_usd": 0.1,
+      "max_output": 64000,
+      "iq": 37,
+      "ca": null,
+      "is_open_weight": true,
+      "is_cn": true,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
       ],
       "context_length": 1048576,
       "pricing_display": "$1 / $2.7 per 1M",
@@ -649,6 +1139,21 @@
         "图像",
         "视频"
       ],
+      "model_id": "nvidia/nemotron-3.5-super-vl",
+      "in_usd": 0.15,
+      "out_usd": 0.47,
+      "cache_read_usd": 0.02,
+      "max_output": 943718,
+      "iq": 13,
+      "ca": null,
+      "is_open_weight": true,
+      "is_cn": false,
+      "has_free": true,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
+      ],
       "context_length": 1048576,
       "pricing_display": "$0.15 / $0.47 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=nvidia.com&sz=64"
@@ -667,6 +1172,21 @@
         "多模态",
         "文本",
         "图像"
+      ],
+      "model_id": "tencent/hy4.1-flash",
+      "in_usd": 0.035,
+      "out_usd": 0.1405,
+      "cache_read_usd": 0.0015,
+      "max_output": 65536,
+      "iq": null,
+      "ca": null,
+      "is_open_weight": true,
+      "is_cn": true,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
       ],
       "context_length": 1048576,
       "pricing_display": "$0.035 / $0.14 per 1M",
@@ -687,6 +1207,20 @@
         "文本",
         "图像"
       ],
+      "model_id": "inclusionai/ling-3.2-air",
+      "in_usd": 0.5,
+      "out_usd": 1,
+      "cache_read_usd": 0.05,
+      "max_output": 32768,
+      "iq": null,
+      "ca": null,
+      "is_open_weight": true,
+      "is_cn": true,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools"
+      ],
       "context_length": 262144,
       "pricing_display": "$0.5 / $1 per 1M",
       "icon_url": "https://www.google.com/s2/favicons?domain=inclusionai.com&sz=64"
@@ -706,6 +1240,21 @@
         "文本",
         "图像",
         "视频"
+      ],
+      "model_id": "xiaomi/mimo-v2.6-flash-mopd",
+      "in_usd": 0.5,
+      "out_usd": 1,
+      "cache_read_usd": 0.05,
+      "max_output": 32768,
+      "iq": null,
+      "ca": null,
+      "is_open_weight": true,
+      "is_cn": true,
+      "has_free": false,
+      "caps": [
+        "reasoning",
+        "tools",
+        "structured_outputs"
       ],
       "context_length": 1048576,
       "pricing_display": "$0.5 / $1 per 1M",

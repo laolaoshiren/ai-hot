@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T21:10:22.976609+00:00",
+  "updated_at": "2026-12-29T06:13:48.689777+08:00",
   "window_days": 14,
   "candidate_count": 12,
   "items": [
@@ -12,22 +12,25 @@
       "stars": 28454,
       "created_at": "2026-12-15T00:03:35Z",
       "window_days": 14,
-      "score": 4091.8157301615383,
+      "score": 3983.506675469924,
       "reason": "开源语音+屏幕操控桌面 AI Agent，支持任意大模型接入"
     },
     {
-      "id": "hf-mistralai--NemoChonk-Nano-95B-A7B-Preview",
-      "name": "NemoChonk-Nano-95B-A7B-Preview",
-      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "description": "mistralai",
+      "id": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "url": "https://openrouter.ai/anthropic/claude-opus-5.6",
+      "description": "Anthropic 最新旗舰线，擅长复杂推理、长文写作与深度工程分析（1M 上下文，API $4 / $20 per 1M）",
       "type": "model",
-      "likes": 3044,
-      "downloads": 55069,
-      "created_at": "2026-12-16T13:29:19.000Z",
+      "likes": 1000,
+      "downloads": 50000,
+      "created_at": "2026-12-21",
       "window_days": 14,
-      "openrouter_available": false,
-      "score": 5855.224548022131,
-      "reason": "近期社区点赞与下载快速增长的新模型线"
+      "openrouter_available": true,
+      "mainstream_provider": true,
+      "iq": 65,
+      "ca": 60,
+      "score": 7518.436135227105,
+      "reason": "Anthropic 最新旗舰线，擅长复杂推理、长文写作与深度工程分析"
     },
     {
       "id": "openclaw",
@@ -41,32 +44,33 @@
       "reason": "你的个人AI助手，跨平台、全功能。Any OS, Any Platform"
     },
     {
-      "id": "claude-opus-5-6",
-      "name": "Claude Opus 5.6",
-      "url": "https://openrouter.ai/anthropic/claude-opus-5.6",
-      "description": "Anthropic 最新旗舰线，擅长复杂推理、长文写作与深度工程分析（1M 上下文，API $4 / $20 per 1M）",
+      "id": "hf-mistralai--NemoChonk-Nano-95B-A7B-Preview",
+      "name": "NemoChonk-Nano-95B-A7B-Preview",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "description": "mistralai",
       "type": "model",
-      "likes": 1000,
-      "downloads": 50000,
-      "created_at": "2026-12-21",
+      "likes": 3044,
+      "downloads": 55069,
+      "created_at": "2026-12-16T13:29:19.000Z",
       "window_days": 14,
-      "openrouter_available": true,
-      "score": 3582.4361352271053,
-      "reason": "Anthropic 最新旗舰线，擅长复杂推理、长文写作与深度工程分析"
+      "openrouter_available": false,
+      "mainstream_provider": true,
+      "iq": null,
+      "ca": null,
+      "score": 6177.361080065154,
+      "reason": "近期社区点赞与下载快速增长的新模型线"
     },
     {
-      "id": "claude-sonnet-5-6",
-      "name": "Claude Sonnet 5.6",
-      "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6",
-      "description": "Claude Code 与主流 IDE 的高频工程底座，代码质量与速度平衡极佳（1M 上下文，API $2 / $10 per 1M）",
-      "type": "model",
-      "likes": 1000,
-      "downloads": 50000,
-      "created_at": "2026-12-21",
-      "window_days": 14,
-      "openrouter_available": true,
-      "score": 3582.4361352271053,
-      "reason": "Claude Code 与主流 IDE 的高频工程底座，代码质量与速度平衡极佳"
+      "id": "github-1493090724",
+      "name": "local-llm-chat-ui",
+      "url": "https://github.com/MANMAY01-bug/local-llm-chat-ui",
+      "description": "Portable Windows exe for chatting with local GGUF models - just run it, pick a .gguf file, get a browser chat UI over localhost. No install, no cloud, no API keys.",
+      "type": "project",
+      "stars": 223,
+      "created_at": "2026-12-11T19:20:08Z",
+      "window_days": 30,
+      "score": 280.5493318477238,
+      "reason": "轻量级本地模型桌面聊天工具，免配置直接运行本地权重"
     }
   ]
 }

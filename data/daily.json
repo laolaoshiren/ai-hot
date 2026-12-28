@@ -1,51 +1,54 @@
 {
-  "updated_at": "2026-12-29T05:10:54.953857+08:00",
+  "updated_at": "2026-12-29T06:12:09.505692+08:00",
   "date": "2026-12-29",
   "spotlight": {
-    "id": "tgi",
-    "name": "Text Generation Inference",
-    "url": "https://github.com/huggingface/text-generation-inference",
-    "internal_url": "/tools/tgi/",
+    "id": "langchain",
+    "name": "LangChain",
+    "url": "https://langchain.com",
+    "internal_url": "/tools/langchain/",
     "type": "tool",
-    "description": "HuggingFace出品的推理服务器",
+    "description": "最流行的 LLM 应用开发框架",
     "pricing": "开源免费",
-    "category": "推理引擎",
-    "icon_url": "https://github.com/huggingface.png?size=128",
-    "score": 82
+    "category": "Agent",
+    "icon_url": "https://www.google.com/s2/favicons?domain=langchain.com&sz=64",
+    "score": 80,
+    "heat_score": 80
   },
   "alternates": [
     {
-      "name": "Claude Sonnet 5.6",
-      "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6",
+      "name": "Claude Opus 5.6",
+      "url": "https://openrouter.ai/anthropic/claude-opus-5.6",
       "type": "model",
-      "description": "Claude Code 与主流 IDE 的高频工程底座，代码质量与速度平衡极佳（1M 上下文，API $2 / $10 per 1M）",
-      "pricing": "$2 / $10 per 1M",
-      "category": "开发者高频",
+      "description": "Anthropic 最新旗舰线，擅长复杂推理、长文写作与深度工程分析（1M 上下文，API $4 / $20 per 1M）",
+      "pricing": "$4 / $20 per 1M",
+      "category": "长文与复杂任务",
       "provider": "Anthropic",
       "icon_url": "https://www.google.com/s2/favicons?domain=anthropic.com&sz=64"
     },
     {
-      "id": "agency-agents-zh",
-      "name": "Agency Agents 中文版",
-      "url": "https://github.com/jnMetaCode/agency-agents-zh",
+      "id": "openmythos",
+      "name": "OpenMythos",
+      "url": "https://github.com/kyegomez/OpenMythos",
       "type": "agent",
-      "description": "211 个即插即用的 AI 专家角色，支持 16 种工具（Hermes/Claude Code/Cursor/Copilot 等），覆盖 18 个部门，含 46 个中国市场原创智能体",
-      "pricing": "免费开源",
-      "category": "平台 Agent",
-      "icon_url": "https://github.com/jnMetaCode.png?size=128",
-      "stars": 7542
+      "description": "Claude Mythos 架构的开源复现版，基于公开研究论文还原 Anthropic 最新模型设计",
+      "pricing": "免费",
+      "category": "研究 Agent",
+      "icon_url": "https://github.com/kyegomez.png?size=128",
+      "stars": 8024,
+      "rank_score": 8425
     },
     {
-      "id": "9router",
-      "name": "9Router",
-      "url": "https://github.com/decolua/9router",
-      "internal_url": "/tools/9router/",
+      "id": "claude-code",
+      "name": "Claude Code",
+      "url": "https://code.claude.com/docs/en/overview",
+      "internal_url": "/tools/claude-code/",
       "type": "tool",
-      "description": "连接所有AI编程工具到40+AI提供商和100+模型的统一路由器，支持Claude Code、Cursor、Copilot等",
-      "pricing": "开源免费",
+      "description": "Anthropic 官方 CLI 编程助手，终端内直接 AI 编程",
+      "pricing": "Claude Pro/Max 订阅或按 API 用量计费",
       "category": "编程",
-      "icon_url": "https://github.com/decolua.png?size=128",
-      "score": 85
+      "icon_url": "https://www.google.com/s2/favicons?domain=anthropic.com&sz=64",
+      "score": 81,
+      "heat_score": 81
     }
   ]
 }

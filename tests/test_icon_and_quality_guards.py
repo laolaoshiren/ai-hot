@@ -80,12 +80,17 @@ class IconAndQualityGuardTests(unittest.TestCase):
                 {'url': 'https://huggingface.co/deepseek-ai/DeepSeek-V3', 'author': 'deepseek-ai', 'display_name': 'DeepSeek-V3', 'created_at': '2024-12-01T00:00:00Z', 'likes': 5000, 'pipeline_tag': 'text-generation'},
             ], ensure_ascii=False), encoding='utf-8')
             output_path = temp_dir / 'models_curated.json'
+            live_path = temp_dir / 'models-live.json'
             with patch.dict('os.environ', {'OPENROUTER_MODELS_FIXTURE': str(fixture_path)}), \
                  patch.object(gm, 'MODELS_PATH', str(models_path)), \
-                 patch.object(gm, 'OUTPUT_PATH', str(output_path)):
+                 patch.object(gm, 'OUTPUT_PATH', str(output_path)), \
+                 patch.object(gm, 'MODELS_LIVE_PATH', str(live_path)):
                 gm.generate_curated_models()
 
             data = json.loads(output_path.read_text(encoding='utf-8'))
+            live_data = json.loads(live_path.read_text(encoding='utf-8'))
+            self.assertIn('models', live_data)
+            self.assertEqual(live_data['usd_cny'], gm.USD_CNY_RATE)
 
         names = [x['name'] for x in data['items']]
         self.assertTrue(any('GLM 5.4' in name for name in names))

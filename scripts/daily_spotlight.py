@@ -9,6 +9,7 @@ from datetime import datetime, timedelta, timezone
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 SH_TZ = timezone(timedelta(hours=8))
 
+MIN_TOOL_HEAT_SCORE = 78
 MIN_AGENT_STARS = 5000
 PLACEHOLDER_PREFIX = "GitHub 开源 "
 
@@ -41,7 +42,10 @@ def build_spotlight_pools():
     for t in tools:
         if not _is_valid_link(t):
             continue
-        if not (t.get("featured") or int(t.get("score") or 0) >= 80):
+        if t.get("legacy") or t.get("is_directory"):
+            continue
+        heat = int(t.get("heat_score") if t.get("heat_score") is not None else (t.get("score") or 0))
+        if heat < MIN_TOOL_HEAT_SCORE:
             continue
         desc = str(t.get("description") or "").strip()
         if _zh_chars(desc) < 6:
@@ -56,7 +60,8 @@ def build_spotlight_pools():
             "pricing": t.get("pricing", ""),
             "category": t.get("category", ""),
             "icon_url": t.get("icon_url", ""),
-            "score": int(t.get("score") or 70),
+            "score": heat,
+            "heat_score": heat,
         })
 
     agents = _load_json("agents.json") or []
@@ -64,7 +69,8 @@ def build_spotlight_pools():
         if not _is_valid_link(a):
             continue
         stars = int(a.get("stars") or 0)
-        if not (a.get("trending") or stars >= MIN_AGENT_STARS):
+        rank_score = int(a.get("rank_score") or stars)
+        if not (a.get("featured_flagship") or a.get("trending") or rank_score >= MIN_AGENT_STARS):
             continue
         desc = str(a.get("description") or "").strip()
         if _zh_chars(desc) < 6 or desc.startswith(PLACEHOLDER_PREFIX):
@@ -79,6 +85,7 @@ def build_spotlight_pools():
             "category": a.get("type", ""),
             "icon_url": a.get("icon_url", ""),
             "stars": stars,
+            "rank_score": rank_score,
         })
 
     curated = _load_json("models_curated.json") or {}
@@ -103,7 +110,7 @@ def build_spotlight_pools():
 
     # 固定排序确保同一天多次运行结果完全幂等
     pools["tool"].sort(key=lambda x: (-x["score"], x["name"]))
-    pools["agent"].sort(key=lambda x: (-x["stars"], x["name"]))
+    pools["agent"].sort(key=lambda x: (-x["rank_score"], x["name"]))
     pools["model"].sort(key=lambda x: (x["name"],))
     return pools
 

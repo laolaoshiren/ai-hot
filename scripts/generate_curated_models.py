@@ -16,8 +16,27 @@ except ModuleNotFoundError:  # script execution from repo root
 DATA_DIR = os.path.join(os.path.dirname(__file__), '..', 'data')
 MODELS_PATH = os.path.join(DATA_DIR, 'models.json')
 OUTPUT_PATH = os.path.join(DATA_DIR, 'models_curated.json')
+MODELS_LIVE_PATH = os.path.join(os.path.dirname(__file__), '..', 'site', 'static', 'models-live.json')
 OPENROUTER_SNAPSHOT_PATH = os.path.join(DATA_DIR, 'openrouter_models_snapshot.json')
 OPENROUTER_URL = 'https://openrouter.ai/api/v1/models'
+USD_CNY_RATE = 7.25
+
+CN_PROVIDER_PREFIXES = {
+    'deepseek', 'qwen', 'z-ai', 'minimax', 'moonshotai', 'xiaomi',
+    'tencent', 'stepfun', 'inclusionai', 'bytedance-seed', 'bytedance',
+    'baidu', 'kwaipilot', 'tongyi-mai', 'zai-org', 'minimaxai',
+}
+
+MAJOR_LIVE_PROVIDERS = {
+    'openai', 'anthropic', 'google', 'deepseek', 'qwen', 'z-ai', 'minimax',
+    'moonshotai', 'x-ai', 'meta', 'meta-llama', 'mistralai', 'nvidia',
+    'tencent', 'stepfun', 'inclusionai', 'xiaomi', 'bytedance-seed',
+    'bytedance', 'baidu', 'amazon', 'cohere', 'perplexity', 'microsoft',
+    'upstage', 'thinkingmachines', 'prime-intellect', 'sakana', 'liquid',
+    'subquadratic',
+}
+
+LIVE_CAP_KEYS = ('reasoning', 'tools', 'structured_outputs')
 
 CATEGORY_ORDER = [
     ('top', '🔥 顶级通用大模型', '现在最值得关注、综合能力最强的一线模型'),
@@ -117,7 +136,7 @@ CURATED_ITEMS = [
         'why_role': 'xAI 最新一代 Grok 旗舰模型，实时推理与复杂问答表现突出',
     },
 
-    # 编程最强
+    # 编程最强（动态追踪最新编码/Agent 高分旗舰，零写死版本号）
     {
         'category': 'coding',
         'source': 'openrouter-latest',
@@ -130,31 +149,50 @@ CURATED_ITEMS = [
     {
         'category': 'coding',
         'source': 'openrouter-latest',
-        'provider_prefix': 'openai',
-        'family': 'gpt',
-        'variant': 'pro',
-        'label': '重度编码',
-        'why_role': 'OpenAI 最新 Pro 推理线，适合高难度架构设计与复杂工程重构',
+        'provider_prefix': 'google',
+        'family': 'gemini',
+        'variant': 'flagship',
+        'fallback_variants': ['any'],
+        'prefer_benchmark': 'coding_agent_index',
+        'exclude_keywords': ['image', 'nano-banana', 'omni', 'lyria', 'gemma', 'embedding', 'lite'],
+        'label': '谷歌编码主力',
+        'why_role': 'Google 编码与 Agent 基准领先线，长上下文多文件重构表现出色',
     },
     {
         'category': 'coding',
         'source': 'openrouter-latest',
         'provider_prefix': 'moonshotai',
         'family': 'kimi',
-        'variant': 'code',
-        'fallback_variants': ['pro', 'any'],
-        'label': 'Kimi 编程线',
-        'why_role': '月之暗面面向代码生成与 Agent 工程优化的专用主力线',
+        'variant': 'pro',
+        'fallback_variants': ['code', 'any'],
+        'prefer_benchmark': 'coding_agent_index',
+        'label': 'Kimi 编程主力',
+        'why_role': '月之暗面长上下文代码生成与 Agent 工程主力线，开源开放权重友好',
+    },
+    {
+        'category': 'coding',
+        'source': 'openrouter-latest',
+        'provider_prefix': 'mistralai',
+        'family': 'mistral',
+        'variant': 'any',
+        'prefer_benchmark': 'coding_agent_index',
+        'exclude_keywords': ['nano', 'ministral', 'embed', 'moderation', 'saba', 'nemo'],
+        'label': '高性价比编码',
+        'why_role': 'Mistral 最新高性价比开源权重编码主力，Agent 工具调用与响应速度俱佳',
     },
     {
         'category': 'coding',
         'source': 'hf-latest',
         'authors': ['qwen', 'deepseek-ai', 'mistralai'],
         'include_keywords': ['coder', 'code'],
+        'exclude_keywords': ['embed', 'rerank', 'qwen2', 'v2', 'v3', 'r1-distill', 'mt', 'asr', 'tts', 'image'],
         'pipeline_tags': ['text-generation', 'image-text-to-text'],
         'min_likes': 200,
-        'label': '开源代码旗舰',
-        'why_role': '开源社区实用度与关注度领先的代码大模型，适合本地与私有化部署',
+        'prefer_recent': True,
+        'max_age_days': 180,
+        'fallback_without_include_keywords': True,
+        'label': '开源代码主力',
+        'why_role': '开源社区近期高关注的可自部署代码与推理主力，适合本地与私有化编码环境',
     },
 
     # 多模态主力
@@ -173,30 +211,37 @@ CURATED_ITEMS = [
     {
         'category': 'multimodal',
         'source': 'openrouter-latest',
-        'provider_prefix': 'z-ai',
-        'family': 'glm',
-        'variant': 'vision',
-        'include_keywords': ['v-', '5v', 'vl', 'vision'],
-        'label': '视觉国产主力',
-        'why_role': '智谱视觉多模态专用线，擅长图表解析、GUI 理解与多图推理',
+        'provider_prefix': 'google',
+        'family': 'gemini',
+        'variant': 'any',
+        'require_output_modalities': ['video'],
+        'fallback_output_modalities': ['image'],
+        'include_keywords': ['omni'],
+        'exclude_keywords': ['nano-banana', 'lyria', 'gemma', 'embedding'],
+        'label': '原生全模态交互',
+        'why_role': 'Google 原生全模态旗舰线，支持图文视频多模态输入与实时视频输出',
+    },
+    {
+        'category': 'multimodal',
+        'source': 'openrouter-latest',
+        'provider_prefix': 'qwen',
+        'family': 'qwen',
+        'variant': 'any',
+        'require_input_modalities': ['image', 'video', 'audio'],
+        'fallback_input_modalities': ['image', 'video'],
+        'exclude_keywords': ['coder', 'max', 'math', 'mt', 'mini', 'nano', 'prime'],
+        'label': '通义全模态主力',
+        'why_role': '通义千问原生全模态理解线，原生覆盖文本、图像、音频与视频多源输入',
     },
     {
         'category': 'multimodal',
         'source': 'hf-latest',
         'authors': ['google'],
         'pipeline_tags': ['image-text-to-text'],
+        'exclude_keywords': ['medgemma', 'shield', 'paligemma'],
         'min_likes': 300,
         'label': '开源多模态热门',
         'why_role': 'Google 开源多模态主力，轻量高质且社区生态完善',
-    },
-    {
-        'category': 'multimodal',
-        'source': 'hf-latest',
-        'authors': ['tencent', 'openbmb', 'nvidia', 'apple', 'facebook'],
-        'include_keywords': ['embodied', 'world', 'robot', 'depth', 'sam'],
-        'min_likes': 150,
-        'label': '具身与空间智能',
-        'why_role': '具身智能与空间感知方向高关注开源代表模型',
     },
 
     # 图像生成主力
@@ -291,7 +336,7 @@ CURATED_ITEMS = [
         'why_role': '开源社区热度领先的视频生成模型，支持本地 ComfyUI 与自定义工作流',
     },
 
-    # 开源旗舰（全动态 HF 选择器）
+    # 开源旗舰（全动态 HF 选择器，优先最新一代高口碑开源权重）
     {
         'category': 'open',
         'source': 'hf-latest',
@@ -316,23 +361,25 @@ CURATED_ITEMS = [
     {
         'category': 'open',
         'source': 'hf-latest',
-        'authors': ['deepseek-ai'],
-        'pipeline_tags': ['text-generation', 'image-text-to-text'],
-        'exclude_keywords': ['v2', 'v3', 'r1-distill'],
+        'authors': ['mistralai'],
+        'pipeline_tags': ['image-text-to-text', 'text-generation'],
+        'exclude_keywords': ['embed', 'moderation'],
         'min_likes': 300,
         'prefer_recent': True,
-        'label': 'DeepSeek 开源主力',
-        'why_role': 'DeepSeek 最新开源权重主力，推理效率与私有化部署性价比突出',
+        'label': 'Mistral 开源旗舰',
+        'why_role': 'Mistral 最新一代开放权重主力，高吞吐推理与多语种能力兼备',
     },
     {
         'category': 'open',
         'source': 'hf-latest',
-        'authors': ['openai'],
-        'pipeline_tags': ['text-generation'],
-        'include_keywords': ['gpt-oss', 'oss'],
+        'authors': ['deepseek-ai', 'nvidia', 'tencent', 'zai-org'],
+        'pipeline_tags': ['text-generation', 'image-text-to-text'],
+        'exclude_keywords': ['v2', 'v3', 'r1-distill', 'mt', 'dory', 'world', 'embodied'],
         'min_likes': 300,
-        'label': 'OpenAI 开放权重',
-        'why_role': 'OpenAI 官方开放权重系列，开源社区适配广泛、本地推理友好',
+        'prefer_recent': True,
+        'max_age_days': 180,
+        'label': '开源推理新旗舰',
+        'why_role': '近半年社区热度领先的开源推理权重，适合 vLLM/SGLang 私有化部署',
     },
     {
         'category': 'open',
@@ -359,12 +406,13 @@ CURATED_ITEMS = [
     {
         'category': 'watch',
         'source': 'openrouter-latest',
-        'provider_prefix': 'mistralai',
-        'family': 'mistral',
+        'provider_prefix': 'amazon',
+        'family': 'ergo',
+        'fallback_families': ['nova'],
         'variant': 'any',
-        'exclude_keywords': ['nano', 'ministral', 'embed', 'moderation', 'saba', 'nemo'],
-        'label': '欧洲主力新代际',
-        'why_role': 'Mistral 最新主力线，兼顾高速推理、多语种理解与低 API 成本',
+        'exclude_keywords': ['embed', 'micro', 'lite'],
+        'label': 'AWS 开源新锐',
+        'why_role': 'Amazon 最新百万上下文开放权重主力，推理性价比与企业集成度突出',
     },
     {
         'category': 'watch',
@@ -599,6 +647,7 @@ def resolve_latest_openrouter_id(
     require_input_modalities=None,
     require_output_modalities=None,
     exclude_ids=None,
+    prefer_benchmark=None,
 ):
     family = (family or '').lower()
     variant = (variant or 'base').lower()
@@ -614,6 +663,10 @@ def resolve_latest_openrouter_id(
         mid.lower() for mid in openrouter_map
         if not mid.lower().endswith(':free')
     }
+
+    max_ts = max((openrouter_created(m) for m in openrouter_map.values()), default=0)
+    # 仅在真实时间戳场景下启用 240 天基准新鲜度窗口，避免老模型压住新旗舰
+    bench_fresh_cutoff = (max_ts - 240 * 86400) if max_ts > 1_000_000_000 else 0
 
     candidates = []
     for model_id, model in openrouter_map.items():
@@ -654,11 +707,22 @@ def resolve_latest_openrouter_id(
         elif wanted and not any(_has_token(blob, k) for k in wanted):
             continue
 
-        candidates.append((openrouter_created(model), model_id))
+        created_ts = openrouter_created(model)
+        bench_score = None
+        if prefer_benchmark and created_ts >= bench_fresh_cutoff:
+            aa = (model.get('benchmarks') or {}).get('artificial_analysis') or {}
+            raw_val = aa.get(prefer_benchmark)
+            if isinstance(raw_val, (int, float)):
+                bench_score = float(raw_val)
+
+        if prefer_benchmark:
+            candidates.append((1 if bench_score is not None else 0, bench_score or -1.0, created_ts, model_id))
+        else:
+            candidates.append((created_ts, model_id))
 
     if not candidates:
         return None
-    return max(candidates)[1]
+    return max(candidates)[-1]
 
 
 def _is_hf_noise(model):
@@ -671,6 +735,16 @@ def _is_hf_noise(model):
     return any(p in blob for p in HF_NOISE_PATTERNS)
 
 
+def _parse_iso_date(date_str):
+    raw = str(date_str or '').strip()[:10]
+    if len(raw) != 10:
+        return None
+    try:
+        return datetime.strptime(raw, '%Y-%m-%d').replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
 def resolve_latest_hf_url(hf_map, spec, used_urls=None):
     used = set(used_urls or ())
     authors = {a.lower() for a in (spec.get('authors') or [])}
@@ -679,8 +753,14 @@ def resolve_latest_hf_url(hf_map, spec, used_urls=None):
     excludes = [k.lower() for k in (spec.get('exclude_keywords') or [])]
     min_likes = int(spec.get('min_likes', MIN_HF_LIKES))
     prefer_recent = bool(spec.get('prefer_recent', False))
+    max_age_days = spec.get('max_age_days')
+    fallback_no_includes = bool(spec.get('fallback_without_include_keywords', False))
 
-    def _collect(strict_likes=True, strict_pipeline=True):
+    # 以数据集中最新模型日期为参考时间，保证离线/历史快照下同样稳定可复现
+    parsed_dates = [dt for m in hf_map.values() if (dt := _parse_iso_date(m.get('created_at'))) is not None]
+    ref_dt = max(parsed_dates) if parsed_dates else datetime.now(timezone.utc)
+
+    def _collect(strict_likes=True, strict_pipeline=True, use_includes=True, enforce_age=True):
         scored = []
         for url, model in hf_map.items():
             if not url or url in used:
@@ -699,27 +779,38 @@ def resolve_latest_hf_url(hf_map, spec, used_urls=None):
             if strict_likes and likes < min_likes:
                 continue
             blob = f"{model.get('name', '')} {model.get('display_name', '')} {url}".lower()
-            if includes and not any(k in blob for k in includes):
+            if use_includes and includes and not any(k in blob for k in includes):
                 continue
             if excludes and any(k in blob for k in excludes):
                 continue
 
             created = str(model.get('created_at') or '')[:10]
+            if enforce_age and max_age_days:
+                dt = _parse_iso_date(created)
+                if dt is not None and (ref_dt - dt).days > int(max_age_days):
+                    continue
+
             year_bonus = 0.0
             if len(created) >= 7 and created[:4].isdigit() and created[5:7].isdigit():
                 months = int(created[:4]) * 12 + int(created[5:7])
-                # 越新的模型权重越高，避免 2023/2024 老模型永远压住新旗舰
-                year_bonus = (months - 2024 * 12) * (4.0 if prefer_recent else 1.8)
+                # 越新的模型权重越高，避免老模型长期压住新旗舰
+                year_bonus = (months - (ref_dt.year - 2) * 12) * (4.0 if prefer_recent else 1.8)
             score = math.log1p(max(likes, 0)) * 14.0 + year_bonus
             scored.append((score, likes, created, url))
         scored.sort(reverse=True)
         return scored
 
-    candidates = _collect(strict_likes=True, strict_pipeline=True)
+    candidates = _collect(strict_likes=True, strict_pipeline=True, use_includes=True, enforce_age=True)
+    if not candidates and fallback_no_includes and includes:
+        candidates = _collect(strict_likes=True, strict_pipeline=True, use_includes=False, enforce_age=True)
+    if not candidates and max_age_days:
+        candidates = _collect(strict_likes=True, strict_pipeline=True, use_includes=True, enforce_age=False)
     if not candidates:
-        candidates = _collect(strict_likes=False, strict_pipeline=True)
+        candidates = _collect(strict_likes=False, strict_pipeline=True, use_includes=True, enforce_age=False)
+    if not candidates and fallback_no_includes and includes:
+        candidates = _collect(strict_likes=False, strict_pipeline=True, use_includes=False, enforce_age=False)
     if not candidates and pipelines:
-        candidates = _collect(strict_likes=False, strict_pipeline=False)
+        candidates = _collect(strict_likes=False, strict_pipeline=False, use_includes=False, enforce_age=False)
     if candidates:
         return candidates[0][3]
 
@@ -734,25 +825,49 @@ def materialize_latest_specs(specs, openrouter_map, hf_map=None):
     used_or_ids = set()
     used_hf_urls = set()
 
-    for spec in specs:
+    # 先让 open 分类中精确锁定厂商的 HF 旗舰优先占位，防止 coding 的无关键词回退抢走 Qwen 开源通用王者
+    reserved_hf_by_index = {}
+    if hf_map:
+        for idx, spec in enumerate(specs):
+            if spec.get('source') == 'hf-latest' and spec.get('category') == 'open':
+                hf_url = resolve_latest_hf_url(hf_map, spec, used_urls=used_hf_urls)
+                if hf_url:
+                    used_hf_urls.add(hf_url)
+                    reserved_hf_by_index[idx] = hf_url
+
+    for idx, spec in enumerate(specs):
         source = spec.get('source')
         if source == 'openrouter-latest':
             families = [spec.get('family', '')] + list(spec.get('fallback_families') or [])
             variants = [spec.get('variant', 'base')] + list(spec.get('fallback_variants') or [])
+            in_mod_options = [spec.get('require_input_modalities')]
+            if spec.get('fallback_input_modalities'):
+                in_mod_options.append(spec.get('fallback_input_modalities'))
+            out_mod_options = [spec.get('require_output_modalities')]
+            if spec.get('fallback_output_modalities'):
+                out_mod_options.append(spec.get('fallback_output_modalities'))
+
             model_id = None
-            for fam in families:
-                for var in variants:
-                    model_id = resolve_latest_openrouter_id(
-                        openrouter_map,
-                        spec['provider_prefix'],
-                        fam,
-                        var,
-                        exclude_keywords=spec.get('exclude_keywords'),
-                        include_keywords=spec.get('include_keywords'),
-                        require_input_modalities=spec.get('require_input_modalities'),
-                        require_output_modalities=spec.get('require_output_modalities'),
-                        exclude_ids=used_or_ids,
-                    )
+            for req_in in in_mod_options:
+                for req_out in out_mod_options:
+                    for fam in families:
+                        for var in variants:
+                            model_id = resolve_latest_openrouter_id(
+                                openrouter_map,
+                                spec['provider_prefix'],
+                                fam,
+                                var,
+                                exclude_keywords=spec.get('exclude_keywords'),
+                                include_keywords=spec.get('include_keywords'),
+                                require_input_modalities=req_in,
+                                require_output_modalities=req_out,
+                                exclude_ids=used_or_ids,
+                                prefer_benchmark=spec.get('prefer_benchmark'),
+                            )
+                            if model_id:
+                                break
+                        if model_id:
+                            break
                     if model_id:
                         break
                 if model_id:
@@ -768,7 +883,7 @@ def materialize_latest_specs(specs, openrouter_map, hf_map=None):
         elif source == 'hf-latest':
             if not hf_map:
                 continue
-            hf_url = resolve_latest_hf_url(hf_map, spec, used_urls=used_hf_urls)
+            hf_url = reserved_hf_by_index.get(idx) or resolve_latest_hf_url(hf_map, spec, used_urls=used_hf_urls)
             if not hf_url:
                 continue
             used_hf_urls.add(hf_url)
@@ -1002,7 +1117,248 @@ def build_dynamic_hf_why(spec, hf):
     return role
 
 
-def build_item(spec, openrouter_map, hf_map):
+def _round_price_per_m(raw_val):
+    if raw_val is None:
+        return None
+    try:
+        val = float(raw_val)
+    except (TypeError, ValueError):
+        return None
+    if val < 0:
+        return None
+    per_m = val * 1_000_000
+    if per_m == 0:
+        return 0
+    rounded = round(per_m, 4)
+    return int(rounded) if rounded.is_integer() else rounded
+
+
+def _clean_bench_score(raw_val):
+    if not isinstance(raw_val, (int, float)):
+        return None
+    rounded = round(float(raw_val), 1)
+    return int(rounded) if rounded.is_integer() else rounded
+
+
+def _extract_or_structured_fields(model, free_base_ids):
+    mid = model.get('id') or ''
+    low = mid.lower()
+    prefix = low.split('/')[0] if '/' in low else ''
+    pricing = model.get('pricing') or {}
+    in_usd = _round_price_per_m(pricing.get('prompt'))
+    out_usd = _round_price_per_m(pricing.get('completion'))
+    cache_read_usd = _round_price_per_m(pricing.get('input_cache_read'))
+
+    top_provider = model.get('top_provider') or {}
+    raw_mo = top_provider.get('max_completion_tokens')
+    max_output = int(raw_mo) if isinstance(raw_mo, (int, float)) and raw_mo > 0 else None
+
+    aa = (model.get('benchmarks') or {}).get('artificial_analysis') or {}
+    iq = _clean_bench_score(aa.get('intelligence_index'))
+    ca = _clean_bench_score(aa.get('coding_agent_index'))
+
+    supported = set(model.get('supported_parameters') or [])
+    caps = [c for c in LIVE_CAP_KEYS if c in supported]
+
+    is_open_weight = bool(model.get('is_open_weight'))
+    is_cn = prefix in CN_PROVIDER_PREFIXES
+    has_free = (
+        low in free_base_ids
+        or low.endswith(':free')
+        or (in_usd == 0 and out_usd == 0)
+    )
+    hf_id = str(model.get('hugging_face_id') or '').strip()
+
+    return {
+        'model_id': mid,
+        'in_usd': in_usd,
+        'out_usd': out_usd,
+        'cache_read_usd': cache_read_usd,
+        'max_output': max_output,
+        'iq': iq,
+        'ca': ca,
+        'is_open_weight': is_open_weight,
+        'is_cn': is_cn,
+        'has_free': has_free,
+        'caps': caps,
+        'hf_id': hf_id,
+    }
+
+
+def _collect_free_base_ids(openrouter_map):
+    return {
+        mid.lower()[:-5]
+        for mid in openrouter_map
+        if mid.lower().endswith(':free')
+    }
+
+
+def _build_hf_to_or_map(openrouter_map):
+    mapping = {}
+    for mid, model in sorted(
+        openrouter_map.items(),
+        key=lambda kv: (kv[0].lower().endswith(':free'), -openrouter_created(kv[1])),
+    ):
+        if _is_non_model_variant(mid, model.get('name', '')):
+            continue
+        hf_id = str(model.get('hugging_face_id') or '').strip().lower()
+        if hf_id and hf_id not in mapping:
+            mapping[hf_id] = model
+    return mapping
+
+
+def build_models_live_payload(openrouter_map, *, updated_at=None, now_dt=None, max_kb=92.0):
+    """基于实时 OpenRouter 快照生成轻量化 site/static/models-live.json（<= 100KB）。"""
+    free_base_ids = _collect_free_base_ids(openrouter_map)
+    non_free_ids = {
+        mid.lower() for mid in openrouter_map
+        if not mid.lower().endswith(':free')
+    }
+
+    clean_models = []
+    for mid, model in openrouter_map.items():
+        if _is_non_model_variant(mid, model.get('name', '')):
+            continue
+        low = mid.lower()
+        if low.endswith(':free') and low[:-5] in non_free_ids:
+            continue
+        clean_models.append(model)
+
+    total_clean = len(clean_models)
+
+    max_created = max((openrouter_created(m) for m in clean_models), default=0)
+    real_timestamps = max_created > 1_000_000_000
+    if now_dt is not None:
+        ref_dt = now_dt if now_dt.tzinfo else now_dt.replace(tzinfo=timezone.utc)
+    elif real_timestamps:
+        ref_dt = max(datetime.now(timezone.utc), datetime.fromtimestamp(max_created, tz=timezone.utc))
+    else:
+        ref_dt = datetime.now(timezone.utc)
+
+    cutoff_year = max(2025, ref_dt.year - 1)
+    cutoff_ts = datetime(cutoff_year, 1, 1, tzinfo=timezone.utc).timestamp() if real_timestamps else 0
+    cutoff_30d_ts = (ref_dt.timestamp() - 30 * 86400) if real_timestamps else 0
+
+    new_30d_count = 0
+    rows_with_meta = []
+    for model in clean_models:
+        mid = model.get('id') or ''
+        pricing = model.get('pricing') or {}
+        try:
+            raw_in = float(pricing.get('prompt', -1))
+            raw_out = float(pricing.get('completion', -1))
+        except (TypeError, ValueError):
+            continue
+        # 跳过负数动态路由模型（如 openrouter/auto 的 -1）
+        if raw_in < 0 or raw_out < 0:
+            continue
+
+        created_ts = openrouter_created(model)
+        is_new_30d = bool(real_timestamps and created_ts >= cutoff_30d_ts)
+        if is_new_30d:
+            new_30d_count += 1
+
+        if real_timestamps and created_ts < cutoff_ts:
+            continue
+
+        fields = _extract_or_structured_fields(model, free_base_ids)
+        prefix = mid.split('/')[0].lower() if '/' in mid else ''
+        is_major = prefix in MAJOR_LIVE_PROVIDERS
+        has_signal = (
+            fields['iq'] is not None
+            or fields['ca'] is not None
+            or fields['has_free']
+            or is_new_30d
+        )
+        if not (is_major or has_signal):
+            continue
+
+        provider_label = provider_label_from_model(model)
+        arch = model.get('architecture') or {}
+        im = list(arch.get('input_modalities') or ['text'])
+        om = list(arch.get('output_modalities') or ['text'])
+
+        row = {
+            'id': mid,
+            'n': clean_name(model.get('name') or mid, provider_label),
+            'p': prefix,
+            'pl': provider_label,
+            'd': fmt_date(created_ts),
+            'ctx': int(model.get('context_length') or 0),
+            'in': fields['in_usd'] if fields['in_usd'] is not None else 0,
+            'out': fields['out_usd'] if fields['out_usd'] is not None else 0,
+            'im': im,
+            'om': om,
+            'caps': fields['caps'],
+        }
+        if fields['max_output']:
+            row['mo'] = fields['max_output']
+        if fields['cache_read_usd'] is not None:
+            row['cr'] = fields['cache_read_usd']
+        if fields['is_open_weight']:
+            row['ow'] = True
+        if fields['is_cn']:
+            row['cn'] = True
+        if fields['has_free']:
+            row['fr'] = True
+        if fields['iq'] is not None:
+            row['iq'] = fields['iq']
+        if fields['ca'] is not None:
+            row['ca'] = fields['ca']
+        if fields['hf_id']:
+            row['hf'] = fields['hf_id']
+
+        rows_with_meta.append((created_ts, is_major, has_signal, row))
+
+    rows_with_meta.sort(
+        key=lambda x: (
+            x[3].get('d') or '',
+            x[3].get('iq') or 0,
+            x[3].get('ca') or 0,
+            x[3]['id'],
+        ),
+        reverse=True,
+    )
+
+    models_list = [x[3] for x in rows_with_meta]
+
+    # 体积安全阀：若未来模型增长导致体积接近上限，按最旧无基准非免费条目裁剪，确保始终 <= 92KB
+    payload = {
+        'updated_at': updated_at or ref_dt.strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'usd_cny': USD_CNY_RATE,
+        'total_clean': total_clean,
+        'new_30d_count': new_30d_count,
+        'models': models_list,
+    }
+    encoded = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    if len(encoded) / 1024 > max_kb:
+        prioritized = sorted(
+            rows_with_meta,
+            key=lambda x: (
+                1 if (x[3].get('iq') is not None or x[3].get('ca') is not None or x[3].get('fr')) else 0,
+                1 if x[1] else 0,
+                x[0],
+            ),
+            reverse=True,
+        )
+        kept = []
+        for entry in prioritized:
+            kept.append(entry)
+            if len(kept) % 10 == 0:
+                test_payload = dict(payload, models=[e[3] for e in kept])
+                if len(json.dumps(test_payload, ensure_ascii=False, separators=(',', ':')).encode('utf-8')) / 1024 > max_kb:
+                    kept = kept[:-10]
+                    break
+        kept.sort(key=lambda x: (x[3].get('d') or '', x[3].get('iq') or 0, x[3].get('ca') or 0), reverse=True)
+        payload['models'] = [e[3] for e in kept]
+
+    return payload
+
+
+def build_item(spec, openrouter_map, hf_map, *, free_base_ids=None, hf_to_or=None):
+    free_bases = free_base_ids if free_base_ids is not None else _collect_free_base_ids(openrouter_map)
+    hf_match_map = hf_to_or if hf_to_or is not None else _build_hf_to_or_map(openrouter_map)
+
     if spec['source'] == 'openrouter':
         model = openrouter_map[spec['id']]
         provider = provider_label_from_model(model)
@@ -1010,6 +1366,7 @@ def build_item(spec, openrouter_map, hf_map):
         meta_ctx = format_context_meta(ctx)
         freshness = fmt_date(model.get('created'))
         pricing_display = format_pricing_display(model)
+        fields = _extract_or_structured_fields(model, free_bases)
         item = {
             'category': spec['category'],
             'source': 'OpenRouter',
@@ -1021,6 +1378,17 @@ def build_item(spec, openrouter_map, hf_map):
             'why': build_dynamic_or_why(spec, model, meta_ctx, pricing_display, freshness),
             'meta': meta_ctx,
             'tags': modalities_from_or(model),
+            'model_id': fields['model_id'],
+            'in_usd': fields['in_usd'],
+            'out_usd': fields['out_usd'],
+            'cache_read_usd': fields['cache_read_usd'],
+            'max_output': fields['max_output'],
+            'iq': fields['iq'],
+            'ca': fields['ca'],
+            'is_open_weight': fields['is_open_weight'],
+            'is_cn': fields['is_cn'],
+            'has_free': fields['has_free'],
+            'caps': fields['caps'],
         }
         if ctx:
             item['context_length'] = int(ctx)
@@ -1030,20 +1398,37 @@ def build_item(spec, openrouter_map, hf_map):
         return item
 
     if spec['source'] == 'manual':
+        provider_str = str(spec.get('provider') or '')
+        pricing_str = str(spec.get('pricing_display') or '')
+        is_cn = (
+            provider_str.lower() in {'bytedance seed', '快手可灵', 'zhipu', 'deepseek', 'qwen', 'minimax', 'moonshotai'}
+            or any('\u4e00' <= ch <= '\u9fff' for ch in provider_str)
+        )
         item = {
             'category': spec['category'],
             'source': '官方补充',
             'name': spec['name'],
-            'provider': spec['provider'],
+            'provider': provider_str,
             'url': spec['url'],
             'freshness': spec.get('freshness', ''),
             'badge': spec['badge'],
             'why': spec['why'],
             'meta': spec.get('meta', '官方发布'),
             'tags': spec.get('tags', []),
+            'model_id': '',
+            'in_usd': None,
+            'out_usd': None,
+            'cache_read_usd': None,
+            'max_output': None,
+            'iq': None,
+            'ca': None,
+            'is_open_weight': False,
+            'is_cn': is_cn,
+            'has_free': '免费' in pricing_str,
+            'caps': [],
         }
-        if spec.get('pricing_display'):
-            item['pricing_display'] = spec['pricing_display']
+        if pricing_str:
+            item['pricing_display'] = pricing_str
         item['icon_url'] = resolve_icon(item, 'model')
         return item
 
@@ -1068,6 +1453,13 @@ def build_item(spec, openrouter_map, hf_map):
         tags.append(tag_map[ptag])
     tags.append('开源')
 
+    hf_repo_id = str(hf.get('name') or '').strip()
+    if not hf_repo_id and hf.get('url') and 'huggingface.co/' in hf['url']:
+        hf_repo_id = hf['url'].split('huggingface.co/', 1)[1].strip('/')
+    author_low = str(hf.get('author') or '').lower()
+    or_match = hf_match_map.get(hf_repo_id.lower()) if hf_repo_id else None
+    or_fields = _extract_or_structured_fields(or_match, free_bases) if or_match else None
+
     item = {
         'category': spec['category'],
         'source': 'HuggingFace',
@@ -1080,7 +1472,20 @@ def build_item(spec, openrouter_map, hf_map):
         'meta': f"❤️ {hf.get('likes', 0)}" if hf.get('likes') else '开源热门模型',
         'pricing_display': '开源免费',
         'tags': tags,
+        'model_id': or_fields['model_id'] if or_fields else hf_repo_id,
+        'in_usd': or_fields['in_usd'] if or_fields else None,
+        'out_usd': or_fields['out_usd'] if or_fields else None,
+        'cache_read_usd': or_fields['cache_read_usd'] if or_fields else None,
+        'max_output': or_fields['max_output'] if or_fields else None,
+        'iq': or_fields['iq'] if or_fields else None,
+        'ca': or_fields['ca'] if or_fields else None,
+        'is_open_weight': True,
+        'is_cn': (or_fields['is_cn'] if or_fields else False) or (author_low in CN_PROVIDER_PREFIXES),
+        'has_free': True,
+        'caps': or_fields['caps'] if or_fields else [],
     }
+    if or_match and or_match.get('context_length'):
+        item['context_length'] = int(or_match['context_length'])
     item['icon_url'] = resolve_icon(item, 'model')
     return item
 
@@ -1117,9 +1522,31 @@ def upgrade_superseded_openrouter_specs(specs, openrouter_map):
     return upgraded
 
 
+def _read_snapshot_updated_at():
+    if os.path.exists(OPENROUTER_SNAPSHOT_PATH):
+        try:
+            with open(OPENROUTER_SNAPSHOT_PATH, 'r', encoding='utf-8') as f:
+                payload = json.load(f)
+            if isinstance(payload, dict) and payload.get('updated_at'):
+                return str(payload['updated_at'])
+        except (OSError, json.JSONDecodeError):
+            pass
+    return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
 def generate_curated_models():
     openrouter_map = fetch_openrouter_models()
     hf_map = load_local_models()
+    free_base_ids = _collect_free_base_ids(openrouter_map)
+    hf_to_or = _build_hf_to_or_map(openrouter_map)
+
+    live_payload = build_models_live_payload(
+        openrouter_map,
+        updated_at=_read_snapshot_updated_at(),
+    )
+    os.makedirs(os.path.dirname(MODELS_LIVE_PATH), exist_ok=True)
+    with open(MODELS_LIVE_PATH, 'w', encoding='utf-8') as f:
+        json.dump(live_payload, f, ensure_ascii=False, separators=(',', ':'))
 
     base_specs = materialize_latest_specs(CURATED_ITEMS, openrouter_map, hf_map=hf_map)
     curated_specs = merge_curated_items(base_specs, build_auto_discovery_specs(openrouter_map))
@@ -1129,7 +1556,7 @@ def generate_curated_models():
     items = []
     for spec in curated_specs:
         try:
-            items.append(build_item(spec, openrouter_map, hf_map))
+            items.append(build_item(spec, openrouter_map, hf_map, free_base_ids=free_base_ids, hf_to_or=hf_to_or))
         except KeyError:
             continue
 
@@ -1151,6 +1578,9 @@ def generate_curated_models():
 
     out = {
         'updated_at': datetime.now().isoformat(),
+        'usd_cny': USD_CNY_RATE,
+        'total_clean': live_payload['total_clean'],
+        'new_30d_count': live_payload['new_30d_count'],
         'total': len(items),
         'categories': [
             {
@@ -1168,7 +1598,11 @@ def generate_curated_models():
     with open(OUTPUT_PATH, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
 
-    summary = f'生成精选模型榜单 {len(items)} 条'
+    live_kb = os.path.getsize(MODELS_LIVE_PATH) / 1024
+    summary = (
+        f"生成精选模型榜单 {len(items)} 条，"
+        f"导出实时模型库 {len(live_payload['models'])} 条（{live_kb:.1f}KB）"
+    )
     if superseded:
         summary += f'（{len(superseded)} 条待跟进新版）'
     return summary

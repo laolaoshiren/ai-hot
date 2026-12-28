@@ -225,6 +225,16 @@ def classify_provider(provider, has_live_models=False):
     return 'manual'
 
 
+def is_domestic_provider(provider_id, prefixes=None):
+    pid = str(provider_id or '').lower()
+    if pid in DOMESTIC_PREFIXES:
+        return True
+    for pref in (prefixes or PROVIDER_PREFIX_MAP.get(pid) or []):
+        if str(pref).lower() in DOMESTIC_PREFIXES:
+            return True
+    return False
+
+
 def summarize_provider(provider, matched_models, total_openrouter_models=0):
     pid = provider.get('id')
     if pid in PROTECTED_AFFILIATE_URLS:
@@ -233,6 +243,9 @@ def summarize_provider(provider, matched_models, total_openrouter_models=0):
     clean_matched = filter_clean_models(matched_models)
     provider_kind = classify_provider(provider, has_live_models=bool(clean_matched))
     provider['provider_kind'] = provider_kind
+
+    if provider_kind != 'platform' and is_domestic_provider(pid):
+        provider['type'] = '国产'
 
     if provider_kind == 'platform':
         provider['source'] = 'manual'
@@ -384,11 +397,28 @@ def update_providers():
     inferred = infer_provider_candidates(models)
     updated = merge_provider_records(updated, inferred)
 
-    # 强制复核 4 条合作/邀请链接完好无损
+    # 强制复核 4 条合作/邀请链接完好无损，并规范国产标签
     for provider in updated:
         pid = provider.get('id')
         if pid in PROTECTED_AFFILIATE_URLS:
             provider['url'] = PROTECTED_AFFILIATE_URLS[pid]
+        if provider.get('provider_kind') != 'platform' and is_domestic_provider(pid):
+            provider['type'] = '国产'
+
+    # 平台型与模型作者型分块稳定排序：model_author 按 model_count 降序，让 0 模型陈旧项自然下沉
+    kind_rank = {'model_author': 0, 'platform': 1, 'manual': 2}
+    platform_priority = {
+        'zenmux': 0, 'siliconflow': 1, 'volcengine': 2, 'openrouter': 3,
+        'aws-bedrock': 4, 'azure-openai': 5, 'together': 6, 'groq': 7,
+    }
+    updated.sort(
+        key=lambda p: (
+            kind_rank.get(p.get('provider_kind', 'manual'), 2),
+            0 if (p.get('provider_kind') == 'model_author' and p.get('id') in PROTECTED_AFFILIATE_URLS) else 1,
+            -int(p.get('model_count') or 0) if p.get('provider_kind') == 'model_author' else platform_priority.get(p.get('id'), 50),
+            str(p.get('name') or '').lower(),
+        )
+    )
 
     with open(PROVIDERS_PATH, 'w', encoding='utf-8') as f:
         json.dump(updated, f, ensure_ascii=False, indent=2)

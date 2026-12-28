@@ -2,56 +2,67 @@
   {
     "type": "助手 Agent",
     "max_stars": 362093,
-    "count": 8
+    "max_rank_score": 380198,
+    "count": 3
   },
   {
     "type": "编程 Agent",
     "max_stars": 344989,
-    "count": 36
-  },
-  {
-    "type": "自动化 Agent",
-    "max_stars": 183662,
-    "count": 19
+    "max_rank_score": 344989,
+    "count": 33
   },
   {
     "type": "平台 Agent",
     "max_stars": 138737,
+    "max_rank_score": 220000,
     "count": 6
   },
   {
+    "type": "通用 Agent",
+    "max_stars": 125004,
+    "max_rank_score": 210000,
+    "count": 2
+  },
+  {
     "type": "研究 Agent",
-    "max_stars": 128461,
-    "count": 15
+    "max_stars": 128528,
+    "max_rank_score": 195000,
+    "count": 13
+  },
+  {
+    "type": "自动化 Agent",
+    "max_stars": 183662,
+    "max_rank_score": 180000,
+    "count": 17
   },
   {
     "type": "浏览器 Agent",
     "max_stars": 89383,
-    "count": 9
+    "max_rank_score": 93852,
+    "count": 4
   },
   {
     "type": "多 Agent",
     "max_stars": 67327,
+    "max_rank_score": 67327,
     "count": 9
   },
   {
     "type": "效率 Agent",
     "max_stars": 40771,
+    "max_rank_score": 40771,
     "count": 1
   },
   {
     "type": "创作 Agent",
     "max_stars": 4767,
+    "max_rank_score": 5005,
     "count": 2
   },
   {
     "type": "安全 Agent",
     "max_stars": 1850,
+    "max_rank_score": 1942,
     "count": 1
-  },
-  {
-    "type": "通用 Agent",
-    "max_stars": 0,
-    "count": 2
   }
 ]

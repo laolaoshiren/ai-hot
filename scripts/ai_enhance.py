@@ -2,6 +2,7 @@
 """AI 增强模块 - 新闻摘要补齐、主题聚类每日快报、多维度工具评分"""
 
 import json
+import math
 import os
 import re
 from datetime import datetime, timedelta, timezone
@@ -184,57 +185,86 @@ def generate_daily_briefing():
     return f"生成每日快报（基于 {len(sample)} 条真实动态，主题：{theme_text}）"
 
 
-def compute_tool_score(tool):
-    """多维度综合评分（0-100）：免费/开源门槛 + GitHub 社区热度 + 精选趋势 + 信息完整度 + 链接健康度。"""
-    score = 55
+CN_FRIENDLY_TOOL_HINTS = (
+    "国产", "中文", "国内直连", "字节", "阿里", "通义", "智谱", "快手",
+    "腾讯", "百度", "月之暗面", "deepseek", "kimi", "豆包", "可灵", "秘塔",
+    "哩布", "海螺", "即梦", "vidu", "百小应", "天工", "博查", "wps",
+)
 
+
+def compute_tool_heat_score(tool):
+    """确定性零维护热度分（0-99）：旗舰层级 + 社区星标 + 免费/开源可用性 + 评测完整度 + 中文友好度 - 过时/导航站/死链惩罚。"""
+    if tool.get("link_status") == "dead":
+        return 10
+
+    heat = 42.0
+
+    # 1. 旗舰层级 / 精选 / 趋势权重
+    is_tier1 = int(tool.get("tier") or 0) == 1
+    if is_tier1:
+        heat += 30.0
+    elif tool.get("featured"):
+        heat += 18.0
+    if tool.get("trending"):
+        heat += 8.0
+
+    # 2. GitHub 社区星标（对数平滑：150K→23, 40K→21, 5K→17, 18→6）
+    stars = int(tool.get("stars") or 0)
+    if stars > 0:
+        heat += min(23.0, round(math.log10(stars + 1) * 4.5, 1))
+
+    # 3. 免费/开源门槛 vs 纯企业付费
     free_quota = str(tool.get("free_quota") or "").lower()
     pricing = str(tool.get("pricing") or "").lower()
     free_blob = f"{free_quota} {pricing}"
+    has_no_free = any(k in free_quota for k in ("无免费", "no free"))
+    has_free_or_oss = (
+        not has_no_free
+        and any(k in free_blob for k in ("完全免费", "开源免费", "永久免费", "open source", "免费", "free", "额度", "补全", "试用", "trial", "开源", "每月"))
+    )
+    is_enterprise_only = (
+        any(k in free_blob for k in ("企业定价", "联系销售", "enterprise", "定制报价", "按需报价"))
+        and not has_free_or_oss
+    )
 
-    # 1. 可用性与免费门槛（最高 +15）
-    if any(k in free_quota for k in ("无免费", "no free")):
-        score += 0
-    elif any(k in free_blob for k in ("完全免费", "开源免费", "永久免费", "open source")):
-        score += 15
-    elif any(k in free_blob for k in ("免费", "free", "额度", "补全", "试用", "trial", "开源", "每月")):
-        score += 10
+    if not has_no_free and any(k in free_blob for k in ("完全免费", "开源免费", "永久免费", "open source")):
+        heat += 8.0
+    elif has_free_or_oss:
+        heat += 6.0
+    elif is_enterprise_only:
+        heat -= 8.0
+    elif has_no_free and not is_tier1:
+        heat -= 4.0
 
-    # 2. GitHub 社区星标（最高 +15）
-    stars = int(tool.get("stars") or 0)
-    if stars >= 50000:
-        score += 15
-    elif stars >= 10000:
-        score += 12
-    elif stars >= 2000:
-        score += 8
-    elif stars >= 500:
-        score += 4
-
-    # 3. 精选与趋势权重（最高 +10）
-    if tool.get("featured"):
-        score += 6
-    if tool.get("trending"):
-        score += 4
-
-    # 4. 结构化评测完整度（最高 +10）
-    if tool.get("use_cases"):
-        score += 3
+    # 4. 结构化评测完整度
     if tool.get("pros") and tool.get("cons"):
-        score += 4
+        heat += 5.0
+    if tool.get("use_cases"):
+        heat += 2.0
     if tool.get("best_for") and tool.get("alternatives"):
-        score += 3
+        heat += 2.0
 
-    # 5. 链接健康度惩罚
-    if tool.get("link_status") == "dead":
-        score -= 25
+    # 5. 中文/国内友好度小加分
+    cn_blob = f"{tool.get('name', '')} {tool.get('description', '')} {' '.join(str(x) for x in (tool.get('tags') or []))}".lower()
+    if any(k in cn_blob for k in CN_FRIENDLY_TOOL_HINTS):
+        heat += 3.0
 
-    floor = 10 if tool.get("link_status") == "dead" else 40
-    return min(99, max(floor, int(score)))
+    # 6. 竞品导航站 / 过时停服惩罚
+    if tool.get("is_directory"):
+        heat -= 24.0
+    if tool.get("legacy"):
+        heat -= 32.0
+
+    return min(99, max(20, int(round(heat))))
+
+
+def compute_tool_score(tool):
+    """兼容旧入口，直接返回确定性热度综合分（0-99）。"""
+    return compute_tool_heat_score(tool)
 
 
 def score_tools():
-    """使用多维度信号为工具生成综合评分。"""
+    """计算确定性 heat_score（同步到 score），并按分类内热度从高到低稳定排序。"""
     tools_path = os.path.join(DATA_DIR, "tools.json")
     if not os.path.exists(tools_path):
         return "无工具数据"
@@ -242,11 +272,28 @@ def score_tools():
     with open(tools_path, "r", encoding="utf-8") as f:
         tools = json.load(f)
 
+    category_order = {}
     for tool in tools:
-        tool["score"] = compute_tool_score(tool)
+        cat = str(tool.get("category") or "")
+        if cat not in category_order:
+            category_order[cat] = len(category_order)
+        heat = compute_tool_heat_score(tool)
+        tool["heat_score"] = heat
+        tool["score"] = heat
+
+    tools.sort(
+        key=lambda t: (
+            category_order.get(str(t.get("category") or ""), 999),
+            1 if t.get("legacy") else 0,
+            1 if t.get("is_directory") else 0,
+            -int(t.get("heat_score") or 0),
+            -int(t.get("stars") or 0),
+            str(t.get("name") or "").lower(),
+        )
+    )
 
     with open(tools_path, "w", encoding="utf-8") as f:
         json.dump(tools, f, ensure_ascii=False, indent=2)
 
-    avg = sum(t.get("score", 0) for t in tools) / max(len(tools), 1)
-    return f"更新 {len(tools)} 个工具多维评分（均分 {avg:.1f}）"
+    avg = sum(t.get("heat_score", 0) for t in tools) / max(len(tools), 1)
+    return f"更新 {len(tools)} 个工具多维热度分并按分类排序（均分 {avg:.1f}）"

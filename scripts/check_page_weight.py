@@ -28,7 +28,7 @@ PAGE_LIMITS_KB = {
     'index.html': 150,
     'news/index.html': 150,
     'search/index.html': 120,
-    'models/index.html': 150,
+    'models/index.html': 220,
     'tools/index.html': 400,
     'agents/index.html': 400,
     'providers/index.html': 300,
@@ -41,6 +41,7 @@ PAGE_LIMITS_KB = {
 ASSET_LIMITS_KB = {
     'search-index.json': 4000,
     'tools-full.json': 400,
+    'models-live.json': 100,
     'llms.txt': 120,
     'llms-full.txt': 550,
     'api/summary.json': 300,

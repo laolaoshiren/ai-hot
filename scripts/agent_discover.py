@@ -39,10 +39,52 @@ SEARCH_QUERIES = [
 
 MIN_DISCOVERY_STARS = 500
 
+# 9 个非 GitHub 旗舰商用 Agent 的确定性排名权重，避免因无 stars 被埋在末尾
+FLAGSHIP_AGENT_RANK_SCORES = {
+    "claude-code": 260000,
+    "cursor-agent": 250000,
+    "codex-agent": 240000,
+    "devin": 225000,
+    "coze": 220000,
+    "n8n-ai": 215000,
+    "manus": 210000,
+    "genspark": 195000,
+    "agentgpt": 180000,
+}
+
+# 早期演示性质的历史项目适当折减权重，避免长期压过现代主流工具
+LEGACY_AGENT_IDS = {"autogpt", "babyagi"}
+
 SPAM_REPO_KEYWORDS = (
     "usdt", "vcc", "virtual-card", "applepay", "airdrop", "crypto-drainer",
     "casino", "gambling", "crack", "keygen", "free-gpt-key", "free-ai-api",
     "bypass-paywall", "carding", "phishing", "spam",
+)
+
+NON_AGENT_REPO_PATTERNS = (
+    "awesome-",
+    "system-prompts",
+    "-template",
+    "-benchmark",
+    "curated-list",
+    "prompt-list",
+    "prompts-list",
+)
+
+AGENT_GLOSSARY_FIXES = (
+    ("原始特工安全带", "开源多 Agent 运行框架"),
+    ("代理利用性能优化系统", "Agent 性能优化体系"),
+    ("人工智能编程 Agent", "AI 编程 Agent"),
+    ("人工智能代理", "AI Agent"),
+    ("AI 代理", "AI Agent"),
+    ("AI代理", "AI Agent"),
+    ("多代理", "多 Agent"),
+    ("子代理", "子 Agent"),
+    ("代理技能", "Agent 技能"),
+    ("持久内存", "持久化记忆"),
+    ("法学硕士", "大模型"),
+    ("人工智能", "AI"),
+    ("您的", "你的"),
 )
 
 TYPE_NORMALIZE = {
@@ -90,6 +132,50 @@ def is_spam_repo(full_name, description=""):
     return any(kw in blob for kw in SPAM_REPO_KEYWORDS)
 
 
+def is_non_agent_repo(full_name, description=""):
+    name_low = str(full_name or "").lower()
+    desc_low = str(description or "").lower()
+    if any(pat in name_low for pat in NON_AGENT_REPO_PATTERNS):
+        return True
+    if any(pat in desc_low for pat in ("curated list of", "awesome list", "system prompts and models")):
+        return True
+    return False
+
+
+def compute_agent_rank_score(agent):
+    """计算 Agent 综合排名分：旗舰商用 Agent 置顶（180K–260K），开源项目按 stars 与质量系数计算。"""
+    if agent.get("link_status") == "dead":
+        return 0
+    aid = str(agent.get("id") or "").lower()
+    if aid in FLAGSHIP_AGENT_RANK_SCORES:
+        agent["featured_flagship"] = True
+        return FLAGSHIP_AGENT_RANK_SCORES[aid]
+    stars = int(agent.get("stars") or 0)
+    multiplier = 0.85 if aid in LEGACY_AGENT_IDS else 1.0
+    if agent.get("trending"):
+        multiplier += 0.05
+    return int(round(stars * multiplier))
+
+
+def normalize_agent_glossary(text):
+    out = " ".join(str(text or "").split()).strip()
+    for bad, good in AGENT_GLOSSARY_FIXES:
+        out = out.replace(bad, good)
+    return re.sub(r"\s{2,}", " ", out).strip()
+
+
+def truncate_agent_desc(text, limit=110):
+    text = normalize_agent_glossary(text)
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    for sep in ("。", "！", "？", "；", "，", " "):
+        idx = cut.rfind(sep)
+        if idx >= int(limit * 0.6):
+            return cut[:idx].rstrip("，、；： ") + ("。" if sep == "。" else "")
+    return cut.rstrip("，、；： ")
+
+
 def normalize_agent_type(raw_type, name="", description=""):
     t = TYPE_NORMALIZE.get(str(raw_type or "").strip(), str(raw_type or "").strip())
     if t and t in TYPE_ICONS:
@@ -98,15 +184,15 @@ def normalize_agent_type(raw_type, name="", description=""):
 
 
 def localize_agent_description(name, raw_desc, agent_type):
-    """确保自动发现的 Agent 描述为可读中文，避免触发 quality_gate 拦截。"""
-    desc = " ".join(str(raw_desc or "").split()).strip()[:180]
+    """确保自动发现的 Agent 描述为可读中文，并修正常见机翻术语与避免截断在半词处。"""
+    desc = " ".join(str(raw_desc or "").split()).strip()[:200]
     if len(desc) >= 8 and zh_ratio(desc) >= 0.4:
-        return desc[:110]
+        return truncate_agent_desc(desc, 110)
     if desc:
         try:
             translated = " ".join(str(translate_text(desc) or "").split()).strip()
             if len(translated) >= 8 and zh_ratio(translated) >= 0.4:
-                return translated[:110]
+                return truncate_agent_desc(translated, 110)
         except Exception:
             pass
     return f"GitHub 开源 {agent_type} 项目，支持基于大模型的自主任务执行与可扩展工作流"
@@ -273,20 +359,28 @@ def refresh_github_stars(records, max_requests=20, localize_placeholders=False):
 
 
 def sync_agent_type_order(agents):
-    """根据 agents.json 自动生成 data/agent_type_order.json，按最高 stars 与数量排序。"""
+    """根据 agents.json 自动生成 data/agent_type_order.json，按最高 rank_score、stars 与数量排序。"""
     stats = {}
     for a in agents:
         if a.get("link_status") == "dead":
             continue
         atype = normalize_agent_type(a.get("type"), a.get("name", ""), a.get("description", ""))
         a["type"] = atype
-        entry = stats.setdefault(atype, {"type": atype, "max_stars": 0, "count": 0})
+        rank_score = compute_agent_rank_score(a)
+        a["rank_score"] = rank_score
+        entry = stats.setdefault(atype, {"type": atype, "max_stars": 0, "max_rank_score": 0, "count": 0})
         entry["count"] += 1
         stars = int(a.get("stars") or 0)
         if stars > entry["max_stars"]:
             entry["max_stars"] = stars
+        if rank_score > entry["max_rank_score"]:
+            entry["max_rank_score"] = rank_score
 
-    ordered = sorted(stats.values(), key=lambda x: (x["max_stars"], x["count"]), reverse=True)
+    ordered = sorted(
+        stats.values(),
+        key=lambda x: (x["max_rank_score"], x["max_stars"], x["count"]),
+        reverse=True,
+    )
     with open(AGENT_ORDER_FILE, "w", encoding="utf-8") as f:
         json.dump(ordered, f, ensure_ascii=False, indent=2)
     return len(ordered)
@@ -303,12 +397,22 @@ def discover_agents():
     """主入口函数，供 aggregate.py 调用"""
     existing = load_existing()
 
-    # 清理垃圾仓库并标准化 type / icon_url
+    # 清理垃圾/非 Agent/已核实低星仓库并标准化 type / icon_url / rank_score
     cleaned_existing = []
     for a in existing:
-        if is_spam_repo(a.get("url", ""), a.get("description", "")):
+        url = str(a.get("url") or "")
+        desc = str(a.get("description") or "")
+        aid = str(a.get("id") or "").lower()
+        if is_spam_repo(url, desc) or is_non_agent_repo(f"{aid} {url}", desc):
             continue
-        a["type"] = normalize_agent_type(a.get("type"), a.get("name", ""), a.get("description", ""))
+        is_gh = "github.com/" in url.lower()
+        stars = a.get("stars")
+        if is_gh and aid not in FLAGSHIP_AGENT_RANK_SCORES:
+            if isinstance(stars, int) and 0 < stars < MIN_DISCOVERY_STARS:
+                continue
+            if stars == 0 and a.get("stars_updated_at"):
+                continue
+        a["type"] = normalize_agent_type(a.get("type"), a.get("name", ""), desc)
         if not a.get("icon"):
             a["icon"] = icon_for_type(a["type"])
         icon_url = resolve_icon(a, "agent")
@@ -342,9 +446,9 @@ def discover_agents():
 
             raw_desc = repo.get("description") or ""
             stars = int(repo.get("stars") or 0)
-            if stars and stars < MIN_DISCOVERY_STARS:
+            if stars < MIN_DISCOVERY_STARS:
                 continue
-            if is_spam_repo(full_name, raw_desc):
+            if is_spam_repo(full_name, raw_desc) or is_non_agent_repo(full_name, raw_desc):
                 continue
 
             desc_low = raw_desc.lower()
@@ -373,6 +477,24 @@ def discover_agents():
     all_agents = existing + new_agents
     budget = 40 if os.environ.get("GITHUB_TOKEN") else 15
     refreshed_agents = refresh_github_stars(all_agents, max_requests=budget, localize_placeholders=True)
+
+    # 再次淘汰刷新后确认低于门槛或死链的纯 GitHub 仓库
+    filtered_agents = []
+    for a in all_agents:
+        aid = str(a.get("id") or "").lower()
+        is_gh = "github.com/" in str(a.get("url") or "").lower()
+        stars = a.get("stars")
+        if is_gh and aid not in FLAGSHIP_AGENT_RANK_SCORES:
+            if a.get("link_status") == "dead":
+                continue
+            if isinstance(stars, int) and stars < MIN_DISCOVERY_STARS and (stars > 0 or a.get("stars_updated_at")):
+                continue
+        a["rank_score"] = compute_agent_rank_score(a)
+        filtered_agents.append(a)
+    all_agents = sorted(
+        filtered_agents,
+        key=lambda x: (-int(x.get("rank_score") or 0), -int(x.get("stars") or 0), str(x.get("name") or "").lower()),
+    )
     order_count = sync_agent_type_order(all_agents)
 
     with open(AGENTS_FILE, "w", encoding="utf-8") as f:
