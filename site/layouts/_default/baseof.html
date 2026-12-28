@@ -12,9 +12,10 @@
     <script>try{var s=localStorage.getItem('color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}</script>
     {{ partial "seo.html" . }}
     {{ partial "analytics.html" . }}
-    <link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">
-    <link rel="apple-touch-icon" href="{{ "favicon.png" | relURL }}">
-    <link rel="stylesheet" href="{{ "css/app.css" | relURL }}?v=20261229">
+    <link rel="icon" href="{{ "favicon.ico" | relURL }}?v=2" sizes="any">
+    <link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}?v=2">
+    <link rel="apple-touch-icon" href="{{ "favicon.png" | relURL }}?v=2">
+    <link rel="stylesheet" href="{{ "css/app.css" | relURL }}?v=20261229v2">
 </head>
 <body>
     <a href="#main-content" class="skip-link visually-hidden">跳到主要内容</a>
@@ -22,7 +23,7 @@
     <header class="site-header">
         <div class="container header-inner">
             <a class="brand-logo" href="{{ relURL "/" }}">
-                <img src="{{ "logos/logo.png" | relURL }}" alt="" width="32" height="32">
+                <img src="{{ "logos/logo.png" | relURL }}?v=2" alt="" width="32" height="32">
                 <span class="brand-title">AI热榜</span>
                 <span class="brand-badge"><span class="live-dot" aria-hidden="true"></span>6h更新</span>
             </a>
@@ -80,7 +81,7 @@
             <div class="footer-grid">
                 <div>
                     <a class="brand-logo" href="{{ relURL "/" }}">
-                        <img src="{{ "logos/logo.png" | relURL }}" alt="" width="28" height="28" loading="lazy">
+                        <img src="{{ "logos/logo.png" | relURL }}?v=2" alt="" width="28" height="28" loading="lazy">
                         <span class="brand-title">AI热榜</span>
                     </a>
                     <p class="footer-brand-desc">
