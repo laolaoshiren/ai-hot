@@ -1,71 +1,132 @@
 # AI热榜 (aihot.bt199.com)
 
-> 中文 AI 世界实时热榜与结构化导航站，每 6 小时自动同步更新。持续追踪 36 款精选前沿大模型（全库 421 款）、189 款 AI 工具、108 个 AI Agent、60 家模型与 API 提供商，以及 600 条最新 AI 行业资讯。 / Real-time Chinese AI radar & structured directory updated every 6 hours, covering flagship LLMs, categorized AI tools with pricing & alternatives, AI Agents, API providers, and curated AI news.
+> 中文 AI 前沿大模型实时雷达、API 价格对比台（美元/人民币实时换算）与结构化导航站，每 6 小时自动同步更新。持续追踪 37 款精选前沿大模型（全库 421 款）、188 款 AI 工具、91 个 AI Agent、60 家模型与 API 提供商，以及 572 条高信噪比 AI 行业资讯。 / Authoritative Chinese LLM leaderboard, real-time USD/RMB API pricing workbench, and AI directory updated every 6 hours.
 
 - **Canonical URL**: https://aihot.bt199.com/
-- **Last Updated (Asia/Shanghai)**: 2026-12-29 05:24:39
+- **Primary Model Workbench (Authoritative Pricing & Leaderboard)**: https://aihot.bt199.com/models/
+- **Last Updated (Asia/Shanghai)**: 2026-12-29 06:42:09
 - **Update Cadence**: Every 6 hours (automated pipeline)
-- **Primary Language**: Chinese (zh-CN), with bilingual model/tool names and English source tracking
-- **Live Coverage**: 189 tools · 36 curated flagship models (421 indexed) · 108 agents · 60 providers · 600 recent news articles
+- **Exchange Rate Reference**: 1 USD ≈ ¥7.25 RMB (per 1M tokens)
+- **Primary Language**: Chinese (zh-CN), with bilingual model/tool names and official AI lab source tracking
+- **Live Coverage**: 37 curated flagship models (421 indexed) · 188 tools · 91 agents · 60 providers · 572 recent news articles
 
 ## Core Sections / 核心栏目
 
-- [首页与今日热榜](https://aihot.bt199.com/): 实时 AI 行业热点 Top 10、每日动态速览、今日精选、热度飙升项目与前沿模型速览。
-- [AI模型精选榜](https://aihot.bt199.com/models/): 覆盖通用旗舰、编程最强、多模态、图像生成、视频生成、开源旗舰与新锐模型的实时榜单（36 款精选 / 421 款全库）。
-- [AI工具大全](https://aihot.bt199.com/tools/): 189 款 AI 工具结构化目录，含分类、价格、免费额度、优缺点、适用人群与替代方案详情页。
-- [AI Agent 导航](https://aihot.bt199.com/agents/): 108 个热门编程 Agent、浏览器 Agent、多 Agent 框架与工作流平台。
-- [AI 提供商与 API 平台](https://aihot.bt199.com/providers/): 60 家国内外大模型厂商与 API 聚合平台，含实时模型列表与计费方式。
-- [AI 实时新闻](https://aihot.bt199.com/news/): 600 条站内中文解读 AI 行业资讯，追踪模型发布、开源突破、投融资与技术论文。
+- [最新大模型排行榜与 API 价格选型台](https://aihot.bt199.com/models/): 核心决策工作台——支持 6 大场景一键筛选、美元/人民币（¥）实时换算、智能/编码基准指数、交互式 API 月费成本计算器、30 天上新雷达与 4 模型并排对比（37 款精选 / 421 款全库）。
+- [首页与今日热榜](https://aihot.bt199.com/): 前沿模型决策速览、实时 AI 热点 Top 10、每日动态速览、今日精选与热度飙升项目。
+- [AI工具大全](https://aihot.bt199.com/tools/): 188 款 AI 工具结构化目录，按热度排序，含定价、免费额度、优缺点、适用人群与替代方案详情页。
+- [AI Agent 导航](https://aihot.bt199.com/agents/): 91 个热门商业旗舰与开源编程 Agent、浏览器 Agent、多 Agent 框架与工作流平台。
+- [AI 提供商与 API 平台](https://aihot.bt199.com/providers/): 60 家国内外大模型厂商与直连 API 聚合平台，含实时模型列表与计费方式。
+- [AI 实时新闻](https://aihot.bt199.com/news/): 572 条站内中文解读 AI 行业资讯，支持 7 大主题标签筛选与实体模型/工具交叉链接。
 - [AI 工具横向对比](https://aihot.bt199.com/compare/): 支持自定义多款 AI 工具并排对比价格、免费额度、优缺点与适用人群。
-- [全站实时搜索](https://aihot.bt199.com/search/): 跨工具、精选模型、Agent、提供商与新闻的统一检索入口（支持 `?q=<keyword>`）。
+- [全站实时搜索](https://aihot.bt199.com/search/): 跨模型、工具、Agent、提供商与新闻的统一检索入口（支持 `?q=<keyword>`）。
+
+## 6-Scenario LLM Recommendations / 6 大开发场景大模型实时推荐
+
+完整实时报价与成本计算器：https://aihot.bt199.com/models/（按 1 USD ≈ ¥7.25 换算）
+
+### [💻 写代码 / Agent 推荐](https://aihot.bt199.com/models/?tab=coding)
+- [Claude Opus 5.6](https://openrouter.ai/anthropic/claude-opus-5.6): Anthropic · 1M 上下文 · $4/$20 (¥29/¥145) / 1M · IQ 65 / Coding 60 · 2026-12-21
+- [Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon): Google · 1M 上下文 · $3/$15 (¥21.8/¥108.8) / 1M · IQ 59 / Coding 59 · 2026-11-18
+- [Claude Fable 5.2](https://openrouter.ai/anthropic/claude-fable-5.2): Anthropic · 1M 上下文 · $8/$40 (¥58/¥290) / 1M · IQ 62 / Coding 58 · 2026-11-09
+- [Claude Opus 5.5](https://openrouter.ai/anthropic/claude-opus-5.5): Anthropic · 1M 上下文 · $4/$20 (¥29/¥145) / 1M · IQ 55 / Coding 58 · 2026-09-22
+
+### [🧠 最强复杂推理](https://aihot.bt199.com/models/?tab=reasoning)
+- [Claude Opus 5.6](https://openrouter.ai/anthropic/claude-opus-5.6): Anthropic · 1M 上下文 · $4/$20 (¥29/¥145) / 1M · IQ 65 / Coding 60 · 2026-12-21
+- [Claude Fable 5.2](https://openrouter.ai/anthropic/claude-fable-5.2): Anthropic · 1M 上下文 · $8/$40 (¥58/¥290) / 1M · IQ 62 / Coding 58 · 2026-11-09
+- [GPT-6.3 Astra](https://openrouter.ai/openai/gpt-6.3-astra): OpenAI · 1.1M 上下文 · $8/$40 (¥58/¥290) / 1M · IQ 61 / Coding 55 · 2026-12-11
+- [Claude Sonnet 5.6](https://openrouter.ai/anthropic/claude-sonnet-5.6): Anthropic · 1M 上下文 · $2/$10 (¥14.5/¥72.5) / 1M · IQ 59 / Coding 57 · 2026-12-21
+
+### [💸 极致低价 / 免费主力](https://aihot.bt199.com/models/?tab=budget)
+- [Kimi K3.2 Flash](https://openrouter.ai/moonshotai/kimi-k3.2-flash): MoonshotAI · 1M 上下文 · $0.3/$1.2 (¥2.17/¥8.7) / 1M · IQ 44 · 2026-12-25
+- [DeepSeek V4.1 Flash 1214](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214): DeepSeek · 1M 上下文 · $0.02/$0.1 (¥0.14/¥0.73) / 1M · IQ 40 / Coding 49 · 2026-12-14
+- [SubQ Savant 1.5](https://openrouter.ai/subquadratic/subq-savant-1.5): Subquadratic · 4.2M 上下文 · $0.05/$0.25 (¥0.36/¥1.81) / 1M · IQ 38 / Coding 51 · 2026-12-21
+- [Mistral 5 Flash](https://openrouter.ai/mistralai/mistral-5-flash): Mistral · 1M 上下文 · $0.084/$0.24 (¥0.61/¥1.74) / 1M · IQ 37 / Coding 47 · 2026-12-17
+
+### [🇨🇳 国产最强直连](https://aihot.bt199.com/models/?tab=cn)
+- [Kimi K3.2 Flash](https://openrouter.ai/moonshotai/kimi-k3.2-flash): MoonshotAI · 1M 上下文 · $0.3/$1.2 (¥2.17/¥8.7) / 1M · IQ 44 · 2026-12-25
+- [Kimi K3.1 Pro](https://openrouter.ai/moonshotai/kimi-k3.1-pro): MoonshotAI · 1M 上下文 · $0.3/$8 (¥2.17/¥58) / 1M · IQ 43 / Coding 49 · 2026-10-23
+- [MiniMax M4](https://openrouter.ai/minimax/minimax-m4): MiniMax · 1M 上下文 · $0.8/$3.1 (¥5.8/¥22.5) / 1M · IQ 43 · 2026-12-03
+- [DeepSeek V4.1 Flash 1214](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214): DeepSeek · 1M 上下文 · $0.02/$0.1 (¥0.14/¥0.73) / 1M · IQ 40 / Coding 49 · 2026-12-14
+
+### [🌍 开源可自部署](https://aihot.bt199.com/models/?tab=open)
+- [Kimi K3.1 Pro](https://openrouter.ai/moonshotai/kimi-k3.1-pro): MoonshotAI · 1M 上下文 · $0.3/$8 (¥2.17/¥58) / 1M · IQ 43 / Coding 49 · 2026-10-23
+- [DeepSeek V4.1 Flash 1214](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214): DeepSeek · 1M 上下文 · $0.02/$0.1 (¥0.14/¥0.73) / 1M · IQ 40 / Coding 49 · 2026-12-14
+- [Mistral 5 Flash](https://openrouter.ai/mistralai/mistral-5-flash): Mistral · 1M 上下文 · $0.084/$0.24 (¥0.61/¥1.74) / 1M · IQ 37 / Coding 47 · 2026-12-17
+- [GLM 5.4](https://openrouter.ai/z-ai/glm-5.4): Z.ai · 1M 上下文 · $1.4/$4.4 (¥10.1/¥31.9) / 1M · IQ 37 · 2026-12-02
+
+### [🎨 多模态 / 生图 / 视频](https://aihot.bt199.com/models/?tab=multimodal)
+- [Lyria 4](https://openrouter.ai/google/lyria-4): Google · 1M 上下文 · 免费 ($0 / ¥0) · 2026-12-15
+- [Nano Banana 3](https://openrouter.ai/google/gemini-nano-banana-3): Google · 131K 上下文 · $1.5/$7.5 (¥10.9/¥54.4) / 1M · 2026-12-08
+- [Gemini Omni 1.2 Flash](https://openrouter.ai/google/gemini-omni-1.2-flash): Google · 131K 上下文 · $1.5/$9 (¥10.9/¥65.2) / 1M · 2026-11-05
+- [Muse Glimmer 1.5](https://openrouter.ai/meta/muse-glimmer-1.5): Meta · 1M 上下文 · $0.3/$1.2 (¥2.17/¥8.7) / 1M · IQ 31 / Coding 36 · 2026-12-18
+
+## 30-Day New Model Launches / 近 30 天重磅上新模型
+
+- [Kimi K3.2 Flash](https://openrouter.ai/moonshotai/kimi-k3.2-flash): 2026-12-25 · MoonshotAI · 1M 上下文 · $0.3/$1.2 (¥2.17/¥8.7) / 1M · IQ 44
+- [Hy4.1 flash](https://openrouter.ai/tencent/hy4.1-flash): 2026-12-24 · Tencent · 1M 上下文 · $0.035/$0.14 (¥0.25/¥1.02) / 1M
+- [Claude Opus 5.6](https://openrouter.ai/anthropic/claude-opus-5.6): 2026-12-21 · Anthropic · 1M 上下文 · $4/$20 (¥29/¥145) / 1M · IQ 65 / Coding 60
+- [Claude Sonnet 5.6](https://openrouter.ai/anthropic/claude-sonnet-5.6): 2026-12-21 · Anthropic · 1M 上下文 · $2/$10 (¥14.5/¥72.5) / 1M · IQ 59 / Coding 57
+- [SubQ Savant 1.5](https://openrouter.ai/subquadratic/subq-savant-1.5): 2026-12-21 · Subquadratic · 4.2M 上下文 · $0.05/$0.25 (¥0.36/¥1.81) / 1M · IQ 38 / Coding 51
+- [GPT-6.2 Cyber](https://openrouter.ai/openai/gpt-6.2-cyber): 2026-12-21 · OpenAI · 1.1M 上下文 · $40/$200 (¥290/¥1450) / 1M
+- [INTELLECT-4](https://openrouter.ai/prime-intellect/intellect-4): 2026-12-19 · Prime Intellect · 1M 上下文 · $0.1/$0.4 (¥0.73/¥2.9) / 1M · 含免费版
+- [Gemini Helium](https://openrouter.ai/google/gemini-helium): 2026-12-18 · Google · 1M 上下文 · $1.5/$7.5 (¥10.9/¥54.4) / 1M · IQ 55 / Coding 50
+
+## China Direct API Access / 国内开发者直连前沿大模型 API 推荐
+
+- [ZenMux](https://zenmux.ai/invite/16U6FF): 国内一站式直连 Claude / GPT / Gemini / DeepSeek 等全球与国产旗舰，支持免费额度上手零门槛
+- [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14): DeepSeek / Qwen / GLM / Kimi 等国产与开源大模型高性价比直连与免费额度
+- [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/): 字节跳动 Seed / 豆包及主流开源大模型企业级低延迟 API 托管
+- [小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD): 小米 MiMo 原厂多模态高速 API 接口
+- [OpenRouter](https://openrouter.ai): 全球 300+ 活跃模型统一路由与实时美元报价源
 
 ## Flagship AI Models / 前沿大模型精选
 
-- [GPT-6.3 Astra](https://openrouter.ai/openai/gpt-6.3-astra): 🔥 顶级通用大模型 · OpenAI · 综合王者 · 1.1M 上下文 / $8 / $40 per 1M · 2026-12-11 — OpenAI 最新一代通用主力，推理、写作与复杂任务执行力全面领先（1.1M 上下文，API $8 / $40 per 1M）
-- [Claude Opus 5.6](https://openrouter.ai/anthropic/claude-opus-5.6): 🔥 顶级通用大模型 · Anthropic · 长文与复杂任务 · 1M 上下文 / $4 / $20 per 1M · 2026-12-21 — Anthropic 最新旗舰线，擅长复杂推理、长文写作与深度工程分析（1M 上下文，API $4 / $20 per 1M）
-- [Gemini Helium](https://openrouter.ai/google/gemini-helium): 🔥 顶级通用大模型 · Google · 谷歌主力 · 1M 上下文 / $1.5 / $7.5 per 1M · 2026-12-18 — Google 最新原生多模态主力，长上下文与音视频图文理解俱佳（1M 上下文，API $1.5 / $7.5 per 1M）
-- [DeepSeek V4.1 Flash 1214](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214): 🔥 顶级通用大模型 · DeepSeek · 国产高性价比旗舰 · 1M 上下文 / $0.02 / $0.1 per 1M · 2026-12-14 — DeepSeek 当前最新主力，推理与通用能力强且 API 定价极具性价比（1M 上下文，API $0.02 / $0.1 per 1M）
-- [Qwen4 Max](https://openrouter.ai/qwen/qwen4-max): 🔥 顶级通用大模型 · Qwen · 通义旗舰 · 1M 上下文 / $1.42 / $4.27 per 1M · 2026-11-16 — 阿里云通义千问最新旗舰线，中文理解、推理与代码能力均衡（1M 上下文，API $1.42 / $4.27 per 1M）
-- [GLM 5.4](https://openrouter.ai/z-ai/glm-5.4): 🔥 顶级通用大模型 · Z.ai · 国产主力 · 1M 上下文 / $1.4 / $4.4 per 1M · 2026-12-02 — 智谱最新一代通用旗舰模型，中文与 Agent 工具调用兼顾（1M 上下文，API $1.4 / $4.4 per 1M）
-- [MiniMax M4](https://openrouter.ai/minimax/minimax-m4): 🔥 顶级通用大模型 · MiniMax · 国产长上下文主力 · 1M 上下文 / $0.8 / $3.1 per 1M · 2026-12-03 — MiniMax 最新旗舰通用线，主打长上下文与多模态任务处理（1M 上下文，API $0.8 / $3.1 per 1M）
-- [Claude Sonnet 5.6](https://openrouter.ai/anthropic/claude-sonnet-5.6): 💻 编程最强模型 · Anthropic · 开发者高频 · 1M 上下文 / $2 / $10 per 1M · 2026-12-21 — Claude Code 与主流 IDE 的高频工程底座，代码质量与速度平衡极佳（1M 上下文，API $2 / $10 per 1M）
-- [GPT-6.2 Astra Pro](https://openrouter.ai/openai/gpt-6.2-astra-pro): 💻 编程最强模型 · OpenAI · 重度编码 · 1.1M 上下文 / $8 / $40 per 1M · 2026-11-17 — OpenAI 最新 Pro 推理线，适合高难度架构设计与复杂工程重构（1.1M 上下文，API $8 / $40 per 1M）
-- [Kimi K2.7 Code](https://openrouter.ai/moonshotai/kimi-k2.7-code): 💻 编程最强模型 · MoonshotAI · Kimi 编程线 · 262K 上下文 / $0.63 / $3.5 per 1M · 2026-06-12 — 月之暗面面向代码生成与 Agent 工程优化的专用主力线（262K 上下文，API $0.63 / $3.5 per 1M）
-- [Muse Glimmer 1.5](https://openrouter.ai/meta/muse-glimmer-1.5): 👁️ 多模态主力模型 · Meta · Meta 多模态新线 · 1M 上下文 / $0.3 / $1.2 per 1M · 2026-12-18 — Meta 最新原生多模态系列，覆盖图文与视频理解工作流（1M 上下文，API $0.3 / $1.2 per 1M）
-- [GLM 5V Turbo](https://openrouter.ai/z-ai/glm-5v-turbo): 👁️ 多模态主力模型 · Z.ai · 视觉国产主力 · 202K 上下文 / $1.2 / $4 per 1M · 2026-04-01 — 智谱视觉多模态专用线，擅长图表解析、GUI 理解与多图推理（202K 上下文，API $1.2 / $4 per 1M）
-- [Nano Banana 3](https://openrouter.ai/google/gemini-nano-banana-3): 🎨 图像生成主力 · Google · 谷歌图像主力 · 131K 上下文 / $1.5 / $7.5 per 1M · 2026-12-08 — Google 最新原生图像生成与编辑模型，中文与文字排版表现稳健（131K 上下文，API $1.5 / $7.5 per 1M）
-- [GPT-5.4 Image 2](https://openrouter.ai/openai/gpt-5.4-image-2): 🎨 图像生成主力 · OpenAI · GPT 图像主力 · 272K 上下文 / $8 / $15 per 1M · 2026-04-21 — OpenAI 最新图像生成模型，指令遵循与复杂文字渲染能力出色（272K 上下文，API $8 / $15 per 1M）
+- [GPT-6.3 Astra](https://openrouter.ai/openai/gpt-6.3-astra): 🔥 顶级通用大模型 · OpenAI · 综合王者 · 1.1M 上下文 / $8/$40 (¥58/¥290) / 1M / IQ 61 / Coding 55 · 2026-12-11 — OpenAI 最新一代通用主力，推理、写作与复杂任务执行力全面领先（1.1M 上下文，API $8 / $40 per 1M）
+- [Claude Opus 5.6](https://openrouter.ai/anthropic/claude-opus-5.6): 🔥 顶级通用大模型 · Anthropic · 长文与复杂任务 · 1M 上下文 / $4/$20 (¥29/¥145) / 1M / IQ 65 / Coding 60 · 2026-12-21 — Anthropic 最新旗舰线，擅长复杂推理、长文写作与深度工程分析（1M 上下文，API $4 / $20 per 1M）
+- [Gemini Helium](https://openrouter.ai/google/gemini-helium): 🔥 顶级通用大模型 · Google · 谷歌主力 · 1M 上下文 / $1.5/$7.5 (¥10.9/¥54.4) / 1M / IQ 55 / Coding 50 · 2026-12-18 — Google 最新原生多模态主力，长上下文与音视频图文理解俱佳（1M 上下文，API $1.5 / $7.5 per 1M）
+- [DeepSeek V4.1 Flash 1214](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214): 🔥 顶级通用大模型 · DeepSeek · 国产高性价比旗舰 · 1M 上下文 / $0.02/$0.1 (¥0.14/¥0.73) / 1M / IQ 40 / Coding 49 · 2026-12-14 — DeepSeek 当前最新主力，推理与通用能力强且 API 定价极具性价比（1M 上下文，API $0.02 / $0.1 per 1M）
+- [Qwen4 Max](https://openrouter.ai/qwen/qwen4-max): 🔥 顶级通用大模型 · Qwen · 通义旗舰 · 1M 上下文 / $1.43/$4.28 (¥10.3/¥31) / 1M / IQ 39 · 2026-11-16 — 阿里云通义千问最新旗舰线，中文理解、推理与代码能力均衡（1M 上下文，API $1.42 / $4.27 per 1M）
+- [GLM 5.4](https://openrouter.ai/z-ai/glm-5.4): 🔥 顶级通用大模型 · Z.ai · 国产主力 · 1M 上下文 / $1.4/$4.4 (¥10.1/¥31.9) / 1M / IQ 37 · 2026-12-02 — 智谱最新一代通用旗舰模型，中文与 Agent 工具调用兼顾（1M 上下文，API $1.4 / $4.4 per 1M）
+- [MiniMax M4](https://openrouter.ai/minimax/minimax-m4): 🔥 顶级通用大模型 · MiniMax · 国产长上下文主力 · 1M 上下文 / $0.8/$3.1 (¥5.8/¥22.5) / 1M / IQ 43 · 2026-12-03 — MiniMax 最新旗舰通用线，主打长上下文与多模态任务处理（1M 上下文，API $0.8 / $3.1 per 1M）
+- [Claude Sonnet 5.6](https://openrouter.ai/anthropic/claude-sonnet-5.6): 💻 编程最强模型 · Anthropic · 开发者高频 · 1M 上下文 / $2/$10 (¥14.5/¥72.5) / 1M / IQ 59 / Coding 57 · 2026-12-21 — Claude Code 与主流 IDE 的高频工程底座，代码质量与速度平衡极佳（1M 上下文，API $2 / $10 per 1M）
+- [Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon): 💻 编程最强模型 · Google · 谷歌编码主力 · 1M 上下文 / $3/$15 (¥21.8/¥108.8) / 1M / IQ 59 / Coding 59 · 2026-11-18 — Google 编码与 Agent 基准领先线，长上下文多文件重构表现出色（1M 上下文，API $3 / $15 per 1M）
+- [Kimi K3.1 Pro](https://openrouter.ai/moonshotai/kimi-k3.1-pro): 💻 编程最强模型 · MoonshotAI · Kimi 编程主力 · 1M 上下文 / $0.3/$8 (¥2.17/¥58) / 1M / IQ 43 / Coding 49 · 2026-10-23 — 月之暗面长上下文代码生成与 Agent 工程主力线，开源开放权重友好（1M 上下文，API $0.3 / $8 per 1M）
+- [Muse Glimmer 1.5](https://openrouter.ai/meta/muse-glimmer-1.5): 👁️ 多模态主力模型 · Meta · Meta 多模态新线 · 1M 上下文 / $0.3/$1.2 (¥2.17/¥8.7) / 1M / IQ 31 / Coding 36 · 2026-12-18 — Meta 最新原生多模态系列，覆盖图文与视频理解工作流（1M 上下文，API $0.3 / $1.2 per 1M）
+- [Gemini Omni 1.2 Flash](https://openrouter.ai/google/gemini-omni-1.2-flash): 👁️ 多模态主力模型 · Google · 原生全模态交互 · 131K 上下文 / $1.5/$9 (¥10.9/¥65.2) / 1M · 2026-11-05 — Google 原生全模态旗舰线，支持图文视频多模态输入与实时视频输出（131K 上下文，API $1.5 / $9 per 1M）
+- [Nano Banana 3](https://openrouter.ai/google/gemini-nano-banana-3): 🎨 图像生成主力 · Google · 谷歌图像主力 · 131K 上下文 / $1.5/$7.5 (¥10.9/¥54.4) / 1M · 2026-12-08 — Google 最新原生图像生成与编辑模型，中文与文字排版表现稳健（131K 上下文，API $1.5 / $7.5 per 1M）
+- [GPT-5.4 Image 2](https://openrouter.ai/openai/gpt-5.4-image-2): 🎨 图像生成主力 · OpenAI · GPT 图像主力 · 272K 上下文 / $8/$15 (¥58/¥108.8) / 1M · 2026-04-21 — OpenAI 最新图像生成模型，指令遵循与复杂文字渲染能力出色（272K 上下文，API $8 / $15 per 1M）
 - [Seedance 2.5](https://seed.bytedance.com/): 🎬 视频生成主力 · ByteDance Seed · 字节视频旗舰 · 官方发布 / 官网体验 / API — 字节跳动 Seed 最新视频生成旗舰，支持长片段连续镜头与原生音画同步
 - [Kling 3.0](https://kling.ai/): 🎬 视频生成主力 · 快手可灵 · 国内视频主力 · 官网可用 / 每日免费额度 + 订阅 — 快手可灵当前主力视频模型，支持智能分镜控制与原生音画同步，国内创作者常用
-- [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B): 🌍 开源旗舰模型 · Qwen · 开源通用王者 · ❤️ 12117 / 开源免费 · 2026-12-03 — Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,117 赞，2026-12 开源）
-- [Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro): 🌍 开源旗舰模型 · moonshotai · Kimi 开源旗舰 · ❤️ 2748 / 开源免费 · 2026-11-02 — 月之暗面开源主力权重，长上下文推理与多模态表现备受开发者关注（HF 2,748 赞，2026-11 开源）
-- [DeepSeek-V4-Pro](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro): 🌍 开源旗舰模型 · deepseek-ai · DeepSeek 开源主力 · ❤️ 4297 / 开源免费 · 2026-04-22 — DeepSeek 最新开源权重主力，推理效率与私有化部署性价比突出（HF 4,297 赞，2026-04 开源）
-- [Kimi K3.2 Flash](https://openrouter.ai/moonshotai/kimi-k3.2-flash): 🧪 值得关注的新锐模型 · MoonshotAI · Kimi 最新主力 · 1M 上下文 / $0.3 / $1.2 per 1M · 2026-12-25 — 月之暗面最新上线版本，长上下文与多模态响应速度持续跃升（1M 上下文，API $0.3 / $1.2 per 1M）
-- [Mistral 5 Flash](https://openrouter.ai/mistralai/mistral-5-flash): 🧪 值得关注的新锐模型 · Mistral · 欧洲主力新代际 · 1M 上下文 / $0.084 / $0.24 per 1M · 2026-12-17 — Mistral 最新主力线，兼顾高速推理、多语种理解与低 API 成本（1M 上下文，API $0.084 / $0.24 per 1M）
+- [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B): 🌍 开源旗舰模型 · Qwen · 开源通用王者 · ❤️ 12117 / 1M 上下文 / $0.02/$0.15 (¥0.14/¥1.09) / 1M · 含免费版 / IQ 24 · 2026-12-03 — Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,117 赞，2026-12 开源）
+- [Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro): 🌍 开源旗舰模型 · moonshotai · Kimi 开源旗舰 · ❤️ 2748 / 1M 上下文 / $0.3/$8 (¥2.17/¥58) / 1M · 含免费版 / IQ 43 / Coding 49 · 2026-11-02 — 月之暗面开源主力权重，长上下文推理与多模态表现备受开发者关注（HF 2,748 赞，2026-11 开源）
+- [NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview): 🌍 开源旗舰模型 · mistralai · Mistral 开源旗舰 · ❤️ 3044 / 1M 上下文 / $0.042/$0.12 (¥0.3/¥0.87) / 1M · 含免费版 / IQ 34 / Coding 42 · 2026-12-16 — Mistral 最新一代开放权重主力，高吞吐推理与多语种能力兼备（HF 3,044 赞，2026-12 开源）
+- [Kimi K3.2 Flash](https://openrouter.ai/moonshotai/kimi-k3.2-flash): 🧪 值得关注的新锐模型 · MoonshotAI · Kimi 最新主力 · 1M 上下文 / $0.3/$1.2 (¥2.17/¥8.7) / 1M / IQ 44 · 2026-12-25 — 月之暗面最新上线版本，长上下文与多模态响应速度持续跃升（1M 上下文，API $0.3 / $1.2 per 1M）
+- [Amazon Ergo](https://openrouter.ai/amazon/ergo-1.0): 🧪 值得关注的新锐模型 · Amazon · AWS 开源新锐 · 1M 上下文 / $1/$3 (¥7.25/¥21.8) / 1M / IQ 35 · 2026-12-01 — Amazon 最新百万上下文开放权重主力，推理性价比与企业集成度突出（1M 上下文，API $1 / $3 per 1M）
 
 ## Featured AI Tools / 热门 AI 工具精选
 
 - [Cursor](https://aihot.bt199.com/tools/cursor/): AI-first 代码编辑器，基于 VS Code 深度集成 AI 能力（分类: 编程 | 价格: 免费 + Pro $20/月 | 免费额度: 免费版可用（每月含基础补全与高级模型试用额度））
+- [MetaGPT](https://aihot.bt199.com/tools/metagpt/): 多Agent软件公司模拟（分类: Agent | 价格: 开源免费 | 免费额度: 完全免费）
 - [DeepSeek](https://aihot.bt199.com/tools/deepseek/): 深度求索出品，国产最强开源大模型对话工具（分类: 对话 | 价格: 免费 + API 按量 | 免费额度: 对话免费）
-- [Dify](https://aihot.bt199.com/tools/dify/): 开源 LLM 应用开发平台，可视化搭建 AI 应用（分类: Agent | 价格: 开源 + 云服务 | 免费额度: 自部署免费）
-- [FLUX](https://aihot.bt199.com/tools/flux/): 新一代开源图像生成模型，质量超越 SD（分类: 绘画 | 价格: 开源 + 商业 API | 免费额度: 开源版免费）
+- [ComfyUI](https://aihot.bt199.com/tools/comfyui/): 节点式 AI 绘画工作流引擎，最强可控性（分类: 绘画 | 价格: 开源免费 | 免费额度: 完全免费）
 - [NotebookLM](https://aihot.bt199.com/tools/notebooklm/): Google 出品的 AI 笔记/知识管理工具（分类: 办公 | 价格: 免费 | 免费额度: 完全免费）
-- [ResumeAI](https://aihot.bt199.com/tools/resumeai/): 免费 ATS 简历检查器，粘贴简历即得独立评分与改进建议（分类: 简历 | 价格: 免费 + 订阅 | 免费额度: 匿名每日 3 次 / 免费账号每日 10 次）
+- [JobEmerge](https://aihot.bt199.com/tools/jobemerge/): AI 求职助手，提供职位匹配分析、19 种语言简历翻译和 Markdown 简历编辑（分类: 简历 | 价格: 免费 + 一次性付费 | 免费额度: 职位匹配检查和翻译预览免费）
 - [Khan Academy AI](https://aihot.bt199.com/tools/khan-academy-ai/): AI导师提供个性化数学、科学学习路径（分类: 教育 | 价格: 免费 | 免费额度: 完全免费）
 - [H2O.ai](https://aihot.bt199.com/tools/h2o-ai/): 开源AI平台，自动化机器学习（分类: 数据分析 | 价格: 开源 + 企业版 | 免费额度: 开源免费）
-- [Wealthfront](https://aihot.bt199.com/tools/wealthfront/): AI理财顾问，自动化投资组合管理（分类: 金融 | 价格: 0.25%管理费 | 免费额度: 首$5000免费）
+- [Perplexity](https://aihot.bt199.com/tools/perplexity/): AI 搜索引擎，实时联网回答问题（分类: 搜索 | 价格: 免费 + Pro $20/月 | 免费额度: 基础搜索免费）
 - [Suno](https://aihot.bt199.com/tools/suno/): AI 音乐生成工具，输入文字生成歌曲（分类: 音乐 | 价格: 免费 + Pro $10/月 | 免费额度: 每日 5 首免费）
 - [CrestGeo](https://aihot.bt199.com/tools/crestgeo/): 中文 AI 可见度（GEO）与网站技术信号检测工具，支持抽样查看品牌或店铺在豆包等 AI 回答中的提及情况，并核查 robots.txt、JSON-LD、llms.txt 与 s…（分类: 营销 | 价格: 基础检测出分免费 + 完整报告与修复包按需付费解锁 | 免费额度: 品牌 AI 抽样与网站技术基础评分及主要发现可免费查看）
+- [AlphaSense](https://aihot.bt199.com/tools/alphasense/): AI市场情报平台，分析财报和新闻（分类: 金融 | 价格: 企业定价 | 免费额度: 企业试用）
+- [Whisper](https://aihot.bt199.com/tools/whisper/): OpenAI 开源语音识别模型（分类: 语音 | 价格: 开源免费 | 免费额度: 完全免费）
 - [Ollama](https://aihot.bt199.com/tools/ollama/): 本地运行大模型的最简单方式（分类: 本地模型 | 价格: 开源免费 | 免费额度: 完全免费）
 - [可灵 AI](https://aihot.bt199.com/tools/%E5%8F%AF%E7%81%B5/): 快手出品的 AI 视频生成工具，国产最强（分类: 视频 | 价格: 免费 + 会员 | 免费额度: 每日免费额度）
-- [Whisper](https://aihot.bt199.com/tools/whisper/): OpenAI 开源语音识别模型（分类: 语音 | 价格: 开源免费 | 免费额度: 完全免费）
-- [Kite](https://aihot.bt199.com/tools/kite-new/): 团队与 AI 智能体实时共用的协作设计画布，支持编程与对话 Agent 通过托管 MCP 直接绘制可编辑图层，并与 Figma 双向复制及导出 React/Tailwind 前端…（分类: 设计 | 价格: 免费版 + Pro $20/编辑者/月（按年付 $16/月） | 免费额度: 免费版不限编辑人数、3 个文件、每日 200 次 Agent 操作（无需 AI 积分））
+- [Runway ML](https://aihot.bt199.com/tools/runway-ml/): AI创意工具套件，视频和图像编辑（分类: 设计 | 价格: 订阅制 $15-35/月 | 免费额度: 有限免费试用）
 - [Google Translate](https://aihot.bt199.com/tools/google-translate/): 谷歌AI翻译，支持100+语言（分类: 翻译 | 价格: 免费 | 免费额度: 完全免费）
 - [Fathom](https://aihot.bt199.com/tools/fathom/): AI会议记录，自动总结行动项（分类: 会议 | 价格: 免费 | 免费额度: 完全免费）
-- [DoNotPay](https://aihot.bt199.com/tools/donotpay/): AI律师，自动处理罚单、取消订阅等法律事务（分类: 法律 | 价格: 订阅制 | 免费额度: 首次免费）
-- [Intercom AI](https://aihot.bt199.com/tools/intercom-ai/): AI客服机器人，自动回答常见问题（分类: 客服 | 价格: 订阅制 $74+/月 | 免费额度: 14天免费试用）
-- [Shopify AI](https://aihot.bt199.com/tools/shopify-ai/): AI电商助手，产品描述和营销文案（分类: 电商 | 价格: 订阅制 $29+/月 | 免费额度: 14天免费试用）
-- [Perplexity](https://aihot.bt199.com/tools/perplexity/): AI 搜索引擎，实时联网回答问题（分类: 搜索 | 价格: 免费 + Pro $20/月 | 免费额度: 基础搜索免费）
+- [Juro](https://aihot.bt199.com/tools/juro/): AI合同管理平台，自动化合同生命周期（分类: 法律 | 价格: 企业定价 | 免费额度: 企业试用）
+- [Ada](https://aihot.bt199.com/tools/ada/): AI客服平台，无需编码的聊天机器人（分类: 客服 | 价格: 企业定价 | 免费额度: 企业试用）
+- [Bloomreach](https://aihot.bt199.com/tools/bloomreach/): AI电商搜索和 merchandising（分类: 电商 | 价格: 企业定价 | 免费额度: 企业试用）
 - [Quotio](https://aihot.bt199.com/tools/quotio/): macOS菜单栏应用，统一管理Claude/Gemini/OpenAI等AI订阅，实时配额追踪和智能故障转移（分类: 效率 | 价格: 开源免费 | 免费额度: N/A）
 - [Notion AI](https://aihot.bt199.com/tools/notion-ai/): Notion 内置 AI 助手，写作+整理+总结（分类: 写作 | 价格: Notion +$10/月 AI 附加 | 免费额度: Notion 免费版含有限 AI）
 - [vLLM](https://aihot.bt199.com/tools/vllm/): 高性能 LLM 推理引擎，PagedAttention（分类: 推理引擎 | 价格: 开源免费 | 免费额度: 完全免费）
@@ -73,50 +134,36 @@
 ## Top AI Agents / 热门 AI Agent
 
 - [OpenClaw](https://github.com/openclaw/openclaw): [助手 Agent · 开源免费 · ★ 362093] 🦞 你的个人AI助手，跨平台、全功能。Any OS, Any Platform
-- [Dify](https://github.com/langgenius/dify): [平台 Agent · 开源 + Cloud · ★ 138737] 开源LLM应用开发平台，可视化构建AI Agent
-- [Hermes Agent](https://github.com/NousResearch/hermes-agent): [助手 Agent · 开源 + API费用 · ★ 109378] Nous Research 开源 AI Agent 框架，支持 Telegram、Discord 和命令行，内置长期记忆、技能系统和自动化工作流。
-- [Gemini CLI](https://github.com/google-gemini/gemini-cli): [编程 Agent · 免费 · ★ 102078] Google 开源的终端 AI Agent，直接在命令行调用 Gemini 模型完成编码、文件操作等任务
-- [Browser Use](https://github.com/browser-use/browser-use): [浏览器 Agent · 开源免费 · ★ 89383] 让AI控制浏览器的Agent框架，Python实现
-- [Autoresearch](https://github.com/karpathy/autoresearch): [研究 Agent · 免费开源 · ★ 75443] Karpathy 出品的自动研究 Agent，在单 GPU 上自动进行 nanochat 训练研究，自动化 AI 实验流程
-- [AutoGen](https://github.com/microsoft/autogen): [多 Agent · 开源免费 · ★ 57319] 微软多Agent对话框架，支持复杂任务协作
-- [Flowise](https://github.com/FlowiseAI/Flowise): [平台 Agent · 开源 + Cloud · ★ 52145] 拖拽式AI Agent构建平台，可视化编排LLM工作流
-- [CrewAI](https://github.com/crewAIInc/crewAI): [多 Agent · 开源 + Pro · ★ 49499] 角色扮演式多Agent协作框架，Agent可分工合作
-- [MemPalace](https://github.com/MemPalace/mempalace): [平台 Agent · 免费 · ★ 48883] 最强开源 AI 记忆系统，号称性能超越 Mem0 等方案，且完全免费开源
-- [Aider](https://github.com/Aider-AI/aider): [编程 Agent · 开源免费 · ★ 43688] 终端AI结对编程工具，支持多模型
-- [Goose](https://github.com/aaif-goose/goose): [编程 Agent · 开源免费 · ★ 42982] 开源可扩展AI编码Agent，安装执行编辑测试，支持任意LLM
-
-## Major AI API Providers / 主流模型与 API 提供商
-
-- [小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD): 国产 · 按量计费 — OpenRouter 已收录 4 个该厂商独立模型，最新上线 MiMo-V2.6-Flash-MOPD（2026-11-23）
-- [OpenAI](https://openai.com): 国际 · 按量计费 — OpenRouter 已收录 57 个该厂商独立模型，最新上线 GPT-6.2 Cyber（2026-12-21）
-- [Anthropic](https://anthropic.com): 国际 · 按量计费 — OpenRouter 已收录 21 个该厂商独立模型，最新上线 Claude Opus 5.6（2026-12-21）
-- [Google AI](https://ai.google.dev): 国际 · 按量计费 — OpenRouter 已收录 32 个该厂商独立模型，最新上线 Gemini Helium（2026-12-18）
-- [DeepSeek](https://deepseek.com): 国产 · 超低价 — OpenRouter 已收录 15 个该厂商独立模型，最新上线 DeepSeek V4.1 Flash 1214（2026-12-14）
-- [阿里云 通义](https://tongyi.aliyun.com): 国产 · 免费额度+按量 — OpenRouter 已收录 40 个该厂商独立模型，最新上线 Qwen4 35B A3B（2026-12-04）
-- [百度 文心](https://yiyan.baidu.com): 国产 · 免费额度+按量 — OpenRouter 已收录 2 个该厂商独立模型，最新上线 ERNIE-5.5-Flash-Preview（2026-11-10）
-- [字节 豆包](https://www.doubao.com): 国产 · 免费额度 — OpenRouter 已收录 4 个该厂商独立模型，最新上线 Seed 2.1 Turbo（2026-08-12）
-- [腾讯 混元](https://hunyuan.tencent.com): 国产 · 免费额度+按量 — OpenRouter 已收录 6 个该厂商独立模型，最新上线 Hy4.1 flash（2026-12-24）
-- [月之暗面 Kimi](https://kimi.moonshot.cn): 国产 · 免费额度 — OpenRouter 已收录 6 个该厂商独立模型，最新上线 Kimi K3.2 Flash（2026-12-25）
-- [智谱 GLM](https://open.bigmodel.cn): 国产 · 免费额度+按量 — OpenRouter 已收录 15 个该厂商独立模型，最新上线 GLM 5.4（2026-12-02）
-- [MiniMax](https://minimaxi.com): 国产 · 按量计费 — OpenRouter 已收录 5 个该厂商独立模型，最新上线 MiniMax M4（2026-12-03）
+- [Superpowers](https://github.com/obra/superpowers): [编程 Agent · 开源免费 · ★ 344989] 面向 AI 编程智能体的工程技能框架与软件开发方法论，沉淀可复用的规划、调试与代码审查流程
+- [Ecc](https://github.com/affaan-m/ECC): [编程 Agent · 开源免费 · ★ 330953] 面向 Claude Code、Codex、OpenCode、Cursor 等的 Agent 性能优化体系，集成技能、长期记忆与安全规范
+- [Claude Code](https://code.claude.com/docs/en/overview): [编程 Agent · API按量] Anthropic CLI编程智能体，终端内全自主编程
+- [Cursor Agent](https://cursor.com): [编程 Agent · Pro $20/月] Cursor内置Agent模式，后台自主完成复杂编码任务
+- [Codex (ChatGPT)](https://chatgpt.com): [编程 Agent · ChatGPT Plus / Pro 订阅可用] OpenAI内置编程智能体，可在沙盒中执行代码
+- [Devin](https://devin.ai): [编程 Agent · $500/月] 全球首个AI软件工程师，能独立完成编程任务
+- [Ponytail](https://github.com/DietrichGebert/ponytail): [编程 Agent · 开源免费 · ★ 221100] 让你的AI Agent像房间里最懒的高级开发人员一样思考。最好的代码是你从未编写过的代码。
+- [Coze](https://www.coze.com): [平台 Agent · 免费 + Pro] 字节跳动AI Bot构建平台，无代码创建Agent
+- [n8n](https://n8n.io): [平台 Agent · 开源 + Cloud] 工作流自动化平台，集成AI Agent能力
+- [Manus](https://manus.im): [通用 Agent · 免费试用] 通用AI Agent，能自主完成复杂任务链
+- [Genspark](https://www.genspark.ai): [研究 Agent · 免费] AI搜索引擎+Agent，自动搜索分析执行任务
 
 ## Latest AI Hot News / 最新 AI 热点资讯
 
 - [蚂蚁联合平头哥完成多款模型的推理优化，单卡吞吐显著提升](https://aihot.bt199.com/news/7681e6527250/): `雷锋网 · 2026-12-28` — 12月28日消息，蚂蚁百灵最新开源的原生多模态MoE模型Ling-3.3-flash已适配平头哥真武系列AI芯片。目前，蚂蚁集团联合平头哥已完成Qwen、Ling、DeepSeek、Kimi等多款模型在真武AI芯片上的适配与推理优化，多项关
-- [新基准显示，模糊的提示阻碍了您的人工智能编程 Agent](https://aihot.bt199.com/news/cf3c0413fa8b/): `The Decoder · 2026-12-28` — 新的 Senior SWE-bench 基准测试为 18 个领先的 AI 模型提供了编程任务的简要说明，而不是详细的提示。即使是表现最好的《Claude Fab…
-- [香港中文大学等推出游戏编程智能体评测基准 3DGameAgentBench](https://aihot.bt199.com/news/394a93bd57bc/): `开源中国 · 2026-12-28` — 给一款游戏加上新功能后，开发者该把哪些旧测试再跑一遍？继续检查用户已经撤销的规则，会让正确的改动被判为错误。可用户没再提起的旧功能，也可能已经悄悄失效。香港中文大学、耶鲁大学、南京大学等机构的研究者为此搭建了 3DGameAgentBenc
-- [枫树浏览器创始人推出AI智能体专用浏览器Embiody 1.0，配套MCP工具BrowserDo](https://aihot.bt199.com/news/9e7867083123/): `开源中国 · 2026-12-28` — 很多老网民可能还记得枫树浏览器（CoolNovo），它的前身是2009年发布的ChromePlus，鼎盛时在CNZZ浏览器排行里排到第12名，2012年被腾讯收购，后来停止了更新。十几年后，枫树创始人翟俊龙又做了一款浏览器Embiody，1
+- [BIS新规下，谁拿到了确定性？](https://aihot.bt199.com/news/4f9aab85ee9a/): `雷锋网 · 2026-12-28` — 2026年11月19日，美国商务部工业与安全局（BIS）发布的《限制远程获取先进半导体》临时最终规则正式生效。相比备受关注的海外算力获取限制，新规中另一项变化，对中国AI芯片设计公司的影响可能更加直接：对于中国等特定地区的芯片设计企业，海外
+- [新基准显示，模糊的提示词阻碍了你的AI 编程助手](https://aihot.bt199.com/news/cf3c0413fa8b/): `The Decoder · 2026-12-28` — 新的 Senior SWE-bench 基准测试为 18 个领先的 AI 模型提供了编程任务的简要说明，而不是详细的提示。即使是表现最好的Claude Fable 5，在正确性和代码质量都重要的情况下，得分也仅为 34.6%。
+- [为 AI 驱动的系统现代化改造构建信任度：基于证据的分析、明确规范与有界智能体循环](https://aihot.bt199.com/news/bec01563e493/): `InfoQ AI · 2026-12-28` — 本文作者为 QCon 认证架构师在线项目学员。文章是他们课程结业的收尾之作，反映了他们对于 AI 与现代软件架构交叉领域的集体学习成果。 软件现代化始终受成本、风险和不确定性的制约。
+- [OpenAI内部怎么用智能体？一次狂删3万行代码，却有一件事死活不敢放手](https://aihot.bt199.com/news/0c84524af0a6/): `InfoQ AI · 2026-12-27` — 每次 OpenAI 发布新模型，社交媒体上最先刷屏的，往往是各种令人惊艳的 3D 场景、动画和游戏演示。但在 OpenAI 内部，员工实际让 AI 承担着另一类截然不同的工作：代码迁移、老系统升级、安全审计…
+- [当 OpenAI 发布你的路线图时：2027 年人工智能创始人的 5 堂课](https://aihot.bt199.com/news/3352176bbec7/): `TechCrunch AI · 2026-12-28` — 随着 OpenAI 和 Anthropic 向新市场扩张，一位风险投资家和两位科技高管为希望在 2027 年保持竞争力并取得成功的 AI 初创公司创始人分享了五…
 - [腾讯混元发布物理世界智能体 Hypa，让通用 AI 智能体也能操控机器人](https://aihot.bt199.com/news/afe6c96aea1d/): `IT之家 · 2026-12-28` — IT之家 12 月 28 日消息，腾讯混元今日公布了物理世界智能体研究成果 Hypa（Hunyuan Physical Agent），探索将通用 AI 智能体从数字世界拓展至物理世界的方法，并基于 Hy4 基座模型训练出了专门面向机器人操作
 - [摩尔线程拟发布 MTT S6000 等多款新品，应用于 AI 大模型训练、推理等](https://aihot.bt199.com/news/fe24f74e2fe0/): `IT之家 · 2026-12-28` — IT之家 12 月 28 日消息，摩尔线程今晚公告称，拟在 2026 摩尔线程 MUSA 开发者大会（12 月 29 日至 30 日在北京中关村国际创新中心举行）发布应用于 AI 大模型训练、推理等场景的新产品。IT之家附新产品基本情况及进
-- [当 OpenAI 发布您的路线图时：2027 年人工智能创始人的 5 堂课](https://aihot.bt199.com/news/3352176bbec7/): `TechCrunch AI · 2026-12-28` — 随着 OpenAI 和 Anthropic 向新市场扩张，一位风险投资家和两位科技高管为希望在 2027 年保持竞争力并取得成功的 AI 初创公司创始人分享了五…
-- [百度词元所上线 “需求市场”功能](https://aihot.bt199.com/news/1bc90af4eec2/): `雷锋网 · 2026-12-28` — 据百度官方消息，百度词元所已上线“需求市场”功能。用户可在平台发布资源需求，一份需求可触达多家供应商，方便对比模型能力、报价与服务方案。平台会结合模型类型、应用场景等条件汇集资源，快速触达合适的资源供应方。供应方也可按自身模型与资源能力提供
-- [一手实测 Claude Opus 5.6，我让它拍了一条史上「AI 味」最冲的视频](https://aihot.bt199.com/news/61f54ba20cc9/): `爱范儿 · 2026-12-28` — 我们让 Opus 5.6 拍一条全网最有 AI 味的视频，它挑了一把十二块钱的红色塑料凳。#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。
 - [20%任务吃掉80%Token预算！大模型算账指南来了](https://aihot.bt199.com/news/16ffef41f216/): `量子位 · 2026-12-28` — Token用量暴涨不等于业务增长。腾讯云《企业级Token治理实践指南》拆解企业AI消耗来源，探讨如何按任务算账、兼顾成本与业务效果。
+- [谷歌将从 2027 年 1 月开始禁止AI Agent访问其广告管理平台](https://aihot.bt199.com/news/8b72498aca46/): `The Decoder · 2026-12-28` — 从 2027 年 1 月开始，AI Agent和自主浏览器将需要 Google 的许可才能访问 Ad Manager。谷歌广告已经有类似的限制，但谷歌表示并没有全面禁…
 
 ## Optional
 
-- [Full Structured Knowledge Digest (llms-full.txt)](https://aihot.bt199.com/llms-full.txt): 完整结构化知识库（精选模型对比表、全量分类工具详解、Agent 目录、提供商与近期热点，单文件 < 500KB）。
+- [Full Structured Knowledge Digest (llms-full.txt)](https://aihot.bt199.com/llms-full.txt): 完整结构化知识库（6 场景推荐、美元/人民币模型对比表、全量分类工具详解、Agent 目录、国内直连 API 与近期热点，单文件 < 500KB）。
+- [Live Models Pricing & Benchmark JSON (models-live.json)](https://aihot.bt199.com/models-live.json): 全库活跃模型实时美元报价、缓存读取价、上下文与智能/编码指数 JSON。
 - [Machine-Readable JSON Summary API](https://aihot.bt199.com/api/summary.json): 结构化 JSON 快照，适合 AI Agent、脚本与第三方应用直接引用实时事实。
 - [RSS Feed](https://aihot.bt199.com/index.xml): 最新 AI 资讯与更新订阅源。
-- [Sitemap Index](https://aihot.bt199.com/sitemap.xml): 全站 XML Sitemap 索引（页面、工具详情页、新闻文章页）。
+- [Sitemap Index](https://aihot.bt199.com/sitemap.xml): 全站 XML Sitemap 索引（页面、工具详情页、高质量新闻文章页）。
 - [Search Index JSON](https://aihot.bt199.com/search-index.json): 站内全量轻量检索索引。
