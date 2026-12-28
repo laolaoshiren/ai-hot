@@ -1,86 +1,124 @@
 #!/usr/bin/env python3
 """GitHub AI 项目发现"""
 
-import os
+from __future__ import annotations
+
 import json
-from datetime import datetime, timedelta
+import os
+import urllib.error
+from datetime import timedelta
+from pathlib import Path
+from typing import Any
 
 try:
-    import requests
+    from scripts.common import (
+        DATA_DIR as DEFAULT_DATA_DIR,
+        configure_utf8_stdout,
+        fetch_json,
+        load_json,
+        save_json,
+        sh_now,
+        sh_now_iso,
+    )
 except ImportError:
-    os.system("pip install requests -q")
-    import requests
+    from common import (
+        DATA_DIR as DEFAULT_DATA_DIR,
+        configure_utf8_stdout,
+        fetch_json,
+        load_json,
+        save_json,
+        sh_now,
+        sh_now_iso,
+    )
 
-DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
-TOKEN = os.environ.get("GITHUB_TOKEN", "")
+DATA_DIR = str(DEFAULT_DATA_DIR)
 
-SEARCH_QUERIES = [
+SEARCH_QUERIES = (
     "topic:artificial-intelligence created:>{}",
     "topic:machine-learning stars:>100 pushed:>{}",
     "topic:llm stars:>50",
     "topic:ai-agent stars:>50",
     "topic:large-language-models stars:>50",
-]
+)
 
-
-def search_repos(query, per_page=30):
-    headers = {"Accept": "application/vnd.github.v3+json"}
-    if TOKEN:
-        headers["Authorization"] = f"token {TOKEN}"
-    url = "https://api.github.com/search/repositories"
-    params = {"q": query, "sort": "stars", "order": "desc", "per_page": per_page}
-    try:
-        resp = requests.get(url, headers=headers, params=params, timeout=20)
-        if resp.status_code == 200:
-            return resp.json().get("items", [])
-        else:
-            print(f"  ⚠️ GitHub API {resp.status_code}")
-            return []
-    except Exception as e:
-        print(f"  ⚠️ GitHub搜索失败: {e}")
-        return []
-
+AI_TOPICS = frozenset({
+    "ai",
+    "artificial-intelligence",
+    "machine-learning",
+    "llm",
+    "deep-learning",
+    "nlp",
+    "computer-vision",
+    "generative-ai",
+    "ai-agent",
+    "chatgpt",
+    "gpt",
+    "transformer",
+})
 
 SPAM_REPO_KEYWORDS = (
-    "free-ai-api", "free-gpt-key", "usdt", "virtual-card", "applepay-vcc",
-    "crack", "keygen", "airdrop", "casino",
+    "free-ai-api",
+    "free-gpt-key",
+    "usdt",
+    "virtual-card",
+    "applepay-vcc",
+    "crack",
+    "keygen",
+    "airdrop",
+    "casino",
 )
 
 
-def _is_spam_repo(repo):
+def search_repos(query: str, per_page: int = 30) -> list[dict[str, Any]]:
+    headers = {"Accept": "application/vnd.github.v3+json"}
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"token {token}"
+    url = "https://api.github.com/search/repositories"
+    params = {"q": query, "sort": "stars", "order": "desc", "per_page": per_page}
+    try:
+        payload = fetch_json(url, params=params, headers=headers, timeout=20.0)
+        items = payload.get("items", []) if isinstance(payload, dict) else []
+        return items if isinstance(items, list) else []
+    except urllib.error.HTTPError as exc:
+        print(f"  ⚠️ GitHub API {exc.code}")
+        return []
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+        print(f"  ⚠️ GitHub搜索失败: {exc}")
+        return []
+
+
+def _is_spam_repo(repo: dict[str, Any]) -> bool:
     blob = f"{repo.get('full_name', '')} {repo.get('description') or ''}".lower()
     return any(kw in blob for kw in SPAM_REPO_KEYWORDS)
 
 
-def discover_github_projects():
-    existing = []
-    projects_path = os.path.join(DATA_DIR, "projects.json")
-    if os.path.exists(projects_path):
-        with open(projects_path, "r", encoding="utf-8") as f:
-            existing = json.load(f)
+def discover_github_projects() -> str:
+    projects_path = Path(DATA_DIR) / "projects.json"
+    existing = load_json(projects_path, default=[])
 
-    existing = [p for p in existing if not _is_spam_repo({"full_name": p.get("name", ""), "description": p.get("description", "")})]
-    existing_ids = {p["id"] for p in existing}
-    thirty_days_ago = (datetime.now() - timedelta(days=30)).strftime("%Y-%m-%d")
-    new_projects = []
+    existing = [
+        p
+        for p in existing
+        if not _is_spam_repo({"full_name": p.get("name", ""), "description": p.get("description", "")})
+    ]
+    existing_ids = {p["id"] for p in existing if isinstance(p, dict) and p.get("id")}
+    thirty_days_ago = (sh_now() - timedelta(days=30)).strftime("%Y-%m-%d")
+    collected_at = sh_now_iso()
+    new_projects: list[dict[str, Any]] = []
 
     for query_tpl in SEARCH_QUERIES:
         query = query_tpl.format(thirty_days_ago)
-        repos = search_repos(query)
-        for repo in repos:
-            repo_id = f"github-{repo['id']}"
-            if repo_id in existing_ids:
+        for repo in search_repos(query):
+            if not isinstance(repo, dict) or not repo.get("id"):
                 continue
-            if _is_spam_repo(repo):
+            repo_id = f"github-{repo['id']}"
+            if repo_id in existing_ids or _is_spam_repo(repo):
                 continue
 
-            topics = repo.get("topics", [])
-            # 只收 AI 相关
-            ai_topics = {"ai", "artificial-intelligence", "machine-learning", "llm",
-                         "deep-learning", "nlp", "computer-vision", "generative-ai",
-                         "ai-agent", "chatgpt", "gpt", "transformer"}
+            topics = repo.get("topics") or []
             desc = repo.get("description") or ""
-            if not (set(topics) & ai_topics) and "ai" not in desc.lower():
+            if not (set(topics) & AI_TOPICS) and "ai" not in desc.lower():
                 continue
 
             new_projects.append({
@@ -88,24 +126,27 @@ def discover_github_projects():
                 "name": repo["full_name"],
                 "display_name": repo["name"],
                 "url": repo["html_url"],
-                "description": repo.get("description", ""),
+                "description": desc,
                 "stars": repo.get("stargazers_count", 0),
                 "forks": repo.get("forks_count", 0),
-                "language": repo.get("language", ""),
+                "language": repo.get("language") or "",
                 "topics": topics,
                 "created_at": repo.get("created_at", ""),
                 "updated_at": repo.get("updated_at", ""),
                 "license": (repo.get("license") or {}).get("spdx_id", ""),
                 "source": "github-search",
-                "collected_at": datetime.now().isoformat(),
+                "collected_at": collected_at,
             })
             existing_ids.add(repo_id)
 
     combined = existing + new_projects
     combined.sort(key=lambda x: x.get("stars", 0), reverse=True)
     combined = combined[:2000]
-
-    with open(projects_path, "w", encoding="utf-8") as f:
-        json.dump(combined, f, ensure_ascii=False, indent=2)
+    save_json(projects_path, combined)
 
     return f"{len(new_projects)} 个新项目 (总计 {len(combined)})"
+
+
+if __name__ == "__main__":
+    configure_utf8_stdout()
+    print(discover_github_projects())
