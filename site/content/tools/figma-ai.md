@@ -1,9 +1,9 @@
 +++
 title = "Figma AI"
 description = "AI设计工具，智能布局和设计系统"
-seo_title = "Figma AI 是什么？价格、优缺点、替代方案 - AI热榜"
-seo_description = "Figma AI：AI设计工具，智能布局和设计系统 这里整理了价格、免费额度、适合人群、优缺点和替代方案，帮助你快速判断它值不值得用。"
-seo_keywords = "Figma AI, 设计, AI工具, AI热榜, design, ui, prototyping"
+seo_title = "Figma AI 是什么？价格、免费额度、优缺点与替代方案 - AI热榜"
+seo_description = "Figma AI：AI设计工具，智能布局和设计系统 定价：免费 + Professional $15/月。 免费额度：3个项目免费。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
+seo_keywords = "Figma AI, 设计, AI工具, AI热榜, design, ui, prototyping, 免费额度"
 slug = "figma-ai"
 type = "tools"
 
@@ -24,9 +24,21 @@ pros = []
 cons = []
 best_for = []
 alternatives = []
+alternative_names = []
 +++
 
 <!-- AUTO-GENERATED: tool page -->
 
-Figma AI 是一款偏 设计 场景的 AI 工具。这里整理了它的价格、免费额度、优缺点、适合人群和替代方案，方便直接判断是否值得用。
+Figma AI 是一款面向「设计」场景的 AI 工具。AI设计工具，智能布局和设计系统。
 
+## 核心信息一览
+
+- **所属分类**：设计
+- **定价方式**：免费 + Professional $15/月
+- **免费额度**：3个项目免费
+- **官方网站**：[https://figma.com](https://figma.com)
+- **关键标签**：#design / #ui / #prototyping
+
+## 适用场景与人群
+
+- **典型场景**：UI设计、原型制作、设计协作

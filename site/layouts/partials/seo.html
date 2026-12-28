@@ -1,87 +1,315 @@
-{{ $siteTitle := .Site.Title }}
-{{ $pageTitle := .Title }}
-{{ with .Params.seo_title }}{{ $pageTitle = . }}{{ end }}
-{{ $fullTitle := printf "%s | AI热榜" $pageTitle }}
-{{ if in $pageTitle "AI热榜" }}{{ $fullTitle = $pageTitle }}{{ end }}
+{{- $siteTitle := .Site.Title -}}
+{{- $pageTitle := .Title -}}
+{{- with .Params.seo_title }}{{ $pageTitle = . }}{{ end -}}
+{{- $isHome := or (eq .Kind "home") (eq .RelPermalink "/") -}}
+{{- $isSection := eq .Kind "section" -}}
+{{- $isToolPage := and .IsPage (eq .Type "tools") -}}
+{{- $isNewsPage := and .IsPage (eq .Type "news") -}}
 
-{{ $description := .Site.Params.description }}
-{{ with .Description }}{{ $description = . }}{{ end }}
-{{ with .Params.seo_description }}{{ $description = . }}{{ end }}
+{{- $fullTitle := printf "%s | AI热榜" $pageTitle -}}
+{{- if or $isHome (in $pageTitle "AI热榜") }}{{ $fullTitle = $pageTitle }}{{ end -}}
 
-{{ $keywords := .Site.Params.keywords }}
-{{ with .Params.seo_keywords }}{{ $keywords = . }}{{ end }}
+{{- $description := .Site.Params.description -}}
+{{- with .Description }}{{ $description = . }}{{ end -}}
+{{- with .Params.seo_description }}{{ $description = . }}{{ end -}}
 
-{{ $canonical := .Permalink }}
-{{ with .Params.canonical }}{{ $canonical = . }}{{ end }}
-{{ $ogImage := "https://aihot.bt199.com/favicon.png" }}
-{{ with .Params.cover_image }}{{ $ogImage = printf "https://aihot.bt199.com%s" . }}{{ end }}
+{{- $keywords := .Site.Params.keywords -}}
+{{- with .Params.seo_keywords }}{{ $keywords = . }}{{ end -}}
+
+{{- $canonical := .Permalink -}}
+{{- with .Params.canonical }}{{ $canonical = . }}{{ end -}}
+
+{{- $ogImage := "https://aihot.bt199.com/favicon.png" -}}
+{{- with .Params.cover_image -}}
+  {{- if hasPrefix . "http" -}}
+    {{- $ogImage = . -}}
+  {{- else -}}
+    {{- $ogImage = printf "https://aihot.bt199.com%s" . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $ogType := cond $isNewsPage "article" "website" -}}
+{{- $publishedIso := .Params.datePublished | default .Params.published -}}
+{{- $publisher := dict
+  "@type" "Organization"
+  "name" "AI热榜"
+  "url" "https://aihot.bt199.com/"
+  "logo" (dict "@type" "ImageObject" "url" "https://aihot.bt199.com/favicon.png")
+-}}
 
 <title>{{ $fullTitle }}</title>
 <meta name="description" content="{{ $description }}">
 <meta name="keywords" content="{{ $keywords }}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="{{ .Site.Params.author | default "AI热榜" }}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="{{ $canonical }}">
+<link rel="alternate" type="application/rss+xml" title="AI热榜 RSS 订阅" href="https://aihot.bt199.com/index.xml">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://aihot.bt199.com/llms.txt">
+<link rel="alternate" type="application/json" title="AI热榜结构化数据摘要" href="https://aihot.bt199.com/api/summary.json">
+
+<meta property="og:site_name" content="AI热榜">
 <meta property="og:title" content="{{ $fullTitle }}">
 <meta property="og:description" content="{{ $description }}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{ $ogType }}">
 <meta property="og:url" content="{{ $canonical }}">
 <meta property="og:image" content="{{ $ogImage }}">
 <meta property="og:locale" content="zh_CN">
+{{- if $isNewsPage }}
+{{- with $publishedIso }}
+<meta property="article:published_time" content="{{ . }}">
+<meta property="article:modified_time" content="{{ . }}">
+{{- end }}
+<meta property="article:section" content="AI新闻">
+{{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- end }}
+
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $fullTitle }}">
 <meta name="twitter:description" content="{{ $description }}">
 <meta name="twitter:image" content="{{ $ogImage }}">
-<link rel="canonical" href="{{ $canonical }}">
 
-{{ $pageType := .Type }}
-{{ if eq $pageType "tools" }}{{ $pageType = "SoftwareApplication" }}{{ else if eq $pageType "news" }}{{ $pageType = "NewsArticle" }}{{ else if or (eq .RelPermalink "/") (eq .Kind "home") }}{{ $pageType = "WebSite" }}{{ else if eq .Kind "section" }}{{ $pageType = "CollectionPage" }}{{ else }}{{ $pageType = "WebPage" }}{{ end }}
+{{- if $isHome -}}
+  {{- $homeLd := dict
+    "@context" "https://schema.org"
+    "@type" "WebSite"
+    "name" "AI热榜"
+    "alternateName" "aihot.bt199.com"
+    "url" "https://aihot.bt199.com/"
+    "description" $description
+    "inLanguage" "zh-CN"
+    "publisher" $publisher
+    "potentialAction" (dict
+      "@type" "SearchAction"
+      "target" (dict
+        "@type" "EntryPoint"
+        "urlTemplate" "https://aihot.bt199.com/search/?q={search_term_string}"
+      )
+      "query-input" "required name=search_term_string"
+    )
+  -}}
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "{{ $pageType }}",
-  "name": {{ $pageTitle | jsonify | safeJS }},
-  "headline": {{ $pageTitle | jsonify | safeJS }},
-  "description": {{ $description | jsonify | safeJS }},
-  "url": {{ $canonical | jsonify | safeJS }},
-  "inLanguage": "zh-CN",
-  "publisher": {
-    "@type": "Organization",
-    "name": "AI热榜",
-    "url": "https://aihot.bt199.com/"
-  }{{ with .Params.id }},
-  "applicationCategory": {{ $.Params.category | default "AI工具" | jsonify | safeJS }},
-  "operatingSystem": "Web",
-  "offers": {
-    "@type": "Offer",
-    "price": {{ $.Params.pricing | default "" | jsonify | safeJS }},
-    "priceCurrency": "CNY"
-  }
-  {{ end }}
-}
+{{ $homeLd | jsonify | safeJS }}
 </script>
-
+{{- else if $isToolPage -}}
+  {{- $toolName := .Params.name | default .Title -}}
+  {{- $toolCategory := .Params.category | default "AI工具" -}}
+  {{- $toolDesc := .Description | default $description -}}
+  {{- $pricing := .Params.pricing | default "" -}}
+  {{- $freeQuota := .Params.free_quota | default "" -}}
+  {{- $useCases := .Params.use_cases | default "" -}}
+  {{- $currency := cond (in $pricing "$") "USD" "CNY" -}}
+  {{- $offerDesc := $pricing -}}
+  {{- if $freeQuota -}}
+    {{- $offerDesc = cond (ne $offerDesc "") (printf "%s（免费额度：%s）" $offerDesc $freeQuota) (printf "免费额度：%s" $freeQuota) -}}
+  {{- end -}}
+  {{- $offer := dict "@type" "Offer" "priceCurrency" $currency "availability" "https://schema.org/OnlineOnly" -}}
+  {{- if $offerDesc }}{{ $offer = merge $offer (dict "description" $offerDesc) }}{{ end -}}
+  {{- if or (in $pricing "免费") (in $pricing "开源") (ne $freeQuota "") -}}
+    {{- $offer = merge $offer (dict "price" "0") -}}
+  {{- end -}}
+  {{- $featureList := slice -}}
+  {{- range .Params.pros -}}
+    {{- if . }}{{ $featureList = $featureList | append . }}{{ end -}}
+  {{- end -}}
+  {{- if $useCases }}{{ $featureList = $featureList | append (printf "适用场景：%s" $useCases) }}{{ end -}}
+  {{- $toolLd := dict
+    "@context" "https://schema.org"
+    "@type" "SoftwareApplication"
+    "name" $toolName
+    "description" $toolDesc
+    "url" $canonical
+    "applicationCategory" $toolCategory
+    "operatingSystem" "Web"
+    "inLanguage" "zh-CN"
+    "keywords" $keywords
+    "offers" $offer
+    "publisher" $publisher
+  -}}
+  {{- with .Params.url }}{{ $toolLd = merge $toolLd (dict "sameAs" .) }}{{ end -}}
+  {{- if gt (len $featureList) 0 }}{{ $toolLd = merge $toolLd (dict "featureList" $featureList) }}{{ end -}}
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "首页",
-      "item": "https://aihot.bt199.com/"
-    }{{ if and (ne .RelPermalink "/") .Section }},
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": {{ .Section | jsonify | safeJS }},
-      "item": {{ (printf "https://aihot.bt199.com/%s/" .Section) | jsonify | safeJS }}
-    }{{ end }}{{ if and (ne .RelPermalink "/") (ne .Kind "section") }},
-    {
-      "@type": "ListItem",
-      "position": {{ if .Section }}3{{ else }}2{{ end }},
-      "name": {{ $pageTitle | jsonify | safeJS }},
-      "item": {{ $canonical | jsonify | safeJS }}
-    }{{ end }}
-  ]
-}
+{{ $toolLd | jsonify | safeJS }}
+</script>
+  {{- $faqs := slice -}}
+  {{- $faqs = $faqs | append (dict
+    "@type" "Question"
+    "name" (printf "%s 是什么？" $toolName)
+    "acceptedAnswer" (dict
+      "@type" "Answer"
+      "text" (printf "%s 是一款面向「%s」场景的 AI 工具。%s" $toolName $toolCategory $toolDesc)
+    )
+  ) -}}
+  {{- if or $pricing $freeQuota -}}
+    {{- $priceAns := slice -}}
+    {{- if $pricing }}{{ $priceAns = $priceAns | append (printf "定价方式：%s。" $pricing) }}{{ end -}}
+    {{- if $freeQuota }}{{ $priceAns = $priceAns | append (printf "免费额度：%s。" $freeQuota) }}{{ end -}}
+    {{- $faqs = $faqs | append (dict
+      "@type" "Question"
+      "name" (printf "%s 免费吗？怎么收费？" $toolName)
+      "acceptedAnswer" (dict
+        "@type" "Answer"
+        "text" (delimit $priceAns "")
+      )
+    ) -}}
+  {{- end -}}
+  {{- if or .Params.best_for $useCases -}}
+    {{- $fitAns := slice -}}
+    {{- with .Params.best_for }}{{ $fitAns = $fitAns | append (printf "适合人群：%s。" (delimit . "、")) }}{{ end -}}
+    {{- if $useCases }}{{ $fitAns = $fitAns | append (printf "常见使用场景：%s。" $useCases) }}{{ end -}}
+    {{- $faqs = $faqs | append (dict
+      "@type" "Question"
+      "name" (printf "%s 适合谁用？主要适用哪些场景？" $toolName)
+      "acceptedAnswer" (dict
+        "@type" "Answer"
+        "text" (delimit $fitAns "")
+      )
+    ) -}}
+  {{- end -}}
+  {{- $altList := .Params.alternative_names | default .Params.alternatives -}}
+  {{- if or .Params.pros .Params.cons $altList -}}
+    {{- $evalAns := slice -}}
+    {{- with .Params.pros }}{{ $evalAns = $evalAns | append (printf "主要优点：%s。" (delimit . "；")) }}{{ end -}}
+    {{- with .Params.cons }}{{ $evalAns = $evalAns | append (printf "主要局限：%s。" (delimit . "；")) }}{{ end -}}
+    {{- with $altList }}{{ $evalAns = $evalAns | append (printf "常见替代方案：%s。" (delimit . "、")) }}{{ end -}}
+    {{- $faqs = $faqs | append (dict
+      "@type" "Question"
+      "name" (printf "%s 有哪些优缺点和替代方案？" $toolName)
+      "acceptedAnswer" (dict
+        "@type" "Answer"
+        "text" (delimit $evalAns "")
+      )
+    ) -}}
+  {{- end -}}
+  {{- if gt (len $faqs) 0 -}}
+    {{- $faqLd := dict
+      "@context" "https://schema.org"
+      "@type" "FAQPage"
+      "mainEntity" $faqs
+    -}}
+<script type="application/ld+json">
+{{ $faqLd | jsonify | safeJS }}
+</script>
+  {{- end -}}
+{{- else if $isNewsPage -}}
+  {{- $sourceName := .Params.source | default "AI热榜" -}}
+  {{- $newsLd := dict
+    "@context" "https://schema.org"
+    "@type" "NewsArticle"
+    "headline" (.Title | default $pageTitle)
+    "description" $description
+    "url" $canonical
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" $canonical)
+    "inLanguage" "zh-CN"
+    "author" (dict "@type" "Organization" "name" $sourceName)
+    "publisher" $publisher
+    "image" (slice $ogImage)
+    "keywords" $keywords
+  -}}
+  {{- with .Params.title_en -}}
+    {{- if ne . $.Title }}{{ $newsLd = merge $newsLd (dict "alternativeHeadline" .) }}{{ end -}}
+  {{- end -}}
+  {{- with $publishedIso -}}
+    {{- $newsLd = merge $newsLd (dict "datePublished" . "dateModified" .) -}}
+  {{- end -}}
+  {{- with .Params.original_url -}}
+    {{- $newsLd = merge $newsLd (dict "isBasedOn" .) -}}
+  {{- end -}}
+<script type="application/ld+json">
+{{ $newsLd | jsonify | safeJS }}
+</script>
+{{- else if $isSection -}}
+  {{- $listItems := slice -}}
+  {{- if eq .Section "tools" -}}
+    {{- with hugo.Data.tools -}}
+      {{- range $i, $t := first 20 . -}}
+        {{- $tid := $t.id | default "" -}}
+        {{- if $tid -}}
+          {{- $listItems = $listItems | append (dict "@type" "ListItem" "position" (add $i 1) "name" ($t.name | default $tid) "url" (printf "https://aihot.bt199.com/tools/%s/" $tid)) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else if eq .Section "models" -}}
+    {{- with hugo.Data.models_curated -}}
+      {{- with .items -}}
+        {{- range $i, $m := first 20 . -}}
+          {{- $listItems = $listItems | append (dict "@type" "ListItem" "position" (add $i 1) "name" ($m.name | default "") "url" ($m.url | default "https://aihot.bt199.com/models/")) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else if eq .Section "agents" -}}
+    {{- with hugo.Data.agents -}}
+      {{- range $i, $a := first 20 . -}}
+        {{- $listItems = $listItems | append (dict "@type" "ListItem" "position" (add $i 1) "name" ($a.name | default "") "url" ($a.url | default "https://aihot.bt199.com/agents/")) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else if eq .Section "providers" -}}
+    {{- with hugo.Data.providers -}}
+      {{- range $i, $p := first 20 . -}}
+        {{- $listItems = $listItems | append (dict "@type" "ListItem" "position" (add $i 1) "name" ($p.name | default "") "url" ($p.url | default "https://aihot.bt199.com/providers/")) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else if eq .Section "news" -}}
+    {{- with hugo.Data.news -}}
+      {{- range $i, $n := first 20 . -}}
+        {{- $nid := $n.slug | default $n.id -}}
+        {{- if $nid -}}
+          {{- $listItems = $listItems | append (dict "@type" "ListItem" "position" (add $i 1) "name" (or $n.title_zh $n.title "") "url" (printf "https://aihot.bt199.com/news/%s/" $nid)) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $collectionLd := dict
+    "@context" "https://schema.org"
+    "@type" "CollectionPage"
+    "name" $pageTitle
+    "description" $description
+    "url" $canonical
+    "inLanguage" "zh-CN"
+    "publisher" $publisher
+  -}}
+  {{- if gt (len $listItems) 0 -}}
+    {{- $collectionLd = merge $collectionLd (dict "mainEntity" (dict
+      "@type" "ItemList"
+      "numberOfItems" (len $listItems)
+      "itemListElement" $listItems
+    )) -}}
+  {{- end -}}
+<script type="application/ld+json">
+{{ $collectionLd | jsonify | safeJS }}
+</script>
+{{- else -}}
+  {{- $webPageLd := dict
+    "@context" "https://schema.org"
+    "@type" "WebPage"
+    "name" $pageTitle
+    "description" $description
+    "url" $canonical
+    "inLanguage" "zh-CN"
+    "publisher" $publisher
+  -}}
+<script type="application/ld+json">
+{{ $webPageLd | jsonify | safeJS }}
+</script>
+{{- end -}}
+
+{{- $sectionLabels := dict "tools" "AI工具" "models" "AI模型" "agents" "AI Agent" "news" "AI新闻" "providers" "AI提供商" -}}
+{{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "首页" "item" "https://aihot.bt199.com/") -}}
+{{- if and (not $isHome) .Section -}}
+  {{- $secName := .Section -}}
+  {{- with index $sectionLabels .Section }}{{ $secName = . }}{{ end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" $secName "item" (printf "https://aihot.bt199.com/%s/" .Section)) -}}
+{{- end -}}
+{{- if and (not $isHome) (not $isSection) -}}
+  {{- $pos := cond (ne .Section "") 3 2 -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" (.Title | default $pageTitle) "item" $canonical) -}}
+{{- end -}}
+{{- $breadcrumbLd := dict
+  "@context" "https://schema.org"
+  "@type" "BreadcrumbList"
+  "itemListElement" $crumbs
+-}}
+<script type="application/ld+json">
+{{ $breadcrumbLd | jsonify | safeJS }}
 </script>

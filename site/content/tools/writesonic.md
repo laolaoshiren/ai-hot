@@ -1,9 +1,9 @@
 +++
 title = "Writesonic"
 description = "AI写作和内容生成平台"
-seo_title = "Writesonic 是什么？价格、优缺点、替代方案 - AI热榜"
-seo_description = "Writesonic：AI写作和内容生成平台 这里整理了价格、免费额度、适合人群、优缺点和替代方案，帮助你快速判断它值不值得用。"
-seo_keywords = "Writesonic, 写作, AI工具, AI热榜, writing, content, marketing"
+seo_title = "Writesonic 是什么？价格、免费额度、优缺点与替代方案 - AI热榜"
+seo_description = "Writesonic：AI写作和内容生成平台 定价：免费 + Pro $20/月。 免费额度：免费试用。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
+seo_keywords = "Writesonic, 写作, AI工具, AI热榜, writing, content, marketing, 免费额度"
 slug = "writesonic"
 type = "tools"
 
@@ -24,9 +24,17 @@ pros = []
 cons = []
 best_for = []
 alternatives = []
+alternative_names = []
 +++
 
 <!-- AUTO-GENERATED: tool page -->
 
-Writesonic 是一款偏 写作 场景的 AI 工具。这里整理了它的价格、免费额度、优缺点、适合人群和替代方案，方便直接判断是否值得用。
+Writesonic 是一款面向「写作」场景的 AI 工具。AI写作和内容生成平台。
 
+## 核心信息一览
+
+- **所属分类**：写作
+- **定价方式**：免费 + Pro $20/月
+- **免费额度**：免费试用
+- **官方网站**：[https://writesonic.com](https://writesonic.com)
+- **关键标签**：#writing / #content / #marketing

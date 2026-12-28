@@ -1,9 +1,9 @@
 +++
 title = "Kickresume"
 description = "AI简历和求职信生成，个性化建议"
-seo_title = "Kickresume 是什么？价格、优缺点、替代方案 - AI热榜"
-seo_description = "Kickresume：AI简历和求职信生成，个性化建议 这里整理了价格、免费额度、适合人群、优缺点和替代方案，帮助你快速判断它值不值得用。"
-seo_keywords = "Kickresume, 简历, AI工具, AI热榜, resume, cover-letter, ai"
+seo_title = "Kickresume 是什么？价格、免费额度、优缺点与替代方案 - AI热榜"
+seo_description = "Kickresume：AI简历和求职信生成，个性化建议 定价：免费 + Pro $5/月。 免费额度：基础功能免费。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
+seo_keywords = "Kickresume, 简历, AI工具, AI热榜, resume, cover-letter, ai, 免费额度"
 slug = "kickresume"
 type = "tools"
 
@@ -24,9 +24,21 @@ pros = []
 cons = []
 best_for = []
 alternatives = []
+alternative_names = []
 +++
 
 <!-- AUTO-GENERATED: tool page -->
 
-Kickresume 是一款偏 简历 场景的 AI 工具。这里整理了它的价格、免费额度、优缺点、适合人群和替代方案，方便直接判断是否值得用。
+Kickresume 是一款面向「简历」场景的 AI 工具。AI简历和求职信生成，个性化建议。
 
+## 核心信息一览
+
+- **所属分类**：简历
+- **定价方式**：免费 + Pro $5/月
+- **免费额度**：基础功能免费
+- **官方网站**：[https://kickresume.com](https://kickresume.com)
+- **关键标签**：#resume / #cover-letter / #ai
+
+## 适用场景与人群
+
+- **典型场景**：简历优化、求职信撰写、面试准备

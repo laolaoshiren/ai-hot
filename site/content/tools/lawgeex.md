@@ -1,9 +1,9 @@
 +++
 title = "LawGeex"
 description = "AI合同审查平台，自动识别风险条款"
-seo_title = "LawGeex 是什么？价格、优缺点、替代方案 - AI热榜"
-seo_description = "LawGeex：AI合同审查平台，自动识别风险条款 这里整理了价格、免费额度、适合人群、优缺点和替代方案，帮助你快速判断它值不值得用。"
-seo_keywords = "LawGeex, 法律, AI工具, AI热榜, legal, contract, review"
+seo_title = "LawGeex 是什么？价格、免费额度、优缺点与替代方案 - AI热榜"
+seo_description = "LawGeex：AI合同审查平台，自动识别风险条款 定价：企业定价。 免费额度：企业试用。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
+seo_keywords = "LawGeex, 法律, AI工具, AI热榜, legal, contract, review, 免费额度"
 slug = "lawgeex"
 type = "tools"
 
@@ -24,9 +24,21 @@ pros = []
 cons = []
 best_for = []
 alternatives = []
+alternative_names = []
 +++
 
 <!-- AUTO-GENERATED: tool page -->
 
-LawGeex 是一款偏 法律 场景的 AI 工具。这里整理了它的价格、免费额度、优缺点、适合人群和替代方案，方便直接判断是否值得用。
+LawGeex 是一款面向「法律」场景的 AI 工具。AI合同审查平台，自动识别风险条款。
 
+## 核心信息一览
+
+- **所属分类**：法律
+- **定价方式**：企业定价
+- **免费额度**：企业试用
+- **官方网站**：[https://lawgeex.com](https://lawgeex.com)
+- **关键标签**：#legal / #contract / #review
+
+## 适用场景与人群
+
+- **典型场景**：合同审查、风险识别、法律合规

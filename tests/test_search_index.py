@@ -62,8 +62,112 @@ class SearchIndexTests(unittest.TestCase):
         index = self._generate({})
         self.assertEqual(
             sorted(k for k in index if k != 'generated_at'),
-            ['agents', 'models', 'news', 'tools'],
+            ['agents', 'models', 'models_curated', 'news', 'providers', 'tools'],
         )
+
+    def test_includes_curated_models_and_providers_and_caps_payloads(self):
+        index = self._generate({
+            'models_curated.json': {
+                'items': [{
+                    'name': 'GPT-6.2 Cyber',
+                    'provider': 'OpenAI',
+                    'category': 'top',
+                    'badge': '综合王者',
+                    'why': '主力模型',
+                    'url': 'https://openrouter.ai/openai/gpt-6.2-cyber',
+                    'meta': '1.1M 上下文',
+                    'freshness': '2026-12-21',
+                    'tags': ['文本'],
+                    'source': 'OpenRouter',
+                    'pricing_display': '$2/$8 / 1M',
+                    'context_length': 1100000,
+                    'icon_url': 'https://example.com/icon.png',
+                }],
+            },
+            'providers.json': [{
+                'id': 'xiaomi',
+                'name': '小米 MiMo',
+                'type': '国产',
+                'provider_kind': 'model_author',
+                'live_summary': '已收录 4 个模型',
+                'url': 'https://platform.xiaomimimo.com?ref=A3JKSD',
+                'pricing': '按量计费',
+                'models': [f'M{i}' for i in range(10)],
+                'latest_models': [f'L{i}' for i in range(10)],
+                'icon_url': 'https://example.com/xiaomi.png',
+            }],
+            'news.json': [{
+                'id': 'n-long',
+                'title': 'Long news',
+                'summary': 'A' * 400,
+                'ai_summary': '中' * 400,
+            }],
+        })
+        curated = index['models_curated'][0]
+        self.assertEqual(curated['name'], 'GPT-6.2 Cyber')
+        self.assertEqual(curated['pricing_display'], '$2/$8 / 1M')
+        self.assertNotIn('icon_url', curated)
+
+        prov = index['providers'][0]
+        self.assertEqual(prov['name'], '小米 MiMo')
+        self.assertEqual(len(prov['models']), 5)
+        self.assertEqual(len(prov['latest_models']), 5)
+        self.assertNotIn('icon_url', prov)
+
+        news = index['news'][0]
+        self.assertLessEqual(len(news['ai_summary']), gsi.NEWS_SUMMARY_MAX_CHARS)
+        self.assertNotIn('summary', news)
+
+    def test_news_deduplicates_summary_title_zh_and_url_when_redundant(self):
+        index = self._generate({
+            'news.json': [
+                {
+                    'id': 'zh-1',
+                    'title': '国产大模型新进展',
+                    'title_zh': '国产大模型新进展',
+                    'summary': '原始摘要文本',
+                    'ai_summary': '精简 AI 摘要',
+                    'url': 'https://example.com/very/long/external/url',
+                    'source': '量子位',
+                    'published': '2026-12-29',
+                },
+                {
+                    'id': 'en-1',
+                    'title': 'OpenAI launches model',
+                    'title_zh': 'OpenAI 发布新模型',
+                    'summary': '只有原始摘要',
+                    'url': 'https://example.com/en-post',
+                    'source': 'TechCrunch AI',
+                },
+                {
+                    'title': '无站内ID新闻',
+                    'summary': '点击查看原文>',
+                    'url': 'https://example.com/fallback',
+                },
+            ],
+        })
+        zh_item, en_item, no_id_item = index['news']
+        # 中文同题去重 title_zh、有 ai_summary 去重 summary、有 id 去重外部 url
+        self.assertEqual(zh_item['title'], '国产大模型新进展')
+        self.assertNotIn('title_zh', zh_item)
+        self.assertEqual(zh_item['ai_summary'], '精简 AI 摘要')
+        self.assertNotIn('summary', zh_item)
+        self.assertNotIn('url', zh_item)
+        # 英文译文保留 title_zh，且无 ai_summary 时保留 summary
+        self.assertEqual(en_item['title_zh'], 'OpenAI 发布新模型')
+        self.assertEqual(en_item['summary'], '只有原始摘要')
+        self.assertNotIn('url', en_item)
+        # 无 id 时保留 url，占位摘要被清理
+        self.assertEqual(no_id_item['url'], 'https://example.com/fallback')
+        self.assertNotIn('summary', no_id_item)
+
+    def test_shipped_search_index_includes_new_sections_and_stays_under_500kb(self):
+        path = ROOT / 'site' / 'static' / 'search-index.json'
+        self.assertTrue(path.exists())
+        self.assertLess(path.stat().st_size, 500 * 1024)
+        payload = json.loads(path.read_text(encoding='utf-8'))
+        self.assertGreater(len(payload.get('models_curated') or []), 0)
+        self.assertGreater(len(payload.get('providers') or []), 0)
 
     def test_supports_dict_wrapped_items(self):
         index = self._generate({

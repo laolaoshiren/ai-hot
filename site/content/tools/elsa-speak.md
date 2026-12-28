@@ -1,9 +1,9 @@
 +++
 title = "Elsa Speak"
 description = "AI英语口语教练，实时发音纠正"
-seo_title = "Elsa Speak 是什么？价格、优缺点、替代方案 - AI热榜"
-seo_description = "Elsa Speak：AI英语口语教练，实时发音纠正 这里整理了价格、免费额度、适合人群、优缺点和替代方案，帮助你快速判断它值不值得用。"
-seo_keywords = "Elsa Speak, 教育, AI工具, AI热榜, education, english, speaking"
+seo_title = "Elsa Speak 是什么？价格、免费额度、优缺点与替代方案 - AI热榜"
+seo_description = "Elsa Speak：AI英语口语教练，实时发音纠正 定价：免费 + Pro $12/月。 免费额度：每日基础练习。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
+seo_keywords = "Elsa Speak, 教育, AI工具, AI热榜, education, english, speaking, 免费额度"
 slug = "elsa-speak"
 type = "tools"
 
@@ -24,9 +24,21 @@ pros = []
 cons = []
 best_for = []
 alternatives = []
+alternative_names = []
 +++
 
 <!-- AUTO-GENERATED: tool page -->
 
-Elsa Speak 是一款偏 教育 场景的 AI 工具。这里整理了它的价格、免费额度、优缺点、适合人群和替代方案，方便直接判断是否值得用。
+Elsa Speak 是一款面向「教育」场景的 AI 工具。AI英语口语教练，实时发音纠正。
 
+## 核心信息一览
+
+- **所属分类**：教育
+- **定价方式**：免费 + Pro $12/月
+- **免费额度**：每日基础练习
+- **官方网站**：[https://elsaspeak.com](https://elsaspeak.com)
+- **关键标签**：#education / #english / #speaking
+
+## 适用场景与人群
+
+- **典型场景**：英语口语、发音纠正、流利度提升

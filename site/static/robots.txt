@@ -1,4 +1,56 @@
+# AI热榜 (https://aihot.bt199.com/) robots.txt
+# Traditional Search Engines & AI Retrieval / GEO Crawlers Welcome
+#
+# Structured AI / LLM Discovery Artifacts:
+# - LLMs Index:     https://aihot.bt199.com/llms.txt
+# - Full Digest:    https://aihot.bt199.com/llms-full.txt
+# - JSON Summary:   https://aihot.bt199.com/api/summary.json
+# - RSS Feed:       https://aihot.bt199.com/index.xml
+
 User-agent: *
+Allow: /
+
+# OpenAI Search & Retrieval Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic Crawlers
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+# Perplexity & AI Answer Engines
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Google, Apple, ByteDance & Major AI / Search Crawlers
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://aihot.bt199.com/sitemap.xml

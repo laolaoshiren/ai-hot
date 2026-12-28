@@ -1,7 +1,7 @@
 ---
 title: "🛠️ AI工具"
-description: "AI编程、AI写作、AI绘画、AI办公、AI搜索等工具推荐"
-seo_title: "AI工具大全｜编程、写作、绘画、视频工具导航 - AI热榜"
-seo_description: "AI热榜工具库：收录 AI编程、AI写作、AI绘画、AI视频、AI办公、AI搜索等热门工具，支持按分类快速筛选。"
-seo_keywords: "AI工具, AI工具大全, AI编程工具, AI写作工具, AI绘画工具, AI视频工具"
+description: "精选国内外高口碑 AI 工具，覆盖编程、对话、绘画、视频、写作、办公、搜索与 MCP 生态，提供定价、免费额度、优缺点与替代方案"
+seo_title: "AI工具大全｜编程、对话、绘画、视频工具评测与免费额度导航 - AI热榜"
+seo_description: "AI热榜工具库持续收录国内外主流与开源 AI 工具，提供价格、免费额度、适用场景、核心优缺点与替代方案对比，帮你快速选出最趁手的 AI 工具。"
+seo_keywords: "AI工具大全, AI工具导航, 免费AI工具, AI编程工具, AI写作工具, AI绘画工具, AI视频工具, AI搜索工具, AI工具评测"
 ---
