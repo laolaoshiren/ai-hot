@@ -909,7 +909,7 @@
   function fmtCtx(ctx) {
     const n = Number(ctx);
     if (!Number.isFinite(n) || n <= 0) return '—';
-    if (n >= 1e6) { const m = n / 1e6; return (Math.abs(m - Math.round(m)) < 0.06 ? Math.round(m) : m.toFixed(1)) + 'M'; }
+    if (n >= 1e6) { const m = n / 1e6; return (Math.abs(m - Math.round(m)) < 0.02 ? Math.round(m) : Number(m.toFixed(2))) + 'M'; }
     return n >= 1000 ? Math.round(n / 1000) + 'K' : String(n);
   }
 
