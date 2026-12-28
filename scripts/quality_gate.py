@@ -1,16 +1,37 @@
 #!/usr/bin/env python3
-"""零陷阱质量门禁：校验图标真实性、热门新闻中文化、核心模型家族、合作链接、数据新鲜度与页面不膨胀，不含写死版本号陷阱。"""
+"""零陷阱质量门禁：校验图标真实性、热门新闻中文化、归档与重定向完整性、核心模型家族、合作链接、数据新鲜度与页面不膨胀。"""
+
+from __future__ import annotations
 
 import hashlib
 import json
 import re
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 from pathlib import Path
+from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / 'data'
-SITE_CONTENT = ROOT / 'site' / 'content'
+try:
+    from scripts.common import (
+        DATA_DIR as DATA,
+        ROOT,
+        SH_TZ,
+        SITE_CONTENT_DIR as SITE_CONTENT,
+        configure_utf8_stdout,
+        load_json,
+        zh_ratio,
+    )
+except ImportError:
+    from common import (
+        DATA_DIR as DATA,
+        ROOT,
+        SH_TZ,
+        SITE_CONTENT_DIR as SITE_CONTENT,
+        configure_utf8_stdout,
+        load_json,
+        zh_ratio,
+    )
+
 NEWS_PAGE_MARKER = '<!-- AUTO-GENERATED: news page -->'
 NEWS_SOURCE_HEADING = '## 🔗 原始来源'
 
@@ -55,63 +76,197 @@ INLINE_SEARCH_DATA_PATTERNS = (
     'site.Data.agents | jsonify',
 )
 
+ARCHIVE_FILENAME_RE = re.compile(r'^(?:\d{4}-\d{2}|unknown)\.jsonl$')
+FORBIDDEN_ARCHIVE_KEYS = ('content_text', 'content_excerpt', 'content_zh', 'extract_error')
 
-def zh_ratio(text):
-    text = str(text or '').strip()
-    letters = sum(c.isalpha() or ('\u4e00' <= c <= '\u9fff') for c in text)
-    zh = sum('\u4e00' <= c <= '\u9fff' for c in text)
-    return zh / max(letters, 1)
+_EN_LANG_RE = re.compile(r'(?m)^lang = "en"$')
+_MD_IMAGE_RE = re.compile(r'!\[[^\]]*\]\([^)]*\)')
+_URL_KEEP_CJK_RE = re.compile(r'https?://[^\s\u4e00-\u9fff]*')
 
 
-def fail(msg):
+def fail(msg: str) -> int:
     print('❌', msg)
     return 1
 
 
-def read_generated_news_body(path):
-    text = path.read_text(encoding='utf-8')
+def extract_generated_news_body(text: str) -> str:
+    """从已读取的新闻 Markdown 文本中提取正文区（单次 IO，兼容活跃与归档页）。"""
     if NEWS_PAGE_MARKER not in text:
         return ''
     body = text.split(NEWS_PAGE_MARKER, 1)[1]
     body = body.split(NEWS_SOURCE_HEADING, 1)[0]
-    body = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', body)
-    # Strip URLs but NOT the CJK text that may be directly attached
-    body = re.sub(r'https?://[^\s\u4e00-\u9fff]*', '', body)
+    body = _MD_IMAGE_RE.sub('', body)
+    # Strip URLs but NOT CJK text that may be directly attached
+    body = _URL_KEEP_CJK_RE.sub('', body)
     return body.strip()
 
 
-def check_english_news_bodies(errors):
-    """英文来源可以保留原始链接，但站内文章主体必须是中文。"""
-    path = DATA / 'news.json'
+def read_generated_news_body(path: Path) -> str:
+    return extract_generated_news_body(path.read_text(encoding='utf-8'))
+
+
+def check_english_news_bodies(errors: list[str], *, news_path: Path | None = None, content_dir: Path | None = None) -> None:
+    """英文来源可以保留原始链接，但站内活跃页与归档页主体必须是中文（单次扫描，数千页 <1s）。"""
+    path = news_path or (DATA / 'news.json')
+    news_dir = content_dir or (SITE_CONTENT / 'news')
     if not path.exists():
         errors.append('news.json missing')
         return
 
-    news = json.loads(path.read_text(encoding='utf-8'))
-    invalid = []
+    news = load_json(path)
+    invalid: list[str] = []
     for item in news:
         if str(item.get('lang') or '').lower() != 'en':
             continue
         news_id = item.get('slug') or item.get('id')
         if not news_id:
             continue
-        page = SITE_CONTENT / 'news' / f'{news_id}.md'
-        if not page.exists():
+        if not (news_dir / f'{news_id}.md').exists():
             invalid.append(f'{news_id}: missing page')
-    for page in (SITE_CONTENT / 'news').glob('*.md'):
-        text = page.read_text(encoding='utf-8')
-        if NEWS_PAGE_MARKER not in text or not re.search(r'(?m)^lang = "en"$', text):
-            continue
-        body = read_generated_news_body(page)
-        zh_chars = sum('\u4e00' <= ch <= '\u9fff' for ch in body)
-        if zh_chars < 2 or zh_ratio(body) < 0.15:
-            invalid.append(f'{page.stem}: zh_ratio={zh_ratio(body):.2f}')
+
+    if news_dir.exists():
+        for page in news_dir.glob('*.md'):
+            if page.name == '_index.md':
+                continue
+            text = page.read_text(encoding='utf-8')
+            # 快速子串预筛选，避免对数千篇中文页运行正则与二次读盘
+            if NEWS_PAGE_MARKER not in text or 'lang = "en"' not in text:
+                continue
+            if not _EN_LANG_RE.search(text):
+                continue
+            body = extract_generated_news_body(text)
+            zh_chars = sum('\u4e00' <= ch <= '\u9fff' for ch in body)
+            if zh_chars < 2 or zh_ratio(body) < 0.15:
+                invalid.append(f'{page.stem}: zh_ratio={zh_ratio(body):.2f}')
 
     if invalid:
         errors.append(f'English-source news bodies not Chinese enough: {invalid[:10]}')
 
 
-def news_content_fingerprint(text):
+def check_news_archive_integrity(errors: list[str], *, archive_dir: Path | None = None) -> None:
+    """校验 data/news_archive/*.jsonl 归档完整性（合法 JSONL、无重复 ID、无空文件、无全文冗余字段）。"""
+    target_dir = archive_dir or (DATA / 'news_archive')
+    if not target_dir.exists():
+        return
+
+    files = sorted(target_dir.glob('*.jsonl'))
+    if not files:
+        errors.append('news_archive directory exists but contains no .jsonl files')
+        return
+
+    issues: list[str] = []
+    seen_global_ids: dict[str, str] = {}
+
+    for jsonl_path in files:
+        fname = jsonl_path.name
+        if not ARCHIVE_FILENAME_RE.match(fname):
+            issues.append(f'{fname}: invalid archive filename')
+
+        try:
+            raw_lines = jsonl_path.read_text(encoding='utf-8').splitlines()
+        except (OSError, UnicodeDecodeError) as exc:
+            issues.append(f'{fname}: unreadable ({exc})')
+            continue
+
+        non_empty = [(idx, line) for idx, line in enumerate(raw_lines, start=1) if line.strip()]
+        if not non_empty:
+            issues.append(f'{fname}: empty archive file')
+            continue
+
+        seen_file_ids: set[str] = set()
+        file_issue_count = 0
+        for line_no, line in non_empty:
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError as exc:
+                issues.append(f'{fname}:{line_no}: invalid JSON ({exc.msg})')
+                file_issue_count += 1
+                if file_issue_count >= 3:
+                    break
+                continue
+
+            if not isinstance(rec, dict):
+                issues.append(f'{fname}:{line_no}: record is not a JSON object')
+                file_issue_count += 1
+                continue
+
+            rec_id = rec.get('id')
+            if not isinstance(rec_id, str) or not rec_id.strip():
+                issues.append(f'{fname}:{line_no}: missing/empty id')
+                file_issue_count += 1
+                continue
+
+            if rec_id in seen_file_ids:
+                issues.append(f'{fname}:{line_no}: duplicate id in file ({rec_id})')
+                file_issue_count += 1
+            elif rec_id in seen_global_ids:
+                issues.append(f'{fname}:{line_no}: duplicate id across files ({rec_id} also in {seen_global_ids[rec_id]})')
+                file_issue_count += 1
+            else:
+                seen_file_ids.add(rec_id)
+                seen_global_ids[rec_id] = fname
+
+            bulky = [k for k in FORBIDDEN_ARCHIVE_KEYS if k in rec]
+            if bulky:
+                issues.append(f'{fname}:{line_no}: forbidden full-text keys {bulky}')
+                file_issue_count += 1
+
+            if file_issue_count >= 5:
+                break
+
+    if issues:
+        errors.append(f'news_archive integrity errors: {issues[:10]}')
+
+
+def check_tools_redirects(
+    errors: list[str],
+    tools: list[dict[str, Any]],
+    *,
+    redirects_path: Path | None = None,
+) -> None:
+    """校验 data/tools_redirects.json 结构合法且 alias 目标工具存在。"""
+    path = redirects_path or (DATA / 'tools_redirects.json')
+    if not path.exists():
+        return
+
+    try:
+        redirects = load_json(path)
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f'tools_redirects.json invalid JSON: {exc}')
+        return
+
+    if not isinstance(redirects, dict):
+        errors.append('tools_redirects.json must be a JSON object mapping slug -> rule')
+        return
+
+    active_ids = {str(t.get('id') or '').strip() for t in tools if isinstance(t, dict) and t.get('id')}
+    issues: list[str] = []
+    for slug, rule in redirects.items():
+        if not isinstance(slug, str) or not slug.strip():
+            issues.append('empty redirect slug')
+            continue
+        if not isinstance(rule, dict):
+            issues.append(f'{slug}: rule must be an object')
+            continue
+        action = rule.get('action')
+        if action == 'alias':
+            target_id = str(rule.get('target_tool_id') or '').strip()
+            if not target_id:
+                issues.append(f'{slug}: alias missing target_tool_id')
+            elif active_ids and target_id not in active_ids:
+                issues.append(f'{slug}: alias target_tool_id not found ({target_id})')
+        elif action == 'redirect':
+            target_url = str(rule.get('target_url') or '').strip()
+            if not target_url or not (target_url.startswith('/') or target_url.startswith('http')):
+                issues.append(f'{slug}: redirect missing valid target_url')
+        else:
+            issues.append(f'{slug}: unsupported action ({action!r})')
+
+    if issues:
+        errors.append(f'tools_redirects.json invalid entries: {issues[:10]}')
+
+
+def news_content_fingerprint(text: str) -> str:
     lines = []
     for line in str(text or '').splitlines():
         line = re.sub(r'\s+', ' ', line).strip()
@@ -121,7 +276,7 @@ def news_content_fingerprint(text):
     return hashlib.sha256(normalized.encode('utf-8')).hexdigest()[:16]
 
 
-def recent_translation_problem(item):
+def recent_translation_problem(item: dict[str, Any]) -> str:
     source = str(item.get('content_excerpt') or '').strip()
     if not source:
         return ''
@@ -144,7 +299,7 @@ def recent_translation_problem(item):
     return ''
 
 
-def check_recent_english_translations(warnings, news, limit=40):
+def check_recent_english_translations(warnings: list[str], news: list[dict[str, Any]], limit: int = 40) -> None:
     recent = [item for item in news if str(item.get('lang') or '').lower() == 'en'][:limit]
     invalid = []
     for item in recent:
@@ -155,23 +310,23 @@ def check_recent_english_translations(warnings, news, limit=40):
         warnings.append(f'Recent English-source articles missing complete Chinese body: {invalid[:10]}')
 
 
-def has_bad_icon(icon, *, allow_openrouter=False):
-    icon = str(icon or '').lower()
-    if not icon:
+def has_bad_icon(icon: Any, *, allow_openrouter: bool = False) -> bool:
+    icon_str = str(icon or '').lower()
+    if not icon_str:
         return False
-    if any(bad in icon for bad in BAD_ICON_SUBSTRINGS):
+    if any(bad in icon_str for bad in BAD_ICON_SUBSTRINGS):
         return True
-    if not allow_openrouter and 'openrouter.ai/favicon' in icon:
+    if not allow_openrouter and 'openrouter.ai/favicon' in icon_str:
         return True
     return False
 
 
-def check_icon_url_records(errors, filename, *, allow_openrouter=False):
+def check_icon_url_records(errors: list[str], filename: str, *, allow_openrouter: bool = False) -> list[dict[str, Any]]:
     path = DATA / filename
     if not path.exists():
         errors.append(f'{filename} missing')
         return []
-    data = json.loads(path.read_text(encoding='utf-8'))
+    data = load_json(path)
     records = data.get('items') if isinstance(data, dict) else data
     records = records or []
     missing_icon_url = []
@@ -191,12 +346,12 @@ def check_icon_url_records(errors, filename, *, allow_openrouter=False):
     return records
 
 
-def check_models_curated(errors, warnings=None):
+def check_models_curated(errors: list[str], warnings: list[str] | None = None) -> None:
     path = DATA / 'models_curated.json'
     if not path.exists():
         errors.append('models_curated.json missing')
         return
-    data = json.loads(path.read_text(encoding='utf-8'))
+    data = load_json(path)
     items = data.get('items') or []
     if len(items) < 15:
         errors.append(f'models_curated.json too few items: {len(items)}')
@@ -220,14 +375,16 @@ def check_models_curated(errors, warnings=None):
     snapshot_path = DATA / 'openrouter_models_snapshot.json'
     if warnings is not None and snapshot_path.exists():
         try:
-            sys.path.insert(0, str(ROOT / 'scripts'))
+            scripts_dir = str(ROOT / 'scripts')
+            if scripts_dir not in sys.path:
+                sys.path.insert(0, scripts_dir)
             from generate_curated_models import find_superseded_items
-            snap = json.loads(snapshot_path.read_text(encoding='utf-8'))
+            snap = load_json(snapshot_path)
             snap_models = snap.get('data', snap) if isinstance(snap, dict) else snap
             superseded = find_superseded_items(items, {m['id']: m for m in snap_models if m.get('id')})
             if superseded:
                 warnings.append(f'models_curated has superseded OpenRouter items: {superseded[:5]}')
-        except Exception:
+        except (ImportError, OSError, json.JSONDecodeError, KeyError, TypeError):
             pass
 
     model_bad_icons = []
@@ -245,7 +402,7 @@ def check_models_curated(errors, warnings=None):
         errors.append(f'model category order unexpected: {category_ids}')
 
 
-def check_providers_integrity(errors, providers):
+def check_providers_integrity(errors: list[str], providers: list[dict[str, Any]]) -> None:
     by_id = {p.get('id'): p for p in providers if isinstance(p, dict)}
     for pid, expected_sub in REQUIRED_AFFILIATE_URLS.items():
         rec = by_id.get(pid)
@@ -266,7 +423,7 @@ def check_providers_integrity(errors, providers):
         errors.append(f'providers latest_models contain API variants: {variant_leaks[:10]}')
 
 
-def check_readme_sync(errors, expected_date):
+def check_readme_sync(errors: list[str], expected_date: str) -> None:
     readme = ROOT / 'README.md'
     if not readme.exists():
         return
@@ -275,7 +432,7 @@ def check_readme_sync(errors, expected_date):
         errors.append(f'README date not synced with data date: missing {expected_date}')
 
 
-def check_search_data_not_inlined(errors):
+def check_search_data_not_inlined(errors: list[str]) -> None:
     for name in ('index.html', '_default/search.html'):
         path = ROOT / 'site' / 'layouts' / name
         if not path.exists():
@@ -298,9 +455,10 @@ def check_search_data_not_inlined(errors):
             errors.append(f'search-index.json too large: {size_mb:.1f}MB')
 
 
-def main():
-    errors = []
-    warnings = []
+def main() -> int:
+    configure_utf8_stdout()
+    errors: list[str] = []
+    warnings: list[str] = []
     check_models_curated(errors, warnings)
     check_search_data_not_inlined(errors)
 
@@ -313,18 +471,21 @@ def main():
     tools = check_icon_url_records(errors, 'tools.json')
     agents = check_icon_url_records(errors, 'agents.json')
 
+    check_tools_redirects(errors, tools)
+    check_news_archive_integrity(errors)
+
     # 健康数量下限检查
     for fname, min_count in MIN_HEALTHY_COUNTS.items():
         path = DATA / fname
         if path.exists():
-            payload = json.loads(path.read_text(encoding='utf-8'))
+            payload = load_json(path)
             count = len(payload.get('items') or []) if isinstance(payload, dict) else len(payload)
             if count < min_count:
                 errors.append(f'{fname} count too low: {count} < {min_count}')
 
     rising_path = DATA / 'rising.json'
     if rising_path.exists():
-        rising_items = json.loads(rising_path.read_text(encoding='utf-8')).get('items') or []
+        rising_items = load_json(rising_path).get('items') or []
         if len(rising_items) < 5:
             errors.append(f'rising.json has fewer than 5 items: {len(rising_items)}')
 
@@ -347,7 +508,7 @@ def main():
     if 'aihot.bt199.com/favicon' in list_tpl or 'github.com/favicon' in list_tpl:
         errors.append('list template contains forbidden favicon fallback')
 
-    hot = json.loads((DATA / 'hot.json').read_text(encoding='utf-8'))
+    hot = load_json(DATA / 'hot.json')
     items = hot.get('top_20') or hot.get('items') or []
     if not items:
         errors.append('hot list is empty')
@@ -367,18 +528,17 @@ def main():
             errors.append(f'hot #{idx} summary not Chinese enough: {summary[:80]}')
 
     check_english_news_bodies(errors)
-    news = json.loads((DATA / 'news.json').read_text(encoding='utf-8'))
+    news = load_json(DATA / 'news.json')
     check_recent_english_translations(warnings, news)
 
-    meta = json.loads((DATA / 'meta.json').read_text(encoding='utf-8'))
-    tz = timezone(timedelta(hours=8))
+    meta = load_json(DATA / 'meta.json')
     last_update_raw = str(meta.get('last_update') or '').strip()
     try:
-        last_update = datetime.strptime(last_update_raw, '%Y-%m-%d %H:%M:%S').replace(tzinfo=tz)
+        last_update = datetime.strptime(last_update_raw, '%Y-%m-%d %H:%M:%S').replace(tzinfo=SH_TZ)
     except ValueError:
         errors.append(f'meta last_update invalid: {last_update_raw}')
     else:
-        age_hours = (datetime.now(tz) - last_update).total_seconds() / 3600
+        age_hours = (datetime.now(SH_TZ) - last_update).total_seconds() / 3600
         if age_hours > 24:
             errors.append(f'data stale: last_update {last_update_raw}, age {age_hours:.1f}h')
         expected_date = last_update.strftime('%Y-%m-%d')

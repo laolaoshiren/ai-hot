@@ -6,6 +6,8 @@ on:
     paths:
       - 'site/**'
       - 'data/**'
+      - 'scripts/common.py'
+      - 'scripts/news_archive.py'
       - 'scripts/generate_news_pages.py'
       - 'scripts/generate_tool_pages.py'
       - 'scripts/generate_search_index.py'
@@ -51,27 +53,28 @@ jobs:
         run: |
           python3 - <<'PY'
           import json
+          from datetime import datetime, timedelta, timezone
           from pathlib import Path
-          from datetime import datetime
-          from zoneinfo import ZoneInfo
 
+          sh_tz = timezone(timedelta(hours=8))
           meta_path = Path('data/meta.json')
           meta = {}
           if meta_path.exists():
               meta = json.loads(meta_path.read_text(encoding='utf-8'))
-          meta['last_update'] = datetime.now(ZoneInfo('Asia/Shanghai')).strftime('%Y-%m-%d %H:%M:%S')
-          meta.setdefault('version', '3.0')
+          meta['last_update'] = datetime.now(sh_tz).strftime('%Y-%m-%d %H:%M:%S')
+          meta.setdefault('version', '4.1')
           results = meta.get('results') or {}
           results['网站部署'] = f"✅ GitHub Pages 发布 {meta['last_update']}"
           meta['results'] = results
-          meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding='utf-8')
+          meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
           PY
 
       - name: Sync data & generate dynamic pages
-        # site/data/*.json 与 site/content/news/*.md 不入库（见 .gitignore），构建前从 data/ 动态同步与生成
+        # site/data/*.json 与 site/content/news/*.md 不入库（见 .gitignore），构建前从 data/ 动态同步与生成。
+        # 仅复制顶层 data/*.json 到 site/data/，避免将 data/news_archive/ 复制进 Hugo 数据目录。
         run: |
           mkdir -p site/data
-          cp -r data/* site/data/
+          cp data/*.json site/data/
           python3 scripts/generate_news_pages.py
           python3 scripts/generate_tool_pages.py
           python3 scripts/generate_search_index.py
@@ -88,6 +91,68 @@ jobs:
       # 页面体积门禁：超标直接失败，宁可暂停发布也不上线一个过大的页面
       - name: Check page weight
         run: python3 scripts/check_page_weight.py
+
+      - name: Write Deploy Step Summary
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
+          if not summary_path:
+              raise SystemExit(0)
+
+          public_dir = Path('site/public')
+          news_dir = Path('site/content/news')
+          tools_dir = Path('site/content/tools')
+          archive_dir = Path('data/news_archive')
+
+          news_md_count = sum(1 for p in news_dir.glob('*.md') if p.name != '_index.md') if news_dir.exists() else 0
+          tool_md_count = sum(1 for p in tools_dir.glob('*.md') if p.name != '_index.md') if tools_dir.exists() else 0
+          archive_files = sorted(archive_dir.glob('*.jsonl')) if archive_dir.exists() else []
+          archive_records = sum(
+              sum(1 for ln in fp.read_text(encoding='utf-8').splitlines() if ln.strip())
+              for fp in archive_files
+          )
+          archive_mb = sum(fp.stat().st_size for fp in archive_files) / 1024 / 1024 if archive_files else 0.0
+
+          html_files = list(public_dir.rglob('*.html')) if public_dir.exists() else []
+          xml_files = list(public_dir.rglob('*.xml')) if public_dir.exists() else []
+          total_mb = (sum(p.stat().st_size for p in html_files) + sum(p.stat().st_size for p in xml_files)) / 1024 / 1024
+
+          def kb(rel):
+              p = public_dir / rel
+              return f'{p.stat().st_size / 1024:.1f} KB' if p.exists() else 'missing'
+
+          meta = {}
+          meta_path = Path('data/meta.json')
+          if meta_path.exists():
+              meta = json.loads(meta_path.read_text(encoding='utf-8'))
+
+          lines = [
+              '## 🚀 AI热榜 GitHub Pages Deploy Summary',
+              '',
+              f"- **Deploy Time (UTC+8)**: `{meta.get('last_update', 'N/A')}`",
+              f"- **Generated Pages**: {news_md_count} news MD / {tool_md_count} tool MD / {len(html_files)} built HTML",
+              f"- **News Archive**: {archive_records} records across {len(archive_files)} monthly shards ({archive_mb:.2f} MB)",
+              f"- **Total HTML+XML Output**: {total_mb:.2f} MB",
+              '',
+              '| Artifact | Size |',
+              '|---|---:|',
+              f"| `index.html` | {kb('index.html')} |",
+              f"| `news/index.html` | {kb('news/index.html')} |",
+              f"| `tools/index.html` | {kb('tools/index.html')} |",
+              f"| `search-index.json` | {kb('search-index.json')} |",
+              f"| `tools-full.json` | {kb('tools-full.json')} |",
+              f"| `llms.txt` / `llms-full.txt` | {kb('llms.txt')} / {kb('llms-full.txt')} |",
+              f"| `api/summary.json` | {kb('api/summary.json')} |",
+              '',
+          ]
+          with open(summary_path, 'a', encoding='utf-8') as f:
+              f.write('\n'.join(lines) + '\n')
+          PY
 
       - name: Create CNAME
         run: echo "aihot.bt199.com" > site/public/CNAME

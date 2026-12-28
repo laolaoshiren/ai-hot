@@ -1,191 +1,300 @@
 #!/usr/bin/env python3
 """
-AI热榜 - 主聚合器 v4.0
-每6小时运行一次：全自动采集、动态精选、AI 增强、GEO/SEO 生成与质量校验
+AI热榜 - 主聚合器 v4.1
+每 6 小时运行一次：全自动采集、动态精选、AI 增强、GEO/SEO 生成与质量校验。
 """
 
-import json
-import os
+from __future__ import annotations
+
+import argparse
 import shutil
 import sys
-from datetime import datetime, timedelta, timezone
+import time
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable
 
-sys.path.insert(0, os.path.dirname(__file__))
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
-from news_rss import collect_rss_news
-from news_api import collect_api_news
-from news_interleave import interleave_news
-from github_discover import discover_github_projects
-from github_trending import track_github_trending
-from huggingface_discover import discover_hf_models
-from refine_models import refine_models
-from generate_curated_models import generate_curated_models
-from generate_rising import generate_rising
-from keyword_collector import collect_keywords
-from agent_discover import discover_agents
-from trending_scorer import compute_trending
-from daily_spotlight import select_daily_spotlight
-from link_checker import quick_check
-from ai_enhance import summarize_news, generate_daily_briefing, score_tools
-from generate_sitemap import generate_sitemap
-from generate_search_index import generate_search_index
-from generate_tool_pages import generate_tool_pages
-from generate_news_pages import generate_news_pages
-from news_content_extract import extract_news_content
-from news_article_enhance import enhance_news
-from openrouter_providers import update_providers
-from enrich_hot_data import enrich_hot_data
-from update_readme_links import update_readme_links
+from common import (  # noqa: E402
+    DATA_DIR as DEFAULT_DATA_DIR,
+    SITE_DATA_DIR as DEFAULT_SITE_DATA_DIR,
+    SH_TZ,
+    configure_utf8_stdout,
+    save_json,
+    sh_now,
+    sh_now_str,
+)
+from news_rss import collect_rss_news  # noqa: E402
+from news_api import collect_api_news  # noqa: E402
+from news_interleave import interleave_news  # noqa: E402
+from github_discover import discover_github_projects  # noqa: E402
+from github_trending import track_github_trending  # noqa: E402
+from huggingface_discover import discover_hf_models  # noqa: E402
+from refine_models import refine_models  # noqa: E402
+from generate_curated_models import generate_curated_models  # noqa: E402
+from generate_rising import generate_rising  # noqa: E402
+from keyword_collector import collect_keywords  # noqa: E402
+from agent_discover import discover_agents  # noqa: E402
+from trending_scorer import compute_trending  # noqa: E402
+from daily_spotlight import select_daily_spotlight  # noqa: E402
+from link_checker import quick_check  # noqa: E402
+from ai_enhance import summarize_news, generate_daily_briefing, score_tools  # noqa: E402
+from generate_sitemap import generate_sitemap  # noqa: E402
+from generate_search_index import generate_search_index  # noqa: E402
+from generate_tool_pages import generate_tool_pages  # noqa: E402
+from generate_news_pages import generate_news_pages  # noqa: E402
+from news_content_extract import extract_news_content  # noqa: E402
+from news_article_enhance import enhance_news  # noqa: E402
+from openrouter_providers import update_providers  # noqa: E402
+from enrich_hot_data import enrich_hot_data  # noqa: E402
+from update_readme_links import update_readme_links  # noqa: E402
 
 try:
-    from generate_llms_txt import generate_llms_txt
+    from generate_llms_txt import generate_llms_txt  # noqa: E402
 except ImportError:
     generate_llms_txt = None
 
-DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
-SITE_DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "site", "data")
-SH_TZ = timezone(timedelta(hours=8))
+DATA_DIR = str(DEFAULT_DATA_DIR)
+SITE_DATA_DIR = str(DEFAULT_SITE_DATA_DIR)
 
 
-def sh_now():
-    return datetime.now(SH_TZ)
+@dataclass(frozen=True)
+class PipelineStep:
+    label: str
+    func: Callable[[], str]
+    network: bool = False
+    critical: bool = False
 
 
-def run_generate_llms_txt():
-    """生成 GEO llms.txt / llms-full.txt / api/summary.json（模块未合入前优雅跳过）。"""
+def run_generate_llms_txt() -> str:
+    """生成 GEO llms.txt / llms-full.txt / api/summary.json（模块缺失时优雅跳过）。"""
     if generate_llms_txt is None:
         return "跳过（generate_llms_txt 模块待合入）"
     return generate_llms_txt()
 
 
-def sync_to_site():
-    """同步数据到 Hugo site/data 目录"""
-    if not os.path.exists(SITE_DATA_DIR):
-        os.makedirs(SITE_DATA_DIR)
+def sync_to_site() -> str:
+    """仅同步顶层 data/*.json 到 Hugo site/data/，避免把 news_archive/ 复制进 site/data/。"""
+    src_dir = Path(DATA_DIR)
+    dst_dir = Path(SITE_DATA_DIR)
+    dst_dir.mkdir(parents=True, exist_ok=True)
 
     count = 0
-    for filename in os.listdir(DATA_DIR):
-        if filename.endswith(".json"):
-            src = os.path.join(DATA_DIR, filename)
-            dst = os.path.join(SITE_DATA_DIR, filename)
-            shutil.copy2(src, dst)
+    for src in sorted(src_dir.glob("*.json")):
+        if src.is_file():
+            shutil.copy2(src, dst_dir / src.name)
             count += 1
 
-    return f"同步 {count} 个文件到 site/data/"
+    return f"同步 {count} 个 JSON 文件到 site/data/"
 
 
-def write_meta(now, results):
-    meta = {
-        "last_update": now,
-        "version": "4.0",
+def write_meta(
+    timestamp: str,
+    results: dict[str, str],
+    *,
+    timings: dict[str, float] | None = None,
+    duration_seconds: float | None = None,
+) -> Path:
+    meta: dict[str, object] = {
+        "last_update": timestamp,
+        "version": "4.1",
         "results": results,
     }
-    meta_path = os.path.join(DATA_DIR, "meta.json")
-    with open(meta_path, "w", encoding="utf-8") as f:
-        json.dump(meta, f, ensure_ascii=False, indent=2)
+    if duration_seconds is not None:
+        meta["duration_seconds"] = round(duration_seconds, 2)
+    if timings:
+        meta["timings"] = {k: round(v, 2) for k, v in timings.items()}
 
-    if not os.path.exists(SITE_DATA_DIR):
-        os.makedirs(SITE_DATA_DIR)
-    shutil.copy2(meta_path, os.path.join(SITE_DATA_DIR, "meta.json"))
+    meta_path = Path(DATA_DIR) / "meta.json"
+    save_json(meta_path, meta)
+
+    dst_dir = Path(SITE_DATA_DIR)
+    dst_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(meta_path, dst_dir / "meta.json")
+    return meta_path
 
 
-def main():
-    now = sh_now().strftime("%Y-%m-%d %H:%M:%S")
-    print(f"🚀 AI热榜数据采集 v4.0 - {now}")
-    print("=" * 50)
-
-    # Phase 1: 数据采集
-    print("\n📡 Phase 1: 数据采集")
-    steps_collect = [
-        ("📰 RSS新闻", collect_rss_news),
-        ("📰 API新闻", collect_api_news),
-        ("🔀 新闻穿插", interleave_news),
-        ("🔍 GitHub项目", discover_github_projects),
-        ("📈 GitHub热度", track_github_trending),
-        ("🤗 HF模型", discover_hf_models),
-        ("🔑 关键词", collect_keywords),
-        ("🤖 Agent发现", discover_agents),
+def build_pipeline() -> list[tuple[str, str, list[PipelineStep]]]:
+    """返回四阶段流水线定义：(phase_key, phase_title, steps)。"""
+    return [
+        (
+            "collect",
+            "📡 Phase 1: 数据采集",
+            [
+                PipelineStep("📰 RSS新闻", collect_rss_news, network=True),
+                PipelineStep("📰 API新闻", collect_api_news, network=True),
+                PipelineStep("🔀 新闻穿插", interleave_news),
+                PipelineStep("🔍 GitHub项目", discover_github_projects, network=True),
+                PipelineStep("📈 GitHub热度", track_github_trending),
+                PipelineStep("🤗 HF模型", discover_hf_models, network=True),
+                PipelineStep("🔑 关键词", collect_keywords, network=True),
+                PipelineStep("🤖 Agent发现", discover_agents, network=True),
+            ],
+        ),
+        (
+            "process",
+            "⚙️ Phase 2: 数据处理",
+            [
+                PipelineStep("🧹 模型精简", refine_models),
+                PipelineStep("🏆 模型精选榜", generate_curated_models, network=True),
+                PipelineStep("📈 热度飙升", generate_rising),
+                PipelineStep("🏢 提供商更新", update_providers, network=True),
+                PipelineStep("🔗 链接检查", quick_check, network=True),
+                PipelineStep("⭐ 工具评分", score_tools),
+                PipelineStep("⭐ 每日精选", select_daily_spotlight),
+            ],
+        ),
+        (
+            "ai",
+            "🤖 Phase 3: AI 增强",
+            [
+                PipelineStep("📝 新闻摘要", summarize_news, network=True),
+                PipelineStep("📄 正文抽取", extract_news_content, network=True),
+                PipelineStep("✍️ 新闻文章增强", enhance_news, network=True),
+                PipelineStep("📰 每日快报", generate_daily_briefing),
+            ],
+        ),
+        (
+            "deploy",
+            "🚀 Phase 4: 同步部署",
+            [
+                PipelineStep("🔥 今日热点", compute_trending, critical=True),
+                PipelineStep("🔗 热点新闻站内化", enrich_hot_data, critical=True),
+                PipelineStep("🧱 生成工具静态页", generate_tool_pages, critical=True),
+                PipelineStep("📰 生成新闻静态页", generate_news_pages, critical=True),
+                PipelineStep("📦 同步数据", sync_to_site, critical=True),
+                PipelineStep("🔎 生成搜索索引", generate_search_index, critical=True),
+                PipelineStep("🗺️ 生成Sitemap", generate_sitemap, critical=True),
+                PipelineStep("🤖 生成LLMs.txt", run_generate_llms_txt, critical=True),
+                PipelineStep("📘 更新README", update_readme_links, critical=True),
+            ],
+        ),
     ]
 
-    # Phase 2: 数据处理
-    print("\n⚙️ Phase 2: 数据处理")
-    steps_process = [
-        ("🧹 模型精简", refine_models),
-        ("🏆 模型精选榜", generate_curated_models),
-        ("📈 热度飙升", generate_rising),
-        ("🏢 提供商更新", update_providers),
-        ("🔗 链接检查", quick_check),
-        ("⭐ 工具评分", score_tools),
-        ("⭐ 每日精选", select_daily_spotlight),
-    ]
 
-    # Phase 3: AI 增强（已移除模板式标题洗稿）
-    print("\n🤖 Phase 3: AI 增强")
-    steps_ai = [
-        ("📝 新闻摘要", summarize_news),
-        ("📄 正文抽取", extract_news_content),
-        ("✍️ 新闻文章增强", enhance_news),
-        ("📰 每日快报", generate_daily_briefing),
-    ]
+def run_pipeline(
+    *,
+    skip_network: bool = False,
+    phases: set[str] | None = None,
+) -> tuple[dict[str, str], dict[str, float], list[str], float]:
+    """执行聚合流水线，返回 (results, timings, critical_failures, total_seconds)。"""
+    start_all = time.perf_counter()
+    results: dict[str, str] = {}
+    timings: dict[str, float] = {}
+    critical_failures: list[str] = []
 
-    # Phase 4: 同步部署
-    print("\n🚀 Phase 4: 同步部署")
-    steps_deploy = [
-        ("🔥 今日热点", compute_trending),
-        ("🔗 热点新闻站内化", enrich_hot_data),
-        ("🧱 生成工具静态页", generate_tool_pages),
-        ("📰 生成新闻静态页", generate_news_pages),
-        ("📦 同步数据", sync_to_site),
-        ("🔎 生成搜索索引", generate_search_index),
-        ("🗺️ 生成Sitemap", generate_sitemap),
-        ("🤖 生成LLMs.txt", run_generate_llms_txt),
-        ("📘 更新README", update_readme_links),
-    ]
+    for phase_key, phase_title, steps in build_pipeline():
+        if phases and phase_key not in phases:
+            continue
 
-    all_steps = [
-        ("📡 数据采集", steps_collect),
-        ("⚙️ 数据处理", steps_process),
-        ("🤖 AI 增强", steps_ai),
-        ("🚀 同步部署", steps_deploy),
-    ]
+        print(f"\n{phase_title}")
+        phase_start = time.perf_counter()
+        phase_ok = 0
+        phase_skip = 0
+        phase_fail = 0
 
-    results = {}
-    for phase_name, phase_steps in all_steps:
-        for name, func in phase_steps:
+        for step in steps:
+            if skip_network and step.network:
+                results[step.label] = "⏭️ 跳过（--skip-network）"
+                timings[step.label] = 0.0
+                phase_skip += 1
+                print(f"  {step.label}... ⏭️ 跳过（--skip-network）")
+                continue
+
+            # 在最终同步 LLMs.txt 与 README 前先落盘一次 meta.json，
+            # 确保两者的日期与统计数字立即可见最新时间戳。
+            if step.label == "🤖 生成LLMs.txt":
+                write_meta(
+                    sh_now_str(),
+                    results,
+                    timings=timings,
+                    duration_seconds=time.perf_counter() - start_all,
+                )
+
+            step_start = time.perf_counter()
+            print(f"  {step.label}...")
             try:
-                print(f"  {name}...")
-                result = func()
-                results[name] = f"✅ {result}"
-                print(f"    → {result}")
-            except Exception as e:
-                results[name] = f"❌ {e}"
-                print(f"    → ❌ {e}")
+                outcome = step.func()
+                elapsed = time.perf_counter() - step_start
+                results[step.label] = f"✅ {outcome}"
+                timings[step.label] = elapsed
+                phase_ok += 1
+                print(f"    → {outcome} ({elapsed:.2f}s)")
+            except Exception as exc:
+                elapsed = time.perf_counter() - step_start
+                results[step.label] = f"❌ {exc}"
+                timings[step.label] = elapsed
+                phase_fail += 1
+                print(f"    → ❌ {exc} ({elapsed:.2f}s)")
+                if step.critical:
+                    critical_failures.append(f"{step.label}: {exc}")
 
-    # 汇总
-    print("\n" + "=" * 50)
+        phase_elapsed = time.perf_counter() - phase_start
+        print(
+            f"  ── {phase_title} 小计: {phase_ok} 成功 / {phase_fail} 失败"
+            + (f" / {phase_skip} 跳过" if phase_skip else "")
+            + f" ({phase_elapsed:.2f}s)"
+        )
+
+    total_seconds = time.perf_counter() - start_all
+    return results, timings, critical_failures, total_seconds
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="AI热榜数据聚合主流程")
+    parser.add_argument(
+        "--skip-network",
+        action="store_true",
+        help="跳过所有外部网络采集/请求步骤（仅运行本地处理与产物生成）",
+    )
+    parser.add_argument(
+        "--phase",
+        action="append",
+        choices=("collect", "process", "ai", "deploy"),
+        help="只执行指定阶段，可重复传入",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    configure_utf8_stdout()
+    args = parse_args(argv)
+    start_ts = sh_now_str()
+    mode_tag = " [offline/--skip-network]" if args.skip_network else ""
+    print(f"🚀 AI热榜数据采集 v4.1{mode_tag} - {start_ts}")
+    print("=" * 60)
+
+    selected_phases = set(args.phase) if args.phase else None
+    results, timings, critical_failures, total_seconds = run_pipeline(
+        skip_network=args.skip_network,
+        phases=selected_phases,
+    )
+
+    print("\n" + "=" * 60)
     success = sum(1 for v in results.values() if v.startswith("✅"))
-    fail = sum(1 for v in results.values() if v.startswith("❌"))
-    print(f"📊 结果: {success} 成功 / {fail} 失败 / {len(results)} 总计")
+    skipped = sum(1 for v in results.values() if v.startswith("⏭️"))
+    failed = sum(1 for v in results.values() if v.startswith("❌"))
+    print(
+        f"📊 总结: {success} 成功 / {failed} 失败"
+        + (f" / {skipped} 跳过" if skipped else "")
+        + f" / {len(results)} 总计 · 耗时 {total_seconds:.2f}s"
+    )
 
-    # 写入元数据（同时同步到 site/data，确保首页更新时间立即可见）
-    finish_time = sh_now().strftime('%Y-%m-%d %H:%M:%S')
-    write_meta(finish_time, results)
+    finish_ts = sh_now_str()
+    write_meta(finish_ts, results, timings=timings, duration_seconds=total_seconds)
 
-    # README 与 llms.txt 依赖 meta.last_update，必须在最终 meta 写入后再刷新一次，
-    # 否则质量门禁会看到 README 仍停留在上一轮日期。
-    for label, fn in (("🤖 生成LLMs.txt", run_generate_llms_txt), ("📘 更新README", update_readme_links)):
-        try:
-            result = fn()
-            results[label] = f"✅ {result}"
-            print(f"  {label}（最终同步）...\n    → {result}")
-        except Exception as e:
-            results[label] = f"❌ {e}"
-            print(f"  {label}（最终同步）...\n    → ❌ {e}")
+    if critical_failures:
+        print("❌ 关键构建步骤失败：")
+        for item in critical_failures:
+            print(f"  - {item}")
+        return 1
 
-    write_meta(finish_time, results)
-
-    print(f"\n✅ 采集流程结束 - {finish_time}")
+    print(f"\n✅ 采集流程结束 - {finish_ts}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -1,47 +1,78 @@
 #!/usr/bin/env python3
 """GitHub 热度追踪 - 记录 stars 变化计算加速度"""
 
-import os
-import json
+from __future__ import annotations
+
 from datetime import datetime
+from pathlib import Path
+from typing import Any
 
-DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
+try:
+    from scripts.common import (
+        DATA_DIR as DEFAULT_DATA_DIR,
+        SH_TZ,
+        configure_utf8_stdout,
+        load_json,
+        save_json,
+        sh_now,
+    )
+except ImportError:
+    from common import (
+        DATA_DIR as DEFAULT_DATA_DIR,
+        SH_TZ,
+        configure_utf8_stdout,
+        load_json,
+        save_json,
+        sh_now,
+    )
+
+DATA_DIR = str(DEFAULT_DATA_DIR)
 
 
-def track_github_trending():
-    projects_path = os.path.join(DATA_DIR, "projects.json")
-    trending_path = os.path.join(DATA_DIR, "trending.json")
+def _parse_tracked_at(value: Any) -> datetime | None:
+    if not value:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=SH_TZ)
+    return dt
 
-    if not os.path.exists(projects_path):
+
+def track_github_trending() -> str:
+    data_dir = Path(DATA_DIR)
+    projects_path = data_dir / "projects.json"
+    trending_path = data_dir / "trending.json"
+
+    if not projects_path.exists():
         return "无项目数据，跳过"
 
-    with open(projects_path, "r", encoding="utf-8") as f:
-        projects = json.load(f)
+    projects = load_json(projects_path, default=[])
+    prev_payload = load_json(trending_path, default={})
+    prev_trending = {
+        t["id"]: t
+        for t in (prev_payload.get("rankings", []) if isinstance(prev_payload, dict) else [])
+        if isinstance(t, dict) and t.get("id")
+    }
 
-    # 加载上次的 stars 记录
-    prev_trending = {}
-    if os.path.exists(trending_path):
-        with open(trending_path, "r", encoding="utf-8") as f:
-            prev_trending = {t["id"]: t for t in json.load(f).get("rankings", [])}
-
-    now = datetime.now().isoformat()
-    rankings = []
+    now_dt = sh_now()
+    now_iso = now_dt.isoformat(timespec="seconds")
+    rankings: list[dict[str, Any]] = []
 
     for proj in projects[:200]:  # 只追踪 top 200
         pid = proj["id"]
-        current_stars = proj.get("stars", 0)
+        current_stars = proj.get("stars", 0) or 0
         prev = prev_trending.get(pid, {})
 
-        prev_stars = prev.get("stars", current_stars)
-        prev_time = prev.get("tracked_at")
+        prev_stars = prev.get("stars", current_stars) or 0
+        prev_dt = _parse_tracked_at(prev.get("tracked_at"))
 
-        velocity = 0
-        if prev_time and prev_stars:
-            try:
-                hours = max(1, (datetime.fromisoformat(now) - datetime.fromisoformat(prev_time)).total_seconds() / 3600)
-                velocity = (current_stars - prev_stars) / hours
-            except:
-                pass
+        velocity = 0.0
+        if prev_dt is not None and prev_stars:
+            hours = max(1.0, (now_dt - prev_dt).total_seconds() / 3600.0)
+            velocity = (current_stars - prev_stars) / hours
 
         rankings.append({
             "id": pid,
@@ -54,20 +85,23 @@ def track_github_trending():
             "velocity_per_hour": round(velocity, 2),
             "velocity_per_day": round(velocity * 24, 1),
             "language": proj.get("language", ""),
-            "tracked_at": now,
+            "tracked_at": now_iso,
         })
 
-    # 按速度排序
     rankings.sort(key=lambda x: x["velocity_per_day"], reverse=True)
 
     trending = {
-        "updated_at": now,
+        "updated_at": now_iso,
         "rankings": rankings[:100],
         "top_risers": [r for r in rankings if r["velocity_per_day"] > 10][:20],
     }
 
-    with open(trending_path, "w", encoding="utf-8") as f:
-        json.dump(trending, f, ensure_ascii=False, indent=2)
+    save_json(trending_path, trending)
 
     hot_count = len(trending["top_risers"])
     return f"追踪 {len(rankings)} 个项目, {hot_count} 个热度飙升"
+
+
+if __name__ == "__main__":
+    configure_utf8_stdout()
+    print(track_github_trending())

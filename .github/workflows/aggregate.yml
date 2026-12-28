@@ -48,12 +48,92 @@ jobs:
       - name: Run Quality Gate
         run: python scripts/quality_gate.py
 
+      - name: Write Aggregation Step Summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
+          if not summary_path:
+              raise SystemExit(0)
+
+          data_dir = Path('data')
+
+          def load_safe(path, default):
+              if not path.exists():
+                  return default
+              try:
+                  return json.loads(path.read_text(encoding='utf-8'))
+              except Exception:
+                  return default
+
+          meta = load_safe(data_dir / 'meta.json', {})
+          results = meta.get('results') or {}
+          ok = sum(1 for v in results.values() if str(v).startswith('✅'))
+          fail = sum(1 for v in results.values() if str(v).startswith('❌'))
+          skip = sum(1 for v in results.values() if str(v).startswith('⏭️'))
+          duration = meta.get('duration_seconds')
+
+          news = load_safe(data_dir / 'news.json', [])
+          tools = load_safe(data_dir / 'tools.json', [])
+          agents = load_safe(data_dir / 'agents.json', [])
+          providers = load_safe(data_dir / 'providers.json', [])
+          curated = load_safe(data_dir / 'models_curated.json', {})
+          curated_items = curated.get('items', []) if isinstance(curated, dict) else []
+          redirects = load_safe(data_dir / 'tools_redirects.json', {})
+
+          archive_dir = data_dir / 'news_archive'
+          archive_files = sorted(archive_dir.glob('*.jsonl')) if archive_dir.exists() else []
+          archive_records = 0
+          archive_bytes = 0
+          for fp in archive_files:
+              archive_bytes += fp.stat().st_size
+              archive_records += sum(1 for ln in fp.read_text(encoding='utf-8').splitlines() if ln.strip())
+
+          static_dir = Path('site/static')
+          search_kb = (static_dir / 'search-index.json').stat().st_size / 1024 if (static_dir / 'search-index.json').exists() else 0.0
+          llms_kb = (static_dir / 'llms.txt').stat().st_size / 1024 if (static_dir / 'llms.txt').exists() else 0.0
+          llms_full_kb = (static_dir / 'llms-full.txt').stat().st_size / 1024 if (static_dir / 'llms-full.txt').exists() else 0.0
+
+          lines = [
+              '## 🔄 AI热榜 6-Hour Aggregation Summary',
+              '',
+              f"- **Updated (UTC+8)**: `{meta.get('last_update', 'N/A')}`",
+              f"- **Pipeline Steps**: ✅ {ok} succeeded / ❌ {fail} failed / ⏭️ {skip} skipped"
+              + (f" ({duration:.1f}s)" if isinstance(duration, (int, float)) else ''),
+              '',
+              '| Metric | Value |',
+              '|---|---:|',
+              f'| Active News (`data/news.json`) | {len(news)} |',
+              f'| Archived News (`data/news_archive/`) | {archive_records} ({len(archive_files)} shards, {archive_bytes / 1024 / 1024:.2f} MB) |',
+              f'| Tools / Redirects | {len(tools)} / {len(redirects) if isinstance(redirects, dict) else 0} |',
+              f'| Curated Models | {len(curated_items)} |',
+              f'| Agents / Providers | {len(agents)} / {len(providers)} |',
+              f'| Static Assets (`search-index` / `llms` / `llms-full`) | {search_kb:.1f} KB / {llms_kb:.1f} KB / {llms_full_kb:.1f} KB |',
+              '',
+          ]
+          failed_steps = [(k, v) for k, v in results.items() if str(v).startswith('❌')]
+          if failed_steps:
+              lines.append('### ⚠️ Failed Optional Steps')
+              lines.append('')
+              for k, v in failed_steps:
+                  lines.append(f'- **{k}**: {v}')
+              lines.append('')
+
+          with open(summary_path, 'a', encoding='utf-8') as f:
+              f.write('\n'.join(lines) + '\n')
+          PY
+
       - name: Commit & Push
         run: |
           git config user.name "AI热榜 Bot"
           git config user.email "bot@airebang.com"
           # site/data/*.json 与 site/content/news/*.md 不再入库（构建部署前动态生成），
           # 避免每次聚合产生数千个文件 diff 把仓库历史撑爆。
+          # data/ 自动覆盖 data/news_archive/*.jsonl 与 data/tools_redirects.json；
           # site/static/ 覆盖 llms.txt、llms-full.txt、api/summary.json、search-index.json、
           # tools-full.json 与 sitemap*.xml 等生成产物。
           git add data/ README.md site/content/tools/ site/static/

@@ -1,19 +1,35 @@
 #!/usr/bin/env python3
 """HuggingFace 模型发现"""
 
-import os
+from __future__ import annotations
+
 import json
-from datetime import datetime
+import urllib.error
+from pathlib import Path
+from typing import Any
 
 try:
-    import requests
+    from scripts.common import (
+        DATA_DIR as DEFAULT_DATA_DIR,
+        configure_utf8_stdout,
+        fetch_json,
+        load_json,
+        save_json,
+        sh_now_iso,
+    )
 except ImportError:
-    os.system("pip install requests -q")
-    import requests
+    from common import (
+        DATA_DIR as DEFAULT_DATA_DIR,
+        configure_utf8_stdout,
+        fetch_json,
+        load_json,
+        save_json,
+        sh_now_iso,
+    )
 
-DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
+DATA_DIR = str(DEFAULT_DATA_DIR)
 
-HF_ENDPOINTS = [
+HF_ENDPOINTS = (
     {"name": "trending", "url": "https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=50"},
     {"name": "likes7d", "url": "https://huggingface.co/api/models?sort=likes7d&limit=50"},
     {"name": "newest", "url": "https://huggingface.co/api/models?sort=createdAt&direction=-1&limit=50"},
@@ -22,28 +38,29 @@ HF_ENDPOINTS = [
     {"name": "text-to-image", "url": "https://huggingface.co/api/models?pipeline_tag=text-to-image&sort=trendingScore&direction=-1&limit=25"},
     {"name": "image-to-video", "url": "https://huggingface.co/api/models?pipeline_tag=image-to-video&sort=trendingScore&direction=-1&limit=20"},
     {"name": "asr", "url": "https://huggingface.co/api/models?pipeline_tag=automatic-speech-recognition&sort=trendingScore&direction=-1&limit=15"},
-]
+)
 
 
-def discover_hf_models():
-    existing = []
-    models_path = os.path.join(DATA_DIR, "models.json")
-    if os.path.exists(models_path):
-        with open(models_path, encoding="utf-8") as f:
-            existing = json.load(f)
+def discover_hf_models() -> str:
+    models_path = Path(DATA_DIR) / "models.json"
+    existing = load_json(models_path, default=[])
 
-    by_id = {m["id"]: m for m in existing if m.get("id")}
+    by_id: dict[str, dict[str, Any]] = {
+        m["id"]: m for m in existing if isinstance(m, dict) and m.get("id")
+    }
     new_count = 0
     refreshed_count = 0
-    headers = {"User-Agent": "AI-Hot-Bot/2.0 (https://aihot.bt199.com)"}
+    collected_at = sh_now_iso()
 
     for ep in HF_ENDPOINTS:
         try:
-            resp = requests.get(ep["url"], headers=headers, timeout=20)
-            if resp.status_code != 200:
-                print(f"  ⚠️ HF {ep['name']} 返回 {resp.status_code}")
+            payload = fetch_json(ep["url"], timeout=20.0)
+            if not isinstance(payload, list):
+                print(f"  ⚠️ HF {ep['name']} 返回非列表响应")
                 continue
-            for model in resp.json():
+            for model in payload:
+                if not isinstance(model, dict):
+                    continue
                 raw_id = model.get("id", "")
                 if not raw_id:
                     continue
@@ -58,7 +75,7 @@ def discover_hf_models():
                         rec["created_at"] = model["createdAt"]
                     if model.get("tags"):
                         rec["tags"] = model["tags"]
-                    rec["collected_at"] = datetime.now().isoformat()
+                    rec["collected_at"] = collected_at
                     refreshed_count += 1
                     continue
 
@@ -74,17 +91,22 @@ def discover_hf_models():
                     "tags": model.get("tags", []),
                     "created_at": model.get("createdAt", ""),
                     "source": f"hf-{ep['name']}",
-                    "collected_at": datetime.now().isoformat(),
+                    "collected_at": collected_at,
                 }
                 new_count += 1
-        except Exception as e:
-            print(f"  ⚠️ HF {ep['name']} 失败: {e}")
+        except urllib.error.HTTPError as exc:
+            print(f"  ⚠️ HF {ep['name']} 返回 {exc.code}")
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+            print(f"  ⚠️ HF {ep['name']} 失败: {exc}")
 
     combined = list(by_id.values())
     combined.sort(key=lambda x: x.get("likes", 0), reverse=True)
     combined = combined[:1000]
-
-    with open(models_path, "w", encoding="utf-8") as f:
-        json.dump(combined, f, ensure_ascii=False, indent=2)
+    save_json(models_path, combined)
 
     return f"{new_count} 个新模型，刷新 {refreshed_count} 条指标 (总计 {len(combined)})"
+
+
+if __name__ == "__main__":
+    configure_utf8_stdout()
+    print(discover_hf_models())
