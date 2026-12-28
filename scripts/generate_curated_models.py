@@ -51,13 +51,14 @@ CATEGORY_ORDER = [
 # 所有主流闭源/API 旗舰均走 openrouter-latest 动态槽位，所有开源/HF 槽位均走 hf-latest 动态选择器，
 # 不写死模型版本号与静态发布日期，新版本上线自动切换。
 CURATED_ITEMS = [
-    # 顶级通用（全动态 OpenRouter 槽位）
+    # 顶级通用（全动态 OpenRouter 槽位，基准优先 + 180天滚动新鲜度窗口）
     {
         'category': 'top',
         'source': 'openrouter-latest',
         'provider_prefix': 'openai',
         'family': 'gpt',
         'variant': 'base',
+        'prefer_benchmark': 'intelligence_index',
         'label': '综合王者',
         'why_role': 'OpenAI 最新一代通用主力，推理、写作与复杂任务执行力全面领先',
     },
@@ -68,6 +69,7 @@ CURATED_ITEMS = [
         'family': 'claude',
         'variant': 'opus',
         'fallback_variants': ['flagship', 'base'],
+        'prefer_benchmark': 'intelligence_index',
         'label': '长文与复杂任务',
         'why_role': 'Anthropic 最新旗舰线，擅长复杂推理、长文写作与深度工程分析',
     },
@@ -78,6 +80,7 @@ CURATED_ITEMS = [
         'family': 'gemini',
         'variant': 'flagship',
         'fallback_variants': ['flash', 'any'],
+        'prefer_benchmark': 'intelligence_index',
         'exclude_keywords': ['image', 'nano-banana', 'omni', 'lyria', 'gemma', 'embedding', 'lite'],
         'label': '谷歌主力',
         'why_role': 'Google 最新原生多模态主力，长上下文与音视频图文理解俱佳',
@@ -85,9 +88,21 @@ CURATED_ITEMS = [
     {
         'category': 'top',
         'source': 'openrouter-latest',
+        'provider_prefix': 'moonshotai',
+        'family': 'kimi',
+        'variant': 'any',
+        'prefer_benchmark': 'intelligence_index',
+        'exclude_keywords': ['code'],
+        'label': 'Kimi 旗舰',
+        'why_role': '月之暗面最新通用旗舰，百万上下文推理与多模态响应速度处于国产一线',
+    },
+    {
+        'category': 'top',
+        'source': 'openrouter-latest',
         'provider_prefix': 'deepseek',
         'family': 'deepseek',
         'variant': 'any',
+        'prefer_benchmark': 'intelligence_index',
         'exclude_keywords': ['distill', 'vision-exp', 'r1-zero', 'r1-0528'],
         'label': '国产高性价比旗舰',
         'why_role': 'DeepSeek 当前最新主力，推理与通用能力强且 API 定价极具性价比',
@@ -99,6 +114,7 @@ CURATED_ITEMS = [
         'family': 'qwen',
         'variant': 'max',
         'fallback_variants': ['plus', 'any'],
+        'prefer_benchmark': 'intelligence_index',
         'exclude_keywords': ['coder', 'vl', 'omni', 'math', 'audio', 'mt', 'mini', 'nano'],
         'label': '通义旗舰',
         'why_role': '阿里云通义千问最新旗舰线，中文理解、推理与代码能力均衡',
@@ -110,6 +126,7 @@ CURATED_ITEMS = [
         'family': 'glm',
         'variant': 'base',
         'fallback_variants': ['any'],
+        'prefer_benchmark': 'intelligence_index',
         'exclude_keywords': ['legal', '5v', 'air', 'flash', 'mini'],
         'label': '国产主力',
         'why_role': '智谱最新一代通用旗舰模型，中文与 Agent 工具调用兼顾',
@@ -121,6 +138,7 @@ CURATED_ITEMS = [
         'family': 'minimax',
         'variant': 'base',
         'fallback_variants': ['any'],
+        'prefer_benchmark': 'intelligence_index',
         'label': '国产长上下文主力',
         'why_role': 'MiniMax 最新旗舰通用线，主打长上下文与多模态任务处理',
     },
@@ -131,6 +149,7 @@ CURATED_ITEMS = [
         'family': 'grok',
         'variant': 'base',
         'fallback_variants': ['any'],
+        'prefer_benchmark': 'intelligence_index',
         'exclude_keywords': ['mini', 'vision', 'fast'],
         'label': 'xAI 旗舰',
         'why_role': 'xAI 最新一代 Grok 旗舰模型，实时推理与复杂问答表现突出',
@@ -143,6 +162,7 @@ CURATED_ITEMS = [
         'provider_prefix': 'anthropic',
         'family': 'claude',
         'variant': 'sonnet',
+        'prefer_benchmark': 'coding_agent_index',
         'label': '开发者高频',
         'why_role': 'Claude Code 与主流 IDE 的高频工程底座，代码质量与速度平衡极佳',
     },
@@ -203,6 +223,7 @@ CURATED_ITEMS = [
         'family': 'muse',
         'fallback_families': ['llama'],
         'variant': 'any',
+        'prefer_benchmark': 'intelligence_index',
         'exclude_keywords': ['guard', '3.1', '3.2'],
         'require_input_modalities': ['image'],
         'label': 'Meta 多模态新线',
@@ -392,17 +413,7 @@ CURATED_ITEMS = [
         'why_role': '新一代高口碑开源语音识别模型，多语种转写与长音频稳定性优秀',
     },
 
-    # 值得关注的新锐模型（全动态 OpenRouter 槽位）
-    {
-        'category': 'watch',
-        'source': 'openrouter-latest',
-        'provider_prefix': 'moonshotai',
-        'family': 'kimi',
-        'variant': 'any',
-        'exclude_keywords': ['code'],
-        'label': 'Kimi 最新主力',
-        'why_role': '月之暗面最新上线版本，长上下文与多模态响应速度持续跃升',
-    },
+    # 值得关注的新锐模型（全动态 OpenRouter 槽位，基准优先防轻量化新模反客为主）
     {
         'category': 'watch',
         'source': 'openrouter-latest',
@@ -410,6 +421,7 @@ CURATED_ITEMS = [
         'family': 'ergo',
         'fallback_families': ['nova'],
         'variant': 'any',
+        'prefer_benchmark': 'intelligence_index',
         'exclude_keywords': ['embed', 'micro', 'lite'],
         'label': 'AWS 开源新锐',
         'why_role': 'Amazon 最新百万上下文开放权重主力，推理性价比与企业集成度突出',
@@ -420,6 +432,7 @@ CURATED_ITEMS = [
         'provider_prefix': 'stepfun',
         'family': 'step',
         'variant': 'any',
+        'prefer_benchmark': 'intelligence_index',
         'label': '阶跃星辰新旗舰',
         'why_role': '阶跃星辰最新一代多模态主力模型，值得持续关注',
     },
@@ -429,6 +442,7 @@ CURATED_ITEMS = [
         'provider_prefix': 'nvidia',
         'family': 'nemotron',
         'variant': 'any',
+        'prefer_benchmark': 'intelligence_index',
         'exclude_keywords': ['embed', 'rerank', 'guard', 'parse'],
         'label': 'NVIDIA 开源新线',
         'why_role': 'NVIDIA 最新 Nemotron 系列，面向高效推理与常驻 Agent 场景',
@@ -439,6 +453,7 @@ CURATED_ITEMS = [
         'provider_prefix': 'tencent',
         'family': 'hy',
         'variant': 'any',
+        'prefer_benchmark': 'intelligence_index',
         'exclude_keywords': ['mt'],
         'label': '腾讯混元新锐',
         'why_role': '腾讯混元最新一代主力线，超低单价与长上下文能力突出',
@@ -449,6 +464,7 @@ CURATED_ITEMS = [
         'provider_prefix': 'inclusionai',
         'family': 'ling',
         'variant': 'any',
+        'prefer_benchmark': 'intelligence_index',
         'label': '蚂蚁百灵新线',
         'why_role': 'InclusionAI 最新百灵系列模型，高性价比国产开源/商用新锐',
     },
@@ -458,6 +474,7 @@ CURATED_ITEMS = [
         'provider_prefix': 'xiaomi',
         'family': 'mimo',
         'variant': 'any',
+        'prefer_benchmark': 'intelligence_index',
         'label': '小米 MiMo 新锐',
         'why_role': '小米 MiMo 最新多模态主力线，支持音视频输入与高速推理',
     },
@@ -494,6 +511,30 @@ ARCHIVE_VARIANT_KEYWORDS = {
 }
 
 STALE_VARIANT_KEYWORDS = ['mini', 'nano', 'chat', 'audio', 'codex', 'flash', 'flashx', 'cyber', 'legal', 'guard', 'lite', 'micro']
+
+# 通用轻量化/高速变体词（无基准回退时优先标准旗舰/Pro 档，而非后发的轻量化/加速变体）
+LIGHTWEIGHT_VARIANT_KEYWORDS = (
+    'mini', 'nano', 'lite', 'micro', 'flash', 'flashx', 'air', 'mopd',
+    'fast', 'haiku', 'small', 'tiny', 'distill', 'turbo', 'ultraspeed',
+)
+
+# 垂类/非通用文本发射过滤词（用于新发速递守护）
+NICHE_LAUNCH_KEYWORDS = (
+    'cyber', 'legal', 'guard', 'embed', 'embedding', 'moderation',
+    'rerank', 'image', 'nano-banana', 'lyria', 'audio', 'tts', 'asr',
+    'transcribe', 'mt',
+)
+
+# 基准选型与全球 Top 保底的滚动新鲜度窗口（天）及近同分优先更新容差
+BENCHMARK_WINDOW_DAYS = 180
+BENCHMARK_RECENCY_TIE_TOLERANCE = 1.0
+FRESH_UNBENCHMARKED_WINDOW_DAYS = 14
+GLOBAL_TOP_IQ_GUARD_COUNT = 6
+
+TIER1_FRESH_LAUNCH_PROVIDERS = {
+    'openai', 'anthropic', 'google', 'deepseek', 'qwen', 'z-ai',
+    'minimax', 'moonshotai', 'x-ai',
+}
 
 # OpenRouter 用 ":batch"、":tee"、":nitro"、":floor"、":exacto" 表示路由/批处理变体，不是独立模型。
 NON_MODEL_VARIANT_KEYWORDS = [':batch', '(batch)', ':tee', '(tee)', ':nitro', ':floor', ':exacto', ':extended']
@@ -636,6 +677,61 @@ def _matches_family(blob, family):
     return bool(re.search(rf'(?<![a-z]){re.escape(fam)}(?=$|[^a-z])', blob))
 
 
+def _is_lightweight_variant(model_id, model_name=''):
+    blob = f"{(model_id or '').lower()} {(model_name or '').lower()}"
+    return any(_has_token(blob, kw) for kw in LIGHTWEIGHT_VARIANT_KEYWORDS)
+
+
+def _prompt_price_per_m(model):
+    pricing = model.get('pricing') or {}
+    raw = pricing.get('prompt')
+    if raw is None:
+        return -1.0
+    try:
+        val = float(raw)
+    except (TypeError, ValueError):
+        return -1.0
+    if val < 0:
+        return -1.0
+    return val * 1_000_000
+
+
+def _prompt_price_tier(model):
+    """把输入单价映射为 0(未知)/1(经济)/2(中档)/3(旗舰档)，用于无基准时的档位保底。"""
+    per_m = _prompt_price_per_m(model)
+    if per_m < 0:
+        return 0
+    if per_m < 0.25:
+        return 1
+    if per_m < 1.0:
+        return 2
+    return 3
+
+
+def _get_benchmark(model, benchmark_key):
+    if not benchmark_key:
+        return None
+    aa = (model.get('benchmarks') or {}).get('artificial_analysis') or {}
+    raw_val = aa.get(benchmark_key)
+    if isinstance(raw_val, (int, float)):
+        return round(float(raw_val), 1)
+    return None
+
+
+def _latest_ts_by_provider_sig(openrouter_map):
+    latest = {}
+    for mid, model in openrouter_map.items():
+        if '/' not in mid or _is_non_model_variant(mid, model.get('name', '')):
+            continue
+        if mid.lower().endswith(':free'):
+            continue
+        key = (mid.split('/')[0], _variant_signature(mid))
+        ts = openrouter_created(model)
+        if ts > latest.get(key, -1):
+            latest[key] = ts
+    return latest
+
+
 def resolve_latest_openrouter_id(
     openrouter_map,
     provider_prefix,
@@ -665,8 +761,9 @@ def resolve_latest_openrouter_id(
     }
 
     max_ts = max((openrouter_created(m) for m in openrouter_map.values()), default=0)
-    # 仅在真实时间戳场景下启用 240 天基准新鲜度窗口，避免老模型压住新旗舰
-    bench_fresh_cutoff = (max_ts - 240 * 86400) if max_ts > 1_000_000_000 else 0
+    real_timestamps = max_ts > 1_000_000_000
+    # 仅在真实时间戳场景下启用 180 天滚动新鲜度窗口，兼容测试夹具中的小整数时间戳
+    bench_fresh_cutoff = (max_ts - BENCHMARK_WINDOW_DAYS * 86400) if real_timestamps else 0
 
     candidates = []
     for model_id, model in openrouter_map.items():
@@ -708,21 +805,49 @@ def resolve_latest_openrouter_id(
             continue
 
         created_ts = openrouter_created(model)
-        bench_score = None
-        if prefer_benchmark and created_ts >= bench_fresh_cutoff:
-            aa = (model.get('benchmarks') or {}).get('artificial_analysis') or {}
-            raw_val = aa.get(prefer_benchmark)
-            if isinstance(raw_val, (int, float)):
-                bench_score = float(raw_val)
-
-        if prefer_benchmark:
-            candidates.append((1 if bench_score is not None else 0, bench_score or -1.0, created_ts, model_id))
-        else:
-            candidates.append((created_ts, model_id))
+        bench_score = _get_benchmark(model, prefer_benchmark) if (prefer_benchmark and created_ts >= bench_fresh_cutoff) else None
+        candidates.append({
+            'model_id': model_id,
+            'bench': bench_score,
+            'created_ts': created_ts,
+            'is_lw': _is_lightweight_variant(low_id, low_name),
+            'price_tier': _prompt_price_tier(model),
+        })
 
     if not candidates:
         return None
-    return max(candidates)[-1]
+
+    if prefer_benchmark:
+        benchmarked = [c for c in candidates if c['bench'] is not None]
+        if benchmarked:
+            best_score = max(c['bench'] for c in benchmarked)
+            # 基准优先；若两个候选差距 <= 1.0 分，则优先发布时间更新的一代
+            near_best = [
+                c for c in benchmarked
+                if (best_score - c['bench']) <= BENCHMARK_RECENCY_TIE_TOLERANCE + 1e-9
+            ]
+            return max(
+                near_best,
+                key=lambda c: (c['created_ts'], c['bench'], c['model_id']),
+            )['model_id']
+
+        # 窗口内无任何基准分时：标准旗舰/Pro 与更高价格档优先于后发轻量化变体
+        pool = candidates
+        if real_timestamps:
+            provider_max_ts = max(c['created_ts'] for c in candidates)
+            recent_pool = [
+                c for c in candidates
+                if c['created_ts'] >= provider_max_ts - BENCHMARK_WINDOW_DAYS * 86400
+            ]
+            if recent_pool:
+                pool = recent_pool
+        if real_timestamps or any(c['price_tier'] > 0 for c in pool):
+            return max(
+                pool,
+                key=lambda c: (0 if c['is_lw'] else 1, c['price_tier'], c['created_ts'], c['model_id']),
+            )['model_id']
+
+    return max(candidates, key=lambda c: (c['created_ts'], c['model_id']))['model_id']
 
 
 def _is_hf_noise(model):
@@ -985,33 +1110,203 @@ def auto_discovery_series_key(model_id, model):
 
 
 def build_auto_discovery_specs(openrouter_map):
-    specs = []
+    max_ts = max((openrouter_created(m) for m in openrouter_map.values()), default=0)
+    real_timestamps = max_ts > 1_000_000_000
+    bench_cutoff = (max_ts - BENCHMARK_WINDOW_DAYS * 86400) if real_timestamps else 0
+    fresh_cutoff = (max_ts - FRESH_UNBENCHMARKED_WINDOW_DAYS * 86400) if real_timestamps else 0
+    latest_by_sig = _latest_ts_by_provider_sig(openrouter_map)
+    non_free_ids = {
+        mid.lower() for mid in openrouter_map
+        if not mid.lower().endswith(':free')
+    }
+
+    xiaomi_candidates = []
+    fresh_major_by_provider = {}
     for model_id, model in openrouter_map.items():
-        if _is_non_model_variant(model_id, model.get('name', '')):
+        name = model.get('name', '')
+        if _is_non_model_variant(model_id, name):
             continue
-        low = f"{model_id} {(model.get('name') or '')}".lower()
-        if 'xiaomi/' in model_id or 'mimo' in low:
+        low_id = model_id.lower()
+        if low_id.endswith(':free') and low_id[:-5] in non_free_ids:
+            continue
+        low = f'{low_id} {name.lower()}'
+        created_ts = openrouter_created(model)
+        prefix = low_id.split('/')[0] if '/' in low_id else ''
+
+        if 'xiaomi/' in low_id or 'mimo' in low:
+            iq = _get_benchmark(model, 'intelligence_index') if created_ts >= bench_cutoff else None
+            xiaomi_candidates.append({
+                'id': model_id,
+                'iq': iq,
+                'is_lw': _is_lightweight_variant(low_id, name),
+                'price_tier': _prompt_price_tier(model),
+                'created_ts': created_ts,
+            })
+
+        # Day-0 新发旗舰守护：一线大厂近 14 天刚发布且尚未有基准分的主力文本模型，即时进入 watch 新发速递
+        if (
+            real_timestamps
+            and prefix in TIER1_FRESH_LAUNCH_PROVIDERS
+            and created_ts >= fresh_cutoff
+            and _get_benchmark(model, 'intelligence_index') is None
+            and created_ts >= latest_by_sig.get((prefix, _variant_signature(model_id)), 0)
+            and not _is_lightweight_variant(low_id, name)
+            and not any(_has_token(low, kw) for kw in NICHE_LAUNCH_KEYWORDS)
+            and _prompt_price_per_m(model) >= 0.5
+        ):
+            arch = model.get('architecture') or {}
+            out_mods = {m.lower() for m in (arch.get('output_modalities') or ['text'])}
+            if 'text' in out_mods and not (out_mods & {'image', 'audio', 'video'}):
+                prev = fresh_major_by_provider.get(prefix)
+                if prev is None or created_ts > prev[0]:
+                    fresh_major_by_provider[prefix] = (created_ts, model_id, model)
+
+    specs = []
+    if xiaomi_candidates:
+        has_any_bench = any(c['iq'] is not None for c in xiaomi_candidates)
+        has_any_price = any(c['price_tier'] > 0 for c in xiaomi_candidates)
+        xiaomi_candidates.sort(
+            key=lambda c: (
+                (1 if c['iq'] is not None else 0) if has_any_bench else 0,
+                (c['iq'] if c['iq'] is not None else -1.0) if has_any_bench else 0.0,
+                (0 if c['is_lw'] else 1) if (has_any_bench or has_any_price) else 0,
+                c['price_tier'] if (has_any_bench or has_any_price) else 0,
+                c['created_ts'],
+                c['id'],
+            ),
+            reverse=True,
+        )
+        seen_series = set()
+        for c in xiaomi_candidates:
+            series = auto_discovery_series_key(c['id'], openrouter_map[c['id']])
+            if series in seen_series:
+                continue
+            seen_series.add(series)
             specs.append({
                 'category': 'watch',
                 'source': 'openrouter',
-                'id': model_id,
+                'id': c['id'],
                 'label': '自动发现',
                 'why_role': '从 OpenRouter 自动发现的小米 MiMo 高关注国产模型',
             })
-    specs.sort(key=lambda x: openrouter_map[x['id']].get('created', 0), reverse=True)
-    dedup = []
-    seen_ids = set()
-    seen_series = set()
-    for spec in specs:
-        if spec['id'] in seen_ids:
+
+    for _, (_, model_id, model) in sorted(fresh_major_by_provider.items(), key=lambda kv: kv[1][0], reverse=True):
+        provider_label = provider_label_from_model(model)
+        specs.append({
+            'category': 'watch',
+            'source': 'openrouter',
+            'id': model_id,
+            'label': '新发速递',
+            'why_role': f'{provider_label} 近两周新发布主力模型，基准评分更新中',
+        })
+
+    return specs
+
+
+def build_global_top_iq_safety_net_specs(openrouter_map, existing_specs, *, top_k=GLOBAL_TOP_IQ_GUARD_COUNT):
+    """全球 Top-IQ 保底机制：确保近 180 天内全球智能基准前排的非过时模型无一遗漏。"""
+    max_ts = max((openrouter_created(m) for m in openrouter_map.values()), default=0)
+    real_timestamps = max_ts > 1_000_000_000
+    cutoff_ts = (max_ts - BENCHMARK_WINDOW_DAYS * 86400) if real_timestamps else 0
+    latest_by_sig = _latest_ts_by_provider_sig(openrouter_map)
+    non_free_ids = {
+        mid.lower() for mid in openrouter_map
+        if not mid.lower().endswith(':free')
+    }
+
+    ranked = []
+    for model_id, model in openrouter_map.items():
+        if '/' not in model_id or _is_non_model_variant(model_id, model.get('name', '')):
             continue
-        seen_ids.add(spec['id'])
-        series = auto_discovery_series_key(spec['id'], openrouter_map[spec['id']])
-        if series in seen_series:
+        low_id = model_id.lower()
+        if low_id.endswith(':free') and low_id[:-5] in non_free_ids:
             continue
-        seen_series.add(series)
-        dedup.append(spec)
-    return dedup
+        created_ts = openrouter_created(model)
+        if created_ts < cutoff_ts:
+            continue
+        iq = _get_benchmark(model, 'intelligence_index')
+        if iq is None:
+            continue
+        provider = model_id.split('/')[0]
+        if created_ts < latest_by_sig.get((provider, _variant_signature(model_id)), 0):
+            continue
+        ranked.append((iq, created_ts, model_id))
+
+    if not ranked:
+        return []
+
+    ranked.sort(reverse=True)
+    existing_ids = {
+        s.get('id') for s in existing_specs
+        if s.get('source') == 'openrouter' and s.get('id')
+    }
+    top_providers = {
+        s['id'].split('/')[0].lower()
+        for s in existing_specs
+        if s.get('category') == 'top' and s.get('source') == 'openrouter' and '/' in (s.get('id') or '')
+    }
+
+    added = []
+    for iq, _, model_id in ranked[:top_k]:
+        if model_id in existing_ids:
+            continue
+        model = openrouter_map[model_id]
+        prefix = model_id.split('/')[0].lower()
+        provider_label = provider_label_from_model(model)
+        iq_txt = int(iq) if float(iq).is_integer() else iq
+        if prefix not in top_providers:
+            category = 'top'
+            label = '全球高分旗舰'
+            why_role = f'{provider_label} 全球智能基准前排旗舰主力（IQ {iq_txt}）'
+            top_providers.add(prefix)
+        else:
+            category = 'watch'
+            label = '全球 Top 高分线'
+            why_role = f'{provider_label} 全球智能基准前排高分主力线（IQ {iq_txt}）'
+        existing_ids.add(model_id)
+        added.append({
+            'category': category,
+            'source': 'openrouter',
+            'id': model_id,
+            'label': label,
+            'why_role': why_role,
+            'auto_resolved': True,
+        })
+    return added
+
+
+def sort_curated_items(items):
+    """按客观基准分动态排序 top / coding / watch，并保持 CATEGORY_ORDER 分类顺序。"""
+    cat_rank = {cid: idx for idx, (cid, _, _) in enumerate(CATEGORY_ORDER)}
+    by_cat = {}
+    for item in items:
+        by_cat.setdefault(item.get('category'), []).append(item)
+
+    ordered = []
+    for cid in sorted(by_cat, key=lambda c: cat_rank.get(c, 999)):
+        group = by_cat[cid]
+        if cid in ('top', 'watch'):
+            group.sort(
+                key=lambda x: (
+                    x.get('iq') if x.get('iq') is not None else -1,
+                    x.get('ca') if x.get('ca') is not None else -1,
+                    x.get('freshness') or '',
+                    x.get('name') or '',
+                ),
+                reverse=True,
+            )
+        elif cid == 'coding':
+            group.sort(
+                key=lambda x: (
+                    x.get('ca') if x.get('ca') is not None else -1,
+                    x.get('iq') if x.get('iq') is not None else -1,
+                    x.get('freshness') or '',
+                    x.get('name') or '',
+                ),
+                reverse=True,
+            )
+        ordered.extend(group)
+    return ordered
 
 
 def merge_curated_items(base_items, auto_items):
@@ -1549,7 +1844,9 @@ def generate_curated_models():
         json.dump(live_payload, f, ensure_ascii=False, separators=(',', ':'))
 
     base_specs = materialize_latest_specs(CURATED_ITEMS, openrouter_map, hf_map=hf_map)
-    curated_specs = merge_curated_items(base_specs, build_auto_discovery_specs(openrouter_map))
+    safety_specs = build_global_top_iq_safety_net_specs(openrouter_map, base_specs)
+    curated_specs = merge_curated_items(base_specs, safety_specs)
+    curated_specs = merge_curated_items(curated_specs, build_auto_discovery_specs(openrouter_map))
     curated_specs = upgrade_superseded_openrouter_specs(curated_specs, openrouter_map)
     curated_specs = archive_superseded_openrouter_specs(curated_specs, openrouter_map)
 
@@ -1568,7 +1865,7 @@ def generate_curated_models():
             continue
         seen_urls.add(url)
         deduped.append(item)
-    items = deduped
+    items = sort_curated_items(deduped)
 
     superseded = find_superseded_items(items, openrouter_map)
     if superseded:

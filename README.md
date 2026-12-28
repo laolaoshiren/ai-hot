@@ -8,7 +8,7 @@
 🏆 **大模型实时选型台**：https://aihot.bt199.com/models/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
 🤖 **AI / LLM 索引**：[llms.txt](https://aihot.bt199.com/llms.txt) · [llms-full.txt](https://aihot.bt199.com/llms-full.txt) · [models-live.json](https://aihot.bt199.com/models-live.json) · [JSON API](https://aihot.bt199.com/api/summary.json) · [RSS](https://aihot.bt199.com/index.xml)  
-🕐 **最近更新**：2026-12-29 06:46:46
+🕐 **最近更新**：2026-12-29 06:46:47
 
 **国内直连 API 提供商：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用前沿大模型 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -22,14 +22,14 @@
 
 | 模型 | 厂商 | 定位 | 上下文 | API 价格（$/¥ per 1M，汇率 7.25） | 基准（IQ/编码） | 更新 |
 | --- | --- | --- | --- | --- | --- | --- |
-| **[GPT-6.3 Astra](https://openrouter.ai/openai/gpt-6.3-astra)** | OpenAI | 综合王者 | 1.1M 上下文 | $8/$40 (¥58/¥290) | IQ 61 / 编码 55 | 2026-12-11 |
 | **[Claude Opus 5.6](https://openrouter.ai/anthropic/claude-opus-5.6)** | Anthropic | 长文与复杂任务 | 1M 上下文 | $4/$20 (¥29/¥145) | IQ 65 / 编码 60 | 2026-12-21 |
-| **[Gemini Helium](https://openrouter.ai/google/gemini-helium)** | Google | 谷歌主力 | 1M 上下文 | $1.5/$7.5 (¥10.9/¥54.4) | IQ 55 / 编码 50 | 2026-12-18 |
-| **[DeepSeek V4.1 Flash 1214](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214)** | DeepSeek | 国产高性价比旗舰 | 1M 上下文 | $0.02/$0.1 (¥0.14/¥0.73) | IQ 40 / 编码 49 | 2026-12-14 |
+| **[GPT-6.3 Astra](https://openrouter.ai/openai/gpt-6.3-astra)** | OpenAI | 综合王者 | 1.1M 上下文 | $8/$40 (¥58/¥290) | IQ 61 / 编码 55 | 2026-12-11 |
+| **[Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon)** | Google | 谷歌主力 | 1M 上下文 | $3/$15 (¥21.8/¥108.8) | IQ 59 / 编码 59 | 2026-11-18 |
+| **[Kimi K3.2 Flash](https://openrouter.ai/moonshotai/kimi-k3.2-flash)** | MoonshotAI | Kimi 旗舰 | 1M 上下文 | $0.3/$1.2 (¥2.17/¥8.7) | IQ 44 | 2026-12-25 |
 | **[Claude Sonnet 5.6](https://openrouter.ai/anthropic/claude-sonnet-5.6)** | Anthropic | 开发者高频 | 1M 上下文 | $2/$10 (¥14.5/¥72.5) | IQ 59 / 编码 57 | 2026-12-21 |
-| **[Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon)** | Google | 谷歌编码主力 | 1M 上下文 | $3/$15 (¥21.8/¥108.8) | IQ 59 / 编码 59 | 2026-11-18 |
+| **[Gemini 4 Carbon](https://openrouter.ai/google/gemini-4-carbon)** | Google | 谷歌编码主力 | 1M 上下文 | $4/$20 (¥29/¥145) | IQ 55 / 编码 55 | 2026-11-10 |
 | **[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)** | Qwen | 开源通用王者 | ❤️ 12128 | $0.02/$0.15 (¥0.14/¥1.09) | IQ 24 | 2026-12-03 |
-| **[Kimi K3.2 Flash](https://openrouter.ai/moonshotai/kimi-k3.2-flash)** | MoonshotAI | Kimi 最新主力 | 1M 上下文 | $0.3/$1.2 (¥2.17/¥8.7) | IQ 44 | 2026-12-25 |
+| **[Claude Fable 5.2](https://openrouter.ai/anthropic/claude-fable-5.2)** | Anthropic | 全球 Top 高分线 | 1M 上下文 | $8/$40 (¥58/¥290) | IQ 62 / 编码 58 | 2026-11-09 |
 
 👉 [打开完整大模型选型台（USD/RMB 一键换算、交互式 API 月费计算器、30 天上新雷达与 4 模型对比）→](https://aihot.bt199.com/models/)
 

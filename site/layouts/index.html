@@ -79,13 +79,13 @@
         {{ $showcase := slice }}
         {{ $seenNames := slice }}
         {{ range where $curated.items "category" "top" }}
-            {{ if and (lt (len $showcase) 5) (not (in $seenNames .name)) }}
+            {{ if and (lt (len $showcase) 8) (not (in $seenNames .name)) }}
                 {{ $showcase = $showcase | append . }}
                 {{ $seenNames = $seenNames | append .name }}
             {{ end }}
         {{ end }}
         {{ range where $curated.items "category" "coding" }}
-            {{ if and (lt (len $showcase) 7) (not (in $seenNames .name)) }}
+            {{ if and (lt (len $showcase) 8) (not (in $seenNames .name)) }}
                 {{ $showcase = $showcase | append . }}
                 {{ $seenNames = $seenNames | append .name }}
             {{ end }}
@@ -101,7 +101,7 @@
                     <a href="{{ relURL "/models/" }}" class="card-more">完整选型台 →</a>
                 </div>
             </div>
-            <p class="card-subtitle">精选当前综合与编程一线旗舰，实时同步上下文、智能/编码基准与每百万 Token 报价；点击一键复制 Model ID。</p>
+            <p class="card-subtitle">各厂综合旗舰按 Artificial Analysis 基准实时排序；点击厂商名可看该厂全系模型，一键复制 Model ID。</p>
 
             <div class="home-model-table-wrap" tabindex="0" role="region" aria-label="前沿模型决策速览表">
                 <table class="home-model-table" data-usd-cny="{{ $usdCny }}">
@@ -121,6 +121,10 @@
                         {{ if and (not $mid) (hasPrefix ($m.url | default "") "https://openrouter.ai/") }}
                             {{ $mid = strings.TrimPrefix "https://openrouter.ai/" $m.url }}
                         {{ end }}
+                        {{ $provSlug := lower ($m.provider | default "") }}
+                        {{ if in $mid "/" }}
+                            {{ $provSlug = lower (index (split $mid "/") 0) }}
+                        {{ end }}
                         <tr>
                             <th scope="row">
                                 <div class="home-model-cell">
@@ -134,7 +138,7 @@
                                     </div>
                                     <div class="home-model-idwrap">
                                         <a href="{{ relURL "/models/" }}?q={{ $m.name | urlquery }}" class="home-model-name">{{ $m.name }}</a>
-                                        <div class="home-model-sub tabular">{{ $m.provider }}{{ with $m.freshness }} · {{ . }}{{ end }}</div>
+                                        <div class="home-model-sub tabular"><a href="{{ relURL "/models/" }}?provider={{ $provSlug | urlquery }}" class="mw-prov-link" title="查看 {{ $m.provider }} 全系模型">{{ $m.provider }}</a>{{ with $m.freshness }} · {{ . }}{{ end }}</div>
                                     </div>
                                 </div>
                             </th>

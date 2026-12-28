@@ -64,6 +64,202 @@ class ResolveLatestOpenRouterIdTests(unittest.TestCase):
             'google/gemini-helium',
         )
 
+    def test_newer_lower_iq_model_never_overwrites_higher_iq_recent_flagship(self):
+        # 真实时间戳：2026-11-18 vs 2026-12-18（均在 180 天滚动窗口内）
+        models = {
+            'google/gemini-4-neon': {
+                'id': 'google/gemini-4-neon',
+                'name': 'Google: Gemini 4 Neon',
+                'created': 1794960000,
+                'pricing': {'prompt': '0.000003', 'completion': '0.000015'},
+                'benchmarks': {'artificial_analysis': {'intelligence_index': 59, 'coding_agent_index': 59}},
+            },
+            'google/gemini-helium': {
+                'id': 'google/gemini-helium',
+                'name': 'Google: Gemini Helium',
+                'created': 1797552000,
+                'pricing': {'prompt': '0.0000015', 'completion': '0.0000075'},
+                'benchmarks': {'artificial_analysis': {'intelligence_index': 55, 'coding_agent_index': 50}},
+            },
+        }
+        picked = gcm.resolve_latest_openrouter_id(
+            models, 'google', 'gemini', 'flagship',
+            prefer_benchmark='intelligence_index',
+        )
+        self.assertEqual(picked, 'google/gemini-4-neon')
+
+    def test_benchmark_recency_tie_break_prefers_newer_within_one_point(self):
+        models = {
+            'acme/alpha-pro': {
+                'id': 'acme/alpha-pro',
+                'name': 'Acme: Alpha Pro',
+                'created': 1794000000,
+                'benchmarks': {'artificial_analysis': {'intelligence_index': 50.0}},
+            },
+            'acme/alpha-next': {
+                'id': 'acme/alpha-next',
+                'name': 'Acme: Alpha Next',
+                'created': 1797500000,
+                'benchmarks': {'artificial_analysis': {'intelligence_index': 49.2}},
+            },
+        }
+        self.assertEqual(
+            gcm.resolve_latest_openrouter_id(
+                models, 'acme', 'alpha', 'any',
+                prefer_benchmark='intelligence_index',
+            ),
+            'acme/alpha-next',
+        )
+
+    def test_niche_or_unbenchmarked_later_model_never_overwrites_benchmarked_flagship(self):
+        models = {
+            'openai/gpt-6.3-astra': {
+                'id': 'openai/gpt-6.3-astra',
+                'name': 'OpenAI: GPT-6.3 Astra',
+                'created': 1796947200,
+                'pricing': {'prompt': '0.000008', 'completion': '0.00004'},
+                'benchmarks': {'artificial_analysis': {'intelligence_index': 61, 'coding_agent_index': 55}},
+            },
+            'openai/gpt-6.2-cyber': {
+                'id': 'openai/gpt-6.2-cyber',
+                'name': 'OpenAI: GPT-6.2 Cyber',
+                'created': 1797811200,
+                'pricing': {'prompt': '0.00004', 'completion': '0.0002'},
+                'benchmarks': {'artificial_analysis': {}},
+            },
+            'xiaomi/mimo-v2.6-pro': {
+                'id': 'xiaomi/mimo-v2.6-pro',
+                'name': 'Xiaomi: MiMo-V2.6-Pro',
+                'created': 1789948800,
+                'pricing': {'prompt': '0.000000435', 'completion': '0.00000087'},
+                'benchmarks': {'artificial_analysis': {'intelligence_index': 27}},
+            },
+            'xiaomi/mimo-v2.6-flash-mopd': {
+                'id': 'xiaomi/mimo-v2.6-flash-mopd',
+                'name': 'Xiaomi: MiMo-V2.6-Flash-MOPD',
+                'created': 1795392000,
+                'pricing': {'prompt': '0.0000005', 'completion': '0.000001'},
+                'benchmarks': {'artificial_analysis': {}},
+            },
+        }
+        self.assertEqual(
+            gcm.resolve_latest_openrouter_id(
+                models, 'openai', 'gpt', 'base',
+                prefer_benchmark='intelligence_index',
+            ),
+            'openai/gpt-6.3-astra',
+        )
+        self.assertEqual(
+            gcm.resolve_latest_openrouter_id(
+                models, 'xiaomi', 'mimo', 'any',
+                prefer_benchmark='intelligence_index',
+            ),
+            'xiaomi/mimo-v2.6-pro',
+        )
+
+    def test_unbenchmarked_fallback_prefers_pro_tier_over_later_flash_mopd(self):
+        models = {
+            'tencent/hy4': {
+                'id': 'tencent/hy4',
+                'name': 'Tencent: Hy4',
+                'created': 1793750400,
+                'pricing': {'prompt': '0.000000417', 'completion': '0.00000125'},
+            },
+            'tencent/hy4.1-flash': {
+                'id': 'tencent/hy4.1-flash',
+                'name': 'Tencent: Hy4.1 Flash',
+                'created': 1798070400,
+                'pricing': {'prompt': '0.000000035', 'completion': '0.00000014'},
+            },
+        }
+        self.assertEqual(
+            gcm.resolve_latest_openrouter_id(
+                models, 'tencent', 'hy', 'any',
+                prefer_benchmark='intelligence_index',
+            ),
+            'tencent/hy4',
+        )
+
+    def test_global_top_iq_safety_net_adds_missing_non_superseded_and_skips_superseded(self):
+        or_map = {
+            'anthropic/claude-opus-5.6': {
+                'id': 'anthropic/claude-opus-5.6', 'name': 'Anthropic: Claude Opus 5.6',
+                'created': 1797811200, 'benchmarks': {'artificial_analysis': {'intelligence_index': 65}},
+            },
+            'anthropic/claude-opus-5.5': {
+                'id': 'anthropic/claude-opus-5.5', 'name': 'Anthropic: Claude Opus 5.5',
+                'created': 1790035200, 'benchmarks': {'artificial_analysis': {'intelligence_index': 55}},
+            },
+            'anthropic/claude-fable-5.2': {
+                'id': 'anthropic/claude-fable-5.2', 'name': 'Anthropic: Claude Fable 5.2',
+                'created': 1794182400, 'benchmarks': {'artificial_analysis': {'intelligence_index': 62}},
+            },
+            'google/gemini-4-neon': {
+                'id': 'google/gemini-4-neon', 'name': 'Google: Gemini 4 Neon',
+                'created': 1794960000, 'benchmarks': {'artificial_analysis': {'intelligence_index': 59}},
+            },
+            'google/gemini-helium': {
+                'id': 'google/gemini-helium', 'name': 'Google: Gemini Helium',
+                'created': 1797552000, 'benchmarks': {'artificial_analysis': {'intelligence_index': 55}},
+            },
+        }
+        existing = [
+            {'category': 'top', 'source': 'openrouter', 'id': 'anthropic/claude-opus-5.6'},
+            {'category': 'top', 'source': 'openrouter', 'id': 'google/gemini-4-neon'},
+        ]
+        added = gcm.build_global_top_iq_safety_net_specs(or_map, existing, top_k=6)
+        added_ids = [s['id'] for s in added]
+        self.assertIn('anthropic/claude-fable-5.2', added_ids)
+        self.assertIn('google/gemini-helium', added_ids)
+        self.assertNotIn('anthropic/claude-opus-5.5', added_ids)
+
+    def test_sort_curated_items_sorts_top_by_iq_desc_and_coding_by_ca_desc(self):
+        items = [
+            {'category': 'top', 'name': 'Mid', 'iq': 40, 'ca': 49, 'freshness': '2026-12-14'},
+            {'category': 'top', 'name': 'Best', 'iq': 65, 'ca': 60, 'freshness': '2026-12-21'},
+            {'category': 'top', 'name': 'Second', 'iq': 59, 'ca': 59, 'freshness': '2026-11-18'},
+            {'category': 'coding', 'name': 'CodeB', 'iq': 37, 'ca': 47, 'freshness': '2026-12-17'},
+            {'category': 'coding', 'name': 'CodeA', 'iq': 59, 'ca': 57, 'freshness': '2026-12-21'},
+        ]
+        ordered = gcm.sort_curated_items(items)
+        self.assertEqual([x['name'] for x in ordered if x['category'] == 'top'], ['Best', 'Second', 'Mid'])
+        self.assertEqual([x['name'] for x in ordered if x['category'] == 'coding'], ['CodeA', 'CodeB'])
+
+    def test_day0_unbenchmarked_major_flagship_surfaces_in_watch_without_hijacking_top(self):
+        or_map = {
+            'openai/gpt-6.3-astra': {
+                'id': 'openai/gpt-6.3-astra', 'name': 'OpenAI: GPT-6.3 Astra',
+                'created': 1796947200,
+                'pricing': {'prompt': '0.000008', 'completion': '0.00004'},
+                'architecture': {'output_modalities': ['text']},
+                'benchmarks': {'artificial_analysis': {'intelligence_index': 61}},
+            },
+            'openai/gpt-7-frontier': {
+                'id': 'openai/gpt-7-frontier', 'name': 'OpenAI: GPT-7 Frontier',
+                'created': 1797984000,
+                'pricing': {'prompt': '0.000006', 'completion': '0.00003'},
+                'architecture': {'output_modalities': ['text']},
+                'benchmarks': {'artificial_analysis': {}},
+            },
+            'openai/gpt-6.2-cyber': {
+                'id': 'openai/gpt-6.2-cyber', 'name': 'OpenAI: GPT-6.2 Cyber',
+                'created': 1798000000,
+                'pricing': {'prompt': '0.00004', 'completion': '0.0002'},
+                'architecture': {'output_modalities': ['text']},
+                'benchmarks': {'artificial_analysis': {}},
+            },
+        }
+        # top 槽位仍保持已验证的基准第一名
+        top_pick = gcm.resolve_latest_openrouter_id(
+            or_map, 'openai', 'gpt', 'base', prefer_benchmark='intelligence_index',
+        )
+        self.assertEqual(top_pick, 'openai/gpt-6.3-astra')
+        # watch 自动发现立刻捕获 Day-0 新发主力，且忽略 cyber 垂类
+        auto = gcm.build_auto_discovery_specs(or_map)
+        auto_ids = [s['id'] for s in auto]
+        self.assertIn('openai/gpt-7-frontier', auto_ids)
+        self.assertNotIn('openai/gpt-6.2-cyber', auto_ids)
+
     def test_curated_specs_have_no_hardcoded_openrouter_versions_or_dates(self):
         for spec in gcm.CURATED_ITEMS:
             self.assertNotEqual(spec.get('source'), 'openrouter', f'发现写死 OpenRouter ID: {spec}')
@@ -127,6 +323,16 @@ class CuratedOutputRegressionTests(unittest.TestCase):
                 any(re.search(pattern, b) for b in blobs),
                 f'缺少 required 模型家族: {family_label}',
             )
+
+    def test_top_category_sorted_by_iq_desc_and_google_flagship_is_highest_iq(self):
+        items = self._items()
+        top_items = [i for i in items if i.get('category') == 'top']
+        self.assertGreaterEqual(len(top_items), 8)
+        iqs = [i.get('iq') if i.get('iq') is not None else -1 for i in top_items]
+        self.assertEqual(iqs, sorted(iqs, reverse=True))
+        google_top = [i for i in top_items if i.get('provider') == 'Google']
+        self.assertEqual(len(google_top), 1)
+        self.assertGreaterEqual(google_top[0].get('iq') or 0, 59)
 
 
 class FindSupersededItemsTests(unittest.TestCase):

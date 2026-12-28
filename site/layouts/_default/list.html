@@ -65,6 +65,7 @@
             <span class="pill pill-brand" id="mwLiveBadge"><span class="live-dot" aria-hidden="true"></span> 每 6 小时自动同步</span>
         </div>
         <p class="page-hero-desc">覆盖全球主流大模型实时 API 报价（美元 / 人民币实时换算）、Artificial Analysis 智能与编码基准、上下文窗口、开源权重与国内直连渠道——按真实开发场景 10 秒锁定最优模型。</p>
+        <p class="mw-hero-note">旗舰排名基于 OpenRouter 实时数据 + Artificial Analysis 基准自动重算（不依赖人工维护），点击任意厂商可看该厂全系模型。</p>
 
         <div class="mw-control-strip">
             <div class="mw-pulse-bar tabular" aria-label="实时数据概览">
@@ -99,6 +100,8 @@
             {{ if and (not $nmMid) (hasPrefix ($nm.url | default "") "https://openrouter.ai/") }}
                 {{ $nmMid = strings.TrimPrefix "https://openrouter.ai/" $nm.url }}
             {{ end }}
+            {{ $nmProv := lower ($nm.provider | default "") }}
+            {{ if in $nmMid "/" }}{{ $nmProv = lower (index (split $nmMid "/") 0) }}{{ end }}
             <article class="mw-new-card">
                 <div class="mw-new-card-top">
                     <span class="pill pill-success">NEW</span>
@@ -107,7 +110,7 @@
                 <div class="mw-new-name">
                     <a href="{{ $nm.url }}" target="_blank" rel="noopener noreferrer">{{ $nm.name }}</a>
                 </div>
-                <div class="mw-new-meta tabular">{{ $nm.provider }}{{ with $nm.meta }} · {{ . }}{{ end }}</div>
+                <div class="mw-new-meta tabular"><button type="button" class="mw-prov-link" data-mw-filter-provider="{{ $nmProv }}" title="查看 {{ $nm.provider }} 全系模型">{{ $nm.provider }}</button>{{ with $nm.meta }} · {{ . }}{{ end }}</div>
                 <div class="mw-new-foot">
                     <span class="js-price mw-new-price tabular"
                           {{ if ne $nm.in_usd nil }}data-in-usd="{{ $nm.in_usd }}"{{ end }}
@@ -311,6 +314,8 @@
                                         <span class="entity-avatar-fallback" aria-hidden="true">🧠</span>
                                         {{ end }}
                                     </div>
+                                    {{ $rowProv := lower ($m.provider | default "") }}
+                                    {{ if in $mid "/" }}{{ $rowProv = lower (index (split $mid "/") 0) }}{{ end }}
                                     <div class="mw-model-info">
                                         <div class="mw-model-title">
                                             <a href="{{ $m.url }}" target="_blank" rel="noopener noreferrer">{{ $m.name }}</a>
@@ -318,7 +323,7 @@
                                             {{ if $m.is_open_weight }}<span class="mw-tag-mini is-ow">开源</span>{{ end }}
                                             {{ if $m.has_free }}<span class="mw-tag-mini is-free">免费</span>{{ end }}
                                         </div>
-                                        <div class="mw-model-sub tabular">{{ $m.provider }}{{ with $m.freshness }} · {{ . }}{{ end }}</div>
+                                        <div class="mw-model-sub tabular"><button type="button" class="mw-prov-link" data-mw-filter-provider="{{ $rowProv }}" title="查看 {{ $m.provider }} 全系模型">{{ $m.provider }}</button>{{ with $m.freshness }} · {{ . }}{{ end }}</div>
                                     </div>
                                 </div>
                             </th>
