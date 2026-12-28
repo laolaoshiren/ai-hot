@@ -5,6 +5,9 @@
 {{ $source := .Params.source }}
 {{ $published := .Params.published }}
 {{ $lang := .Params.lang }}
+{{ $tags := .Params.tags }}
+{{ $relatedModels := .Params.related_models }}
+{{ $relatedTools := .Params.related_tools }}
 {{ $backPage := .Params.list_page }}
 {{ if not $backPage }}{{ $backPage = 1 }}{{ end }}
 
@@ -31,6 +34,9 @@
             {{ with $source }}<span class="pill pill-brand">{{ . }}</span>{{ end }}
             {{ with $published }}<span class="pill tabular">🗓️ <time datetime="{{ . }}">{{ replace . "T" " " | truncate 16 "" }}</time></span>{{ end }}
             {{ if eq $lang "en" }}<span class="pill pill-info">🌍 英文原文中译</span>{{ end }}
+            {{ range $tags }}
+            <a href="{{ relURL "/news/" }}?tag={{ . | urlquery }}" class="pill pill-purple"># {{ . }}</a>
+            {{ end }}
         </div>
 
         {{ if .Params.archived }}
@@ -57,6 +63,66 @@
         <div class="article-prose">
             {{ .Content }}
         </div>
+
+        {{ if or (and $relatedModels (gt (len $relatedModels) 0)) (and $relatedTools (gt (len $relatedTools) 0)) }}
+        <aside class="article-crosslink" aria-labelledby="crosslink-heading">
+            <div class="crosslink-head">
+                <h2 id="crosslink-heading" class="crosslink-title">🎯 关联前沿模型与工具</h2>
+                <a href="{{ relURL "/models/" }}" class="card-more">打开模型选型台 →</a>
+            </div>
+            <div class="crosslink-body">
+                {{ if and $relatedModels (gt (len $relatedModels) 0) }}
+                <div class="crosslink-group">
+                    <div class="crosslink-label">相关大模型（点击查实时 ¥/$ API 报价与跑分）</div>
+                    <ul class="crosslink-list">
+                        {{ range $relatedModels }}
+                        {{ $parts := split (printf "%v" .) "|" }}
+                        {{ $mName := index $parts 0 }}
+                        {{ $mUrl := "" }}{{ if ge (len $parts) 2 }}{{ $mUrl = index $parts 1 }}{{ end }}
+                        {{ $mMeta := "" }}{{ if ge (len $parts) 3 }}{{ $mMeta = index $parts 2 }}{{ end }}
+                        {{ $mTab := "" }}{{ if ge (len $parts) 4 }}{{ $mTab = index $parts 3 }}{{ end }}
+                        {{ $wbHref := printf "%s?q=%s" (relURL "/models/") ($mName | urlquery) }}
+                        {{ if $mTab }}{{ $wbHref = printf "%s?tab=%s&q=%s" (relURL "/models/") ($mTab | urlquery) ($mName | urlquery) }}{{ end }}
+                        <li class="crosslink-item">
+                            <a href="{{ $wbHref }}" class="crosslink-main">
+                                <span class="crosslink-icon" aria-hidden="true">🧠</span>
+                                <span class="crosslink-info">
+                                    <span class="crosslink-name">{{ $mName }}</span>
+                                    {{ with $mMeta }}<span class="crosslink-meta">{{ . }}</span>{{ end }}
+                                </span>
+                                <span class="pill pill-brand">查报价/对比 →</span>
+                            </a>
+                            {{ if hasPrefix $mUrl "http" }}
+                            <a href="{{ $mUrl }}" target="_blank" rel="noopener noreferrer" class="crosslink-ext" aria-label="查看 {{ $mName }} 外部详情">↗</a>
+                            {{ end }}
+                        </li>
+                        {{ end }}
+                    </ul>
+                </div>
+                {{ end }}
+
+                {{ if and $relatedTools (gt (len $relatedTools) 0) }}
+                <div class="crosslink-group">
+                    <div class="crosslink-label">文中提及的 AI 工具（直达站内评测与替代方案）</div>
+                    <div class="chip-group">
+                        {{ range $relatedTools }}
+                        {{ $tParts := split (printf "%v" .) "|" }}
+                        {{ $tId := index $tParts 0 }}
+                        {{ $tName := $tId }}{{ if ge (len $tParts) 2 }}{{ $tName = index $tParts 1 }}{{ end }}
+                        {{ $tCat := "" }}{{ if ge (len $tParts) 3 }}{{ $tCat = index $tParts 2 }}{{ end }}
+                        {{ if $tId }}
+                        <a href="{{ relURL "/tools/" }}{{ $tId }}/" class="chip">
+                            <span>🛠️ {{ $tName }}</span>
+                            {{ with $tCat }}<span class="chip-count">{{ . }}</span>{{ end }}
+                        </a>
+                        {{ end }}
+                        {{ end }}
+                    </div>
+                </div>
+                {{ end }}
+            </div>
+        </aside>
+        {{ end }}
     </article>
 
     <aside class="home-sidebar" aria-label="相关 AI 资讯与热点">
