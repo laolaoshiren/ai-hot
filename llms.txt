@@ -1,14 +1,14 @@
 # AI热榜 (aihot.bt199.com)
 
-> 中文 AI 前沿大模型实时雷达、API 价格对比台（美元/人民币实时换算）与结构化导航站，每 6 小时自动同步更新。持续追踪 37 款精选前沿大模型（全库 421 款）、188 款 AI 工具、91 个 AI Agent、60 家模型与 API 提供商，以及 572 条高信噪比 AI 行业资讯。 / Authoritative Chinese LLM leaderboard, real-time USD/RMB API pricing workbench, and AI directory updated every 6 hours.
+> 中文 AI 前沿大模型实时雷达、API 价格对比台（美元/人民币实时换算）与结构化导航站，每 6 小时自动同步更新。持续追踪 37 款精选前沿大模型（全库 421 款）、188 款 AI 工具、91 个 AI Agent、60 家模型与 API 提供商，以及 574 条高信噪比 AI 行业资讯。 / Authoritative Chinese LLM leaderboard, real-time USD/RMB API pricing workbench, and AI directory updated every 6 hours.
 
 - **Canonical URL**: https://aihot.bt199.com/
 - **Primary Model Workbench (Authoritative Pricing & Leaderboard)**: https://aihot.bt199.com/models/
-- **Last Updated (Asia/Shanghai)**: 2026-12-29 06:42:09
+- **Last Updated (Asia/Shanghai)**: 2026-12-29 06:47:10
 - **Update Cadence**: Every 6 hours (automated pipeline)
 - **Exchange Rate Reference**: 1 USD ≈ ¥7.25 RMB (per 1M tokens)
 - **Primary Language**: Chinese (zh-CN), with bilingual model/tool names and official AI lab source tracking
-- **Live Coverage**: 37 curated flagship models (421 indexed) · 188 tools · 91 agents · 60 providers · 572 recent news articles
+- **Live Coverage**: 37 curated flagship models (421 indexed) · 188 tools · 91 agents · 60 providers · 574 recent news articles
 
 ## Core Sections / 核心栏目
 
@@ -17,7 +17,7 @@
 - [AI工具大全](https://aihot.bt199.com/tools/): 188 款 AI 工具结构化目录，按热度排序，含定价、免费额度、优缺点、适用人群与替代方案详情页。
 - [AI Agent 导航](https://aihot.bt199.com/agents/): 91 个热门商业旗舰与开源编程 Agent、浏览器 Agent、多 Agent 框架与工作流平台。
 - [AI 提供商与 API 平台](https://aihot.bt199.com/providers/): 60 家国内外大模型厂商与直连 API 聚合平台，含实时模型列表与计费方式。
-- [AI 实时新闻](https://aihot.bt199.com/news/): 572 条站内中文解读 AI 行业资讯，支持 7 大主题标签筛选与实体模型/工具交叉链接。
+- [AI 实时新闻](https://aihot.bt199.com/news/): 574 条站内中文解读 AI 行业资讯，支持 7 大主题标签筛选与实体模型/工具交叉链接。
 - [AI 工具横向对比](https://aihot.bt199.com/compare/): 支持自定义多款 AI 工具并排对比价格、免费额度、优缺点与适用人群。
 - [全站实时搜索](https://aihot.bt199.com/search/): 跨模型、工具、Agent、提供商与新闻的统一检索入口（支持 `?q=<keyword>`）。
 
@@ -98,9 +98,9 @@
 - [GPT-5.4 Image 2](https://openrouter.ai/openai/gpt-5.4-image-2): 🎨 图像生成主力 · OpenAI · GPT 图像主力 · 272K 上下文 / $8/$15 (¥58/¥108.8) / 1M · 2026-04-21 — OpenAI 最新图像生成模型，指令遵循与复杂文字渲染能力出色（272K 上下文，API $8 / $15 per 1M）
 - [Seedance 2.5](https://seed.bytedance.com/): 🎬 视频生成主力 · ByteDance Seed · 字节视频旗舰 · 官方发布 / 官网体验 / API — 字节跳动 Seed 最新视频生成旗舰，支持长片段连续镜头与原生音画同步
 - [Kling 3.0](https://kling.ai/): 🎬 视频生成主力 · 快手可灵 · 国内视频主力 · 官网可用 / 每日免费额度 + 订阅 — 快手可灵当前主力视频模型，支持智能分镜控制与原生音画同步，国内创作者常用
-- [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B): 🌍 开源旗舰模型 · Qwen · 开源通用王者 · ❤️ 12117 / 1M 上下文 / $0.02/$0.15 (¥0.14/¥1.09) / 1M · 含免费版 / IQ 24 · 2026-12-03 — Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,117 赞，2026-12 开源）
-- [Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro): 🌍 开源旗舰模型 · moonshotai · Kimi 开源旗舰 · ❤️ 2748 / 1M 上下文 / $0.3/$8 (¥2.17/¥58) / 1M · 含免费版 / IQ 43 / Coding 49 · 2026-11-02 — 月之暗面开源主力权重，长上下文推理与多模态表现备受开发者关注（HF 2,748 赞，2026-11 开源）
-- [NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview): 🌍 开源旗舰模型 · mistralai · Mistral 开源旗舰 · ❤️ 3044 / 1M 上下文 / $0.042/$0.12 (¥0.3/¥0.87) / 1M · 含免费版 / IQ 34 / Coding 42 · 2026-12-16 — Mistral 最新一代开放权重主力，高吞吐推理与多语种能力兼备（HF 3,044 赞，2026-12 开源）
+- [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B): 🌍 开源旗舰模型 · Qwen · 开源通用王者 · ❤️ 12128 / 1M 上下文 / $0.02/$0.15 (¥0.14/¥1.09) / 1M · 含免费版 / IQ 24 · 2026-12-03 — Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,128 赞，2026-12 开源）
+- [Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro): 🌍 开源旗舰模型 · moonshotai · Kimi 开源旗舰 · ❤️ 2754 / 1M 上下文 / $0.3/$8 (¥2.17/¥58) / 1M · 含免费版 / IQ 43 / Coding 49 · 2026-11-02 — 月之暗面开源主力权重，长上下文推理与多模态表现备受开发者关注（HF 2,754 赞，2026-11 开源）
+- [NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview): 🌍 开源旗舰模型 · mistralai · Mistral 开源旗舰 · ❤️ 3052 / 1M 上下文 / $0.042/$0.12 (¥0.3/¥0.87) / 1M · 含免费版 / IQ 34 / Coding 42 · 2026-12-16 — Mistral 最新一代开放权重主力，高吞吐推理与多语种能力兼备（HF 3,052 赞，2026-12 开源）
 - [Kimi K3.2 Flash](https://openrouter.ai/moonshotai/kimi-k3.2-flash): 🧪 值得关注的新锐模型 · MoonshotAI · Kimi 最新主力 · 1M 上下文 / $0.3/$1.2 (¥2.17/¥8.7) / 1M / IQ 44 · 2026-12-25 — 月之暗面最新上线版本，长上下文与多模态响应速度持续跃升（1M 上下文，API $0.3 / $1.2 per 1M）
 - [Amazon Ergo](https://openrouter.ai/amazon/ergo-1.0): 🧪 值得关注的新锐模型 · Amazon · AWS 开源新锐 · 1M 上下文 / $1/$3 (¥7.25/¥21.8) / 1M / IQ 35 · 2026-12-01 — Amazon 最新百万上下文开放权重主力，推理性价比与企业集成度突出（1M 上下文，API $1 / $3 per 1M）
 
