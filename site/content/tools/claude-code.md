@@ -18,7 +18,7 @@ difficulty = 2
 trending = false
 featured = true
 use_cases = "终端编程、代码重构、PR生成、自动化开发"
-score = 71
+score = 81
 tags = ["#coding", "#cli", "#anthropic"]
 pros = ["深度理解整库代码上下文", "终端内直接编辑、跑测试并提交 PR", "原生支持 MCP 工具与多 Agent 协作"]
 cons = ["重度使用消耗 Token 较快", "面向命令行开发工作流"]
@@ -53,4 +53,4 @@ Claude Code 是一款面向「编程」场景的 AI 工具。Anthropic 官方 CL
 
 - [Codex CLI](/tools/codex-cli/)：OpenAI 官方终端编程助手，轻量快速（按 API 使用量计费）
 - [Cursor](/tools/cursor/)：AI-first 代码编辑器，基于 VS Code 深度集成 AI 能力（免费 + Pro $20/月）
-- [Windsurf](/tools/windsurf/)：AI 原生编程 IDE（原 Codeium 升级），内置 Cascade 智能体，支持多文件上下文协作与自动重构（免费 + Pro $15/月）
+- [Windsurf](/tools/windsurf/)：AI 原生编程 IDE，内置 Cascade 智能体，支持多文件上下文协同编码（免费 + Pro $15/月）

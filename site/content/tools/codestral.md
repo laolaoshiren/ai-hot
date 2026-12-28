@@ -1,8 +1,8 @@
 +++
 title = "Codestral"
-description = "Mistral出品的代码生成模型"
+description = "Mistral 出品的代码生成模型 API，面向 IDE 代码补全与代码生成场景"
 seo_title = "Codestral 是什么？价格、免费额度、优缺点与替代方案 - AI热榜"
-seo_description = "Codestral：Mistral出品的代码生成模型 定价：API按量。 免费额度：API免费额度。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
+seo_description = "Codestral：Mistral 出品的代码生成模型 API，面向 IDE 代码补全与代码生成场景 定价：API按量。 免费额度：API免费额度。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
 seo_keywords = "Codestral, 编程, AI工具, AI热榜, coding, model, mistral, 免费额度"
 slug = "codestral"
 type = "tools"
@@ -18,7 +18,7 @@ difficulty = 0
 trending = false
 featured = false
 use_cases = ""
-score = 65
+score = 20
 tags = ["#coding", "#model", "#mistral"]
 pros = []
 cons = []
@@ -29,7 +29,7 @@ alternative_names = []
 
 <!-- AUTO-GENERATED: tool page -->
 
-Codestral 是一款面向「编程」场景的 AI 工具。Mistral出品的代码生成模型。
+Codestral 是一款面向「编程」场景的 AI 工具。Mistral 出品的代码生成模型 API，面向 IDE 代码补全与代码生成场景。
 
 ## 核心信息一览
 

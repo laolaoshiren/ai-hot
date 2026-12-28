@@ -18,7 +18,7 @@ difficulty = 1
 trending = false
 featured = true
 use_cases = "代码补全、函数生成、测试编写、文档生成"
-score = 81
+score = 87
 tags = ["#coding", "#github", "#copilot"]
 pros = ["代码补全准确", "支持多语言", "IDE集成好", "学习能力强"]
 cons = ["需要付费", "隐私问题", "有时生成重复代码"]
@@ -52,5 +52,5 @@ GitHub Copilot 是一款面向「编程」场景的 AI 工具。GitHub 官方 AI
 ## 常见替代方案
 
 - [Cursor](/tools/cursor/)：AI-first 代码编辑器，基于 VS Code 深度集成 AI 能力（免费 + Pro $20/月）
-- [Windsurf](/tools/windsurf/)：AI 原生编程 IDE（原 Codeium 升级），内置 Cascade 智能体，支持多文件上下文协作与自动重构（免费 + Pro $15/月）
+- [Windsurf](/tools/windsurf/)：AI 原生编程 IDE，内置 Cascade 智能体，支持多文件上下文协同编码（免费 + Pro $15/月）
 - [Claude Code](/tools/claude-code/)：Anthropic 官方 CLI 编程助手，终端内直接 AI 编程（Claude Pro/Max 订阅或按 API 用量计费）

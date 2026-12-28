@@ -1,8 +1,8 @@
 +++
 title = "智谱清言"
-description = "智谱AI出品，GLM-4大模型对话工具"
+description = "智谱清言，智谱 AI 旗舰 GLM 系列大模型对话与智能体助手"
 seo_title = "智谱清言 是什么？价格、免费额度、优缺点与替代方案 - AI热榜"
-seo_description = "智谱清言：智谱AI出品，GLM-4大模型对话工具 定价：免费 + API按量。 免费额度：对话免费。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
+seo_description = "智谱清言：智谱清言，智谱 AI 旗舰 GLM 系列大模型对话与智能体助手 定价：免费 + API按量。 免费额度：对话免费。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
 seo_keywords = "智谱清言, 对话, AI工具, AI热榜, chat, chinese, glm, 免费额度"
 slug = "glm-4"
 type = "tools"
@@ -18,7 +18,7 @@ difficulty = 0
 trending = false
 featured = false
 use_cases = ""
-score = 65
+score = 51
 tags = ["#chat", "#chinese", "#glm"]
 pros = []
 cons = []
@@ -29,7 +29,7 @@ alternative_names = []
 
 <!-- AUTO-GENERATED: tool page -->
 
-智谱清言 是一款面向「对话」场景的 AI 工具。智谱AI出品，GLM-4大模型对话工具。
+智谱清言 是一款面向「对话」场景的 AI 工具。智谱清言，智谱 AI 旗舰 GLM 系列大模型对话与智能体助手。
 
 ## 核心信息一览
 

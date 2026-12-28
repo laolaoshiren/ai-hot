@@ -6,6 +6,7 @@ seo_description = "AlphaSense：AI市场情报平台，分析财报和新闻 定
 seo_keywords = "AlphaSense, 金融, AI工具, AI热榜, finance, intelligence, research, 免费额度"
 slug = "alphasense"
 type = "tools"
+aliases = ["/tools/sentieo/"]
 
 [params]
 id = "alphasense"
@@ -18,7 +19,7 @@ difficulty = 2
 trending = false
 featured = false
 use_cases = "市场研究、财报分析、投资决策"
-score = 68
+score = 50
 tags = ["#finance", "#intelligence", "#research"]
 pros = []
 cons = []

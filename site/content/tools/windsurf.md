@@ -1,8 +1,8 @@
 +++
 title = "Windsurf"
-description = "AI 原生编程 IDE（原 Codeium 升级），内置 Cascade 智能体，支持多文件上下文协作与自动重构"
+description = "AI 原生编程 IDE，内置 Cascade 智能体，支持多文件上下文协同编码"
 seo_title = "Windsurf 是什么？价格、免费额度、优缺点与替代方案 - AI热榜"
-seo_description = "Windsurf：AI 原生编程 IDE（原 Codeium 升级），内置 Cascade 智能体，支持多文件上下文协作与自动重构 定价：免费 + Pro $15/月。 免费额度：有限免费。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
+seo_description = "Windsurf：AI 原生编程 IDE，内置 Cascade 智能体，支持多文件上下文协同编码 定价：免费 + Pro $15/月。 免费额度：有限免费。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
 seo_keywords = "Windsurf, 编程, AI工具, AI热榜, coding, ide, agent, 免费额度, 替代方案"
 slug = "windsurf"
 type = "tools"
@@ -19,7 +19,7 @@ difficulty = 1
 trending = false
 featured = true
 use_cases = "AI 代码补全、多文件智能体编程、代码库理解与自动化重构"
-score = 81
+score = 87
 tags = ["#coding", "#ide", "#agent"]
 pros = ["Cascade 多文件智能体能力强", "继承原 Codeium 极速补全体验", "兼容主流 VS Code 插件生态"]
 cons = ["高级模型额度需订阅 Pro", "大型仓库索引占用一定内存"]
@@ -30,7 +30,7 @@ alternative_names = ["Cursor", "GitHub Copilot", "Trae"]
 
 <!-- AUTO-GENERATED: tool page -->
 
-Windsurf 是一款面向「编程」场景的 AI 工具。AI 原生编程 IDE（原 Codeium 升级），内置 Cascade 智能体，支持多文件上下文协作与自动重构。
+Windsurf 是一款面向「编程」场景的 AI 工具。AI 原生编程 IDE，内置 Cascade 智能体，支持多文件上下文协同编码。
 
 ## 核心信息一览
 
