@@ -53,9 +53,10 @@ FIELD_KEYS = {
 # layouts/_default/list.html 的翻页范围依赖同一个数字（有测试校验一致性）。
 NEWS_INDEX_LIMIT = 5000
 
-# 单个文本摘要上限，避免个别长 RSS 摘要把 search-index.json 撑大
-NEWS_SUMMARY_MAX_CHARS = 240
+# 单个文本摘要上限，避免个别长 RSS 摘要把 search-index.json 撑大（与 list.html 截断对齐）
+NEWS_SUMMARY_MAX_CHARS = 180
 PROVIDER_MODELS_MAX_ITEMS = 5
+PLACEHOLDER_SUMMARIES = frozenset({'点击查看原文>', '点击查看原文', '阅读全文', 'Read more'})
 
 
 def load_items(filename):
@@ -102,12 +103,32 @@ def compact(items, keys, *, string_limits=None, list_limits=None):
     return records
 
 
-def generate_search_index():
-    news_items = compact(
-        load_items('news.json'),
+def compact_news(items):
+    """精简并去重新闻索引字段，保持 search-index.json 长期稳定在 500KB 以内。"""
+    records = compact(
+        items,
         FIELD_KEYS['news'],
         string_limits={'summary': NEWS_SUMMARY_MAX_CHARS, 'ai_summary': NEWS_SUMMARY_MAX_CHARS},
     )
+    for record in records:
+        if record.get('summary') in PLACEHOLDER_SUMMARIES:
+            record.pop('summary', None)
+        # 前端只渲染 ai_summary || summary，存在 ai_summary 时去掉重复 summary
+        if record.get('ai_summary'):
+            record.pop('summary', None)
+        # 中文原稿 title_zh 与 title 相同，去重保留 title；英文译文两者不同则都保留
+        title = str(record.get('title') or '').strip()
+        title_zh = str(record.get('title_zh') or '').strip()
+        if title and title_zh and title_zh == title:
+            record.pop('title_zh', None)
+        # 站内已有 /news/<id>/ 详情页，有 id 时无需重复存冗长外部 url
+        if record.get('id'):
+            record.pop('url', None)
+    return records
+
+
+def generate_search_index():
+    news_items = compact_news(load_items('news.json'))
     # 索引由前端异步加载，必须有个恒定上限：否则新闻累积会让它无限变大
     # （4400 条约 2MB，2 万条就是 10MB）。只保留最近的，旧新闻仍可通过
     # sitemap-news.xml 被搜索引擎发现。
