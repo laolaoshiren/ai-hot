@@ -318,7 +318,9 @@ class PermanentPageAndRedirectTests(unittest.TestCase):
                     self.assertNotIn(heavy, obj)
 
         self.assertGreater(len(seen_ids), 4500)
-        self.assertLess(total_bytes, 3 * 1024 * 1024, f'归档体积超标: {total_bytes / 1024 / 1024:.2f}MB')
+        avg_bytes = total_bytes / max(len(seen_ids), 1)
+        self.assertLess(avg_bytes, 550, f'归档单条平均体积超标: {avg_bytes:.1f}B/条')
+        self.assertLess(total_bytes, 10 * 1024 * 1024, f'归档体积超标: {total_bytes / 1024 / 1024:.2f}MB')
 
 
 if __name__ == '__main__':

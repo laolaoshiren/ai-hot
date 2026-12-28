@@ -19,6 +19,7 @@ try:
         SITE_CONTENT_DIR as SITE_CONTENT,
         configure_utf8_stdout,
         load_json,
+        title_jaccard,
         zh_ratio,
     )
 except ImportError:
@@ -29,11 +30,27 @@ except ImportError:
         SITE_CONTENT_DIR as SITE_CONTENT,
         configure_utf8_stdout,
         load_json,
+        title_jaccard,
         zh_ratio,
     )
 
 NEWS_PAGE_MARKER = '<!-- AUTO-GENERATED: news page -->'
 NEWS_SOURCE_HEADING = '## 🔗 原始来源'
+
+MIN_ACTIVE_NEWS_SOURCES = 6
+FORBIDDEN_NEWS_JUNK_MARKERS = ('点击查看原文>', '#欢迎关注')
+FORBIDDEN_HOT_MT_LEAKS = ('克劳德', '双子座', '格罗克', '米斯特拉尔', '人性员工', '法学硕士', 'SWE 替补')
+RETIRED_NOISY_SOURCES = frozenset({
+    'Hacker News AI',
+    'Hacker News',
+    'V2EX',
+    'Lobsters AI',
+    '少数派',
+    'Ars Technica AI',
+    'r/LocalLLaMA',
+    'r/MachineLearning',
+    'r/artificial',
+})
 
 # 严禁丢失的 4 条核心合作/邀请链接
 REQUIRED_AFFILIATE_URLS = {
@@ -310,6 +327,69 @@ def check_recent_english_translations(warnings: list[str], news: list[dict[str, 
         warnings.append(f'Recent English-source articles missing complete Chinese body: {invalid[:10]}')
 
 
+def check_news_and_hot_quality(
+    errors: list[str],
+    news: list[dict[str, Any]],
+    hot_items: list[dict[str, Any]],
+    *,
+    min_active_sources: int = MIN_ACTIVE_NEWS_SOURCES,
+    recent_window: int = 100,
+) -> None:
+    """校验新闻源健康多样性，以及 hot.json Top 10 与近期 news.json 零占位符/关注尾注/低级误译/重复事件。"""
+    active_sources = {
+        str(item.get('source') or '').strip()
+        for item in news
+        if isinstance(item, dict)
+        and str(item.get('source') or '').strip()
+        and str(item.get('source') or '').strip() not in RETIRED_NOISY_SOURCES
+    }
+    if len(active_sources) < min_active_sources:
+        errors.append(
+            f'active Tier-1/2 news sources too few: {len(active_sources)} < {min_active_sources}'
+        )
+
+    junk_news: list[str] = []
+    for item in news[:recent_window]:
+        if not isinstance(item, dict):
+            continue
+        blob = f"{item.get('summary') or ''} {item.get('ai_summary') or ''}"
+        for marker in FORBIDDEN_NEWS_JUNK_MARKERS:
+            if marker in blob:
+                junk_news.append(f"{item.get('id')}:{marker}")
+                break
+    if junk_news:
+        errors.append(f'recent news.json contains forbidden placeholder/boilerplate: {junk_news[:10]}')
+
+    top_hot = hot_items[:10]
+    junk_hot: list[str] = []
+    mt_leaks: list[str] = []
+    seen_titles: list[tuple[int, str]] = []
+    dup_hot: list[str] = []
+    for idx, item in enumerate(top_hot, 1):
+        title = str(item.get('title_zh') or item.get('title') or '')
+        summary = str(item.get('ai_summary') or item.get('subtitle') or item.get('description') or '')
+        blob = f'{title} {summary}'
+        for marker in FORBIDDEN_NEWS_JUNK_MARKERS:
+            if marker in blob:
+                junk_hot.append(f'#{idx}:{marker}')
+                break
+        for leak in FORBIDDEN_HOT_MT_LEAKS:
+            if leak in blob:
+                mt_leaks.append(f'#{idx}:{leak}')
+                break
+        for prev_idx, prev_title in seen_titles:
+            if title_jaccard(title, prev_title) >= 0.45:
+                dup_hot.append(f'#{prev_idx}~#{idx}')
+        seen_titles.append((idx, title))
+
+    if junk_hot:
+        errors.append(f'hot.json top 10 contains forbidden placeholder/boilerplate: {junk_hot[:10]}')
+    if mt_leaks:
+        errors.append(f'hot.json top 10 contains mistranslated AI terms: {mt_leaks[:10]}')
+    if dup_hot:
+        errors.append(f'hot.json top 10 contains duplicate stories: {dup_hot[:10]}')
+
+
 def has_bad_icon(icon: Any, *, allow_openrouter: bool = False) -> bool:
     icon_str = str(icon or '').lower()
     if not icon_str:
@@ -529,6 +609,7 @@ def main() -> int:
 
     check_english_news_bodies(errors)
     news = load_json(DATA / 'news.json')
+    check_news_and_hot_quality(errors, news, items)
     check_recent_english_translations(warnings, news)
 
     meta = load_json(DATA / 'meta.json')
