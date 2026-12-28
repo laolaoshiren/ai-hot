@@ -1,19 +1,24 @@
 {{ define "main" }}
-<div style="margin-bottom:20px">
-    <a href="{{ relURL "/tools/" }}" style="color:var(--text2);font-size:13px">← 返回工具列表</a>
-</div>
+<nav class="breadcrumb" aria-label="面包屑导航">
+    <a href="{{ relURL "/" }}">首页</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ relURL "/tools/" }}">AI 工具</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">页面跳转</span>
+</nav>
 
-<div class="card" style="text-align:center;padding:40px">
-    <div style="font-size:48px;margin-bottom:12px">🔁</div>
-    <div style="color:var(--text2)">工具详情已升级为静态页面，正在为你跳转...</div>
-    <div style="margin-top:12px;font-size:13px;color:var(--text3)">如果没有自动跳转，请稍候或返回工具列表。</div>
-</div>
+<section class="card notfound-card">
+    <h1 style="font-size:1.4rem;font-weight:800;margin-block-end:0.65rem">🔁 正在跳转到工具评测详情页…</h1>
+    <p style="color:var(--ink-secondary);margin-block-end:1.25rem">AI 工具详情已升级为独立静态页面，加载更快且支持直达对比。</p>
+    <a href="{{ relURL "/tools/" }}" class="btn btn-primary btn-sm">前往 AI 工具导航 →</a>
+</section>
 
 <script>
-// 这里只为按 id 查出工具并跳转，没必要把整个工具库内嵌进页面
-const params = new URLSearchParams(location.search);
-const id = params.get('id');
-if (id) {
+// 按 id 异步查询 tools-full.json 并跳转，严禁内嵌全量工具数据
+(function () {
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+    if (!id) return;
     fetch('{{ "tools-full.json" | relURL }}')
         .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(tools => {
@@ -24,6 +29,6 @@ if (id) {
             }
         })
         .catch(err => console.warn('工具数据加载失败:', err));
-}
+})();
 </script>
 {{ end }}

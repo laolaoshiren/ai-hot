@@ -1,181 +1,246 @@
 {{ define "main" }}
-<div style="margin-bottom:20px">
-    <a href="{{ relURL "/" }}" style="color:var(--text2);font-size:13px">← 返回热榜</a>
-</div>
+<nav class="breadcrumb" aria-label="面包屑导航">
+    <a href="{{ relURL "/" }}">首页</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">AI 工具对比</span>
+</nav>
 
-<div class="card" style="border-left:3px solid var(--accent)">
-    <div class="card-title">⚔️ AI 工具对比</div>
-    <div style="font-size:14px;color:var(--text2);margin-bottom:16px">选择 2-4 个工具进行并排对比</div>
+<header class="page-hero">
+    <div class="page-hero-top">
+        <h1>⚔️ AI 工具并排对比</h1>
+        <button type="button" id="shareCompareBtn" class="btn btn-sm hidden">🔗 复制当前对比链接</button>
+    </div>
+    <p class="page-hero-desc">任选 2–4 款 AI 工具并排比较价格、免费额度、优缺点与适用人群，支持一键生成可分享的对比链接。</p>
+</header>
 
-    <!-- 工具选择器 -->
-    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px" id="selectors">
-        <div class="compare-slot" data-slot="0">
-            <input type="text" class="search-box compare-input" placeholder="🔍 选择第1个工具..." data-slot="0" style="font-size:13px;padding:10px 12px">
-            <div class="compare-dropdown" data-slot="0"></div>
-        </div>
-        <div class="compare-slot" data-slot="1">
-            <input type="text" class="search-box compare-input" placeholder="🔍 选择第2个工具..." data-slot="1" style="font-size:13px;padding:10px 12px">
-            <div class="compare-dropdown" data-slot="1"></div>
+<section class="card stack-md" style="margin-block-end:1.25rem">
+    <div id="selectors" class="compare-slots"></div>
+
+    <div class="flex-wrap-gap">
+        <button type="button" id="addSlotBtn" class="btn btn-sm">+ 添加对比工具</button>
+        <button type="button" id="clearCompareBtn" class="btn btn-sm btn-ghost">清空重置</button>
+        <span id="compareCopyStatus" class="visually-hidden" aria-live="polite"></span>
+    </div>
+
+    <div style="padding-block-start:0.85rem;border-block-start:1px solid var(--border-subtle)">
+        <div style="font-size:0.82rem;color:var(--ink-muted);margin-block-end:0.55rem">🔥 热门组合一键对比</div>
+        <div class="chip-group">
+            <button type="button" class="chip" data-preset="cursor,claude-code,github-copilot">Cursor vs Claude Code vs Copilot</button>
+            <button type="button" class="chip" data-preset="deepseek,chatgpt,claude">DeepSeek vs ChatGPT vs Claude</button>
+            <button type="button" class="chip" data-preset="midjourney,flux,stable-diffusion">Midjourney vs FLUX vs SD</button>
+            <button type="button" class="chip" data-preset="dify,coze">Dify vs Coze</button>
+            <button type="button" class="chip" data-preset="suno,udio">Suno vs Udio</button>
         </div>
     </div>
-    <button onclick="addSlot()" id="addSlotBtn" style="padding:8px 16px;background:var(--bg3);border:1px dashed var(--border);border-radius:6px;color:var(--text3);cursor:pointer;font-size:13px">+ 添加第3个</button>
+</section>
 
-    <!-- 热门对比 -->
-    <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
-        <div style="font-size:13px;color:var(--text3);margin-bottom:8px">🔥 热门对比</div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px">
-            <button onclick="loadPreset('cursor','github-copilot','claude-code')" style="padding:6px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;font-size:12px;color:var(--text2);cursor:pointer">Cursor vs Copilot vs Claude Code</button>
-            <button onclick="loadPreset('chatgpt','claude','deepseek')" style="padding:6px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;font-size:12px;color:var(--text2);cursor:pointer">ChatGPT vs Claude vs DeepSeek</button>
-            <button onclick="loadPreset('midjourney','flux','stable-diffusion')" style="padding:6px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;font-size:12px;color:var(--text2);cursor:pointer">Midjourney vs FLUX vs SD</button>
-            <button onclick="loadPreset('suno','udio')" style="padding:6px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;font-size:12px;color:var(--text2);cursor:pointer">Suno vs Udio</button>
-        </div>
-    </div>
-</div>
-
-<!-- 对比结果 -->
-<div id="compareResult" style="display:none"></div>
-
-<style>
-.compare-slot { position:relative; flex:1; min-width:200px; }
-.compare-dropdown { display:none; position:absolute; top:100%; left:0; right:0; background:var(--bg2); border:1px solid var(--border); border-radius:8px; max-height:200px; overflow-y:auto; z-index:200; margin-top:4px; }
-.compare-dropdown.show { display:block; }
-.compare-dropdown-item { padding:10px 12px; cursor:pointer; font-size:13px; border-bottom:1px solid var(--border); }
-.compare-dropdown-item:hover { background:var(--bg3); }
-.compare-dropdown-item:last-child { border-bottom:none; }
-.compare-table { width:100%; border-collapse:collapse; }
-.compare-table th, .compare-table td { padding:12px 16px; text-align:left; border-bottom:1px solid var(--border); font-size:13px; vertical-align:top; }
-.compare-table th { color:var(--text3); font-weight:500; width:100px; background:var(--bg3); }
-.compare-table td { color:var(--text2); }
-.compare-table tr:last-child th, .compare-table tr:last-child td { border-bottom:none; }
-</style>
+<section id="compareResult" class="hidden" aria-live="polite"></section>
 
 <script>
-// 工具完整数据异步加载：内嵌进 HTML 会随工具数量增长把页面撑大
-let allTools = [];
-const toolsReady = fetch('{{ "tools-full.json" | relURL }}')
-    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(list => { allTools = list || []; return allTools; })
-    .catch(err => { console.warn('工具数据加载失败:', err); return allTools; });
-let selected = [null, null];
-let slotCount = 2;
+(function () {
+    // 工具完整数据异步加载（严禁将全量 tools 内嵌进 HTML）
+    let allTools = [];
+    const toolsReady = fetch('{{ "tools-full.json" | relURL }}')
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(list => { allTools = Array.isArray(list) ? list : []; return allTools; })
+        .catch(err => { console.warn('工具数据加载失败:', err); return allTools; });
 
-function addSlot() {
-    if (slotCount >= 4) return;
-    const container = document.getElementById('selectors');
-    const slot = document.createElement('div');
-    slot.className = 'compare-slot';
-    slot.dataset.slot = slotCount;
-    slot.innerHTML = '<input type="text" class="search-box compare-input" placeholder="🔍 选择第' + (slotCount+1) + '个工具..." data-slot="' + slotCount + '" style="font-size:13px;padding:10px 12px">'
-        + '<div class="compare-dropdown" data-slot="' + slotCount + '"></div>';
-    container.appendChild(slot);
-    selected.push(null);
-    slotCount++;
-    bindInputs();
-    if (slotCount >= 4) document.getElementById('addSlotBtn').style.display = 'none';
-}
+    const selectorsEl = document.getElementById('selectors');
+    const addSlotBtn = document.getElementById('addSlotBtn');
+    const clearBtn = document.getElementById('clearCompareBtn');
+    const shareBtn = document.getElementById('shareCompareBtn');
+    const copyStatus = document.getElementById('compareCopyStatus');
+    const resultEl = document.getElementById('compareResult');
 
-function bindInputs() {
-    document.querySelectorAll('.compare-input').forEach(input => {
-        input.oninput = function() { showDropdown(parseInt(this.dataset.slot), this.value); };
-        input.onfocus = function() { if (this.value) showDropdown(parseInt(this.dataset.slot), this.value); };
+    let selected = [null, null];
+
+    function esc(v) {
+        return window.AIHot ? window.AIHot.esc(v) : String(v == null ? '' : v);
+    }
+
+    function syncUrl() {
+        const ids = selected.filter(Boolean).map(t => t.id);
+        const params = new URLSearchParams();
+        if (ids.length) params.set('tools', ids.join(','));
+        const qs = params.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+        shareBtn.classList.toggle('hidden', ids.length < 2);
+    }
+
+    function renderSlots() {
+        selectorsEl.innerHTML = selected.map((tool, i) => {
+            const val = tool ? esc(tool.name) : '';
+            return '<div class="compare-slot" data-slot="' + i + '">'
+                + '<label for="compareInput-' + i + '" class="visually-hidden">选择第 ' + (i + 1) + ' 个对比工具</label>'
+                + '<div class="compare-slot-head">'
+                + '<input id="compareInput-' + i + '" type="search" class="field-input compare-input" data-slot="' + i + '" placeholder="选择第 ' + (i + 1) + ' 个工具…" value="' + val + '" autocomplete="off">'
+                + (selected.length > 2 ? '<button type="button" class="icon-btn" data-remove-slot="' + i + '" aria-label="移除第 ' + (i + 1) + ' 个对比位">✕</button>' : '')
+                + '</div>'
+                + '<div class="compare-dropdown" data-dropdown="' + i + '"></div>'
+                + '</div>';
+        }).join('');
+        addSlotBtn.classList.toggle('hidden', selected.length >= 4);
+    }
+
+    async function showDropdown(slotIdx, query) {
+        const dd = selectorsEl.querySelector('[data-dropdown="' + slotIdx + '"]');
+        if (!dd) return;
+        await toolsReady;
+        const q = (query || '').trim().toLowerCase();
+        const matches = (q
+            ? allTools.filter(t => [t.name, t.id, t.description, t.category].concat(t.tags || []).join(' ').toLowerCase().includes(q))
+            : allTools.filter(t => t.trending || t.featured)
+        ).slice(0, 10);
+
+        if (!matches.length) {
+            dd.classList.remove('is-open');
+            return;
+        }
+        dd.innerHTML = matches.map(t =>
+            '<button type="button" class="compare-dropdown-btn" data-pick-slot="' + slotIdx + '" data-pick-id="' + esc(t.id) + '">'
+            + '<strong>' + esc(t.name) + '</strong>'
+            + '<span style="font-size:0.75rem;color:var(--ink-muted)">' + esc(t.category || '') + '</span>'
+            + '</button>'
+        ).join('');
+        dd.classList.add('is-open');
+    }
+
+    function closeAllDropdowns() {
+        selectorsEl.querySelectorAll('.compare-dropdown').forEach(d => d.classList.remove('is-open'));
+    }
+
+    function renderTable() {
+        const tools = selected.filter(Boolean);
+        syncUrl();
+        if (tools.length < 2) {
+            resultEl.classList.add('hidden');
+            resultEl.innerHTML = '';
+            return;
+        }
+
+        const pillList = (arr, cls) => (arr && arr.length)
+            ? '<div class="entity-tags">' + arr.map(v => '<span class="pill ' + cls + '">' + esc(v) + '</span>').join('') + '</div>'
+            : '—';
+
+        const rows = [
+            { label: '💰 价格', render: t => '<strong style="color:var(--brand)">' + esc(t.pricing || '—') + '</strong>' },
+            { label: '🎁 免费额度', render: t => t.free_quota ? '<span class="pill pill-success">' + esc(t.free_quota) + '</span>' : '—' },
+            { label: '📂 分类', render: t => esc(t.category || '—') },
+            { label: '⭐ GitHub Stars', render: t => t.stars ? ('★ ' + (window.AIHot ? window.AIHot.formatStars(t.stars) : t.stars)) : '—' },
+            { label: '📝 一句话定位', render: t => esc(t.description || '—') },
+            { label: '✅ 核心优势', render: t => pillList(t.pros, 'pill-success') },
+            { label: '⚠️ 注意事项', render: t => pillList(t.cons, 'pill-danger') },
+            { label: '👥 适用人群', render: t => pillList(t.best_for, 'pill-purple') },
+            { label: '💡 适用场景', render: t => esc(t.use_cases || '—') },
+            { label: '🔗 快速直达', render: t => '<div class="flex-wrap-gap"><a href="{{ relURL "/tools/" }}' + encodeURIComponent(t.id) + '/" class="btn btn-sm">完整评测</a>' + (t.url ? '<a href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">官网 ↗</a>' : '') + '</div>' }
+        ];
+
+        let html = '<div class="card" style="padding:0;overflow:hidden"><div style="overflow-x:auto"><table class="compare-table">'
+            + '<caption class="visually-hidden">AI 工具参数并排对比表</caption>'
+            + '<thead><tr><th scope="col">对比维度</th>'
+            + tools.map(t => '<th scope="col"><a href="{{ relURL "/tools/" }}' + encodeURIComponent(t.id) + '/">' + esc(t.name) + '</a>' + (t.trending ? ' <span class="pill pill-brand">热门</span>' : '') + '</th>').join('')
+            + '</tr></thead><tbody>';
+
+        rows.forEach(row => {
+            html += '<tr><th scope="row">' + row.label + '</th>'
+                + tools.map(t => '<td>' + row.render(t) + '</td>').join('')
+                + '</tr>';
+        });
+
+        html += '</tbody></table></div></div>';
+        resultEl.innerHTML = html;
+        resultEl.classList.remove('hidden');
+    }
+
+    async function loadIds(ids) {
+        await toolsReady;
+        const clean = ids.filter(Boolean).slice(0, 4);
+        const count = Math.max(2, clean.length);
+        selected = new Array(count).fill(null);
+        clean.forEach((id, i) => {
+            const match = allTools.find(t => t.id === id || (t.name || '').toLowerCase() === id.toLowerCase());
+            if (match) selected[i] = match;
+        });
+        renderSlots();
+        renderTable();
+    }
+
+    selectorsEl.addEventListener('input', e => {
+        const inp = e.target.closest('.compare-input');
+        if (!inp) return;
+        const idx = parseInt(inp.dataset.slot, 10);
+        if (!inp.value.trim()) {
+            selected[idx] = null;
+            renderTable();
+        }
+        showDropdown(idx, inp.value);
     });
-    document.addEventListener('click', function(e) {
-        if (!e.target.closest('.compare-slot')) {
-            document.querySelectorAll('.compare-dropdown').forEach(d => d.classList.remove('show'));
+
+    selectorsEl.addEventListener('focusin', e => {
+        const inp = e.target.closest('.compare-input');
+        if (inp) showDropdown(parseInt(inp.dataset.slot, 10), inp.value);
+    });
+
+    selectorsEl.addEventListener('click', e => {
+        const pick = e.target.closest('[data-pick-id]');
+        if (pick) {
+            const slotIdx = parseInt(pick.dataset.pickSlot, 10);
+            const id = pick.dataset.pickId;
+            const found = allTools.find(t => t.id === id);
+            if (found) {
+                selected[slotIdx] = found;
+                renderSlots();
+                renderTable();
+            }
+            closeAllDropdowns();
+            return;
+        }
+        const rem = e.target.closest('[data-remove-slot]');
+        if (rem && selected.length > 2) {
+            selected.splice(parseInt(rem.dataset.removeSlot, 10), 1);
+            renderSlots();
+            renderTable();
         }
     });
-}
 
-async function showDropdown(slot, query) {
-    const dropdown = document.querySelector('.compare-dropdown[data-slot="' + slot + '"]');
-    if (!query || query.length < 1) { dropdown.classList.remove('show'); return; }
-    await toolsReady;
-    const q = query.toLowerCase();
-    const matches = allTools.filter(t => {
-        const text = [t.name, t.description, t.category, ...(t.tags||[])].join(' ').toLowerCase();
-        return text.includes(q);
-    }).slice(0, 8);
-
-    if (matches.length === 0) { dropdown.classList.remove('show'); return; }
-    dropdown.innerHTML = matches.map(t => '<div class="compare-dropdown-item" onclick="selectTool(' + slot + ',\'' + t.id + '\')">' + t.name + ' <span style="color:var(--text3);font-size:11px">' + (t.category||'') + ' · ' + (t.pricing||'') + '</span></div>').join('');
-    dropdown.classList.add('show');
-}
-
-async function selectTool(slot, id) {
-    await toolsReady;
-    const tool = allTools.find(t => t.id === id);
-    if (!tool) return;
-    selected[slot] = tool;
-    const input = document.querySelector('.compare-input[data-slot="' + slot + '"]');
-    input.value = tool.name;
-    document.querySelector('.compare-dropdown[data-slot="' + slot + '"]').classList.remove('show');
-    renderCompare();
-}
-
-function loadPreset(...ids) {
-    // 重置
-    while (slotCount > 2) {
-        document.querySelector('.compare-slot[data-slot="' + (slotCount-1) + '"]').remove();
-        slotCount--;
-    }
-    selected = [null, null];
-    document.getElementById('addSlotBtn').style.display = '';
-
-    // 添加需要的槽位
-    while (slotCount < ids.length) addSlot();
-
-    // 填充
-    ids.forEach((id, i) => selectTool(i, id));
-}
-
-function renderCompare() {
-    const tools = selected.filter(Boolean);
-    if (tools.length < 2) {
-        document.getElementById('compareResult').style.display = 'none';
-        return;
-    }
-
-    const rows = [
-        { label: '💰 价格', key: 'pricing' },
-        { label: '🎁 免费额度', key: 'free_quota' },
-        { label: '📂 分类', key: 'category' },
-        { label: '📝 简介', key: 'description' },
-        { label: '✅ 优点', key: 'pros', format: v => (v||[]).map(p => '<span style="display:inline-block;padding:2px 8px;background:rgba(34,197,94,0.1);border-radius:8px;font-size:11px;color:var(--green);margin:2px">' + p + '</span>').join(' ') || '—' },
-        { label: '❌ 缺点', key: 'cons', format: v => (v||[]).map(c => '<span style="display:inline-block;padding:2px 8px;background:rgba(239,68,68,0.1);border-radius:8px;font-size:11px;color:var(--red);margin:2px">' + c + '</span>').join(' ') || '—' },
-        { label: '👥 适用人群', key: 'best_for', format: v => (v||[]).map(b => '<span style="display:inline-block;padding:2px 8px;background:rgba(168,85,247,0.1);border-radius:8px;font-size:11px;color:var(--purple);margin:2px">' + b + '</span>').join(' ') || '—' },
-        { label: '💡 适用场景', key: 'use_cases' },
-        { label: '🏷️ 标签', key: 'tags', format: v => (v||[]).map(t => '<span class="tag">' + t + '</span>').join(' ') },
-        { label: '🔗 官网', key: 'url', format: (v, t) => v ? '<a href="' + v + '" target="_blank" style="color:var(--accent)">' + t.name + ' →</a>' : '' },
-    ];
-
-    let html = '<div class="card" style="overflow-x:auto"><table class="compare-table">';
-    html += '<tr><th></th>' + tools.map(t => '<td style="font-size:16px;font-weight:700;color:var(--text)">' + t.name + (t.trending ? ' 🔥' : '') + '</td>').join('') + '</tr>';
-    rows.forEach(row => {
-        html += '<tr><th>' + row.label + '</th>';
-        tools.forEach(t => {
-            const val = row.format ? row.format(t[row.key], t) : (t[row.key] || '—');
-            html += '<td>' + val + '</td>';
-        });
-        html += '</tr>';
+    document.addEventListener('click', e => {
+        if (!e.target.closest('.compare-slot')) closeAllDropdowns();
     });
-    html += '</table></div>';
 
-    document.getElementById('compareResult').innerHTML = html;
-    document.getElementById('compareResult').style.display = '';
-}
+    addSlotBtn.addEventListener('click', () => {
+        if (selected.length >= 4) return;
+        selected.push(null);
+        renderSlots();
+    });
 
-// URL参数 ?a=cursor&b=copilot（等工具数据就绪后再回填）
-(async function initFromUrl() {
-    const params = new URLSearchParams(location.search);
-    const a = params.get('a'), b = params.get('b'), c = params.get('c'), d = params.get('d');
-    if (!a && !b && !c && !d) return;
-    await toolsReady;
-    if (a) await selectTool(0, a);
-    if (b) await selectTool(1, b);
-    if (c) { addSlot(); await selectTool(2, c); }
-    if (d) { addSlot(); await selectTool(3, d); }
+    clearBtn.addEventListener('click', () => {
+        selected = [null, null];
+        renderSlots();
+        renderTable();
+    });
+
+    shareBtn.addEventListener('click', () => {
+        if (window.AIHot) window.AIHot.copyText(window.location.href, shareBtn, copyStatus);
+    });
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            loadIds((btn.dataset.preset || '').split(','));
+        });
+    });
+
+    (async function initFromUrl() {
+        renderSlots();
+        const params = new URLSearchParams(location.search);
+        const toolsParam = params.get('tools');
+        let ids = [];
+        if (toolsParam) {
+            ids = toolsParam.split(',').map(s => s.trim()).filter(Boolean);
+        } else {
+            ['a', 'b', 'c', 'd'].forEach(k => { if (params.get(k)) ids.push(params.get(k)); });
+        }
+        if (ids.length) await loadIds(ids);
+    })();
 })();
-
-bindInputs();
 </script>
 {{ end }}

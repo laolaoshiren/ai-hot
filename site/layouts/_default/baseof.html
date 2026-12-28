@@ -1,325 +1,158 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN"
+      data-base-url="{{ relURL "/" }}"
+      data-search-index-url="{{ "search-index.json" | relURL }}"
+      data-search-page-url="{{ relURL "/search/" }}"
+      data-tools-base-url="{{ relURL "/tools/" }}"
+      data-news-base-url="{{ relURL "/news/" }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>try{var s=localStorage.getItem('color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}</script>
     {{ partial "seo.html" . }}
     {{ partial "analytics.html" . }}
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <link rel="apple-touch-icon" href="/favicon.png">
-    <style>
-        :root {
-            --bg: #0d1117; --bg2: #161b22; --bg3: #21262d;
-            --text: #e6edf3; --text2: #8b949e; --text3: #484f58;
-            --accent: #ff6b35; --accent2: #f78166; --blue: #58a6ff;
-            --green: #3fb950; --red: #f85149; --yellow: #d29922;
-            --border: #30363d; --radius: 8px;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
-            background: var(--bg); color: var(--text); line-height: 1.6;
-        }
-        a { color: var(--blue); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-
-        /* Header */
-        header {
-            background: var(--bg2); border-bottom: 2px solid var(--border);
-            position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-        }
-        .header-inner {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 24px 0;
-        }
-        .logo { font-size: 24px; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 10px; }
-        .logo img { width: 36px; height: 36px; border-radius: 8px; }
-        .logo span { color: var(--text); font-weight: 400; font-size: 14px; margin-left: 8px; }
-        nav { display: flex; gap: 24px; }
-        nav a { color: var(--text2); font-size: 16px; font-weight: 500; }
-        nav a:hover { color: var(--text); text-decoration: none; }
-        .streak { color: var(--accent); font-size: 13px; }
-
-        /* Main */
-        main.container { padding: 24px 0; margin-top: 32px; }
-        .grid { display: grid; grid-template-columns: 1fr 340px; gap: 24px; }
-        @media (max-width: 768px) { 
-            .grid { grid-template-columns: 1fr; }
-            .tools-grid { grid-template-columns: 1fr; }
-            .header-inner { flex-direction: column; gap: 12px; }
-            nav { flex-wrap: wrap; justify-content: center; }
-            .logo { font-size: 20px; }
-            .card { padding: 16px; }
-            .container { padding: 0 12px; }
-        }
-        
-        @media (min-width: 769px) and (max-width: 1024px) {
-            .tools-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        /* Cards */
-        .card {
-            background: var(--bg2); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 20px; margin-bottom: 20px;
-        }
-        .card-title {
-            font-size: 16px; font-weight: 700; margin-bottom: 16px;
-            display: flex; align-items: center; gap: 8px;
-        }
-
-        /* Hot list */
-        .hot-item {
-            display: flex; align-items: flex-start; gap: 12px;
-            padding: 12px 0; border-bottom: 1px solid var(--border);
-        }
-        .hot-item:last-child { border-bottom: none; }
-
-        /* Tools Grid */
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 16px;
-        }
-        .tool-card {
-            background: var(--bg3);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 16px;
-            transition: all 0.2s ease;
-        }
-        .tool-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.1);
-        }
-        .tool-card .tool-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 10px;
-        }
-        .tool-card .tool-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--bg);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            flex-shrink: 0;
-        }
-        .tool-card .tool-name {
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--blue);
-            word-break: break-word;
-            overflow: hidden;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-        }
-        .tool-card .tool-desc {
-            font-size: 13px;
-            color: var(--text2);
-            margin-bottom: 12px;
-            line-height: 1.5;
-        }
-        .tool-card .tool-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .tool-card .tool-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px;
-        }
-        .tool-card .tool-tag {
-            font-size: 11px;
-            padding: 2px 8px;
-            border-radius: 10px;
-            background: var(--bg);
-            color: var(--text2);
-        }
-        .tool-card .tool-tag.hot {
-            background: rgba(255,107,53,0.15);
-            color: var(--accent);
-        }
-        .tool-card .tool-tag.free {
-            background: rgba(63,185,80,0.15);
-            color: var(--green);
-        }
-        .tool-card .tool-price {
-            font-size: 12px;
-            color: var(--accent);
-            font-weight: 500;
-        }
-        .hot-rank {
-            width: 28px; height: 28px; border-radius: 6px;
-            display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 13px; flex-shrink: 0;
-        }
-        .hot-rank.top3 { background: var(--accent); color: #fff; }
-        .hot-rank.normal { background: var(--bg3); color: var(--text2); }
-        .hot-content { flex: 1; min-width: 0; }
-        .hot-title { font-size: 14px; font-weight: 500; }
-        .hot-meta { font-size: 12px; color: var(--text3); margin-top: 4px; }
-        .hot-badge {
-            font-size: 11px; padding: 2px 6px; border-radius: 4px;
-            background: var(--bg3); color: var(--text2); margin-left: 6px;
-        }
-        .hot-badge.fire { background: rgba(255,107,53,0.2); color: var(--accent); }
-
-        /* Spotlight */
-        .spotlight {
-            background: linear-gradient(135deg, var(--bg2), var(--bg3));
-            border: 1px solid var(--accent); border-radius: var(--radius);
-            padding: 24px; margin-bottom: 20px;
-        }
-        .spotlight-name { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
-        .spotlight-desc { color: var(--text2); font-size: 14px; }
-        .spotlight-btn {
-            display: inline-block; margin-top: 12px;
-            padding: 8px 20px; background: var(--accent); color: #fff;
-            border-radius: 6px; font-size: 14px; font-weight: 600;
-        }
-
-        /* Trending */
-        .trend-item {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 10px 0; border-bottom: 1px solid var(--border);
-            font-size: 13px;
-        }
-        .trend-item:last-child { border-bottom: none; }
-        .trend-up { color: var(--green); font-weight: 600; }
-
-        /* Tags */
-        .tag {
-            display: inline-block; padding: 3px 10px; border-radius: 12px;
-            font-size: 12px; background: var(--bg3); color: var(--text2);
-            margin: 2px 4px 2px 0;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center; padding: 40px 0; color: var(--text3);
-            font-size: 13px; border-top: 1px solid var(--border);
-        }
-        .footer-links {
-            margin-top: 10px;
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .footer-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            background: var(--bg2);
-            color: var(--text2);
-            text-decoration: none;
-            transition: all .2s ease;
-        }
-        .footer-link:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-            background: rgba(0, 102, 255, 0.06);
-        }
-        .footer-link-label {
-            color: var(--text3);
-        }
-
-        /* Random button */
-        .random-btn {
-            display: block; width: 100%; padding: 12px;
-            background: var(--bg3); border: 1px dashed var(--border);
-            border-radius: var(--radius); color: var(--text2);
-            font-size: 14px; cursor: pointer; text-align: center;
-        }
-        .random-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-        /* Search */
-        .search-box {
-            width: 100%; padding: 10px 14px; border-radius: var(--radius);
-            border: 1px solid var(--border); background: var(--bg);
-            color: var(--text); font-size: 14px; outline: none;
-        }
-        .search-box:focus { border-color: var(--accent); }
-        
-        /* 分类导航 */
-        .category-tag:hover {
-            background: var(--accent) !important;
-            color: #fff !important;
-            border-color: var(--accent) !important;
-        }
-        .category-tag:active {
-            transform: scale(0.95);
-        }
-        
-        /* 平滑滚动 */
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 100px;
-        }
-    </style>
+    <link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">
+    <link rel="apple-touch-icon" href="{{ "favicon.png" | relURL }}">
+    <link rel="stylesheet" href="{{ "css/app.css" | relURL }}?v=20261229">
 </head>
 <body>
-    <header>
+    <a href="#main-content" class="skip-link visually-hidden">跳到主要内容</a>
+
+    <header class="site-header">
         <div class="container header-inner">
-            <div>
-                <div class="logo"><img src="/logos/logo.png" alt="AI热榜"> AI热榜 <span>每6小时更新</span></div>
-            </div>
-            <nav>
-                {{ range .Site.Menus.main }}
-                <a href="{{ .URL }}">{{ .Name }}</a>
-                {{ end }}
+            <a class="brand-logo" href="{{ relURL "/" }}">
+                <img src="{{ "logos/logo.png" | relURL }}" alt="" width="32" height="32">
+                <span class="brand-title">AI热榜</span>
+                <span class="brand-badge"><span class="live-dot" aria-hidden="true"></span>6h更新</span>
+            </a>
+
+            <nav class="site-nav" aria-label="主导航">
+                <button class="menu-button"
+                        type="button"
+                        popovertarget="site-menu"
+                        popovertargetaction="toggle"
+                        aria-controls="site-menu"
+                        aria-label="打开导航菜单">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    <span>导航</span>
+                </button>
+                <ul id="site-menu" class="site-menu" popover="auto">
+                    {{ $currentRel := .RelPermalink }}
+                    {{ range .Site.Menus.main }}
+                    {{ $menuRel := .URL | relURL }}
+                    {{ $isCurrent := or (eq $currentRel $menuRel) (and (ne $menuRel (relURL "/")) (hasPrefix $currentRel $menuRel)) }}
+                    <li>
+                        <a href="{{ $menuRel }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ .Name }}</a>
+                    </li>
+                    {{ end }}
+                </ul>
             </nav>
-            <div class="streak" id="streak"></div>
+
+            <div class="header-actions">
+                <button type="button"
+                        class="cmd-trigger"
+                        id="cmdOpenBtn"
+                        data-open-cmd
+                        aria-haspopup="dialog"
+                        aria-label="打开全站快速搜索 (Ctrl+K)">
+                    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <span class="cmd-trigger-label">快速搜索</span>
+                    <kbd>Ctrl K</kbd>
+                </button>
+
+                <button type="button" class="icon-btn theme-toggle" id="themeToggle">
+                    <svg class="icon-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    <span class="visually-hidden label-to-light">切换到浅色主题</span>
+                    <svg class="icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <span class="visually-hidden label-to-dark">切换到深色主题</span>
+                </button>
+            </div>
         </div>
     </header>
 
-    <main class="container">
+    <main id="main-content" class="container site-main" tabindex="-1">
         {{ block "main" . }}{{ end }}
     </main>
 
-    <footer>
+    <footer class="site-footer">
         <div class="container">
-            <p>🔥 AI热榜 — 每6小时自动更新的中文AI导航站</p>
-            <div class="footer-links">
-                <span class="footer-link-label">友情链接</span>
-                <a class="footer-link" href="https://claude-skills.bt199.com/" target="_blank" rel="noopener noreferrer">🧠 Claude Code Skills 中文站</a>
+            <div class="footer-grid">
+                <div>
+                    <a class="brand-logo" href="{{ relURL "/" }}">
+                        <img src="{{ "logos/logo.png" | relURL }}" alt="" width="28" height="28" loading="lazy">
+                        <span class="brand-title">AI热榜</span>
+                    </a>
+                    <p class="footer-brand-desc">
+                        每 6 小时自动更新的中文 AI 实时雷达与工具导航，覆盖前沿大模型、高口碑 AI 工具、开源 Agent、API 提供商与行业头条。
+                    </p>
+                </div>
+
+                <div>
+                    <h2 class="footer-heading">内容频道</h2>
+                    <ul class="footer-list">
+                        <li><a href="{{ relURL "/models/" }}">🧠 AI 模型精选榜</a></li>
+                        <li><a href="{{ relURL "/tools/" }}">🛠️ AI 工具导航</a></li>
+                        <li><a href="{{ relURL "/agents/" }}">🤖 AI Agent 导航</a></li>
+                        <li><a href="{{ relURL "/providers/" }}">🏢 API 提供商</a></li>
+                        <li><a href="{{ relURL "/news/" }}">📰 AI 行业快讯</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="footer-heading">实用工具与开放接口</h2>
+                    <ul class="footer-list">
+                        <li><a href="{{ relURL "/compare/" }}">⚔️ AI 工具并排对比</a></li>
+                        <li><a href="{{ relURL "/search/" }}">🔍 全站即时搜索</a></li>
+                        <li><a href="{{ "llms.txt" | relURL }}">🤖 llms.txt（AI 索引）</a></li>
+                        <li><a href="{{ "index.xml" | relURL }}">📡 RSS 订阅源</a></li>
+                        <li><a href="https://github.com/laolaoshiren/ai-hot" target="_blank" rel="noopener noreferrer">💻 GitHub 开源仓库 ↗</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="footer-heading">友情链接</h2>
+                    <ul class="footer-list">
+                        <li>
+                            <a href="https://claude-skills.bt199.com/" target="_blank" rel="noopener noreferrer">🧠 Claude Code Skills 中文站 ↗</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>🔥 AI热榜 · 08:00 / 14:00 / 20:00 / 02:00 自动更新</span>
+                {{ with hugo.Data.meta.last_update }}
+                <span class="tabular">最近同步：<time datetime="{{ replace . " " "T" }}+08:00">{{ . }}</time></span>
+                {{ end }}
             </div>
         </div>
     </footer>
 
-    <script>
-    // 连续访问天数
-    (function(){
-        const key = 'aihot_streak';
-        const today = new Date().toISOString().slice(0,10);
-        let data = JSON.parse(localStorage.getItem(key) || '{"streak":0,"last":""}');
-        if(data.last === today) {
-            // 同一天
-        } else {
-            const yesterday = new Date(Date.now()-86400000).toISOString().slice(0,10);
-            if(data.last === yesterday) { data.streak++; }
-            else { data.streak = 1; }
-            data.last = today;
-            localStorage.setItem(key, JSON.stringify(data));
-        }
-        if(data.streak > 0) {
-            document.getElementById('streak').textContent = '🔥 连续访问 ' + data.streak + ' 天';
-        }
-    })();
-    </script>
+    <!-- Global Command Palette (Native <dialog>, Cmd/Ctrl+K) -->
+    <dialog id="cmdDialog" class="cmd-dialog" closedby="any" aria-labelledby="cmdDialogTitle">
+        <h2 id="cmdDialogTitle" class="visually-hidden">全站快速搜索</h2>
+        <div class="cmd-head">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-muted);flex-shrink:0"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label for="cmdInput" class="visually-hidden">搜索 AI 工具、模型、Agent、提供商或新闻</label>
+            <input id="cmdInput" class="cmd-input" type="text" inputmode="search" placeholder="搜索 AI 工具、前沿模型、Agent、API 提供商或新闻…" autocomplete="off" autofocus>
+            <button type="button" id="cmdCloseBtn" class="btn btn-sm btn-ghost" aria-label="关闭快速搜索">ESC</button>
+        </div>
+        <div class="cmd-tabs" role="tablist" aria-label="按类型筛选搜索结果">
+            <button type="button" class="cmd-tab" role="tab" aria-selected="true" data-cmd-type="all">全部</button>
+            <button type="button" class="cmd-tab" role="tab" aria-selected="false" data-cmd-type="tool">工具</button>
+            <button type="button" class="cmd-tab" role="tab" aria-selected="false" data-cmd-type="model">模型</button>
+            <button type="button" class="cmd-tab" role="tab" aria-selected="false" data-cmd-type="agent">Agent</button>
+            <button type="button" class="cmd-tab" role="tab" aria-selected="false" data-cmd-type="provider">提供商</button>
+            <button type="button" class="cmd-tab" role="tab" aria-selected="false" data-cmd-type="news">新闻</button>
+        </div>
+        <div id="cmdBody" class="cmd-body" aria-live="polite"></div>
+        <div class="cmd-foot">
+            <span><kbd>↑</kbd> <kbd>↓</kbd> 选择 · <kbd>Enter</kbd> 打开 · <kbd>Esc</kbd> 关闭</span>
+            <a id="cmdFullSearchLink" href="{{ relURL "/search/" }}">前往高级搜索 →</a>
+        </div>
+    </dialog>
+
+    <script src="{{ "js/app.js" | relURL }}?v=20261229" defer fetchpriority="high"></script>
 </body>
 </html>
