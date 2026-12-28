@@ -10,58 +10,62 @@
 {{ $daily := hugo.Data.daily }}
 {{ $rising := hugo.Data.rising }}
 {{ $seo := hugo.Data.seo }}
+{{ $usdCny := 7.25 }}
+{{ if and $curated $curated.usd_cny }}{{ $usdCny = float $curated.usd_cny }}{{ end }}
+{{ $trackedModels := 0 }}
+{{ if $curated }}{{ $trackedModels = or $curated.total_clean $curated.total 0 }}{{ end }}
 
 <!-- Hero Radar Banner -->
 <section class="hero-radar" aria-labelledby="home-hero-title">
     <div class="hero-meta-bar">
-        <span class="pill pill-brand"><span class="live-dot" aria-hidden="true"></span> 每 6 小时自动更新</span>
+        <span class="pill pill-brand"><span class="live-dot" aria-hidden="true"></span> 每 6 小时自动同步</span>
         {{ with $meta.last_update }}
-        <span class="tabular">最近同步：<time datetime="{{ replace . " " "T" }}+08:00">{{ . }}</time></span>
+        <span class="tabular">最近更新：<time datetime="{{ replace . " " "T" }}+08:00">{{ . }}</time></span>
         {{ end }}
-        <span class="tabular">已收录 {{ len $tools }} 工具 · {{ if $curated }}{{ $curated.total }}{{ else }}0{{ end }} 精选模型 · {{ len $agents }} Agent · {{ len $providers }} 提供商</span>
+        <span class="tabular">追踪 {{ $trackedModels }} 模型{{ if and $curated $curated.new_30d_count }}（近30天上新 {{ $curated.new_30d_count }}）{{ end }} · {{ len $tools }} 工具 · {{ len $agents }} Agent · {{ len $providers }} 提供商</span>
     </div>
 
-    <h1 id="home-hero-title" class="hero-title">中文 AI 实时热榜与精选导航</h1>
-    <p class="hero-subtitle">持续追踪前沿大模型、高口碑 AI 工具、开源 Agent 与行业头条——省去信息焦虑，30 秒锁定当下最值得试的 AI 动态与产品。</p>
+    <h1 id="home-hero-title" class="hero-title">中文 AI 前沿模型雷达与开发者选型工作台</h1>
+    <p class="hero-subtitle">实时追踪全球大模型 API 报价（美元/人民币换算）、智能与编码基准指数、近 30 天上新动态，以及高口碑 AI 工具与精选行业头条。</p>
 
     <search class="hero-search-wrap">
         <form action="{{ relURL "/search/" }}" method="get" class="hero-search-bar" id="heroSearchForm">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-muted);flex-shrink:0"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <label for="searchInput" class="visually-hidden">搜索 AI 工具、模型、Agent、提供商或新闻</label>
-            <input type="search" name="q" id="searchInput" class="hero-search-input" placeholder="搜索 AI 工具、前沿模型、Agent、API 提供商或新闻…" autocomplete="off">
+            <label for="searchInput" class="visually-hidden">搜索 AI 模型、工具、Agent、API 提供商或新闻</label>
+            <input type="search" name="q" id="searchInput" class="hero-search-input" placeholder="搜索大模型、Model ID、AI 工具、Agent、API 提供商或新闻…" autocomplete="off">
             <button type="button" class="btn btn-sm btn-ghost hero-cmd-hint" data-open-cmd aria-label="打开快捷命令面板"><kbd>Ctrl K</kbd></button>
             <button type="submit" class="btn btn-sm btn-primary">搜索</button>
         </form>
         <div id="searchResults" class="hero-search-dropdown" aria-live="polite"></div>
     </search>
 
-    <div class="scenario-grid" aria-label="热门场景直达">
-        <a href="{{ relURL "/tools/" }}?filter=free" class="scenario-card">
-            <span class="scenario-icon" aria-hidden="true">🎁</span>
-            <span class="scenario-body">
-                <span class="scenario-title">找免费 AI 工具</span>
-                <span class="scenario-desc">带免费额度 &amp; 开源项目</span>
-            </span>
-        </a>
-        <a href="{{ relURL "/models/" }}" class="scenario-card">
-            <span class="scenario-icon" aria-hidden="true">🏆</span>
-            <span class="scenario-body">
-                <span class="scenario-title">看最强前沿模型</span>
-                <span class="scenario-desc">通用 / 编程 / 多模态精选</span>
-            </span>
-        </a>
-        <a href="{{ relURL "/agents/" }}" class="scenario-card">
+    <div class="scenario-grid" aria-label="模型选型高频场景直达">
+        <a href="{{ relURL "/models/" }}?tab=coding" class="scenario-card">
             <span class="scenario-icon" aria-hidden="true">💻</span>
             <span class="scenario-body">
-                <span class="scenario-title">找 Coding 与 Agent</span>
-                <span class="scenario-desc">按 GitHub Stars 实时排序</span>
+                <span class="scenario-title">写代码 / Agent 选模型</span>
+                <span class="scenario-desc">编码基准与极致性价比排行</span>
             </span>
         </a>
-        <a href="{{ relURL "/providers/" }}" class="scenario-card">
-            <span class="scenario-icon" aria-hidden="true">⚡</span>
+        <a href="{{ relURL "/models/" }}?tab=budget" class="scenario-card">
+            <span class="scenario-icon" aria-hidden="true">💸</span>
             <span class="scenario-body">
-                <span class="scenario-title">查 API 提供商</span>
-                <span class="scenario-desc">模型作者与聚合平台对比</span>
+                <span class="scenario-title">查 API 价格与免费主力</span>
+                <span class="scenario-desc">美元/人民币换算 &amp; 月费速算</span>
+            </span>
+        </a>
+        <a href="{{ relURL "/models/" }}?tab=cn" class="scenario-card">
+            <span class="scenario-icon" aria-hidden="true">🇨🇳</span>
+            <span class="scenario-body">
+                <span class="scenario-title">国产大模型直连对比</span>
+                <span class="scenario-desc">国产旗舰评分与低延迟渠道</span>
+            </span>
+        </a>
+        <a href="{{ relURL "/models/" }}?tab=new" class="scenario-card">
+            <span class="scenario-icon" aria-hidden="true">🆕</span>
+            <span class="scenario-body">
+                <span class="scenario-title">近 30 天上新雷达</span>
+                <span class="scenario-desc">第一时间追踪最新旗舰发布</span>
             </span>
         </a>
     </div>
@@ -70,10 +74,124 @@
 <!-- Main Asymmetric 2-Column Layout -->
 <div class="home-grid">
     <div class="home-main">
-        <!-- 🔥 今日热点 -->
-        <section class="card card-accent" aria-labelledby="section-hot">
+        <!-- 🏆 前沿模型决策速览 (Homepage Soul Lead) -->
+        {{ if and $curated $curated.items }}
+        {{ $showcase := slice }}
+        {{ $seenNames := slice }}
+        {{ range where $curated.items "category" "top" }}
+            {{ if and (lt (len $showcase) 5) (not (in $seenNames .name)) }}
+                {{ $showcase = $showcase | append . }}
+                {{ $seenNames = $seenNames | append .name }}
+            {{ end }}
+        {{ end }}
+        {{ range where $curated.items "category" "coding" }}
+            {{ if and (lt (len $showcase) 7) (not (in $seenNames .name)) }}
+                {{ $showcase = $showcase | append . }}
+                {{ $seenNames = $seenNames | append .name }}
+            {{ end }}
+        {{ end }}
+        <section class="card card-accent home-models-radar" aria-labelledby="section-models">
             <div class="card-head">
-                <h2 id="section-hot" class="card-title">🔥 今日热点 <span class="pill pill-brand">实时榜单</span></h2>
+                <h2 id="section-models" class="card-title">🏆 前沿模型决策速览 <span class="pill pill-brand tabular">{{ $trackedModels }} 款实时追踪</span></h2>
+                <div class="flex-wrap-gap">
+                    <div class="mw-seg-group mw-seg-compact" role="group" aria-label="货币单位切换">
+                        <button type="button" class="mw-seg-btn" data-currency-btn="cny" aria-pressed="true">¥ 人民币</button>
+                        <button type="button" class="mw-seg-btn" data-currency-btn="usd" aria-pressed="false">$ 美元</button>
+                    </div>
+                    <a href="{{ relURL "/models/" }}" class="card-more">完整选型台 →</a>
+                </div>
+            </div>
+            <p class="card-subtitle">精选当前综合与编程一线旗舰，实时同步上下文、智能/编码基准与每百万 Token 报价；点击一键复制 Model ID。</p>
+
+            <div class="home-model-table-wrap" tabindex="0" role="region" aria-label="前沿模型决策速览表">
+                <table class="home-model-table" data-usd-cny="{{ $usdCny }}">
+                    <thead>
+                        <tr>
+                            <th scope="col">模型 / 厂商</th>
+                            <th scope="col">指数 / 定位</th>
+                            <th scope="col">上下文</th>
+                            <th scope="col">API 单价 / 1M</th>
+                            <th scope="col">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{ range $m := $showcase }}
+                        {{ $mIcon := or $m.icon_url $m.icon }}
+                        {{ $mid := $m.model_id | default "" }}
+                        {{ if and (not $mid) (hasPrefix ($m.url | default "") "https://openrouter.ai/") }}
+                            {{ $mid = strings.TrimPrefix "https://openrouter.ai/" $m.url }}
+                        {{ end }}
+                        <tr>
+                            <th scope="row">
+                                <div class="home-model-cell">
+                                    <div class="entity-avatar home-model-avatar">
+                                        {{ if $mIcon }}
+                                        <img src="{{ $mIcon }}" alt="" width="30" height="30" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                                        <span class="entity-avatar-fallback" hidden aria-hidden="true">🧠</span>
+                                        {{ else }}
+                                        <span class="entity-avatar-fallback" aria-hidden="true">🧠</span>
+                                        {{ end }}
+                                    </div>
+                                    <div class="home-model-idwrap">
+                                        <a href="{{ relURL "/models/" }}?q={{ $m.name | urlquery }}" class="home-model-name">{{ $m.name }}</a>
+                                        <div class="home-model-sub tabular">{{ $m.provider }}{{ with $m.freshness }} · {{ . }}{{ end }}</div>
+                                    </div>
+                                </div>
+                            </th>
+                            <td>
+                                <div class="mw-score-pair">
+                                    {{ with $m.iq }}<span class="pill pill-brand tabular" title="Artificial Analysis 智能指数">IQ {{ . }}</span>{{ end }}
+                                    {{ with $m.ca }}<span class="pill pill-info tabular" title="Artificial Analysis 编码指数">Code {{ . }}</span>{{ end }}
+                                    {{ if and (not $m.iq) (not $m.ca) }}{{ with $m.badge }}<span class="pill pill-brand">{{ . }}</span>{{ end }}{{ end }}
+                                </div>
+                            </td>
+                            <td class="tabular">{{ $m.meta | default "—" }}</td>
+                            <td class="tabular">
+                                <span class="js-price home-price-val"
+                                      {{ if ne $m.in_usd nil }}data-in-usd="{{ $m.in_usd }}"{{ end }}
+                                      {{ if ne $m.out_usd nil }}data-out-usd="{{ $m.out_usd }}"{{ end }}
+                                      data-pricing-raw="{{ $m.pricing_display | default "" }}">
+                                    {{ if and (ne $m.in_usd nil) (ne $m.out_usd nil) }}
+                                        {{ if and (eq (float $m.in_usd) 0.0) (eq (float $m.out_usd) 0.0) }}
+                                            免费
+                                        {{ else }}
+                                            ¥{{ printf "%.2f" (mul (float $m.in_usd) $usdCny) }} / ¥{{ printf "%.2f" (mul (float $m.out_usd) $usdCny) }}
+                                        {{ end }}
+                                    {{ else }}
+                                        {{ $m.pricing_display | default "查看报价" }}
+                                    {{ end }}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="mw-action-row">
+                                    {{ if $mid }}
+                                    <button type="button" class="entity-action-link mw-copy-btn" data-copy-model-id="{{ $mid }}" title="复制 Model ID: {{ $mid }}">📋 ID</button>
+                                    {{ end }}
+                                    <a href="{{ relURL "/models/" }}?q={{ $m.name | urlquery }}" class="entity-action-link entity-action-primary">对比</a>
+                                </div>
+                            </td>
+                        </tr>
+                        {{ end }}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="home-radar-cta">
+                <a href="{{ relURL "/models/" }}" class="btn btn-primary btn-sm">🚀 打开完整模型选型台 &amp; API 成本计算器 →</a>
+                <div class="chip-group">
+                    <a href="{{ relURL "/models/" }}?tab=coding" class="chip">💻 编程排行</a>
+                    <a href="{{ relURL "/models/" }}?tab=cn" class="chip">🇨🇳 国产直连</a>
+                    <a href="{{ relURL "/models/" }}?tab=open" class="chip">🌍 开源部署</a>
+                    <a href="{{ relURL "/models/" }}?tab=budget" class="chip">💸 低价/免费</a>
+                </div>
+            </div>
+        </section>
+        {{ end }}
+
+        <!-- 🔥 今日热点 -->
+        <section class="card" aria-labelledby="section-hot">
+            <div class="card-head">
+                <h2 id="section-hot" class="card-title">🔥 今日热点 <span class="pill pill-brand">精选高信号</span></h2>
                 <a href="{{ relURL "/news/" }}" class="card-more">全部资讯 →</a>
             </div>
             {{ if $hot }}
@@ -81,7 +199,7 @@
                 {{ if not $items }}{{ $items = $hot.top_20 }}{{ end }}
                 {{ if not $items }}{{ $items = $hot.hot_list }}{{ end }}
                 <ol class="radar-list">
-                {{ range $index, $item := $items }}
+                {{ range $index, $item := first 8 $items }}
                     {{ $itemUrl := $item.url | default "" }}
                     {{ $itemUrlNorm := replaceRE "/$" "" $itemUrl }}
                     {{ $itemTitleNorm := lower ($item.title | default "") }}
@@ -129,7 +247,7 @@
                                     {{ with $item.source }}<span class="pill">{{ . }}</span>{{ end }}
                                     {{ with $item.time }}<time class="tabular">{{ . }}</time>{{ end }}
                                     {{ if $isInternal }}<span class="pill pill-brand">站内解读</span>{{ end }}
-                                    {{ with $item.tags }}{{ range first 2 . }}<span class="pill">{{ . }}</span>{{ end }}{{ end }}
+                                    {{ with $item.tags }}{{ range first 2 . }}<span class="pill pill-purple">{{ . }}</span>{{ end }}{{ end }}
                                 </div>
                             </div>
                         </a>
@@ -141,52 +259,10 @@
             {{ end }}
         </section>
 
-        <!-- 🏆 前沿模型速览 -->
-        {{ if and $curated $curated.items }}
-        <section class="card" aria-labelledby="section-models">
-            <div class="card-head">
-                <h2 id="section-models" class="card-title">🏆 前沿模型速览 <span class="pill">{{ $curated.total }} 个精选</span></h2>
-                <a href="{{ relURL "/models/" }}" class="card-more">查看完整榜单 →</a>
-            </div>
-            <p class="card-subtitle">聚焦一线通用与编程主力模型，自动追踪最新迭代，过滤批量/实验变体。</p>
-            {{ $topModels := slice }}{{ with (where $curated.items "category" "top") }}{{ $topModels = first 4 . }}{{ end }}
-            {{ $codingModels := slice }}{{ with (where $curated.items "category" "coding") }}{{ $codingModels = first 2 . }}{{ end }}
-            {{ $showcaseModels := append $topModels $codingModels }}
-            <div class="model-mini-grid">
-                {{ range $showcaseModels }}
-                <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="model-mini-card">
-                    <div class="entity-head">
-                        <div class="entity-avatar">
-                            {{ $mIcon := or .icon_url .icon }}
-                            {{ if $mIcon }}
-                            <img src="{{ $mIcon }}" alt="" width="36" height="36" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-                            <span class="entity-avatar-fallback" hidden aria-hidden="true">🧠</span>
-                            {{ else }}
-                            <span class="entity-avatar-fallback" aria-hidden="true">🧠</span>
-                            {{ end }}
-                        </div>
-                        <div class="entity-title-wrap">
-                            <div class="entity-name">{{ .name }}</div>
-                            <div class="entity-sub tabular">{{ .provider }}{{ with .freshness }} · {{ . }}{{ end }}</div>
-                        </div>
-                        {{ with .badge }}<span class="pill pill-brand">{{ . }}</span>{{ end }}
-                    </div>
-                    <p class="entity-desc">{{ .why }}</p>
-                    <div class="entity-tags">
-                        {{ with .meta }}<span class="pill pill-info">{{ . }}</span>{{ end }}
-                        {{ with .pricing_display }}<span class="pill pill-success">{{ . }}</span>{{ end }}
-                        {{ with .source }}<span class="pill">{{ . }}</span>{{ end }}
-                    </div>
-                </a>
-                {{ end }}
-            </div>
-        </section>
-        {{ end }}
-
-        <!-- 📰 最新 AI 资讯 -->
+        <!-- 📰 精选 AI 资讯 -->
         <section class="card" aria-labelledby="section-news">
             <div class="card-head">
-                <h2 id="section-news" class="card-title">📰 最新 AI 资讯 <span class="pill tabular">{{ len $news }} 条</span></h2>
+                <h2 id="section-news" class="card-title">📰 精选 AI 资讯 <span class="pill tabular">{{ len $news }} 条</span></h2>
                 <a href="{{ relURL "/news/" }}" class="card-more">浏览全部资讯 →</a>
             </div>
             {{ if $news }}
@@ -196,9 +272,9 @@
                 {{ range first 800 $news }}
                     {{ $title := lower (.title | default "") }}
                     {{ $summary := lower (.summary | default "") }}
-                    {{ $isForum := or (eq .source "V2EX") (eq .source "Reddit") }}
+                    {{ $isForum := or (eq .source "V2EX") (eq .source "Reddit") (eq .source "Hacker News") (eq .source "Hacker News AI") }}
                     {{ $noise := or (in $title "大会") (in $title "开幕") (in $title "峰会") (in $title "论坛") (in $title "学者") (in $title "实习生") (in $title "招聘") (in $title "品牌") (in $summary "大会") (in $summary "峰会") (in $summary "论坛") (in $summary "实习生") (in $summary "招聘") }}
-                    {{ if and (lt $count 10) (not $isForum) (not $noise) }}
+                    {{ if and (lt $count 8) (not $isForum) (not $noise) }}
                     <li>
                         <a href="{{ relURL "/news/" }}{{ .id }}/" class="radar-item">
                             <div class="radar-body">
@@ -211,6 +287,7 @@
                                 <div class="radar-meta">
                                     {{ with .source }}<span class="pill">{{ . }}</span>{{ end }}
                                     {{ with .published }}<time class="tabular">{{ replace . "T" " " | truncate 16 "" }}</time>{{ end }}
+                                    {{ with .tags }}{{ range first 2 . }}<span class="pill pill-purple">{{ . }}</span>{{ end }}{{ end }}
                                 </div>
                             </div>
                         </a>
@@ -224,7 +301,50 @@
     </div>
 
     <!-- Sidebar -->
-    <aside class="home-sidebar" aria-label="精选与动态速览">
+    <aside class="home-sidebar" aria-label="模型上新与精选速览">
+        <!-- 🆕 近 30 天重磅新发模型 -->
+        {{ if and $curated $curated.items }}
+        {{ $dated := slice }}
+        {{ $seenNew := slice }}
+        {{ range $curated.items }}
+            {{ if and .freshness (not (in $seenNew .name)) }}
+                {{ $dated = $dated | append . }}
+                {{ $seenNew = $seenNew | append .name }}
+            {{ end }}
+        {{ end }}
+        {{ $newestModels := first 5 (sort $dated "freshness" "desc") }}
+        <section class="card" aria-labelledby="side-new-models">
+            <div class="card-head">
+                <h2 id="side-new-models" class="card-title">🆕 近 30 天重磅新发</h2>
+                <a href="{{ relURL "/models/" }}?tab=new" class="card-more">全部上新 →</a>
+            </div>
+            <ul class="compact-list">
+                {{ range $nm := $newestModels }}
+                {{ $nmIcon := or $nm.icon_url $nm.icon }}
+                <li>
+                    <div class="compact-row" style="align-items:center">
+                        <div class="entity-avatar" style="inline-size:32px;block-size:32px;border-radius:8px">
+                            {{ if $nmIcon }}
+                            <img src="{{ $nmIcon }}" alt="" width="32" height="32" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                            <span class="entity-avatar-fallback" hidden aria-hidden="true">🧠</span>
+                            {{ else }}
+                            <span class="entity-avatar-fallback" aria-hidden="true">🧠</span>
+                            {{ end }}
+                        </div>
+                        <div class="compact-row-main">
+                            <div class="compact-row-title">
+                                <a href="{{ relURL "/models/" }}?tab=new&q={{ $nm.name | urlquery }}">{{ $nm.name }}</a>
+                            </div>
+                            <p class="compact-row-sub tabular">{{ $nm.provider }} · {{ $nm.freshness }}{{ with $nm.meta }} · {{ . }}{{ end }}</p>
+                        </div>
+                        <span class="pill pill-success">NEW</span>
+                    </div>
+                </li>
+                {{ end }}
+            </ul>
+        </section>
+        {{ end }}
+
         <!-- ⚡ 每日动态速览 -->
         {{ if $briefing }}
         <section class="card" aria-labelledby="side-briefing">
@@ -299,56 +419,18 @@
             {{ end }}
         </section>
 
-        <!-- 🆕 最新收录工具 -->
-        <section class="card" aria-labelledby="side-new-tools">
-            <div class="card-head">
-                <h2 id="side-new-tools" class="card-title">🆕 最新收录工具</h2>
-                <a href="{{ relURL "/tools/" }}" class="card-more">全部 →</a>
-            </div>
-            {{ if $tools }}
-            {{ $totalTools := len $tools }}
-            <ul class="compact-list">
-                {{ range seq 1 5 }}
-                {{ if le . $totalTools }}
-                {{ $tool := index $tools (sub $totalTools .) }}
-                <li>
-                    <div class="compact-row" style="align-items:center">
-                        <div class="entity-avatar" style="inline-size:32px;block-size:32px;border-radius:8px">
-                            {{ if $tool.icon_url }}
-                            <img src="{{ $tool.icon_url }}" alt="" width="32" height="32" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-                            <span class="entity-avatar-fallback" hidden aria-hidden="true">🛠️</span>
-                            {{ else }}
-                            <span class="entity-avatar-fallback" aria-hidden="true">🛠️</span>
-                            {{ end }}
-                        </div>
-                        <div class="compact-row-main">
-                            <div class="compact-row-title">
-                                <a href="{{ relURL "/tools/" }}{{ $tool.id }}/">{{ $tool.name }}</a>
-                            </div>
-                            <p class="compact-row-sub">{{ $tool.description }}</p>
-                        </div>
-                        <span class="pill pill-success">NEW</span>
-                    </div>
-                </li>
-                {{ end }}
-                {{ end }}
-            </ul>
-            {{ end }}
-        </section>
-
-        <!-- ⚡ 推荐 API 提供商直达 -->
+        <!-- ⚡ 国内直连 API 提供商 -->
         {{ if $providers }}
         <section class="card" aria-labelledby="side-providers">
             <div class="card-head">
-                <h2 id="side-providers" class="card-title">⚡ 推荐 API 提供商</h2>
+                <h2 id="side-providers" class="card-title">⚡ 国内直连 API 提供商</h2>
                 <a href="{{ relURL "/providers/" }}" class="card-more">全部 {{ len $providers }} 家 →</a>
             </div>
             <div class="provider-strip">
-                {{ $featuredIds := slice "xiaomi" "zenmux" "siliconflow" "volcengine" "deepseek" "openrouter" }}
-                {{ $shown := 0 }}
+                {{ $featuredIds := slice "zenmux" "siliconflow" "volcengine" "xiaomi" "openrouter" }}
                 {{ range $fid := $featuredIds }}
                     {{ $matches := where $providers "id" $fid }}
-                    {{ if and (gt (len $matches) 0) (lt $shown 5) }}
+                    {{ if gt (len $matches) 0 }}
                     {{ $p := index $matches 0 }}
                     <a href="{{ $p.url }}" target="_blank" rel="noopener noreferrer" class="provider-strip-item">
                         <div class="entity-avatar" style="inline-size:30px;block-size:30px;border-radius:7px">
@@ -366,7 +448,6 @@
                         </div>
                         <span style="color:var(--ink-muted);font-size:0.82rem" aria-hidden="true">↗</span>
                     </a>
-                    {{ $shown = add $shown 1 }}
                     {{ end }}
                 {{ end }}
             </div>
@@ -377,7 +458,7 @@
         {{ if $seo }}
         <section class="card" aria-labelledby="side-keywords">
             <div class="card-head">
-                <h2 id="side-keywords" class="card-title">🔑 热门探索词</h2>
+                <h2 id="side-keywords" class="card-title">🔑 {{ now.Year }} 热门探索词</h2>
             </div>
             <div class="chip-group">
                 {{ with $seo.hot_keywords }}{{ range first 6 . }}
@@ -433,8 +514,8 @@
         if (!api) return;
         const r = api.searchAllTypes(data, q, { limitPerType: 4 });
         const flat = []
-            .concat(r.tools.map(function (x) { return Object.assign({ icon: '🛠️', label: '工具' }, x); }))
             .concat(r.models.map(function (x) { return Object.assign({ icon: '🧠', label: '模型' }, x); }))
+            .concat(r.tools.map(function (x) { return Object.assign({ icon: '🛠️', label: '工具' }, x); }))
             .concat(r.agents.map(function (x) { return Object.assign({ icon: '🤖', label: 'Agent' }, x); }))
             .concat(r.providers.map(function (x) { return Object.assign({ icon: '🏢', label: '提供商' }, x); }))
             .concat(r.news.map(function (x) { return Object.assign({ icon: '📰', label: '资讯' }, x); }))
