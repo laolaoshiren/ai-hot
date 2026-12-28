@@ -10,7 +10,7 @@ type = "tools"
 [params]
 id = "chatgpt"
 name = "ChatGPT"
-url = "https://chat.openai.com"
+url = "https://chatgpt.com"
 category = "对话"
 pricing = "免费 + Plus $20/月"
 free_quota = "免费版可用（限次）"
@@ -18,7 +18,7 @@ difficulty = 1
 trending = false
 featured = true
 use_cases = "写作、翻译、编程、分析、学习、创意"
-score = 60
+score = 81
 tags = ["#chat", "#openai", "#popular"]
 pros = ["对话能力强大", "支持多模态", "插件生态丰富", "中文支持好"]
 cons = ["需要科学上网", "高级版价格高", "有时会编造信息"]
@@ -36,7 +36,7 @@ ChatGPT 是一款面向「对话」场景的 AI 工具。最流行的 AI 对话�
 - **所属分类**：对话
 - **定价方式**：免费 + Plus $20/月
 - **免费额度**：免费版可用（限次）
-- **官方网站**：[https://chat.openai.com](https://chat.openai.com)
+- **官方网站**：[https://chatgpt.com](https://chatgpt.com)
 - **关键标签**：#chat / #openai / #popular
 
 ## 适用场景与人群

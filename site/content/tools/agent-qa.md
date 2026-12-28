@@ -18,7 +18,7 @@ difficulty = 2
 trending = false
 featured = false
 use_cases = "端到端回归测试、失败证据分析、测试知识复用"
-score = 70
+score = 75
 tags = ["#testing", "#agent", "#mcp", "#memory"]
 pros = ["持久记忆可复用经验证的测试经验", "同时支持 Web、Android 与 iOS 自动化测试", "原生提供 CLI、MCP 与 Skills 接入"]
 cons = ["需要 Node.js 24+ 与自有模型 API 配置", "移动端测试需提前配置真机或模拟器环境"]
@@ -51,5 +51,5 @@ agent-qa 是一款面向「编程」场景的 AI 工具。用自然语言测试 
 
 ## 常见替代方案
 
-- [Claude Code](/tools/claude-code/)：Anthropic 官方 CLI 编程助手，终端内直接 AI 编程（按 API 使用量计费）
+- [Claude Code](/tools/claude-code/)：Anthropic 官方 CLI 编程助手，终端内直接 AI 编程（Claude Pro/Max 订阅或按 API 用量计费）
 - [Cursor](/tools/cursor/)：AI-first 代码编辑器，基于 VS Code 深度集成 AI 能力（免费 + Pro $20/月）

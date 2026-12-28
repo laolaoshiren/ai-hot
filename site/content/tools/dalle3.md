@@ -1,8 +1,8 @@
 +++
 title = "DALL-E 3"
-description = "OpenAI 官方图像生成，ChatGPT Plus 内置"
+description = "OpenAI 图像生成服务（已全面演进至 ChatGPT 内置 GPT Image 系列）"
 seo_title = "DALL-E 3 是什么？价格、免费额度、优缺点与替代方案 - AI热榜"
-seo_description = "DALL-E 3：OpenAI 官方图像生成，ChatGPT Plus 内置 定价：ChatGPT Plus 内含。 免费额度：ChatGPT 免费版有限额度。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
+seo_description = "DALL-E 3：OpenAI 图像生成服务（已全面演进至 ChatGPT 内置 GPT Image 系列） 定价：ChatGPT Plus 内含。 免费额度：ChatGPT 免费版有限额度。 提供适用场景、核心优缺点与常见替代方案对比，助你快速选型。"
 seo_keywords = "DALL-E 3, 绘画, AI工具, AI热榜, image, openai, chatgpt, 免费额度, 替代方案"
 slug = "dalle3"
 type = "tools"
@@ -10,7 +10,7 @@ type = "tools"
 [params]
 id = "dalle3"
 name = "DALL-E 3"
-url = "https://openai.com/dall-e-3"
+url = "https://openai.com/index/dall-e-3/"
 category = "绘画"
 pricing = "ChatGPT Plus 内含"
 free_quota = "ChatGPT 免费版有限额度"
@@ -18,7 +18,7 @@ difficulty = 1
 trending = false
 featured = true
 use_cases = ""
-score = 70
+score = 78
 tags = ["#image", "#openai", "#chatgpt"]
 pros = ["与ChatGPT集成", "文字渲染准确", "理解力强", "使用简单"]
 cons = ["需要ChatGPT Plus", "风格有限", "分辨率受限"]
@@ -29,14 +29,14 @@ alternative_names = ["Midjourney", "Stable Diffusion", "Adobe Firefly"]
 
 <!-- AUTO-GENERATED: tool page -->
 
-DALL-E 3 是一款面向「绘画」场景的 AI 工具。OpenAI 官方图像生成，ChatGPT Plus 内置。
+DALL-E 3 是一款面向「绘画」场景的 AI 工具。OpenAI 图像生成服务（已全面演进至 ChatGPT 内置 GPT Image 系列）。
 
 ## 核心信息一览
 
 - **所属分类**：绘画
 - **定价方式**：ChatGPT Plus 内含
 - **免费额度**：ChatGPT 免费版有限额度
-- **官方网站**：[https://openai.com/dall-e-3](https://openai.com/dall-e-3)
+- **官方网站**：[https://openai.com/index/dall-e-3/](https://openai.com/index/dall-e-3/)
 - **关键标签**：#image / #openai / #chatgpt
 
 ## 适用场景与人群

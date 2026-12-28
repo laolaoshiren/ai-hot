@@ -18,7 +18,7 @@ difficulty = 2
 trending = false
 featured = true
 use_cases = "商业插画、概念设计、产品渲染、艺术创作"
-score = 60
+score = 71
 tags = ["#image", "#art", "#discord"]
 pros = ["图像质量极高", "艺术风格多样", "社区活跃", "持续更新"]
 cons = ["需要Discord使用", "无免费额度", "中文提示词支持弱"]
@@ -51,6 +51,6 @@ Midjourney 是一款面向「绘画」场景的 AI 工具。最强 AI 绘画工�
 
 ## 常见替代方案
 
-- [DALL-E 3](/tools/dalle3/)：OpenAI 官方图像生成，ChatGPT Plus 内置（ChatGPT Plus 内含）
+- [DALL-E 3](/tools/dalle3/)：OpenAI 图像生成服务（已全面演进至 ChatGPT 内置 GPT Image 系列）（ChatGPT Plus 内含）
 - [Stable Diffusion](/tools/stable-diffusion/)：开源图像生成模型，本地部署无限制（开源免费）
 - [Adobe Firefly](/tools/adobe-firefly/)：Adobe的AI图像生成，与Creative Cloud集成（订阅制）

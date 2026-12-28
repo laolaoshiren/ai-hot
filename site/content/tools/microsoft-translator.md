@@ -10,7 +10,7 @@ type = "tools"
 [params]
 id = "microsoft-translator"
 name = "Microsoft Translator"
-url = "https://translator.microsoft.com"
+url = "https://www.microsoft.com/en-us/translator/"
 category = "翻译"
 pricing = "免费 + API计费"
 free_quota = "每月200万字符"
@@ -18,7 +18,7 @@ difficulty = 1
 trending = false
 featured = false
 use_cases = "文档翻译、API集成、实时翻译"
-score = 50
+score = 68
 tags = ["#translation", "#microsoft", "#integration"]
 pros = []
 cons = []
@@ -36,7 +36,7 @@ Microsoft Translator 是一款面向「翻译」场景的 AI 工具。微软AI�
 - **所属分类**：翻译
 - **定价方式**：免费 + API计费
 - **免费额度**：每月200万字符
-- **官方网站**：[https://translator.microsoft.com](https://translator.microsoft.com)
+- **官方网站**：[https://www.microsoft.com/en-us/translator/](https://www.microsoft.com/en-us/translator/)
 - **关键标签**：#translation / #microsoft / #integration
 
 ## 适用场景与人群

@@ -10,7 +10,7 @@ type = "tools"
 [params]
 id = "century-tech"
 name = "Century Tech"
-url = "https://century.tech"
+url = "https://www.century.tech"
 category = "教育"
 pricing = "企业定价"
 free_quota = "学校免费试用"
@@ -18,7 +18,7 @@ difficulty = 2
 trending = false
 featured = false
 use_cases = "企业培训、学校教育、个性化学习"
-score = 70
+score = 68
 tags = ["#education", "#enterprise", "#adaptive"]
 pros = []
 cons = []
@@ -36,7 +36,7 @@ Century Tech 是一款面向「教育」场景的 AI 工具。AI个性化学习�
 - **所属分类**：教育
 - **定价方式**：企业定价
 - **免费额度**：学校免费试用
-- **官方网站**：[https://century.tech](https://century.tech)
+- **官方网站**：[https://www.century.tech](https://www.century.tech)
 - **关键标签**：#education / #enterprise / #adaptive
 
 ## 适用场景与人群

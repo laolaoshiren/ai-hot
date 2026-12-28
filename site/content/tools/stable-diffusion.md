@@ -18,7 +18,7 @@ difficulty = 3
 trending = false
 featured = true
 use_cases = "本地图像生成、ControlNet、LoRA训练"
-score = 80
+score = 86
 tags = ["#image", "#opensource", "#local"]
 pros = ["完全开源免费", "可本地部署", "模型生态丰富", "高度可定制"]
 cons = ["需要GPU", "配置复杂", "出图质量参差不齐"]
@@ -52,5 +52,5 @@ Stable Diffusion 是一款面向「绘画」场景的 AI 工具。开源图像�
 ## 常见替代方案
 
 - [Midjourney](/tools/midjourney/)：最强 AI 绘画工具，生成质量极高（$10/月 起）
-- [DALL-E 3](/tools/dalle3/)：OpenAI 官方图像生成，ChatGPT Plus 内置（ChatGPT Plus 内含）
+- [DALL-E 3](/tools/dalle3/)：OpenAI 图像生成服务（已全面演进至 ChatGPT 内置 GPT Image 系列）（ChatGPT Plus 内含）
 - [ComfyUI](/tools/comfyui/)：节点式 AI 绘画工作流引擎，最强可控性（开源免费）

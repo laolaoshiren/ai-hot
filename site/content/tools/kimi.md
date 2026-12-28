@@ -10,7 +10,7 @@ type = "tools"
 [params]
 id = "kimi"
 name = "Kimi"
-url = "https://kimi.moonshot.cn"
+url = "https://www.kimi.com"
 category = "对话"
 pricing = "免费 + 会员"
 free_quota = "基础版免费"
@@ -18,7 +18,7 @@ difficulty = 1
 trending = false
 featured = true
 use_cases = "长文档阅读、PDF分析、超长对话、文件理解"
-score = 70
+score = 81
 tags = ["#chat", "#chinese", "#long-context"]
 pros = ["超长文本支持", "中文理解优秀", "搜索能力强", "免费使用"]
 cons = ["国际知名度低", "代码能力一般", "插件少"]
@@ -36,7 +36,7 @@ Kimi 是一款面向「对话」场景的 AI 工具。月之暗面出品，超�
 - **所属分类**：对话
 - **定价方式**：免费 + 会员
 - **免费额度**：基础版免费
-- **官方网站**：[https://kimi.moonshot.cn](https://kimi.moonshot.cn)
+- **官方网站**：[https://www.kimi.com](https://www.kimi.com)
 - **关键标签**：#chat / #chinese / #long-context
 
 ## 适用场景与人群

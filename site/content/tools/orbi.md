@@ -18,7 +18,7 @@ difficulty = 2
 trending = false
 featured = false
 use_cases = "GitHub Issue 自动化交付、自动提 PR 与评审、自动打 tag 发版"
-score = 70
+score = 80
 tags = ["#coding", "#github", "#agent", "#open-source"]
 pros = ["AGPL-3.0 开源支持自托管与中文界面", "兼容任意 OpenAI 协议接口与本地 llama.cpp", "托管版支持支付宝/微信一次性付费不自动续费"]
 cons = ["项目较新，生产仓库建议开启分支保护人工审批"]
@@ -51,6 +51,6 @@ Orbi 是一款面向「编程」场景的 AI 工具。开源 AI 交付工具：�
 
 ## 常见替代方案
 
-- [Claude Code](/tools/claude-code/)：Anthropic 官方 CLI 编程助手，终端内直接 AI 编程（按 API 使用量计费）
+- [Claude Code](/tools/claude-code/)：Anthropic 官方 CLI 编程助手，终端内直接 AI 编程（Claude Pro/Max 订阅或按 API 用量计费）
 - [Codex CLI](/tools/codex-cli/)：OpenAI 官方终端编程助手，轻量快速（按 API 使用量计费）
 - devin
