@@ -1574,6 +1574,8 @@
   }
 
   .cmd-item .pill {
+    display: block;
+    white-space: nowrap;
     flex-shrink: 0;
     max-inline-size: 150px;
     overflow: hidden;
