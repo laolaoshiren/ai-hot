@@ -1,155 +1,222 @@
 {{ define "main" }}
 {{ $toolId := .Params.id }}
 {{ $tools := hugo.Data.tools }}
-{{ $tool := index (where $tools "id" $toolId) 0 }}
-{{ if not $tool }}
-<div class="card" style="text-align:center;padding:40px">
-    <div style="font-size:48px;margin-bottom:12px">😕</div>
-    <div style="color:var(--text2)">找不到这个工具</div>
-    <a href="{{ relURL "/tools/" }}" style="color:var(--accent);font-size:14px;margin-top:12px;display:inline-block">返回工具列表</a>
-</div>
+{{ $matches := where $tools "id" $toolId }}
+{{ if eq (len $matches) 0 }}
+<section class="card notfound-card">
+    <h1 style="font-size:1.5rem;font-weight:800;margin-block-end:0.5rem">😕 未找到该 AI 工具</h1>
+    <p style="color:var(--ink-secondary);margin-block-end:1.25rem">该工具可能已更名或下架，你可以浏览最新工具库或全站搜索。</p>
+    <div class="flex-wrap-gap" style="justify-content:center">
+        <a href="{{ relURL "/tools/" }}" class="btn btn-primary btn-sm">返回 AI 工具导航</a>
+        <a href="{{ relURL "/search/" }}" class="btn btn-sm">🔍 全站搜索</a>
+    </div>
+</section>
 {{ else }}
-<div style="margin-bottom:20px">
-    <a href="{{ relURL "/tools/" }}" style="color:var(--text2);font-size:13px">← 返回工具列表</a>
-</div>
+{{ $tool := index $matches 0 }}
+{{ $resolvedAlts := slice }}
+{{ $altAliases := dict "copilot" "github-copilot" "codeium" "windsurf" "sd" "stable-diffusion" "gpt" "chatgpt" }}
+{{ range $rawAlt := $tool.alternatives }}
+    {{ $lookupId := index $altAliases (lower $rawAlt) | default $rawAlt }}
+    {{ $altMatches := where $tools "id" $lookupId }}
+    {{ if gt (len $altMatches) 0 }}
+        {{ $resolvedAlts = $resolvedAlts | append (index $altMatches 0) }}
+    {{ end }}
+{{ end }}
+{{ $compareHref := printf "/compare/?tools=%s" ($tool.id | urlquery) | relURL }}
+{{ if gt (len $resolvedAlts) 0 }}
+    {{ $firstAlt := index $resolvedAlts 0 }}
+    {{ $compareHref = printf "/compare/?tools=%s,%s" ($tool.id | urlquery) ($firstAlt.id | urlquery) | relURL }}
+{{ end }}
 
-<nav style="font-size:12px;color:var(--text3);margin-bottom:14px">
-    <a href="{{ relURL "/" }}">首页</a> / <a href="{{ relURL "/tools/" }}">AI工具</a> / <span>{{ $tool.name }}</span>
+<nav class="breadcrumb" aria-label="面包屑导航">
+    <a href="{{ relURL "/" }}">首页</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ relURL "/tools/" }}">AI 工具</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ $tool.name }}</span>
 </nav>
 
-<div class="card" style="border-left:3px solid var(--accent)">
-    <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
-        <div style="width:56px;height:56px;background:var(--bg3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0">🛠️</div>
-        <div style="min-width:0;flex:1">
-            <h1 style="font-size:28px;line-height:1.3">{{ $tool.name }}</h1>
-            <div style="font-size:14px;color:var(--text2);margin-top:4px">{{ $tool.category }}{{ if $tool.trending }} · 热门工具{{ end }}</div>
-        </div>
-    </div>
-
-    {{ if $tool.trending }}<div style="margin-bottom:12px"><span class="hot-badge fire">🔥 热门</span></div>{{ end }}
-    <div style="font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:16px">{{ $tool.description }}</div>
-
-    <div style="margin-bottom:16px;padding:14px 16px;background:linear-gradient(135deg,rgba(255,107,53,0.08),rgba(99,102,241,0.06));border-radius:10px;border:1px solid rgba(255,107,53,0.18)">
-        <div style="font-size:12px;color:var(--text3);margin-bottom:6px">🎯 一句话判断</div>
-        <div style="font-size:15px;color:var(--text1);line-height:1.8">
-            {{ if eq $tool.id "cursor" }}如果你想要 <strong>最像 VS Code、上手最快、AI 编程体验最均衡</strong> 的工具，Cursor 仍然是最稳的起点。
-            {{ else if eq $tool.id "claude-code" }}如果你更偏向 <strong>终端流、重度开发、自动改代码和跑任务</strong>，Claude Code 更像给工程师用的 CLI Agent。
-            {{ else if eq $tool.id "deepseek" }}如果你主要是 <strong>中文场景、想低成本甚至免费高频使用</strong>，DeepSeek 是很值得先试的国产主力。
-            {{ else if eq $tool.id "chatgpt" }}如果你想要 <strong>综合能力最均衡、生态最成熟、默认最省心</strong> 的 AI 助手，ChatGPT 依然是通用首选之一。
-            {{ else if eq $tool.id "claude" }}如果你最看重 <strong>长文档处理、严肃写作、分析质量</strong>，Claude 往往比通用聊天工具更稳。
-            {{ else if eq $tool.id "kimi" }}如果你经常要读 <strong>超长文档、PDF、网页资料</strong>，Kimi 对中文用户非常友好。
-            {{ else if eq $tool.id "豆包" }}如果你想找 <strong>免费、中文顺手、直接就能用</strong> 的 AI 助手，豆包很适合当日常入口。
-            {{ else if eq $tool.id "dify" }}如果你不是只想聊天，而是想 <strong>搭工作流、知识库、Agent 应用</strong>，Dify 是最值得先看的平台之一。
-            {{ else if eq $tool.id "midjourney" }}如果你追求 <strong>商业级审美和最稳的出图质感</strong>，Midjourney 仍然是高端生图首选。
-            {{ else if eq $tool.id "flux" }}如果你想要 <strong>开源、可本地部署、效果又足够强</strong> 的生图方案，FLUX 是现在最值得重点看的方向。
-            {{ else }}如果你想找一款适合 <strong>{{ $tool.category }}</strong> 场景的工具，这个产品值得优先纳入候选清单。{{ end }}
-        </div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px">
-        <div style="padding:12px 14px;background:var(--bg);border-radius:8px;border-left:3px solid var(--green)">
-            <div style="font-size:12px;color:var(--text3);margin-bottom:6px">✅ 适合谁</div>
-            <div style="font-size:14px;color:var(--text2);line-height:1.7">
-                {{ if $tool.best_for }}{{ delimit $tool.best_for " / " }}{{ else if eq $tool.id "claude-code" }}终端开发者 / 重度工程师 / 自动化开发用户{{ else if eq $tool.id "豆包" }}中文日常用户 / 新手 / 免费优先用户{{ else if eq $tool.id "flux" }}技术用户 / 本地部署玩家 / 开源偏好者{{ else }}{{ $tool.category }}场景用户{{ end }}
+<article class="card card-accent" style="margin-block-end:1.5rem">
+    <div class="tool-detail-hero">
+        <div class="tool-detail-identity">
+            <div class="tool-detail-icon">
+                {{ if $tool.icon_url }}
+                <img src="{{ $tool.icon_url }}" alt="" width="60" height="60" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                <span class="entity-avatar-fallback" hidden aria-hidden="true">🛠️</span>
+                {{ else }}
+                <span class="entity-avatar-fallback" aria-hidden="true">🛠️</span>
+                {{ end }}
+            </div>
+            <div style="min-inline-size:0;flex:1">
+                <div class="flex-wrap-gap" style="margin-block-end:0.35rem">
+                    {{ with $tool.category }}<span class="pill">{{ . }}</span>{{ end }}
+                    {{ if $tool.trending }}<span class="pill pill-brand">🔥 热门工具</span>{{ end }}
+                    {{ with $tool.stars }}<span class="pill pill-info tabular">★ {{ if ge . 100000 }}{{ printf "%.0fK" (div (float .) 1000.0) }}{{ else if ge . 1000 }}{{ printf "%.1fK" (div (float .) 1000.0) }}{{ else }}{{ . }}{{ end }}</span>{{ end }}
+                </div>
+                <h1 class="tool-detail-h1">{{ $tool.name }}</h1>
+                <p style="margin-block-start:0.55rem;font-size:0.98rem;color:var(--ink-secondary);line-height:1.7">{{ $tool.description }}</p>
             </div>
         </div>
-        <div style="padding:12px 14px;background:var(--bg);border-radius:8px;border-left:3px solid var(--red)">
-            <div style="font-size:12px;color:var(--text3);margin-bottom:6px">⚠️ 不适合谁</div>
-            <div style="font-size:14px;color:var(--text2);line-height:1.7">
-                {{ if eq $tool.id "cursor" }}极度在意隐私、且不接受云端 AI 代码处理的团队{{ else if eq $tool.id "claude-code" }}只想点点按钮、不熟悉终端的新手{{ else if eq $tool.id "deepseek" }}必须依赖最强多模态和全球插件生态的用户{{ else if eq $tool.id "chatgpt" }}完全不想付费、且只想要中文本土化体验的用户{{ else if eq $tool.id "claude" }}强依赖图片/语音/视频全能体验的用户{{ else if eq $tool.id "kimi" }}主要追求国际生态和重度编程代理能力的用户{{ else if eq $tool.id "豆包" }}需要最强长文档严肃分析和海外工具生态的用户{{ else if eq $tool.id "dify" }}完全没有技术背景、只想马上开箱聊天的用户{{ else if eq $tool.id "midjourney" }}预算有限、且不想折腾 Discord 的用户{{ else if eq $tool.id "flux" }}不愿折腾部署、只想开箱即用的普通用户{{ else }}如果你只想要完全相反的使用方式，这个工具可能不是首选。{{ end }}
-            </div>
+
+        <div class="flex-wrap-gap">
+            {{ with $tool.url }}
+            <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">访问官网 ↗</a>
+            {{ end }}
+            <a href="{{ $compareHref }}" class="btn">⚔️ 加入对比</a>
+            <button type="button" class="btn btn-ghost" data-copy-link="current" data-copy-status="toolCopyStatus">📋 复制链接</button>
+            <span id="toolCopyStatus" class="visually-hidden" aria-live="polite"></span>
         </div>
     </div>
 
-    {{ if $tool.use_cases }}
-    <div style="margin-bottom:16px;padding:12px 16px;background:var(--bg);border-radius:8px;border-left:3px solid var(--blue)">
-        <div style="font-size:12px;color:var(--text3);margin-bottom:4px">💡 适用场景</div>
-        <div style="font-size:14px;color:var(--text2)">{{ $tool.use_cases }}</div>
+    <!-- Key KPI Pills -->
+    <div class="kpi-grid">
+        <div class="kpi-box">
+            <div class="kpi-label">💰 定价模式</div>
+            <div class="kpi-val" style="color:var(--brand)">{{ $tool.pricing | default "查看官网" }}</div>
+        </div>
+        <div class="kpi-box">
+            <div class="kpi-label">🎁 免费额度</div>
+            <div class="kpi-val" style="color:var(--success)">{{ $tool.free_quota | default "按官网最新政策" }}</div>
+        </div>
+        <div class="kpi-box">
+            <div class="kpi-label">📂 所属分类</div>
+            <div class="kpi-val">{{ $tool.category | default "AI 工具" }}</div>
+        </div>
+        {{ with $tool.difficulty }}
+        <div class="kpi-box">
+            <div class="kpi-label">🧭 上手门槛</div>
+            <div class="kpi-val">{{ if eq (int .) 1 }}新手友好（开箱即用）{{ else if eq (int .) 2 }}进阶推荐（需简单配置）{{ else }}专业开发者向{{ end }}</div>
+        </div>
+        {{ end }}
+    </div>
+
+    <!-- Structured Quick-Scan Spec Table (Great for Users & GEO) -->
+    <div class="spec-table-wrap">
+        <table class="spec-table">
+            <caption>{{ $tool.name }} 核心参数速览</caption>
+            <tbody>
+                <tr>
+                    <th scope="row">产品名称</th>
+                    <td>{{ $tool.name }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">一句话定位</th>
+                    <td>{{ $tool.description }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">价格与免费额度</th>
+                    <td>{{ $tool.pricing | default "—" }}{{ with $tool.free_quota }}（免费额度：{{ . }}）{{ end }}</td>
+                </tr>
+                {{ with $tool.use_cases }}
+                <tr>
+                    <th scope="row">核心适用场景</th>
+                    <td>{{ . }}</td>
+                </tr>
+                {{ end }}
+                {{ if $tool.best_for }}
+                <tr>
+                    <th scope="row">推荐适用人群</th>
+                    <td>{{ delimit $tool.best_for " · " }}</td>
+                </tr>
+                {{ end }}
+                {{ if $tool.tags }}
+                <tr>
+                    <th scope="row">特征标签</th>
+                    <td>
+                        <div class="entity-tags">{{ range $tool.tags }}<span class="pill">{{ . }}</span>{{ end }}</div>
+                    </td>
+                </tr>
+                {{ end }}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pros & Cons 2-Column Grid -->
+    {{ if or $tool.pros $tool.cons }}
+    <div class="pros-cons-grid">
+        {{ if $tool.pros }}
+        <section class="verdict-box is-pros" aria-labelledby="tool-pros-h">
+            <h2 id="tool-pros-h" class="card-title" style="font-size:0.96rem;color:var(--success)">✅ 核心优势</h2>
+            <ul class="verdict-list">
+                {{ range $tool.pros }}<li>• {{ . }}</li>{{ end }}
+            </ul>
+        </section>
+        {{ end }}
+        {{ if $tool.cons }}
+        <section class="verdict-box is-cons" aria-labelledby="tool-cons-h">
+            <h2 id="tool-cons-h" class="card-title" style="font-size:0.96rem;color:var(--danger)">⚠️ 注意事项 / 不足</h2>
+            <ul class="verdict-list">
+                {{ range $tool.cons }}<li>• {{ . }}</li>{{ end }}
+            </ul>
+        </section>
+        {{ end }}
     </div>
     {{ end }}
 
-    <div style="margin-bottom:16px;padding:12px 16px;background:var(--bg);border-radius:8px;border-left:3px solid #a855f7">
-        <div style="font-size:12px;color:var(--text3);margin-bottom:4px">🧭 如果你犹豫，先这么选</div>
-        <div style="font-size:14px;color:var(--text2);line-height:1.8">
-            {{ if eq $tool.category "编程" }}想要最省心就先试它；如果你想横向比较，可以直接去看同类推荐里的其他编程工具。{{ else if eq $tool.category "对话" }}如果你主要是日常问答和写作，就先上手试一轮；如果你更在意中文、价格或长文档，再看下方同类推荐。{{ else if eq $tool.category "绘画" }}如果你最看重出图质量，可以先体验；如果你更看重开源和可控性，再去比较替代方案。{{ else }}先按你的主要场景试 10 分钟，再决定是否深入投入。{{ end }}
+    <!-- Best-For Audience Pills -->
+    {{ if $tool.best_for }}
+    <div style="margin-block-end:1.15rem">
+        <div style="font-size:0.82rem;color:var(--ink-muted);margin-block-end:0.45rem">👥 最适合谁使用</div>
+        <div class="chip-group">
+            {{ range $tool.best_for }}<span class="pill pill-purple">{{ . }}</span>{{ end }}
         </div>
     </div>
+    {{ end }}
 
-    {{ if $tool.alternatives }}
-    <div style="margin-bottom:16px;padding:12px 16px;background:var(--bg);border-radius:8px;border-left:3px solid #f59e0b">
-        <div style="font-size:12px;color:var(--text3);margin-bottom:8px">🔄 常见替代方案</div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px">
-            {{ range $tool.alternatives }}
-                {{ $alt := index (where hugo.Data.tools "id" .) 0 }}
-                {{ if $alt }}<a href="{{ relURL "/tools/" }}{{ $alt.id }}/" class="tag" style="text-decoration:none">{{ $alt.name }}</a>{{ end }}
+    <!-- Alternatives + One-Click Compare -->
+    {{ if gt (len $resolvedAlts) 0 }}
+    <section style="padding-block-start:1rem;border-block-start:1px solid var(--border-subtle)" aria-labelledby="tool-alts-h">
+        <h2 id="tool-alts-h" class="card-title" style="font-size:0.96rem;margin-block-end:0.65rem">🔄 常见替代方案与横向对比</h2>
+        <div class="flex-wrap-gap">
+            {{ range $alt := $resolvedAlts }}
+            <div class="flex-wrap-gap" style="gap:0.25rem;padding:0.25rem 0.35rem 0.25rem 0.7rem;border:1px solid var(--border-subtle);border-radius:var(--radius-pill);background:var(--surface-subtle)">
+                <a href="{{ relURL "/tools/" }}{{ $alt.id }}/" style="font-size:0.84rem;font-weight:600;color:var(--ink-primary)">{{ $alt.name }}</a>
+                <a href="{{ relURL "/compare/" }}?tools={{ $tool.id | urlquery }},{{ $alt.id | urlquery }}" class="pill pill-brand" style="text-decoration:none" aria-label="将 {{ $tool.name }} 与 {{ $alt.name }} 并排对比">vs 对比</a>
+            </div>
             {{ end }}
         </div>
-    </div>
+    </section>
     {{ end }}
+</article>
 
-    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px">
-        {{ if $tool.pricing }}<div style="padding:8px 16px;background:var(--bg3);border-radius:8px"><div style="font-size:11px;color:var(--text3)">💰 价格</div><div style="font-size:14px;color:var(--accent);font-weight:600">{{ $tool.pricing }}</div></div>{{ end }}
-        {{ if $tool.free_quota }}<div style="padding:8px 16px;background:var(--bg3);border-radius:8px"><div style="font-size:11px;color:var(--text3)">🎁 免费额度</div><div style="font-size:14px;color:var(--green);font-weight:600">{{ $tool.free_quota }}</div></div>{{ end }}
-        {{ if $tool.category }}<div style="padding:8px 16px;background:var(--bg3);border-radius:8px"><div style="font-size:11px;color:var(--text3)">📂 分类</div><div style="font-size:14px;color:var(--text)">{{ $tool.category }}</div></div>{{ end }}
-    </div>
-
-    {{ if $tool.tags }}
-    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
-        {{ range $tool.tags }}<span class="tag">{{ . }}</span>{{ end }}
-    </div>
-    {{ end }}
-
-    {{ if $tool.pros }}
-    <div style="margin-bottom:16px;padding:12px 16px;background:var(--bg);border-radius:8px;border-left:3px solid var(--green)">
-        <div style="font-size:12px;color:var(--text3);margin-bottom:8px">✅ 优点</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px">{{ range $tool.pros }}<span style="padding:4px 10px;background:rgba(34,197,94,0.1);border-radius:12px;font-size:13px;color:var(--green)">{{ . }}</span>{{ end }}</div>
-    </div>
-    {{ end }}
-
-    {{ if $tool.cons }}
-    <div style="margin-bottom:16px;padding:12px 16px;background:var(--bg);border-radius:8px;border-left:3px solid var(--red)">
-        <div style="font-size:12px;color:var(--text3);margin-bottom:8px">❌ 缺点</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px">{{ range $tool.cons }}<span style="padding:4px 10px;background:rgba(239,68,68,0.1);border-radius:12px;font-size:13px;color:var(--red)">{{ . }}</span>{{ end }}</div>
-    </div>
-    {{ end }}
-
-    {{ if $tool.best_for }}
-    <div style="margin-bottom:16px;padding:12px 16px;background:var(--bg);border-radius:8px;border-left:3px solid #a855f7">
-        <div style="font-size:12px;color:var(--text3);margin-bottom:8px">👥 最适合谁</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px">{{ range $tool.best_for }}<span style="padding:4px 10px;background:rgba(168,85,247,0.1);border-radius:12px;font-size:13px;color:#a855f7">{{ . }}</span>{{ end }}</div>
-    </div>
-    {{ end }}
-
-    <div style="display:flex;flex-wrap:wrap;gap:10px">
-        {{ if $tool.url }}<a href="{{ $tool.url }}" target="_blank" rel="noopener" class="spotlight-btn" style="display:inline-block">访问 {{ $tool.name }} →</a>{{ end }}
-        {{ if $tool.alternatives }}
-            {{ $firstAlt := index $tool.alternatives 0 }}
-            {{ $altTool := index (where hugo.Data.tools "id" $firstAlt) 0 }}
-            {{ if $altTool }}<a href="{{ relURL "/tools/" }}{{ $altTool.id }}/" class="spotlight-btn" style="display:inline-block;background:var(--bg3);color:var(--text1)">先看替代方案：{{ $altTool.name }} →</a>{{ end }}
-        {{ end }}
-    </div>
-</div>
-
-{{ $related := first 6 (where (where hugo.Data.tools "category" $tool.category) "id" "ne" $tool.id) }}
+<!-- Related Tools in Same Category -->
+{{ $related := first 6 (where (where $tools "category" $tool.category) "id" "ne" $tool.id) }}
 {{ if gt (len $related) 0 }}
-<div class="card">
-    <div class="card-title">🔗 同类推荐</div>
-    <div class="tools-grid">
+<section class="card" aria-labelledby="related-tools-h">
+    <div class="card-head">
+        <h2 id="related-tools-h" class="card-title">🔗 同类 {{ $tool.category }} 工具推荐</h2>
+        <a href="{{ relURL "/tools/" }}#cat-{{ $tool.category }}" class="card-more">查看全部 →</a>
+    </div>
+    <div class="entity-grid">
         {{ range $related }}
-        <a href="{{ relURL "/tools/" }}{{ .id }}/" class="tool-card" style="text-decoration:none;color:inherit">
-            <div class="tool-header">
-                <div class="tool-icon">🛠️</div>
-                <div class="tool-name">{{ .name }}</div>
+        <article class="entity-card">
+            <div class="entity-head">
+                <div class="entity-avatar">
+                    {{ if .icon_url }}
+                    <img src="{{ .icon_url }}" alt="" width="38" height="38" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                    <span class="entity-avatar-fallback" hidden aria-hidden="true">🛠️</span>
+                    {{ else }}
+                    <span class="entity-avatar-fallback" aria-hidden="true">🛠️</span>
+                    {{ end }}
+                </div>
+                <div class="entity-title-wrap">
+                    <h3 class="entity-name"><a href="{{ relURL "/tools/" }}{{ .id }}/">{{ .name }}</a></h3>
+                    <div class="entity-sub">{{ .category }}</div>
+                </div>
+                {{ if .trending }}<span class="pill pill-brand">热门</span>{{ end }}
             </div>
-            <div class="tool-desc">{{ .description }}</div>
-            <div class="tool-footer">
-                <div class="tool-tags">{{ if .trending }}<span class="tool-tag hot">🔥 热门</span>{{ end }}</div>
-                <div class="tool-price">💰 {{ .pricing }}</div>
+            <p class="entity-desc">{{ .description }}</p>
+            <div class="entity-foot">
+                <span class="entity-price">{{ .pricing | default "查看详情" }}</span>
+                <div class="entity-actions">
+                    <a href="{{ relURL "/compare/" }}?tools={{ $tool.id | urlquery }},{{ .id | urlquery }}" class="entity-action-link">对比</a>
+                    <a href="{{ relURL "/tools/" }}{{ .id }}/" class="entity-action-link entity-action-primary">评测详情</a>
+                </div>
             </div>
-        </a>
+        </article>
         {{ end }}
     </div>
-</div>
+</section>
 {{ end }}
 {{ end }}
 {{ end }}

@@ -1,244 +1,384 @@
 {{ define "main" }}
-<div style="margin-bottom:20px">
-    <a href="{{ relURL "/" }}" style="color:var(--text2);font-size:13px">← 返回热榜</a>
-</div>
-
 {{ $slug := .RelPermalink }}
 
-<!-- 模型页 -->
+<nav class="breadcrumb" aria-label="面包屑导航">
+    <a href="{{ relURL "/" }}">首页</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ .Title }}</span>
+</nav>
+
+<!-- ==================== 模型精选榜 (/models/) ==================== -->
 {{ if in $slug "/models/" }}
 {{ $curated := hugo.Data.models_curated }}
-<h1 style="font-size:1px;color:transparent;position:absolute;pointer-events:none">AI模型精选 - {{ $curated.total }}个最前沿、最热门、最实用模型</h1>
-
-<div class="card" style="margin-bottom:16px">
-    <div class="card-title">🧠 AI 模型精选 <span class="hot-badge">{{ $curated.total }} 个</span></div>
-    <div class="hot-meta">不是模型垃圾堆，而是按实用性、热度、用户采用度筛出来的前沿主力模型。</div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
-        <span class="tool-tag hot">新手先看：🔥 顶级通用大模型</span>
-        <span class="tool-tag">开发者先看：💻 编程最强模型</span>
-        <span class="tool-tag">想看视觉能力：👁️ 多模态主力模型</span>
+<header class="page-hero">
+    <div class="page-hero-top">
+        <h1>🧠 AI 模型精选榜 <span class="pill pill-brand tabular">{{ $curated.total }} 个主力模型</span></h1>
+        {{ with $curated.updated_at }}<span class="pill tabular">更新于 {{ substr . 0 10 }}</span>{{ end }}
     </div>
-</div>
+    <p class="page-hero-desc">拒绝模型垃圾堆——按实用性、上下文能力与社区采用度筛选当前真正值得用的通用、编程、多模态、生图、视频与开源主力模型。</p>
+</header>
 
-<div class="category-nav" style="position:sticky;top:100px;z-index:50;background:var(--bg);padding:12px 0;margin-bottom:16px;border-bottom:1px solid var(--border)">
-    <div style="display:flex;flex-wrap:wrap;gap:8px">
+<div class="filter-toolbar" data-dir-scope="models">
+    <div class="filter-row">
+        <div class="filter-search-wrap">
+            <svg class="filter-search-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label for="modelsSearch" class="visually-hidden">筛选模型名称、厂商或特点</label>
+            <input id="modelsSearch" type="search" class="field-input" placeholder="筛选模型名、厂商（OpenAI / Claude / DeepSeek / Qwen…）" data-dir-search>
+        </div>
+        <div class="chip-group" role="group" aria-label="按来源筛选">
+            <button type="button" class="chip" data-dir-filter="all" aria-pressed="true">全部来源</button>
+            <button type="button" class="chip" data-dir-filter="OpenRouter" aria-pressed="false">⚡ OpenRouter</button>
+            <button type="button" class="chip" data-dir-filter="HuggingFace" aria-pressed="false">🌍 HuggingFace</button>
+            <button type="button" class="chip" data-dir-filter="官方补充" aria-pressed="false">✨ 官方补充</button>
+        </div>
+        <span class="filter-status tabular" data-dir-status aria-live="polite">当前显示 {{ $curated.total }} 项</span>
+    </div>
+    <div class="jump-strip" aria-label="分类快速跳转">
         {{ range $curated.categories }}
-        <a href="#model-{{ .id }}" class="category-tag" style="padding:6px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;font-size:13px;color:var(--text2);text-decoration:none;transition:all 0.2s">
-            {{ .name }} {{ .count }}
-        </a>
+        <a href="#model-{{ .id }}" class="chip" data-jump-target="model-{{ .id }}">{{ .name }} <span class="chip-count">{{ .count }}</span></a>
         {{ end }}
     </div>
 </div>
 
 {{ range $curated.categories }}
 {{ $catId := .id }}
-<div class="card" id="model-{{ .id }}">
-    <div class="card-title">{{ .name }} <span class="hot-badge">{{ .count }} 个</span></div>
-    <div class="hot-meta" style="margin-bottom:14px">{{ .subtitle }}</div>
-    <div class="tools-grid">
-        {{ range where $curated.items "category" $catId }}
-        <a href="{{ .url }}" target="_blank" class="tool-card" style="text-decoration:none;color:inherit">
-            <div class="tool-header">
-                {{ $modelIcon := or .icon_url .icon }}
-                {{ if $modelIcon }}
-                <img src="{{ $modelIcon }}" alt="" style="width:32px;height:32px;border-radius:6px;background:var(--bg3)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                {{ else }}
-                <img src="" alt="" style="display:none;width:32px;height:32px;border-radius:6px;background:var(--bg3)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                {{ end }}
-                <div class="tool-icon" style="display:none">{{ if eq .source "OpenRouter" }}⚡{{ else }}🌍{{ end }}</div>
-                <div>
-                    <div class="tool-name">{{ .name }}</div>
-                    <div class="hot-meta" style="font-size:12px;margin-top:2px">{{ .provider }}{{ if .freshness }} · {{ .freshness }}{{ end }}</div>
+<section class="card dir-section" id="model-{{ .id }}" data-dir-section>
+    <div class="card-head">
+        <h2 class="card-title">{{ .name }} <span class="pill tabular" data-section-count>{{ .count }} 个</span></h2>
+    </div>
+    {{ with .subtitle }}<p class="card-subtitle">{{ . }}</p>{{ end }}
+    <div class="entity-grid">
+        {{ range $idx, $m := where $curated.items "category" $catId }}
+        {{ $mIcon := or $m.icon_url $m.icon }}
+        {{ $searchBlob := printf "%s %s %s %s %s %s" $m.name $m.provider $m.badge $m.why $m.source (delimit ($m.tags | default (slice)) " ") }}
+        <article class="entity-card"
+                 data-dir-item
+                 data-idx="{{ $idx }}"
+                 data-name="{{ $m.name }}"
+                 data-source="{{ $m.source }}"
+                 data-search="{{ $searchBlob }}">
+            <div class="entity-head">
+                <div class="entity-avatar">
+                    {{ if $mIcon }}
+                    <img src="{{ $mIcon }}" alt="" width="38" height="38" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                    <span class="entity-avatar-fallback" hidden aria-hidden="true">{{ if eq $m.source "OpenRouter" }}⚡{{ else }}🌍{{ end }}</span>
+                    {{ else }}
+                    <span class="entity-avatar-fallback" aria-hidden="true">{{ if eq $m.source "OpenRouter" }}⚡{{ else }}🌍{{ end }}</span>
+                    {{ end }}
+                </div>
+                <div class="entity-title-wrap">
+                    <h3 class="entity-name"><a href="{{ $m.url }}" target="_blank" rel="noopener noreferrer">{{ $m.name }}</a></h3>
+                    <div class="entity-sub tabular">{{ $m.provider }}{{ with $m.freshness }} · {{ . }}{{ end }}</div>
+                </div>
+                {{ with $m.badge }}<span class="pill pill-brand">{{ . }}</span>{{ end }}
+            </div>
+            <p class="entity-desc">{{ $m.why }}</p>
+            <div class="entity-tags">
+                <span class="pill">{{ $m.source }}</span>
+                {{ range $m.tags }}<span class="pill">{{ . }}</span>{{ end }}
+                {{ with $m.pricing_display }}<span class="pill pill-success">{{ . }}</span>{{ end }}
+            </div>
+            <div class="entity-foot">
+                <span class="entity-price tabular">{{ $m.meta }}</span>
+                <div class="entity-actions">
+                    <a href="{{ $m.url }}" target="_blank" rel="noopener noreferrer" class="entity-action-link entity-action-primary" aria-label="查看 {{ $m.name }} 模型详情">查看模型 ↗</a>
                 </div>
             </div>
-            <div class="tool-desc">{{ .why }}</div>
-            <div class="tool-tags" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
-                <span class="tool-tag hot">{{ .badge }}</span>
-                <span class="tool-tag">{{ .source }}</span>
-                {{ range .tags }}<span class="tool-tag">{{ . }}</span>{{ end }}
-            </div>
-            <div class="tool-footer" style="margin-top:12px">
-                <div class="tool-tags"></div>
-                <div class="tool-price">{{ .meta }}</div>
-            </div>
-        </a>
+        </article>
         {{ end }}
     </div>
-</div>
+</section>
 {{ end }}
 
-<!-- 工具页 -->
-{{ else if in $slug "/tools/" }}
-{{/* 按分类分组 */}}
-{{/* 这里必须覆盖 data/tools.json 里用到的所有分类：
-     漏掉的分类不会出现在导航和列表里（曾漏 13 个分类、78 个工具不可见）。 */}}
-{{ $categories := dict
-    "编程" "🛠️" "绘画" "🎨" "视频" "🎬" "对话" "💬" "搜索" "🔍" "写作" "✍️"
-    "办公" "📊" "Agent" "🤖" "本地模型" "💻" "推理引擎" "⚡" "语音" "🎤" "音乐" "🎵"
-    "教育" "🎓" "健康" "🏥" "法律" "⚖️" "金融" "💰" "数据分析" "📈" "翻译" "🌐"
-    "会议" "📅" "简历" "📄" "电商" "🛒" "设计" "🖌️" "营销" "📣" "客服" "🎧" "效率" "⚙️" }}
-
-<div class="card" style="margin-bottom:12px;padding:14px 16px">
-    <div class="card-title" style="margin-bottom:6px">🛠️ AI 工具导航 <span class="hot-badge">{{ len hugo.Data.tools }} 个</span></div>
-    <div class="hot-meta" style="margin-bottom:8px">不是所有工具都值得先点，先按你的目标切入会更快。</div>
-    <div style="display:flex;flex-wrap:wrap;gap:6px;line-height:1.45">
-        <span class="tool-tag hot">新手先看：💬 对话 / 🛠️ 编程</span>
-        <span class="tool-tag">想白嫖先看：带免费额度的工具</span>
-        <span class="tool-tag">想出内容先看：🎨 绘画 / 🎬 视频 / ✍️ 写作</span>
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;line-height:1.45">
-        <span class="tool-tag">按热度看：优先看带 ⭐ 的 GitHub 项目</span>
-    </div>
+<div class="empty-state hidden" data-dir-empty>
+    <p>没有匹配当前筛选条件的模型。</p>
+    <button type="button" class="btn btn-sm" style="margin-block-start:0.75rem" data-dir-reset>重置筛选</button>
 </div>
 
-{{ $githubTools := where hugo.Data.tools "stars" "ne" nil }}
+<!-- ==================== AI 工具导航 (/tools/) ==================== -->
+{{ else if in $slug "/tools/" }}
+{{ $allTools := hugo.Data.tools }}
+{{ $orderedCats := slice
+    (dict "name" "编程" "emoji" "🛠️")
+    (dict "name" "对话" "emoji" "💬")
+    (dict "name" "Agent" "emoji" "🤖")
+    (dict "name" "绘画" "emoji" "🎨")
+    (dict "name" "视频" "emoji" "🎬")
+    (dict "name" "写作" "emoji" "✍️")
+    (dict "name" "搜索" "emoji" "🔍")
+    (dict "name" "办公" "emoji" "📊")
+    (dict "name" "本地模型" "emoji" "💻")
+    (dict "name" "推理引擎" "emoji" "⚡")
+    (dict "name" "语音" "emoji" "🎤")
+    (dict "name" "音乐" "emoji" "🎵")
+    (dict "name" "设计" "emoji" "🖌️")
+    (dict "name" "数据分析" "emoji" "📈")
+    (dict "name" "效率" "emoji" "⚙️")
+    (dict "name" "翻译" "emoji" "🌐")
+    (dict "name" "会议" "emoji" "📅")
+    (dict "name" "教育" "emoji" "🎓")
+    (dict "name" "金融" "emoji" "💰")
+    (dict "name" "简历" "emoji" "📄")
+    (dict "name" "营销" "emoji" "📣")
+    (dict "name" "电商" "emoji" "🛒")
+    (dict "name" "客服" "emoji" "🎧")
+    (dict "name" "法律" "emoji" "⚖️")
+    (dict "name" "健康" "emoji" "🏥") }}
+{{ $knownNames := slice }}
+{{ range $orderedCats }}{{ $knownNames = $knownNames | append .name }}{{ end }}
+{{ $extraCats := slice }}
+{{ range $allTools }}
+    {{ if and .category (not (in $knownNames .category)) (not (in $extraCats .category)) }}
+        {{ $extraCats = $extraCats | append .category }}
+    {{ end }}
+{{ end }}
+{{ range $extraCats }}
+    {{ $orderedCats = $orderedCats | append (dict "name" . "emoji" "✨") }}
+{{ end }}
+
+<header class="page-hero">
+    <div class="page-hero-top">
+        <h1>🛠️ AI 工具导航 <span class="pill pill-brand tabular">{{ len $allTools }} 个工具</span></h1>
+        <a href="{{ relURL "/compare/" }}" class="btn btn-sm">⚔️ 进入并排对比</a>
+    </div>
+    <p class="page-hero-desc">覆盖编程、对话、绘画、视频、办公与本地部署等全场景；点击任意工具查看优缺点、免费额度与替代方案评测，也可一键直达官网。</p>
+</header>
+
+{{ $githubTools := where $allTools "stars" "ne" nil }}
 {{ $hotGithubTools := first 5 (sort $githubTools "stars" "desc") }}
 {{ if gt (len $hotGithubTools) 0 }}
-<div class="card" style="margin-bottom:12px;border-left:3px solid var(--accent);padding:12px 16px">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
-        <div class="card-title" style="margin:0">🔥 GitHub 热门项目</div>
-        <div class="hot-meta" style="margin:0">如果你想先看社区最认可的一批开源项目，先从这里点。</div>
-        {{ range $hotGithubTools }}
-        <a href="{{ .url }}" target="_blank" class="tag" style="text-decoration:none">
-            {{ .name }} · ⭐ {{ if ge .stars 100000 }}{{ printf "%.0fK" (div (float .stars) 1000.0) }}{{ else if ge .stars 1000 }}{{ printf "%.1fK" (div (float .stars) 1000.0) }}{{ else }}{{ .stars }}{{ end }}
-        </a>
-        {{ end }}
-    </div>
+<div class="hot-strip" aria-label="GitHub 热门开源工具">
+    <span class="pill pill-brand">🔥 GitHub 热门开源</span>
+    {{ range $hotGithubTools }}
+    <a href="{{ relURL "/tools/" }}{{ .id }}/" class="chip">
+        {{ .name }} <span class="chip-count">★ {{ if ge .stars 100000 }}{{ printf "%.0fK" (div (float .stars) 1000.0) }}{{ else if ge .stars 1000 }}{{ printf "%.1fK" (div (float .stars) 1000.0) }}{{ else }}{{ .stars }}{{ end }}</span>
+    </a>
+    {{ end }}
 </div>
 {{ end }}
 
-
-<!-- 分类快速导航 -->
-<div class="category-nav" style="position:sticky;top:100px;z-index:50;background:var(--bg);padding:12px 0;margin-bottom:16px;border-bottom:1px solid var(--border)">
-    <div style="display:flex;flex-wrap:wrap;gap:8px">
-        {{ range $cat, $emoji := $categories }}
-        <a href="#cat-{{ $cat }}" class="category-tag" style="padding:6px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;font-size:13px;color:var(--text2);text-decoration:none;transition:all 0.2s">
-            {{ $emoji }} {{ $cat }}
-        </a>
+<div class="filter-toolbar" data-dir-scope="tools">
+    <div class="filter-row">
+        <div class="filter-search-wrap">
+            <svg class="filter-search-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label for="toolsSearch" class="visually-hidden">筛选 AI 工具名称、简介或标签</label>
+            <input id="toolsSearch" type="search" class="field-input" placeholder="筛选工具名称、功能、标签（如 Cursor、开源、视频…）" data-dir-search>
+        </div>
+        <div class="chip-group" role="group" aria-label="快捷筛选">
+            <button type="button" class="chip" data-dir-filter="all" aria-pressed="true">全部</button>
+            <button type="button" class="chip" data-dir-filter="free" aria-pressed="false">🎁 有免费额度</button>
+            <button type="button" class="chip" data-dir-filter="opensource" aria-pressed="false">💻 开源项目</button>
+            <button type="button" class="chip" data-dir-filter="hot" aria-pressed="false">🔥 热门</button>
+        </div>
+        <label for="toolsSort" class="visually-hidden">工具排序方式</label>
+        <select id="toolsSort" class="field-select" data-dir-sort>
+            <option value="default">默认排序</option>
+            <option value="stars">GitHub Stars ↓</option>
+            <option value="score">综合评分 ↓</option>
+        </select>
+        <span class="filter-status tabular" data-dir-status aria-live="polite">当前显示 {{ len $allTools }} 项</span>
+    </div>
+    <div class="jump-strip" aria-label="按分类快速跳转">
+        {{ range $cat := $orderedCats }}
+        {{ $catTools := where $allTools "category" $cat.name }}
+        {{ if gt (len $catTools) 0 }}
+        <a href="#cat-{{ $cat.name }}" class="chip" data-jump-target="cat-{{ $cat.name }}">{{ $cat.emoji }} {{ $cat.name }} <span class="chip-count">{{ len $catTools }}</span></a>
+        {{ end }}
         {{ end }}
     </div>
 </div>
 
-{{ range $cat, $emoji := $categories }}
-{{ $tools := where hugo.Data.tools "category" $cat }}
-{{ if gt (len $tools) 0 }}
-<div class="card" id="cat-{{ $cat }}">
-    <div class="card-title">{{ $emoji }} {{ $cat }} <span class="hot-badge">{{ len $tools }} 个</span></div>
-    <div class="tools-grid">
-        {{ range $tools }}
-        <a href="{{ .url }}" target="_blank" class="tool-card" style="text-decoration:none;color:inherit">
-            <div class="tool-header">
-                {{ $toolIconUrl := .icon_url }}
-                {{ $toolIcon := or .icon .emoji $emoji "🤖" }}
-                {{ if $toolIconUrl }}
-                <img src="{{ $toolIconUrl }}" alt="" style="width:32px;height:32px;border-radius:6px;background:var(--bg3)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                {{ else }}
-                <img src="" alt="" style="display:none;width:32px;height:32px;border-radius:6px;background:var(--bg3)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                {{ end }}
-                <div class="tool-icon" style="display:none">{{ $toolIcon }}</div>
-                <div class="tool-name">{{ .name }}</div>
-            </div>
-            <div class="tool-desc">{{ .description }}</div>
-            <div class="tool-footer">
-                <div class="tool-tags">
-                    {{ if .trending }}<span class="tool-tag hot">🔥 热门</span>{{ end }}
-                    {{ if .stars }}<span class="tool-tag">⭐ {{ if ge .stars 100000 }}{{ printf "%.0fK" (div (float .stars) 1000.0) }}{{ else if ge .stars 1000 }}{{ printf "%.1fK" (div (float .stars) 1000.0) }}{{ else }}{{ .stars }}{{ end }}</span>{{ end }}
-                    {{ if .free_quota }}<span class="tool-tag free">{{ .free_quota }}</span>{{ end }}
+{{ range $cat := $orderedCats }}
+{{ $catTools := where $allTools "category" $cat.name }}
+{{ if gt (len $catTools) 0 }}
+<section class="card dir-section" id="cat-{{ $cat.name }}" data-dir-section>
+    <div class="card-head">
+        <h2 class="card-title">{{ $cat.emoji }} {{ $cat.name }} <span class="pill tabular" data-section-count>{{ len $catTools }} 个</span></h2>
+    </div>
+    <div class="entity-grid">
+        {{ range $idx, $t := $catTools }}
+        {{ $toolIconUrl := $t.icon_url }}
+        {{ $toolIcon := or $t.icon $t.emoji $cat.emoji "🛠️" }}
+        {{ $pricingStr := printf "%v %v" ($t.pricing | default "") ($t.free_quota | default "") }}
+        {{ $hasFree := or (in $pricingStr "免费") (in (lower $pricingStr) "free") }}
+        {{ $isOpen := or (in $pricingStr "开源") (in (lower ($t.url | default "")) "github.com") (gt ($t.stars | default 0) 0) }}
+        {{ $searchBlob := printf "%s %s %s %s %s %s" $t.name $t.description $t.category ($t.pricing | default "") ($t.free_quota | default "") (delimit ($t.tags | default (slice)) " ") }}
+        <article class="entity-card"
+                 data-dir-item
+                 data-idx="{{ $idx }}"
+                 data-name="{{ $t.name }}"
+                 data-free="{{ if $hasFree }}1{{ else }}0{{ end }}"
+                 data-opensource="{{ if $isOpen }}1{{ else }}0{{ end }}"
+                 data-hot="{{ if $t.trending }}1{{ else }}0{{ end }}"
+                 data-stars="{{ $t.stars | default 0 }}"
+                 data-score="{{ $t.score | default 0 }}"
+                 data-search="{{ $searchBlob }}">
+            <div class="entity-head">
+                <div class="entity-avatar">
+                    {{ if $toolIconUrl }}
+                    <img src="{{ $toolIconUrl }}" alt="" width="38" height="38" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                    <span class="entity-avatar-fallback" hidden aria-hidden="true">{{ $toolIcon }}</span>
+                    {{ else }}
+                    <span class="entity-avatar-fallback" aria-hidden="true">{{ $toolIcon }}</span>
+                    {{ end }}
                 </div>
-                <div class="tool-price">💰 {{ .pricing }}</div>
+                <div class="entity-title-wrap">
+                    <h3 class="entity-name"><a href="{{ relURL "/tools/" }}{{ $t.id }}/">{{ $t.name }}</a></h3>
+                    <div class="entity-sub">{{ $t.category }}{{ with $t.stars }} · ★ {{ if ge . 100000 }}{{ printf "%.0fK" (div (float .) 1000.0) }}{{ else if ge . 1000 }}{{ printf "%.1fK" (div (float .) 1000.0) }}{{ else }}{{ . }}{{ end }}{{ end }}</div>
+                </div>
+                {{ if $t.trending }}<span class="pill pill-brand">热门</span>{{ end }}
             </div>
-        </a>
+            <p class="entity-desc">{{ $t.description }}</p>
+            <div class="entity-tags">
+                {{ with $t.free_quota }}<span class="pill pill-success">{{ . | truncate 24 "…" }}</span>{{ end }}
+                {{ with $t.tags }}{{ range first 2 . }}<span class="pill">{{ . }}</span>{{ end }}{{ end }}
+            </div>
+            <div class="entity-foot">
+                <span class="entity-price">{{ $t.pricing | default "查看详情" }}</span>
+                <div class="entity-actions">
+                    <a href="{{ relURL "/tools/" }}{{ $t.id }}/" class="entity-action-link entity-action-primary">评测详情</a>
+                    {{ with $t.url }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="entity-action-link" aria-label="访问 {{ $t.name }} 官网">官网 ↗</a>{{ end }}
+                </div>
+            </div>
+        </article>
         {{ end }}
     </div>
-</div>
+</section>
 {{ end }}
 {{ end }}
 
-<!-- Agent 页 -->
+<div class="empty-state hidden" data-dir-empty>
+    <p>没有匹配当前条件的 AI 工具。</p>
+    <button type="button" class="btn btn-sm" style="margin-block-start:0.75rem" data-dir-reset>重置筛选</button>
+</div>
+
+<!-- ==================== AI Agent 导航 (/agents/) ==================== -->
 {{ else if in $slug "/agents/" }}
+{{ $allAgents := hugo.Data.agents }}
 {{ $types := dict "编程 Agent" "🛠️" "研究 Agent" "📚" "自动化 Agent" "⚡" "多 Agent" "👥" "效率 Agent" "🚀" "助手 Agent" "🤖" "浏览器 Agent" "🌐" "平台 Agent" "🏗️" "通用 Agent" "⭐" "创作 Agent" "✍️" "安全 Agent" "🔒" }}
 {{ $sortedTypeItems := hugo.Data.agent_type_order }}
+{{ $orderedTypes := slice }}
+{{ range $sortedTypeItems }}{{ $orderedTypes = $orderedTypes | append .type }}{{ end }}
+{{ range $allAgents }}
+    {{ if and .type (not (in $orderedTypes .type)) }}
+        {{ $orderedTypes = $orderedTypes | append .type }}
+    {{ end }}
+{{ end }}
 
-<div class="card" style="margin-bottom:12px;padding:14px 16px">
-    <div class="card-title" style="margin-bottom:6px">🤖 AI Agent 导航 <span class="hot-badge">{{ len hugo.Data.agents }} 个</span></div>
-    <div class="hot-meta" style="margin-bottom:8px">如果你不是做研究，先别被数量吓到，按任务类型挑会更高效。</div>
-    <div style="display:flex;flex-wrap:wrap;gap:6px;line-height:1.45">
-        <span class="tool-tag hot">开发者先看：🛠️ 编程 Agent</span>
-        <span class="tool-tag">想自动化工作流：⚡ 自动化 Agent</span>
-        <span class="tool-tag">想让 AI 上网页：🌐 浏览器 Agent</span>
+<header class="page-hero">
+    <div class="page-hero-top">
+        <h1>🤖 AI Agent 导航 <span class="pill pill-brand tabular">{{ len $allAgents }} 个项目</span></h1>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;line-height:1.45">
-        <span class="tool-tag">按热度看：页面已按 GitHub ⭐ 自动从高到低排序</span>
-    </div>
-</div>
+    <p class="page-hero-desc">按任务类型聚合编程、自动化、浏览器、研究与多智能体框架，默认按 GitHub Stars 从高到低排序，帮你迅速定位高活跃项目。</p>
+</header>
 
-{{ $hotGithubAgents := first 5 (sort (where hugo.Data.agents "stars" "ne" nil) "stars" "desc") }}
+{{ $hotGithubAgents := first 5 (sort (where $allAgents "stars" "ne" nil) "stars" "desc") }}
 {{ if gt (len $hotGithubAgents) 0 }}
-<div class="card" style="margin-bottom:12px;border-left:3px solid var(--accent);padding:12px 16px">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
-        <div class="card-title" style="margin:0">🔥 GitHub 热门项目</div>
-        <div class="hot-meta" style="margin:0">如果你想直接看现在最热门的一批 Agent 项目，就先从这里点。</div>
-        {{ range $hotGithubAgents }}
-        <a href="{{ .url }}" target="_blank" class="tag" style="text-decoration:none">
-            {{ .name }} · ⭐ {{ if ge .stars 100000 }}{{ printf "%.0fK" (div (float .stars) 1000.0) }}{{ else if ge .stars 1000 }}{{ printf "%.1fK" (div (float .stars) 1000.0) }}{{ else }}{{ .stars }}{{ end }}
-        </a>
-        {{ end }}
-    </div>
+<div class="hot-strip" aria-label="GitHub 热门 Agent">
+    <span class="pill pill-brand">🔥 Top Stars Agent</span>
+    {{ range $hotGithubAgents }}
+    <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="chip">
+        {{ .name }} <span class="chip-count">★ {{ if ge .stars 100000 }}{{ printf "%.0fK" (div (float .stars) 1000.0) }}{{ else if ge .stars 1000 }}{{ printf "%.1fK" (div (float .stars) 1000.0) }}{{ else }}{{ .stars }}{{ end }}</span>
+    </a>
+    {{ end }}
 </div>
 {{ end }}
 
-<!-- 分类快速导航 -->
-<div class="category-nav" style="position:sticky;top:100px;z-index:50;background:var(--bg);padding:12px 0;margin-bottom:16px;border-bottom:1px solid var(--border)">
-    <div style="display:flex;flex-wrap:wrap;gap:8px">
-        {{ range $sortedTypeItems }}
-        {{ $type := .type }}
-        {{ $emoji := index $types $type }}
-        <a href="#agent-{{ $type }}" class="category-tag" style="padding:6px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;font-size:13px;color:var(--text2);text-decoration:none;transition:all 0.2s">
-            {{ $emoji }} {{ $type }}
-        </a>
+<div class="filter-toolbar" data-dir-scope="agents">
+    <div class="filter-row">
+        <div class="filter-search-wrap">
+            <svg class="filter-search-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label for="agentsSearch" class="visually-hidden">筛选 AI Agent 名称、类型或简介</label>
+            <input id="agentsSearch" type="search" class="field-input" placeholder="筛选 Agent 名称、用途（如 Claude Code、MCP、浏览器…）" data-dir-search>
+        </div>
+        <div class="chip-group" role="group" aria-label="快捷筛选">
+            <button type="button" class="chip" data-dir-filter="all" aria-pressed="true">全部</button>
+            <button type="button" class="chip" data-dir-filter="编程 Agent" aria-pressed="false">🛠️ 编程</button>
+            <button type="button" class="chip" data-dir-filter="自动化 Agent" aria-pressed="false">⚡ 自动化</button>
+            <button type="button" class="chip" data-dir-filter="浏览器 Agent" aria-pressed="false">🌐 浏览器</button>
+            <button type="button" class="chip" data-dir-filter="多 Agent" aria-pressed="false">👥 多 Agent</button>
+            <button type="button" class="chip" data-dir-filter="hot" aria-pressed="false">🔥 热门</button>
+        </div>
+        <label for="agentsSort" class="visually-hidden">Agent 排序方式</label>
+        <select id="agentsSort" class="field-select" data-dir-sort>
+            <option value="default">Stars 从高到低</option>
+            <option value="hot">热门优先</option>
+            <option value="name">名称 A-Z</option>
+        </select>
+        <span class="filter-status tabular" data-dir-status aria-live="polite">当前显示 {{ len $allAgents }} 项</span>
+    </div>
+    <div class="jump-strip" aria-label="按类型快速跳转">
+        {{ range $type := $orderedTypes }}
+        {{ $agentsInType := where $allAgents "type" $type }}
+        {{ if gt (len $agentsInType) 0 }}
+        {{ $emoji := index $types $type | default "🤖" }}
+        <a href="#agent-{{ $type }}" class="chip" data-jump-target="agent-{{ $type }}">{{ $emoji }} {{ $type }} <span class="chip-count">{{ len $agentsInType }}</span></a>
+        {{ end }}
         {{ end }}
     </div>
 </div>
 
-{{ range $sortedTypeItems }}
-{{ $type := .type }}
-{{ $emoji := index $types $type }}
-{{ $agents := where hugo.Data.agents "type" $type }}
+{{ range $type := $orderedTypes }}
+{{ $emoji := index $types $type | default "🤖" }}
+{{ $agents := where $allAgents "type" $type }}
 {{ if gt (len $agents) 0 }}
 {{ $sortedAgents := sort $agents "stars" "desc" }}
-<div class="card" id="agent-{{ $type }}">
-    <div class="card-title">{{ $emoji }} {{ $type }} <span class="hot-badge">{{ len $agents }} 个</span></div>
-    <div class="tools-grid">
-        {{ range $sortedAgents }}
-        <a href="{{ .url }}" target="_blank" class="tool-card" style="text-decoration:none;color:inherit">
-            <div class="tool-header">
-                {{ $toolIconUrl := .icon_url }}
-                {{ $toolIcon := or .icon .emoji $emoji "🤖" }}
-                {{ if $toolIconUrl }}
-                <img src="{{ $toolIconUrl }}" alt="" style="width:32px;height:32px;border-radius:6px;background:var(--bg3)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                {{ else }}
-                <img src="" alt="" style="display:none;width:32px;height:32px;border-radius:6px;background:var(--bg3)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                {{ end }}
-                <div class="tool-icon" style="display:none">{{ $toolIcon }}</div>
-                <div class="tool-name">{{ .name }}</div>
-            </div>
-            <div class="tool-desc">{{ .description }}</div>
-            <div class="tool-footer">
-                <div class="tool-tags">
-                    {{ if .trending }}<span class="tool-tag hot">🔥 热门</span>{{ end }}
-                    {{ if .stars }}<span class="tool-tag">⭐ {{ if ge .stars 100000 }}{{ printf "%.0fK" (div (float .stars) 1000.0) }}{{ else if ge .stars 1000 }}{{ printf "%.1fK" (div (float .stars) 1000.0) }}{{ else }}{{ .stars }}{{ end }}</span>{{ end }}
-                    {{ if .free_quota }}<span class="tool-tag free">{{ .free_quota }}</span>{{ end }}
+<section class="card dir-section" id="agent-{{ $type }}" data-dir-section>
+    <div class="card-head">
+        <h2 class="card-title">{{ $emoji }} {{ $type }} <span class="pill tabular" data-section-count>{{ len $agents }} 个</span></h2>
+    </div>
+    <div class="entity-grid">
+        {{ range $idx, $a := $sortedAgents }}
+        {{ $toolIconUrl := $a.icon_url }}
+        {{ $toolIcon := or $a.icon $a.emoji $emoji "🤖" }}
+        {{ $searchBlob := printf "%s %s %s %s" $a.name $a.description $a.type ($a.pricing | default "") }}
+        <article class="entity-card"
+                 data-dir-item
+                 data-idx="{{ $idx }}"
+                 data-name="{{ $a.name }}"
+                 data-type="{{ $a.type }}"
+                 data-hot="{{ if $a.trending }}1{{ else }}0{{ end }}"
+                 data-stars="{{ $a.stars | default 0 }}"
+                 data-search="{{ $searchBlob }}">
+            <div class="entity-head">
+                <div class="entity-avatar">
+                    {{ if $toolIconUrl }}
+                    <img src="{{ $toolIconUrl }}" alt="" width="38" height="38" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                    <span class="entity-avatar-fallback" hidden aria-hidden="true">{{ $toolIcon }}</span>
+                    {{ else }}
+                    <span class="entity-avatar-fallback" aria-hidden="true">{{ $toolIcon }}</span>
+                    {{ end }}
                 </div>
-                <div class="tool-price">💰 {{ .pricing }}</div>
+                <div class="entity-title-wrap">
+                    <h3 class="entity-name"><a href="{{ $a.url }}" target="_blank" rel="noopener noreferrer">{{ $a.name }}</a></h3>
+                    <div class="entity-sub tabular">{{ $a.type }}{{ with $a.stars }} · ★ {{ if ge . 100000 }}{{ printf "%.0fK" (div (float .) 1000.0) }}{{ else if ge . 1000 }}{{ printf "%.1fK" (div (float .) 1000.0) }}{{ else }}{{ . }}{{ end }}{{ end }}</div>
+                </div>
+                {{ if $a.trending }}<span class="pill pill-brand">热门</span>{{ end }}
             </div>
-        </a>
+            <p class="entity-desc">{{ $a.description }}</p>
+            <div class="entity-tags">
+                {{ with $a.free_quota }}<span class="pill pill-success">{{ . }}</span>{{ end }}
+                {{ with $a.stars }}<span class="pill pill-info tabular">★ {{ if ge . 100000 }}{{ printf "%.0fK" (div (float .) 1000.0) }}{{ else if ge . 1000 }}{{ printf "%.1fK" (div (float .) 1000.0) }}{{ else }}{{ . }}{{ end }}</span>{{ end }}
+            </div>
+            <div class="entity-foot">
+                <span class="entity-price">{{ $a.pricing | default "开源" }}</span>
+                <div class="entity-actions">
+                    <a href="{{ $a.url }}" target="_blank" rel="noopener noreferrer" class="entity-action-link entity-action-primary" aria-label="访问 {{ $a.name }} 项目主页">访问项目 ↗</a>
+                </div>
+            </div>
+        </article>
         {{ end }}
     </div>
-</div>
+</section>
 {{ end }}
 {{ end }}
 
-<!-- 新闻页 -->
+<div class="empty-state hidden" data-dir-empty>
+    <p>没有匹配当前条件的 AI Agent。</p>
+    <button type="button" class="btn btn-sm" style="margin-block-start:0.75rem" data-dir-reset>重置筛选</button>
+</div>
+
+<!-- ==================== AI 新闻 (/news/) ==================== -->
 {{ else if in $slug "/news/" }}
 {{/* 只服务端渲染前几页：4000+ 条新闻全量输出会把 HTML 撑到 2MB 以上，
      其余页由 JS 从 search-index.json 按需取（索引与 news.json 顺序一致）。
@@ -249,41 +389,84 @@
 {{ $newsIndexLimit := 5000 }}
 {{ $newsTotal := len hugo.Data.news }}
 {{ if gt $newsTotal $newsIndexLimit }}{{ $newsTotal = $newsIndexLimit }}{{ end }}
-<div class="card">
-    <div class="card-title">📰 AI 新闻 <span class="hot-badge">{{ len hugo.Data.news }} 条</span></div>
-    <div id="newsList">
-    {{ range $index, $item := first $initialCount hugo.Data.news }}
-    <div class="hot-item news-item" data-page="{{ div $index 10 }}">
-        <div class="hot-content">
-            <div class="hot-title">
-                <a href="{{ relURL "/news/" }}{{ $item.id }}/?p={{ add (div $index 10) 1 }}">{{ with $item.title_zh }}{{ . }}{{ else }}{{ $item.title }}{{ end }}</a>
-                <span class="hot-badge">{{ $item.source }}</span>
-            </div>
-            {{ with $item.published }}<div class="hot-meta">{{ replace . "T" " " | truncate 16 "" }}</div>{{ end }}
-            {{ if $item.ai_summary }}<div class="hot-meta" style="color:var(--accent)">🤖 {{ $item.ai_summary }}</div>
-            {{ else if $item.summary }}<div class="hot-meta" style="color:var(--text3)">{{ $item.summary }}</div>{{ end }}
+
+<header class="page-hero">
+    <div class="page-hero-top">
+        <h1>📰 AI 行业快讯 <span class="pill pill-brand tabular">{{ len hugo.Data.news }} 条资讯</span></h1>
+        <a href="{{ "index.xml" | relURL }}" class="btn btn-sm">📡 RSS 订阅</a>
+    </div>
+    <p class="page-hero-desc">汇总海内外核心 AI 媒体与官方博客动态，英文新闻自动提供中文标题与核心摘要，支持按来源筛选与链接直达翻页。</p>
+</header>
+
+<div class="filter-toolbar" id="newsToolbar">
+    <div class="filter-row">
+        <div class="filter-search-wrap">
+            <svg class="filter-search-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label for="newsFilterInput" class="visually-hidden">搜索 AI 资讯标题或摘要</label>
+            <input id="newsFilterInput" type="search" class="field-input" placeholder="快速过滤资讯关键词（如 OpenAI、Agent、开源…）">
         </div>
+        <span id="newsFilterStatus" class="filter-status tabular" aria-live="polite">共 {{ $newsTotal }} 条</span>
     </div>
-    {{ end }}
-    </div>
-    <div id="newsPagination" style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
-        <button id="prevPage" onclick="newsPage(-1)" style="padding:8px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text2);cursor:pointer;font-size:13px">← 上一页</button>
-        <span id="pageInfo" style="font-size:13px;color:var(--text2)"></span>
-        <button id="nextPage" onclick="newsPage(1)" style="padding:8px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text2);cursor:pointer;font-size:13px">下一页 →</button>
+    <div class="chip-group" id="newsSourceChips" role="group" aria-label="按来源筛选新闻">
+        <button type="button" class="chip" data-news-source="all" aria-pressed="true">全部来源</button>
+        {{ $seenSources := slice }}
+        {{ range first 300 hugo.Data.news }}
+            {{ if and .source (not (in $seenSources .source)) (lt (len $seenSources) 8) }}
+                {{ $seenSources = $seenSources | append .source }}
+                <button type="button" class="chip" data-news-source="{{ .source }}" aria-pressed="false">{{ .source }}</button>
+            {{ end }}
+        {{ end }}
     </div>
 </div>
+
+<section class="card" aria-label="AI 新闻列表">
+    <div id="newsList" class="news-feed">
+    {{ range $index, $item := first $initialCount hugo.Data.news }}
+    <article class="news-item-card news-item" data-page="{{ div $index 10 }}">
+        <h2 class="news-item-title">
+            <a href="{{ relURL "/news/" }}{{ $item.id }}/?p={{ add (div $index 10) 1 }}">{{ with $item.title_zh }}{{ . }}{{ else }}{{ $item.title }}{{ end }}</a>
+        </h2>
+        <div class="radar-meta">
+            {{ with $item.source }}<span class="pill">{{ . }}</span>{{ end }}
+            {{ with $item.published }}<time class="tabular">{{ replace . "T" " " | truncate 16 "" }}</time>{{ end }}
+        </div>
+        {{ if $item.ai_summary }}
+        <p class="news-ai-callout">🤖 {{ $item.ai_summary }}</p>
+        {{ else if $item.summary }}
+        <p class="news-item-summary">{{ $item.summary | truncate 180 "…" }}</p>
+        {{ end }}
+    </article>
+    {{ end }}
+    </div>
+
+    <nav id="newsPagination" class="pagination-bar" aria-label="新闻分页">
+        <button type="button" id="prevPage" class="btn btn-sm">← 上一页</button>
+        <span id="pageInfo" class="tabular" style="font-size:0.86rem;color:var(--ink-secondary)"></span>
+        <button type="button" id="nextPage" class="btn btn-sm">下一页 →</button>
+    </nav>
+</section>
+
 <script>
 (function(){
     const PER_PAGE = {{ $perPage }};
     const INITIAL_PAGES = {{ $initialPages }};
     const TOTAL = {{ $newsTotal }};
-    const TOTAL_PAGES = Math.max(1, Math.ceil(TOTAL / PER_PAGE));
+    let totalPages = Math.max(1, Math.ceil(TOTAL / PER_PAGE));
     const list = document.getElementById('newsList');
+    const prevBtn = document.getElementById('prevPage');
+    const nextBtn = document.getElementById('nextPage');
+    const pageInfo = document.getElementById('pageInfo');
+    const filterInput = document.getElementById('newsFilterInput');
+    const statusEl = document.getElementById('newsFilterStatus');
+    const sourceBtns = Array.prototype.slice.call(document.querySelectorAll('[data-news-source]'));
+
     let indexPromise = null;
     let dynamic = false;
     let current = 0;
+    let activeSource = 'all';
+    let activeQuery = '';
 
-    // 首屏只带了前 INITIAL_PAGES 页，再往后从搜索索引取。
+    // 首屏只带了前 INITIAL_PAGES 页，再往后或按来源/关键词筛选时从搜索索引取。
     function ensureNewsIndex() {
         if (!indexPromise) {
             indexPromise = fetch('{{ "search-index.json" | relURL }}')
@@ -301,155 +484,226 @@
 
     function itemHtml(item, page) {
         const title = item.title_zh || item.title || '';
-        const href = '{{ relURL "/news/" }}' + item.id + '/?p=' + (page + 1);
-        let html = '<div class="hot-item news-item" data-page="' + page + '"><div class="hot-content">'
-            + '<div class="hot-title"><a href="' + esc(href) + '">' + esc(title) + '</a>'
-            + (item.source ? '<span class="hot-badge">' + esc(item.source) + '</span>' : '')
+        const href = '{{ relURL "/news/" }}' + encodeURIComponent(item.id) + '/?p=' + (page + 1);
+        let html = '<article class="news-item-card news-item" data-page="' + page + '">'
+            + '<h2 class="news-item-title"><a href="' + esc(href) + '">' + esc(title) + '</a></h2>'
+            + '<div class="radar-meta">'
+            + (item.source ? '<span class="pill">' + esc(item.source) + '</span>' : '')
+            + (item.published ? '<time class="tabular">' + esc(String(item.published).replace('T', ' ').slice(0, 16)) + '</time>' : '')
             + '</div>';
-        if (item.published) {
-            html += '<div class="hot-meta">' + esc(String(item.published).replace('T', ' ').slice(0, 16)) + '</div>';
-        }
         if (item.ai_summary) {
-            html += '<div class="hot-meta" style="color:var(--accent)">🤖 ' + esc(item.ai_summary) + '</div>';
+            html += '<p class="news-ai-callout">🤖 ' + esc(item.ai_summary) + '</p>';
         } else if (item.summary) {
-            html += '<div class="hot-meta" style="color:var(--text3)">' + esc(item.summary) + '</div>';
+            const s = String(item.summary);
+            html += '<p class="news-item-summary">' + esc(s.length > 180 ? s.slice(0, 180) + '…' : s) + '</p>';
         }
-        return html + '</div></div>';
+        return html + '</article>';
     }
 
-    function paintChrome(p) {
-        document.getElementById('pageInfo').textContent = (p + 1) + ' / ' + TOTAL_PAGES;
-        document.getElementById('prevPage').disabled = p === 0;
-        document.getElementById('prevPage').style.opacity = p === 0 ? '0.4' : '1';
-        document.getElementById('nextPage').disabled = p === TOTAL_PAGES - 1;
-        document.getElementById('nextPage').style.opacity = p === TOTAL_PAGES - 1 ? '0.4' : '1';
+    function paintChrome(p, countLabel) {
+        pageInfo.textContent = (p + 1) + ' / ' + totalPages;
+        prevBtn.disabled = p <= 0;
+        nextBtn.disabled = p >= totalPages - 1;
+        if (statusEl && countLabel) statusEl.textContent = countLabel;
         const params = new URLSearchParams(location.search);
         params.set('p', String(p + 1));
+        if (activeSource !== 'all') params.set('source', activeSource);
+        else params.delete('source');
         history.replaceState(null, '', location.pathname + '?' + params.toString());
         current = p;
     }
 
     async function show(p) {
-        if (!dynamic && p < INITIAL_PAGES) {
+        const isFiltered = activeSource !== 'all' || activeQuery !== '';
+        if (!isFiltered && !dynamic && p < INITIAL_PAGES) {
+            totalPages = Math.max(1, Math.ceil(TOTAL / PER_PAGE));
             list.querySelectorAll('.news-item').forEach(el => {
-                el.style.display = parseInt(el.dataset.page) === p ? '' : 'none';
+                el.style.display = parseInt(el.dataset.page, 10) === p ? '' : 'none';
             });
-            paintChrome(p);
+            paintChrome(p, '共 ' + TOTAL + ' 条');
             return;
         }
         dynamic = true;
         const news = await ensureNewsIndex();
         if (!news) return;
-        list.innerHTML = news.slice(p * PER_PAGE, (p + 1) * PER_PAGE)
-            .map(item => itemHtml(item, p)).join('');
-        paintChrome(p);
+
+        let filtered = news;
+        if (activeSource !== 'all') {
+            filtered = filtered.filter(n => n.source === activeSource);
+        }
+        if (activeQuery) {
+            const q = activeQuery.toLowerCase();
+            filtered = filtered.filter(n =>
+                (n.title_zh || '').toLowerCase().includes(q)
+                || (n.title || '').toLowerCase().includes(q)
+                || (n.ai_summary || '').toLowerCase().includes(q)
+                || (n.summary || '').toLowerCase().includes(q)
+                || (n.source || '').toLowerCase().includes(q)
+            );
+        }
+
+        totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+        const safeP = Math.min(Math.max(0, p), totalPages - 1);
+        const slice = filtered.slice(safeP * PER_PAGE, (safeP + 1) * PER_PAGE);
+        if (!slice.length) {
+            list.innerHTML = '<div class="empty-state">没有找到符合条件的 AI 资讯。</div>';
+        } else {
+            list.innerHTML = slice.map(item => itemHtml(item, safeP)).join('');
+        }
+        paintChrome(safeP, '匹配 ' + filtered.length + ' 条');
     }
 
-    window.newsPage = function(dir) {
+    function goPage(dir) {
         const next = current + dir;
-        if (next < 0 || next >= TOTAL_PAGES) return;
+        if (next < 0 || next >= totalPages) return;
         show(next).then(() => {
-            document.querySelector('.card').scrollIntoView({behavior:'smooth', block:'start'});
+            document.getElementById('newsToolbar').scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
-    };
+    }
 
-    // 解析URL参数 ?p=2
+    window.newsPage = goPage;
+    prevBtn.addEventListener('click', () => goPage(-1));
+    nextBtn.addEventListener('click', () => goPage(1));
+
+    sourceBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            activeSource = btn.dataset.newsSource || 'all';
+            sourceBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+            show(0);
+        });
+    });
+
+    if (filterInput) {
+        let timer = null;
+        filterInput.addEventListener('input', () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                activeQuery = filterInput.value.trim();
+                show(0);
+            }, 180);
+        });
+    }
+
     const params = new URLSearchParams(location.search);
-    const startPage = Math.min(Math.max(0, parseInt(params.get('p') || '1') - 1), TOTAL_PAGES - 1);
+    const initSource = params.get('source');
+    if (initSource && sourceBtns.some(b => b.dataset.newsSource === initSource)) {
+        activeSource = initSource;
+        sourceBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.newsSource === activeSource ? 'true' : 'false'));
+    }
+    const startPage = Math.min(Math.max(0, parseInt(params.get('p') || '1', 10) - 1), totalPages - 1);
     show(startPage);
 })();
 </script>
 
-<!-- 提供商页 -->
+<!-- ==================== AI 提供商 (/providers/) ==================== -->
 {{ else if in $slug "/providers/" }}
-<div class="card">
-    <div class="card-title">🏢 AI 提供商 <span class="hot-badge">{{ len hugo.Data.providers }} 家</span></div>
-    <div class="hot-meta" style="margin-bottom:16px">按国内用户视角拆成两类：看作者页时关注“最近发了什么模型”，看平台页时关注“能接什么、覆盖什么场景”。</div>
+{{ $allProviders := hugo.Data.providers }}
+{{ $authors := where $allProviders "provider_kind" "model_author" }}
+{{ $platforms := where $allProviders "provider_kind" "platform" }}
+{{ $others := where (where $allProviders "provider_kind" "ne" "model_author") "provider_kind" "ne" "platform" }}
 
-    <div class="card" style="padding:16px;margin-bottom:16px;background:var(--bg3)">
-        <div class="card-title">🧠 模型作者型提供商</div>
-        <div class="hot-meta" style="margin-bottom:12px">重点看这家最近上新了什么模型、是否还在一线、覆盖哪些模态。</div>
-        <div class="tools-grid">
-            {{ range where hugo.Data.providers "provider_kind" "model_author" }}
-            <a href="{{ .url }}" target="_blank" class="tool-card" style="text-decoration:none;color:inherit">
-                <div class="tool-header">
-                    {{ $providerIcon := or .icon_url .logo_url .logo }}
-                    {{ if $providerIcon }}
-                    <img src="{{ $providerIcon }}" alt="" style="width:32px;height:32px;border-radius:6px;background:var(--bg3)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                    {{ end }}
-                    <div class="tool-icon" {{ if $providerIcon }}style="display:none"{{ end }}>🏢</div>
-                    <div>
-                        <div class="tool-name">{{ .name }}</div>
-                        <div class="hot-meta" style="font-size:12px;margin-top:2px">{{ .type }}{{ if .last_updated }} · 最近上新 {{ .last_updated }}{{ end }}</div>
-                    </div>
-                </div>
-                <div class="tool-desc">{{ with .live_summary }}{{ . }}{{ else }}{{ .pricing }}{{ end }}</div>
-                {{ if .latest_models }}
-                <div class="tool-tags" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
-                    {{ range first 3 .latest_models }}
-                    <span class="tool-tag">{{ . }}</span>
-                    {{ end }}
-                </div>
-                {{ end }}
-                <div class="tool-footer" style="margin-top:12px;align-items:flex-start;gap:8px;flex-direction:column">
-                    <div class="tool-tags">
-                        <span class="tool-tag free">{{ if .model_count }}{{ .model_count }} 个模型{{ else }}手工维护{{ end }}</span>
-                        <span class="tool-tag">模型作者</span>
-                        {{ if .source }}<span class="tool-tag">{{ if eq .source "openrouter" }}OpenRouter{{ else }}站内数据{{ end }}</span>{{ end }}
-                        {{ range first 3 .modalities }}<span class="tool-tag">{{ . }}</span>{{ end }}
-                    </div>
-                    <div class="tool-price">💰 {{ .pricing }}</div>
-                </div>
-            </a>
+<header class="page-hero">
+    <div class="page-hero-top">
+        <h1>🏢 AI 模型与 API 提供商 <span class="pill pill-brand tabular">{{ len $allProviders }} 家</span></h1>
+    </div>
+    <p class="page-hero-desc">清晰区分「模型作者」与「聚合/云平台」：选作者看一线模型上新节奏，选平台看多模型路由、计费灵活性与国内直连体验。</p>
+</header>
+
+<div class="filter-toolbar" data-dir-scope="providers">
+    <div class="filter-row">
+        <div class="chip-group" role="group" aria-label="提供商类型切换">
+            <button type="button" class="chip is-active" data-dir-tab="all" aria-pressed="true">全部 <span class="chip-count">{{ len $allProviders }}</span></button>
+            <button type="button" class="chip" data-dir-tab="model_author" aria-pressed="false">🧠 模型作者 <span class="chip-count">{{ len $authors }}</span></button>
+            <button type="button" class="chip" data-dir-tab="platform" aria-pressed="false">🏗️ 聚合 / 云平台 <span class="chip-count">{{ len $platforms }}</span></button>
+            {{ if gt (len $others) 0 }}
+            <button type="button" class="chip" data-dir-tab="other" aria-pressed="false">🌐 更多生态 <span class="chip-count">{{ len $others }}</span></button>
             {{ end }}
         </div>
+        <span class="filter-status tabular" data-dir-status aria-live="polite">当前显示 {{ len $allProviders }} 项</span>
     </div>
-
-    <div class="card" style="padding:16px;margin-bottom:0;background:var(--bg3)">
-        <div class="card-title">🏗️ 平台 / 聚合型提供商</div>
-        <div class="hot-meta" style="margin-bottom:12px">重点看可调用能力、接入生态和适合什么场景，不把它误当成单一模型作者。</div>
-        <div class="tools-grid">
-            {{ range where hugo.Data.providers "provider_kind" "platform" }}
-            <a href="{{ .url }}" target="_blank" class="tool-card" style="text-decoration:none;color:inherit">
-                <div class="tool-header">
-                    {{ $providerIcon := or .icon_url .logo_url .logo }}
-                    {{ if $providerIcon }}
-                    <img src="{{ $providerIcon }}" alt="" style="width:32px;height:32px;border-radius:6px;background:var(--bg3)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                    {{ end }}
-                    <div class="tool-icon" {{ if $providerIcon }}style="display:none"{{ end }}>🏢</div>
-                    <div>
-                        <div class="tool-name">{{ .name }}</div>
-                        <div class="hot-meta" style="font-size:12px;margin-top:2px">{{ .type }} · 平台能力视角</div>
-                    </div>
-                </div>
-                <div class="tool-desc">{{ with .live_summary }}{{ . }}{{ else }}{{ .pricing }}{{ end }}</div>
-                {{ if .latest_models }}
-                <div class="tool-tags" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
-                    {{ range first 3 .latest_models }}
-                    <span class="tool-tag">{{ . }}</span>
-                    {{ end }}
-                </div>
-                {{ else if .models }}
-                <div class="tool-tags" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
-                    {{ range first 3 .models }}
-                    <span class="tool-tag">{{ . }}</span>
-                    {{ end }}
-                </div>
-                {{ end }}
-                <div class="tool-footer" style="margin-top:12px;align-items:flex-start;gap:8px;flex-direction:column">
-                    <div class="tool-tags">
-                        <span class="tool-tag free">平台 / 聚合</span>
-                        <span class="tool-tag">接入能力视角</span>
-                        {{ if .api }}<span class="tool-tag">API</span>{{ end }}
-                        {{ if .free_tier }}<span class="tool-tag">免费层</span>{{ end }}
-                    </div>
-                    <div class="tool-price">💰 {{ .pricing }}</div>
-                </div>
-            </a>
-            {{ end }}
+    <div class="filter-row">
+        <div class="filter-search-wrap">
+            <svg class="filter-search-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label for="providersSearch" class="visually-hidden">搜索提供商名称或支持的模型</label>
+            <input id="providersSearch" type="search" class="field-input" placeholder="搜索提供商名称、模型名（如 DeepSeek、MiMo、硅基流动…）" data-dir-search>
+        </div>
+        <div class="chip-group" role="group" aria-label="地区与接口筛选">
+            <button type="button" class="chip" data-dir-filter="all" aria-pressed="true">全部</button>
+            <button type="button" class="chip" data-dir-filter="domestic" aria-pressed="false">🇨🇳 国产</button>
+            <button type="button" class="chip" data-dir-filter="global" aria-pressed="false">🌍 国际</button>
+            <button type="button" class="chip" data-dir-filter="api" aria-pressed="false">⚡ 支持 API</button>
         </div>
     </div>
 </div>
+
+{{ $providerGroups := slice
+    (dict "id" "provider-authors" "kind" "model_author" "title" "🧠 模型作者型提供商" "subtitle" "一线大模型原厂，重点关注最新模型发布节奏与模态覆盖。" "items" $authors)
+    (dict "id" "provider-platforms" "kind" "platform" "title" "🏗️ 聚合 / 云平台型提供商" "subtitle" "一站式多模型 API 路由、国内直连加速与企业云托管平台。" "items" $platforms)
+    (dict "id" "provider-others" "kind" "other" "title" "🌐 更多模型实验室与生态" "subtitle" "海外垂直模型实验室、推理加速与开放模型生态。" "items" $others) }}
+
+{{ range $grp := $providerGroups }}
+{{ if gt (len $grp.items) 0 }}
+<section class="card dir-section" id="{{ $grp.id }}" data-dir-section data-section-kind="{{ $grp.kind }}">
+    <div class="card-head">
+        <h2 class="card-title">{{ $grp.title }} <span class="pill tabular" data-section-count>{{ len $grp.items }} 个</span></h2>
+    </div>
+    <p class="card-subtitle">{{ $grp.subtitle }}</p>
+    <div class="entity-grid">
+        {{ range $idx, $p := $grp.items }}
+        {{ $providerIcon := or $p.icon_url $p.logo_url }}
+        {{ $modelsList := or $p.latest_models $p.models }}
+        {{ $typeStr := $p.type | default "" }}
+        {{ $isDomestic := or (in $typeStr "国产") (in $typeStr "云平台") }}
+        {{ $searchBlob := printf "%s %s %s %s %s" $p.name $typeStr ($p.live_summary | default "") ($p.pricing | default "") (delimit ($modelsList | default (slice)) " ") }}
+        <article class="entity-card"
+                 data-dir-item
+                 data-idx="{{ $idx }}"
+                 data-name="{{ $p.name }}"
+                 data-region="{{ if $isDomestic }}domestic{{ else }}global{{ end }}"
+                 data-api="{{ if $p.api }}1{{ else }}0{{ end }}"
+                 data-search="{{ $searchBlob }}">
+            <div class="entity-head">
+                <div class="entity-avatar">
+                    {{ if $providerIcon }}
+                    <img src="{{ $providerIcon }}" alt="" width="38" height="38" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                    <span class="entity-avatar-fallback" hidden aria-hidden="true">🏢</span>
+                    {{ else }}
+                    <span class="entity-avatar-fallback" aria-hidden="true">🏢</span>
+                    {{ end }}
+                </div>
+                <div class="entity-title-wrap">
+                    <h3 class="entity-name"><a href="{{ $p.url }}" target="_blank" rel="noopener noreferrer">{{ $p.name }}</a></h3>
+                    <div class="entity-sub tabular">{{ $p.type }}{{ with $p.last_updated }} · 更新 {{ . }}{{ end }}</div>
+                </div>
+                {{ if $p.model_count }}<span class="pill pill-info tabular">{{ $p.model_count }} 模型</span>{{ end }}
+            </div>
+            <p class="entity-desc">{{ with $p.live_summary }}{{ . }}{{ else }}{{ $p.pricing }}{{ end }}</p>
+            {{ with $modelsList }}
+            <div class="entity-tags">
+                {{ range first 3 . }}<span class="pill">{{ . }}</span>{{ end }}
+            </div>
+            {{ end }}
+            <div class="entity-tags">
+                {{ if $p.api }}<span class="pill pill-success">API</span>{{ end }}
+                {{ if $p.free_tier }}<span class="pill pill-brand">免费层</span>{{ end }}
+                {{ with $p.modalities }}{{ range first 3 . }}<span class="pill">{{ . }}</span>{{ end }}{{ end }}
+            </div>
+            <div class="entity-foot">
+                <span class="entity-price">{{ $p.pricing | default "按量计费" }}</span>
+                <div class="entity-actions">
+                    <a href="{{ $p.url }}" target="_blank" rel="noopener noreferrer" class="entity-action-link entity-action-primary" aria-label="访问 {{ $p.name }} 官网">前往平台 ↗</a>
+                </div>
+            </div>
+        </article>
+        {{ end }}
+    </div>
+</section>
+{{ end }}
 {{ end }}
 
+<div class="empty-state hidden" data-dir-empty>
+    <p>没有匹配当前条件的 AI 提供商。</p>
+    <button type="button" class="btn btn-sm" style="margin-block-start:0.75rem" data-dir-reset>重置筛选</button>
+</div>
+{{ end }}
 {{ end }}

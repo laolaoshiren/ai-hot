@@ -1,497 +1,291 @@
 {{ define "main" }}
-<div style="margin-bottom:20px">
-    <a href="{{ relURL "/" }}" style="color:var(--text2);font-size:13px">← 返回热榜</a>
-</div>
+{{ $seo := hugo.Data.seo }}
 
-<!-- 搜索框 -->
-<div style="margin-bottom:24px;position:relative">
-    <input type="text" class="search-box" placeholder="🔍 搜索 AI 工具、模型、Agent、新闻... (Ctrl+K)" id="searchInput" style="font-size:16px;padding:14px 18px" autocomplete="off">
-    <!-- 搜索建议下拉框 -->
-    <div id="searchSuggestions" style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg2);border:1px solid var(--border);border-radius:8px;margin-top:4px;max-height:300px;overflow-y:auto;z-index:1000;box-shadow:0 4px 12px rgba(0,0,0,0.3)"></div>
-</div>
+<nav class="breadcrumb" aria-label="面包屑导航">
+    <a href="{{ relURL "/" }}">首页</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">全站搜索</span>
+</nav>
 
-<!-- 热门搜索 -->
-<div id="hotSearch" style="margin-bottom:24px">
-    <div style="font-size:13px;color:var(--text3);margin-bottom:8px">🔥 热门搜索</div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px" id="hotTags"></div>
-</div>
-
-<!-- 搜索历史 -->
-<div id="searchHistory" style="margin-bottom:24px;display:none">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-        <div style="font-size:13px;color:var(--text3)">🕐 搜索历史</div>
-        <button onclick="clearHistory()" style="background:none;border:none;color:var(--text3);font-size:12px;cursor:pointer">清空</button>
+<header class="page-hero">
+    <div class="page-hero-top">
+        <h1>🔍 全站即时搜索</h1>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px" id="historyTags"></div>
-</div>
+    <p class="page-hero-desc">一次检索全部 AI 工具、精选前沿模型、开源 Agent、API 提供商与中文 AI 资讯。</p>
 
-<!-- 搜索结果 -->
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-    <div id="searchResultsCount"></div>
-    <div style="display:flex;gap:8px">
-        <select id="sortSelect" style="padding:6px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--text1);font-size:13px">
+    <search class="hero-search-wrap" style="margin-block-start:1rem;max-inline-size:760px">
+        <form id="pageSearchForm" class="hero-search-bar" action="{{ relURL "/search/" }}" method="get">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-muted);flex-shrink:0"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label for="searchInput" class="visually-hidden">输入关键词搜索全站 AI 内容</label>
+            <input type="search" id="searchInput" name="q" class="hero-search-input" placeholder="输入产品、模型或主题（如 Cursor、DeepSeek、视频生成、MCP…）" autocomplete="off">
+            <button type="submit" class="btn btn-sm btn-primary">搜索</button>
+        </form>
+    </search>
+</header>
+
+<!-- Hot Keywords & History (shown when query is empty) -->
+<section id="searchExplore" class="card stack-md" style="margin-block-end:1.25rem">
+    <div>
+        <h2 class="card-title" style="font-size:0.96rem;margin-block-end:0.65rem">🔥 热门搜索词</h2>
+        <div class="chip-group" id="hotTags">
+            {{ $kws := slice "Cursor" "Claude Code" "DeepSeek" "GPT" "AI绘画" "视频生成" "Agent" "开源模型" "免费AI" "硅基流动" }}
+            {{ if and $seo $seo.hot_keywords }}{{ $kws = $seo.hot_keywords }}{{ end }}
+            {{ range first 12 $kws }}
+            <button type="button" class="chip" data-quick-q="{{ . }}">{{ . }}</button>
+            {{ end }}
+        </div>
+    </div>
+
+    <div id="searchHistory" class="hidden">
+        <div class="flex-wrap-gap" style="justify-content:space-between;margin-block-end:0.55rem">
+            <h2 class="card-title" style="font-size:0.96rem">🕐 最近搜索</h2>
+            <button type="button" id="clearHistoryBtn" class="btn btn-sm btn-ghost">清空记录</button>
+        </div>
+        <div class="chip-group" id="historyTags"></div>
+    </div>
+</section>
+
+<!-- Faceted Tabs & Sort Bar -->
+<div id="searchControlBar" class="filter-toolbar hidden">
+    <div class="filter-row">
+        <div class="chip-group" role="tablist" aria-label="按内容类型筛选结果" id="searchTypeTabs">
+            <button type="button" class="chip is-active" role="tab" aria-selected="true" data-search-tab="all">全部 <span class="chip-count" data-count-all>0</span></button>
+            <button type="button" class="chip" role="tab" aria-selected="false" data-search-tab="tools">🛠️ 工具 <span class="chip-count" data-count-tools>0</span></button>
+            <button type="button" class="chip" role="tab" aria-selected="false" data-search-tab="models">🧠 模型 <span class="chip-count" data-count-models>0</span></button>
+            <button type="button" class="chip" role="tab" aria-selected="false" data-search-tab="agents">🤖 Agent <span class="chip-count" data-count-agents>0</span></button>
+            <button type="button" class="chip" role="tab" aria-selected="false" data-search-tab="providers">🏢 提供商 <span class="chip-count" data-count-providers>0</span></button>
+            <button type="button" class="chip" role="tab" aria-selected="false" data-search-tab="news">📰 资讯 <span class="chip-count" data-count-news>0</span></button>
+        </div>
+        <label for="sortSelect" class="visually-hidden">搜索结果排序方式</label>
+        <select id="sortSelect" class="field-select" style="margin-inline-start:auto">
             <option value="relevance">按相关度</option>
             <option value="hot">按热度</option>
             <option value="time">按时间</option>
             <option value="name">按名称</option>
         </select>
     </div>
+    <div id="searchResultsCount" class="filter-status tabular" style="margin-inline-start:0" aria-live="polite"></div>
 </div>
-<div id="searchResults"></div>
+
+<div id="searchResults" class="stack-md"></div>
 
 <script>
-// 搜索数据改为异步加载：把完整的 news.json 内嵌进页面会让 /search/ 达到 36MB
-const searchData = { tools: [], models: [], agents: [], news: [] };
-let searchIndexPromise = null;
-function ensureSearchIndex() {
-    if (!searchIndexPromise) {
-        searchIndexPromise = fetch('{{ "search-index.json" | relURL }}')
-            .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-            .then(data => { Object.assign(searchData, data || {}); return searchData; })
-            .catch(err => { console.warn('搜索索引加载失败:', err); return searchData; });
+(function () {
+    // 搜索索引改为异步加载：绝不将 data/*.json 内嵌进 HTML
+    const INDEX_URL = '{{ "search-index.json" | relURL }}';
+    let localPromise = null;
+    function ensureSearchIndex() {
+        if (window.AIHot && window.AIHot.ensureSearchIndex) {
+            return window.AIHot.ensureSearchIndex(INDEX_URL);
+        }
+        if (!localPromise) {
+            localPromise = fetch(INDEX_URL)
+                .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+                .catch(() => ({ tools: [], models: [], models_curated: [], agents: [], providers: [], news: [] }));
+        }
+        return localPromise;
     }
-    return searchIndexPromise;
-}
-window.addEventListener('load', ensureSearchIndex);
-const seoData = {{ hugo.Data.seo | jsonify | safeJS }} || {};
 
-// 热门搜索词
-const hotKeywords = (seoData.hot_keywords && seoData.hot_keywords.length ? seoData.hot_keywords : ['Cursor', 'ChatGPT', 'DeepSeek', 'Claude', 'Midjourney', 'FLUX', 'Ollama', 'AI编程', 'AI绘画', 'AI视频', '开源模型', '免费AI']).slice(0, 12);
-const hotTagsEl = document.getElementById('hotTags');
-hotKeywords.forEach(kw => {
-    const btn = document.createElement('button');
-    btn.textContent = kw;
-    btn.style.cssText = 'padding:6px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;font-size:13px;color:var(--text2);cursor:pointer;transition:all 0.2s';
-    btn.onmouseenter = () => { btn.style.borderColor='var(--accent)';btn.style.color='var(--accent)'; };
-    btn.onmouseleave = () => { btn.style.borderColor='var(--border)';btn.style.color='var(--text2)'; };
-    btn.onclick = () => { document.getElementById('searchInput').value = kw; doSearch(kw); };
-    hotTagsEl.appendChild(btn);
-});
+    const input = document.getElementById('searchInput');
+    const form = document.getElementById('pageSearchForm');
+    const exploreEl = document.getElementById('searchExplore');
+    const controlBar = document.getElementById('searchControlBar');
+    const resultsEl = document.getElementById('searchResults');
+    const countEl = document.getElementById('searchResultsCount');
+    const sortSelect = document.getElementById('sortSelect');
+    const historyWrap = document.getElementById('searchHistory');
+    const historyTags = document.getElementById('historyTags');
+    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+    const tabs = Array.prototype.slice.call(document.querySelectorAll('[data-search-tab]'));
 
-// 搜索历史
-function getHistory() { return JSON.parse(localStorage.getItem('aihot_search_history') || '[]'); }
-function saveHistory(q) {
-    let h = getHistory().filter(x => x !== q);
-    h.unshift(q);
-    h = h.slice(0, 10);
-    localStorage.setItem('aihot_search_history', JSON.stringify(h));
-    renderHistory();
-}
-function clearHistory() { localStorage.removeItem('aihot_search_history'); renderHistory(); }
-function renderHistory() {
-    const h = getHistory();
-    const el = document.getElementById('searchHistory');
-    const tags = document.getElementById('historyTags');
-    if (h.length === 0) { el.style.display = 'none'; return; }
-    el.style.display = '';
-    tags.innerHTML = '';
-    h.forEach(q => {
-        const btn = document.createElement('button');
-        btn.textContent = q;
-        btn.style.cssText = 'padding:5px 12px;background:var(--bg3);border:none;border-radius:12px;font-size:12px;color:var(--text2);cursor:pointer';
-        btn.onclick = () => { document.getElementById('searchInput').value = q; doSearch(q); };
-        tags.appendChild(btn);
-    });
-}
-renderHistory();
+    let activeTab = 'all';
+    let debounceTimer = null;
 
-// 高亮搜索关键词
-function highlightText(text, query) {
-    if (!text || !query) return text;
-    const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-    return text.replace(regex, '<mark style="background:var(--accent);color:white;padding:0 2px;border-radius:2px">$1</mark>');
-}
-
-// 搜索建议/自动补全
-function getSuggestions(query) {
-    if (!query || query.trim().length < 2) return [];
-    const q = query.toLowerCase().trim();
-    const suggestions = [];
-    
-    // 从工具中获取建议
-    searchData.tools.forEach(item => {
-        if (item.name.toLowerCase().includes(q)) {
-            suggestions.push({
-                text: item.name,
-                type: 'tool',
-                icon: '🛠️',
-                category: item.category
-            });
+    function renderHistory() {
+        const api = window.AIHot;
+        const list = api ? api.getHistory() : [];
+        if (!list.length) {
+            historyWrap.classList.add('hidden');
+            return;
         }
-    });
-    
-    // 从模型中获取建议
-    searchData.models.forEach(item => {
-        const name = item.display_name || item.name;
-        if (name.toLowerCase().includes(q)) {
-            suggestions.push({
-                text: name,
-                type: 'model',
-                icon: '🧠',
-                category: item.pipeline_tag || '模型'
-            });
-        }
-    });
-    
-    // 从Agent中获取建议
-    searchData.agents.forEach(item => {
-        if (item.name.toLowerCase().includes(q)) {
-            suggestions.push({
-                text: item.name,
-                type: 'agent',
-                icon: '🤖',
-                category: 'Agent'
-            });
-        }
-    });
-    
-    // 去重并限制数量
-    const uniqueSuggestions = [];
-    const seen = new Set();
-    for (const s of suggestions) {
-        if (!seen.has(s.text)) {
-            seen.add(s.text);
-            uniqueSuggestions.push(s);
-        }
-        if (uniqueSuggestions.length >= 8) break;
+        historyWrap.classList.remove('hidden');
+        historyTags.innerHTML = list.map(q =>
+            '<button type="button" class="chip" data-quick-q="' + api.esc(q) + '">' + api.esc(q) + '</button>'
+        ).join('');
     }
-    
-    return uniqueSuggestions;
-}
 
-function showSuggestions(suggestions) {
-    const container = document.getElementById('searchSuggestions');
-    if (suggestions.length === 0) {
-        container.style.display = 'none';
-        return;
+    function syncUrl(q) {
+        const p = new URLSearchParams(location.search);
+        if (q) p.set('q', q);
+        else p.delete('q');
+        if (activeTab !== 'all') p.set('type', activeTab);
+        else p.delete('type');
+        const qs = p.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
     }
-    
-    let html = '';
-    suggestions.forEach((s, i) => {
-        html += `<div class="suggestion-item" data-index="${i}" style="padding:10px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);transition:background 0.2s">
-            <span style="font-size:16px">${s.icon}</span>
-            <div style="flex:1">
-                <div style="font-size:14px;color:var(--text1)">${highlightText(s.text, document.getElementById('searchInput').value)}</div>
-                <div style="font-size:12px;color:var(--text3)">${s.category}</div>
-            </div>
-            <span style="font-size:12px;color:var(--text3)">${s.type}</span>
-        </div>`;
-    });
-    
-    container.innerHTML = html;
-    container.style.display = 'block';
-    
-    // 添加点击事件
-    container.querySelectorAll('.suggestion-item').forEach(item => {
-        item.onmouseenter = () => item.style.background = 'var(--bg3)';
-        item.onmouseleave = () => item.style.background = 'transparent';
-        item.onclick = () => {
-            const index = parseInt(item.dataset.index);
-            document.getElementById('searchInput').value = suggestions[index].text;
-            doSearch(suggestions[index].text);
-            container.style.display = 'none';
-        };
-    });
-}
 
-function hideSuggestions() {
-    document.getElementById('searchSuggestions').style.display = 'none';
-}
-
-// 键盘导航
-let selectedIndex = -1;
-function navigateSuggestions(direction) {
-    const suggestions = document.querySelectorAll('.suggestion-item');
-    if (suggestions.length === 0) return;
-    
-    // 移除之前的选中状态
-    suggestions.forEach(s => s.style.background = 'transparent');
-    
-    // 更新索引
-    if (direction === 'down') {
-        selectedIndex = (selectedIndex + 1) % suggestions.length;
-    } else {
-        selectedIndex = selectedIndex <= 0 ? suggestions.length - 1 : selectedIndex - 1;
+    function cardMarkup(item, icon, q) {
+        const api = window.AIHot;
+        const target = item.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return '<article class="entity-card">'
+            + '<div class="entity-head">'
+            + '<div class="entity-avatar" aria-hidden="true">' + icon + '</div>'
+            + '<div class="entity-title-wrap">'
+            + '<h3 class="entity-name"><a href="' + api.esc(item.url) + '"' + target + '>' + api.highlight(item.name, q) + '</a></h3>'
+            + (item.meta ? '<div class="entity-sub">' + api.esc(item.meta) + '</div>' : '')
+            + '</div>'
+            + (item.curated ? '<span class="pill pill-brand">精选</span>' : '')
+            + '</div>'
+            + (item.sub ? '<p class="entity-desc">' + api.highlight(item.sub, q) + '</p>' : '')
+            + '</article>';
     }
-    
-    // 添加选中状态
-    suggestions[selectedIndex].style.background = 'var(--bg3)';
-    suggestions[selectedIndex].scrollIntoView({ block: 'nearest' });
-}
 
-// 搜索逻辑
-function searchAll(query, sortBy = 'relevance') {
-    if (!query || query.trim().length === 0) return { tools: [], models: [], agents: [], news: [] };
-    const q = query.toLowerCase().trim();
-    const results = { tools: [], models: [], agents: [], news: [] };
-
-    searchData.tools.forEach(item => {
-        const text = [item.name, item.description, item.category, item.pricing, ...(item.tags||[])].join(' ').toLowerCase();
-        if (text.includes(q)) {
-            // 计算相关度分数
-            let score = 0;
-            if (item.name.toLowerCase().includes(q)) score += 10;
-            if (item.description && item.description.toLowerCase().includes(q)) score += 5;
-            if (item.category && item.category.toLowerCase().includes(q)) score += 3;
-            
-            results.tools.push({
-                ...item,
-                _score: score,
-                _type: 'tool'
-            });
-        }
-    });
-    
-    searchData.models.forEach(item => {
-        const text = [item.name, item.display_name, item.author, item.pipeline_tag].join(' ').toLowerCase();
-        if (text.includes(q)) {
-            let score = 0;
-            const name = item.display_name || item.name;
-            if (name.toLowerCase().includes(q)) score += 10;
-            if (item.author && item.author.toLowerCase().includes(q)) score += 5;
-            
-            results.models.push({
-                ...item,
-                _score: score,
-                _type: 'model'
-            });
-        }
-    });
-    
-    searchData.agents.forEach(item => {
-        const text = [item.name, item.description, item.type, item.pricing].join(' ').toLowerCase();
-        if (text.includes(q)) {
-            let score = 0;
-            if (item.name.toLowerCase().includes(q)) score += 10;
-            if (item.description && item.description.toLowerCase().includes(q)) score += 5;
-            
-            results.agents.push({
-                ...item,
-                _score: score,
-                _type: 'agent'
-            });
-        }
-    });
-    
-    searchData.news.forEach(item => {
-        const text = [item.title, item.summary, item.source].join(' ').toLowerCase();
-        if (text.includes(q)) {
-            let score = 0;
-            if (item.title.toLowerCase().includes(q)) score += 10;
-            if (item.summary && item.summary.toLowerCase().includes(q)) score += 5;
-            
-            results.news.push({
-                ...item,
-                _score: score,
-                _type: 'news'
-            });
-        }
-    });
-    
-    // 排序函数
-    const sortFunctions = {
-        relevance: (a, b) => b._score - a._score,
-        hot: (a, b) => {
-            // 工具和模型按热度排序
-            if (a._type === 'tool' && b._type === 'tool') {
-                return (b.stars || 0) - (a.stars || 0);
-            }
-            if (a._type === 'model' && b._type === 'model') {
-                return (b.likes || 0) - (a.likes || 0);
-            }
-            // 新闻按发布时间排序
-            if (a._type === 'news' && b._type === 'news') {
-                return (b.published || '').localeCompare(a.published || '');
-            }
-            return 0;
-        },
-        time: (a, b) => {
-            // 新闻按时间排序
-            if (a._type === 'news' && b._type === 'news') {
-                return (b.published || '').localeCompare(a.published || '');
-            }
-            // 其他类型按相关度排序
-            return b._score - a._score;
-        },
-        name: (a, b) => {
-            const nameA = a.name || a.display_name || a.title || '';
-            const nameB = b.name || b.display_name || b.title || '';
-            return nameA.localeCompare(nameB);
-        }
-    };
-    
-    // 应用排序
-    const sortFn = sortFunctions[sortBy] || sortFunctions.relevance;
-    results.tools.sort(sortFn);
-    results.models.sort(sortFn);
-    results.agents.sort(sortFn);
-    results.news.sort(sortFn);
-    
-    return results;
-}
-
-async function doSearch(query) {
-    if (!query || query.trim().length === 0) {
-        document.getElementById('searchResults').innerHTML = '';
-        document.getElementById('searchResultsCount').innerHTML = '';
-        document.getElementById('hotSearch').style.display = '';
-        document.getElementById('searchHistory').style.display = getHistory().length ? '' : 'none';
-        return;
+    function renderGroupSection(title, icon, items, q, limit) {
+        if (!items.length) return '';
+        const shown = items.slice(0, limit);
+        return '<section class="card">'
+            + '<div class="card-head"><h2 class="card-title">' + title + ' <span class="pill tabular">' + items.length + '</span></h2></div>'
+            + '<div class="entity-grid">' + shown.map(i => cardMarkup(i, icon, q)).join('') + '</div>'
+            + '</section>';
     }
-    saveHistory(query.trim());
-    document.getElementById('hotSearch').style.display = 'none';
-    document.getElementById('searchHistory').style.display = 'none';
 
-    await ensureSearchIndex();
-    const sortBy = document.getElementById('sortSelect').value;
-    const r = searchAll(query, sortBy);
-    const total = r.tools.length + r.models.length + r.agents.length + r.news.length;
-    
-    document.getElementById('searchResultsCount').innerHTML = '找到 <strong style="color:var(--accent)">' + total + '</strong> 个结果';
-    
-    let html = '';
+    function renderNewsSection(items, q, limit) {
+        if (!items.length) return '';
+        const api = window.AIHot;
+        const shown = items.slice(0, limit);
+        return '<section class="card">'
+            + '<div class="card-head"><h2 class="card-title">📰 AI 资讯 <span class="pill tabular">' + items.length + '</span></h2></div>'
+            + '<div class="news-feed">'
+            + shown.map(n => {
+                const target = n.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+                return '<article class="news-item-card">'
+                    + '<h3 class="news-item-title"><a href="' + api.esc(n.url) + '"' + target + '>' + api.highlight(n.name, q) + '</a></h3>'
+                    + (n.meta ? '<div class="radar-meta"><span class="pill">' + api.esc(n.meta) + '</span></div>' : '')
+                    + (n.sub ? '<p class="news-item-summary">' + api.highlight(n.sub, q) + '</p>' : '')
+                    + '</article>';
+            }).join('')
+            + '</div></section>';
+    }
 
-    if (r.tools.length > 0) {
-        html += '<div class="card"><div class="card-title">🛠️ AI工具 <span class="hot-badge">' + r.tools.length + '</span></div><div class="tools-grid">';
-        r.tools.slice(0, 12).forEach(t => {
-            const highlightedName = highlightText(t.name, query);
-            const highlightedDesc = highlightText(t.description || '', query);
-            html += '<a href="{{ relURL "/tools/" }}' + encodeURIComponent(t.id) + '/" class="tool-card" style="text-decoration:none;color:inherit">'
-                + '<div class="tool-header"><div class="tool-icon">🛠️</div><div class="tool-name">' + highlightedName + '</div></div>'
-                + '<div class="tool-desc">' + highlightedDesc + '</div>'
-                + '<div class="tool-footer"><div class="tool-price">💰 ' + (t.pricing||'') + '</div></div></a>';
+    async function doSearch(rawQuery, recordHistory) {
+        const q = (rawQuery || '').trim();
+        syncUrl(q);
+
+        if (!q) {
+            exploreEl.classList.remove('hidden');
+            controlBar.classList.add('hidden');
+            resultsEl.innerHTML = '';
+            renderHistory();
+            return;
+        }
+
+        if (recordHistory && window.AIHot) {
+            window.AIHot.saveHistory(q);
+        }
+        exploreEl.classList.add('hidden');
+        controlBar.classList.remove('hidden');
+
+        const data = await ensureSearchIndex();
+        const api = window.AIHot;
+        if (!api) return;
+
+        const r = api.searchAllTypes(data, q, { sortBy: sortSelect.value, limitPerType: 80 });
+        const total = r.tools.length + r.models.length + r.agents.length + r.providers.length + r.news.length;
+
+        const setC = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = String(val); };
+        setC('[data-count-all]', total);
+        setC('[data-count-tools]', r.tools.length);
+        setC('[data-count-models]', r.models.length);
+        setC('[data-count-agents]', r.agents.length);
+        setC('[data-count-providers]', r.providers.length);
+        setC('[data-count-news]', r.news.length);
+
+        countEl.textContent = '为「' + q + '」找到 ' + total + ' 条相关结果';
+
+        if (total === 0) {
+            resultsEl.innerHTML = '<div class="empty-state">未找到与「<strong>' + api.esc(q) + '</strong>」相关的内容，试试更短或英文关键词。</div>';
+            return;
+        }
+
+        const cap = activeTab === 'all' ? 12 : 60;
+        let html = '';
+        if (activeTab === 'all' || activeTab === 'tools') html += renderGroupSection('🛠️ AI 工具', '🛠️', r.tools, q, cap);
+        if (activeTab === 'all' || activeTab === 'models') html += renderGroupSection('🧠 AI 模型', '🧠', r.models, q, cap);
+        if (activeTab === 'all' || activeTab === 'agents') html += renderGroupSection('🤖 AI Agent', '🤖', r.agents, q, cap);
+        if (activeTab === 'all' || activeTab === 'providers') html += renderGroupSection('🏢 API 提供商', '🏢', r.providers, q, cap);
+        if (activeTab === 'all' || activeTab === 'news') html += renderNewsSection(r.news, q, activeTab === 'all' ? 10 : 50);
+
+        resultsEl.innerHTML = html || '<div class="empty-state">当前分类下暂无匹配结果，可切换其他标签查看。</div>';
+    }
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            activeTab = tab.dataset.searchTab || 'all';
+            tabs.forEach(t => {
+                const active = t === tab;
+                t.setAttribute('aria-selected', active ? 'true' : 'false');
+                t.classList.toggle('is-active', active);
+            });
+            doSearch(input.value, false);
         });
-        html += '</div></div>';
-    }
+    });
 
-    if (r.models.length > 0) {
-        html += '<div class="card"><div class="card-title">🧠 AI模型 <span class="hot-badge">' + r.models.length + '</span></div><div class="tools-grid">';
-        r.models.slice(0, 12).forEach(m => {
-            const highlightedName = highlightText(m.display_name || m.name, query);
-            const highlightedAuthor = highlightText(m.author || '', query);
-            const highlightedTag = highlightText(m.pipeline_tag || '', query);
-            html += '<a href="' + m.url + '" target="_blank" class="tool-card" style="text-decoration:none;color:inherit">'
-                + '<div class="tool-header"><div class="tool-icon">🧠</div><div class="tool-name">' + highlightedName + '</div></div>'
-                + '<div class="tool-desc">' + highlightedAuthor + ' · ' + highlightedTag + '</div>'
-                + (m.likes ? '<div class="tool-footer"><span class="tool-tag free">❤️ ' + m.likes + '</span></div>' : '')
-                + '</a>';
-        });
-        html += '</div></div>';
-    }
-
-    if (r.agents.length > 0) {
-        html += '<div class="card"><div class="card-title">🤖 AI Agent <span class="hot-badge">' + r.agents.length + '</span></div><div class="tools-grid">';
-        r.agents.forEach(a => {
-            const highlightedName = highlightText(a.name, query);
-            const highlightedDesc = highlightText(a.description || '', query);
-            html += '<a href="' + a.url + '" target="_blank" class="tool-card" style="text-decoration:none;color:inherit">'
-                + '<div class="tool-header"><div class="tool-icon">🤖</div><div class="tool-name">' + highlightedName + '</div></div>'
-                + '<div class="tool-desc">' + highlightedDesc + '</div>'
-                + '<div class="tool-footer"><div class="tool-price">💰 ' + (a.pricing||'') + '</div></div></a>';
-        });
-        html += '</div></div>';
-    }
-
-    if (r.news.length > 0) {
-        html += '<div class="card"><div class="card-title">📰 AI新闻 <span class="hot-badge">' + r.news.length + '</span></div>';
-        r.news.slice(0, 10).forEach(n => {
-            const highlightedTitle = highlightText(n.title, query);
-            const highlightedSummary = highlightText(n.ai_summary || '', query);
-            html += '<div class="hot-item"><div class="hot-content"><div class="hot-title">'
-                + '<a href="' + n.url + '" target="_blank">' + highlightedTitle + '</a>'
-                + '<span class="hot-badge">' + n.source + '</span></div>'
-                + (n.published ? '<div class="hot-meta">' + n.published.replace('T', ' ').slice(0,16) + '</div>' : '')
-                + (n.ai_summary ? '<div class="hot-meta" style="color:var(--accent)">🤖 ' + highlightedSummary + '</div>' : '')
-                + '</div></div>';
-        });
-        html += '</div>';
-    }
-
-    if (total === 0) {
-        html += '<div class="card" style="text-align:center;padding:40px"><div style="font-size:48px;margin-bottom:12px">🔍</div><div style="color:var(--text2)">没有找到「' + query + '」的相关结果</div><div style="color:var(--text3);font-size:13px;margin-top:8px">试试其他关键词？</div></div>';
-    }
-
-    document.getElementById('searchResults').innerHTML = html;
-}
-
-// 输入事件
-let searchTimeout;
-document.getElementById('searchInput').addEventListener('input', function(e) {
-    clearTimeout(searchTimeout);
-    const query = e.target.value;
-
-    // 显示搜索建议（等索引就绪，避免首次输入时建议为空）
-    ensureSearchIndex().then(() => {
-        if (document.getElementById('searchInput').value !== query) return;
-        if (query.length >= 2) {
-            showSuggestions(getSuggestions(query));
-            selectedIndex = -1;
-        } else {
-            hideSuggestions();
+    document.addEventListener('click', e => {
+        const quick = e.target.closest('[data-quick-q]');
+        if (quick) {
+            input.value = quick.dataset.quickQ || '';
+            doSearch(input.value, true);
         }
     });
 
-    // 延迟搜索
-    searchTimeout = setTimeout(() => doSearch(query), 300);
-});
+    if (clearHistoryBtn) {
+        clearHistoryBtn.addEventListener('click', () => {
+            if (window.AIHot) window.AIHot.clearHistory();
+            renderHistory();
+        });
+    }
 
-// 键盘事件
-document.getElementById('searchInput').addEventListener('keydown', function(e) {
-    const suggestions = document.querySelectorAll('.suggestion-item');
-    
-    if (e.key === 'ArrowDown') {
+    input.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => doSearch(input.value, false), 180);
+    });
+
+    input.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && (e.isComposing || e.keyCode === 229)) {
+            e.preventDefault();
+        }
+    });
+
+    form.addEventListener('submit', e => {
         e.preventDefault();
-        if (suggestions.length > 0) {
-            navigateSuggestions('down');
+        clearTimeout(debounceTimer);
+        doSearch(input.value, true);
+    });
+
+    sortSelect.addEventListener('change', () => doSearch(input.value, false));
+
+    function initPage() {
+        renderHistory();
+        ensureSearchIndex();
+        const params = new URLSearchParams(location.search);
+        const initType = params.get('type');
+        if (initType && tabs.some(t => t.dataset.searchTab === initType)) {
+            activeTab = initType;
+            tabs.forEach(t => {
+                const active = t.dataset.searchTab === activeTab;
+                t.setAttribute('aria-selected', active ? 'true' : 'false');
+                t.classList.toggle('is-active', active);
+            });
         }
-    } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        if (suggestions.length > 0) {
-            navigateSuggestions('up');
+        const initQ = params.get('q');
+        if (initQ) {
+            input.value = initQ;
+            doSearch(initQ, true);
         }
-    } else if (e.key === 'Enter') {
-        e.preventDefault();
-        clearTimeout(searchTimeout);
-        
-        // 如果有选中的建议，使用它
-        if (selectedIndex >= 0 && suggestions[selectedIndex]) {
-            const suggestionText = suggestions[selectedIndex].querySelector('div > div').textContent;
-            document.getElementById('searchInput').value = suggestionText;
-            doSearch(suggestionText);
-            hideSuggestions();
-        } else {
-            // 否则直接搜索
-            doSearch(e.target.value);
-            hideSuggestions();
-        }
-    } else if (e.key === 'Escape') {
-        hideSuggestions();
     }
-});
 
-// 点击其他地方隐藏建议
-document.addEventListener('click', function(e) {
-    if (!e.target.closest('#searchInput') && !e.target.closest('#searchSuggestions')) {
-        hideSuggestions();
-    }
-});
-
-// 排序选择器事件
-document.getElementById('sortSelect').addEventListener('change', function() {
-    const query = document.getElementById('searchInput').value;
-    if (query) {
-        doSearch(query);
-    }
-});
-
-// URL 参数 ?q=xxx
-const params = new URLSearchParams(location.search);
-const initQ = params.get('q');
-if (initQ) { document.getElementById('searchInput').value = initQ; doSearch(initQ); }
-
-// Ctrl+K 聚焦
-document.addEventListener('keydown', function(e) {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); document.getElementById('searchInput').focus(); }
-});
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPage);
+    else initPage();
+})();
 </script>
 {{ end }}
