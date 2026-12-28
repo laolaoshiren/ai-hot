@@ -9,8 +9,14 @@ from pathlib import Path
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
+try:
+    from scripts.news_archive import load_archive_items
+except ModuleNotFoundError:
+    from news_archive import load_archive_items
+
 ROOT = Path(__file__).resolve().parents[1]
 NEWS_JSON = ROOT / 'data' / 'news.json'
+ARCHIVE_DIR = ROOT / 'data' / 'news_archive'
 CONTENT_DIR = ROOT / 'site' / 'content' / 'news'
 GENERATED_MARKER = '<!-- AUTO-GENERATED: news page -->\n'
 SOURCE_HEADING = '## 🔗 原始来源'
@@ -216,7 +222,7 @@ def select_article_body(item, intro: str) -> str:
     return normalize_body(intro)
 
 
-def build_page(item, list_page=1):
+def build_page(item, list_page=1, archived=False):
     news_id = item.get('id') or slugify(item.get('title_zh') or item.get('title') or 'news')
     slug = item.get('slug') or news_id
     title = single_line(item.get('title') or slug)
@@ -234,16 +240,29 @@ def build_page(item, list_page=1):
     tags = item.get('tags') or []
     cover_image = single_line(item.get('cover_image', ''))
     intro = single_line(build_intro(item, title_zh, source))
-    seo_title = single_line(f'{title_zh}｜AI资讯解读 - AI热榜')
+    seo_title = single_line(
+        f'{title_zh}｜历史归档资讯 - AI热榜' if archived else f'{title_zh}｜AI资讯解读 - AI热榜'
+    )
     seo_description = single_line(intro[:140] if intro else f'{title_zh}：AI热榜整理的中文快读版，帮你快速了解这条 AI 新闻的重点。')
 
     raw_body = select_article_body(item, intro)
     if not raw_body:
         raw_body = intro
+    if str(lang).lower() == 'en' and not looks_chinese(raw_body):
+        raw_body = zh_fast_read_fallback(title_zh, source, require_chinese_title=True)
+        if not looks_chinese(raw_body):
+            raw_body = zh_fast_read_fallback('', source)
 
     if '\n\n' not in raw_body:
         raw_body = raw_body.replace('。', '。\n\n').replace('！', '！\n\n').replace('？', '？\n\n').replace('. ', '.\n\n')
         raw_body = re.sub(r'\n{3,}', '\n\n', raw_body).strip()
+
+    body_sections = [raw_body]
+    if archived:
+        body_sections.append(
+            '> 📦 **永久历史归档**：本文已归档保存核心中文摘要与原始出处。如需了解近期前沿动态，请访问 [最新 AI 资讯](/news/) 或使用 [全站搜索](/search/)。'
+        )
+    rendered_body = '\n\n'.join(part for part in body_sections if part)
 
     params_lines = [
         '[params]',
@@ -261,6 +280,7 @@ def build_page(item, list_page=1):
         f'summary_zh = "{esc(summary_zh)}"',
         f'tags = {toml_array(tags)}',
         f'list_page = {int(list_page)}',
+        f'archived = {"true" if archived else "false"}',
     ]
     if cover_image:
         params_lines.append(f'cover_image = "{esc(cover_image)}"')
@@ -280,7 +300,7 @@ def build_page(item, list_page=1):
         '',
         GENERATED_MARKER.rstrip(),
         '',
-        raw_body,
+        rendered_body,
         '',
         '## 🔗 原始来源',
         '',
@@ -327,21 +347,60 @@ def sanitize_legacy_english_page(path: Path) -> bool:
     return True
 
 
+def _write_if_changed(path: Path, content: str):
+    if path.exists():
+        try:
+            if path.read_text(encoding='utf-8') == content:
+                return
+        except OSError:
+            pass
+    path.write_text(content, encoding='utf-8')
+
+
+def _safe_page_slug(raw_slug: str) -> str:
+    slug = single_line(raw_slug)
+    if not slug or any(ch in slug for ch in ('/', '\\', ':', '*', '?', '"', '<', '>', '|')):
+        return slugify(slug)
+    return slug
+
+
 def generate_news_pages():
-    news = json.loads(NEWS_JSON.read_text(encoding='utf-8'))
+    news = json.loads(NEWS_JSON.read_text(encoding='utf-8')) if NEWS_JSON.exists() else []
     CONTENT_DIR.mkdir(parents=True, exist_ok=True)
 
-    generated = 0
+    active_generated = 0
+    active_ids = set()
     active_paths = set()
     for index, item in enumerate(news):
-        news_id = item.get('id') or slugify(item.get('title_zh') or item.get('title') or 'news')
-        slug = item.get('slug') or news_id
+        news_id = str(item.get('id') or slugify(item.get('title_zh') or item.get('title') or 'news')).strip()
+        slug = _safe_page_slug(item.get('slug') or news_id)
         path = CONTENT_DIR / f'{slug}.md'
-        path.write_text(build_page({**item, 'slug': slug}, list_page=(index // 10) + 1), encoding='utf-8')
+        _write_if_changed(
+            path,
+            build_page({**item, 'id': news_id, 'slug': slug}, list_page=(index // 10) + 1, archived=False),
+        )
+        active_ids.add(news_id)
+        active_ids.add(slug)
         active_paths.add(path.resolve())
-        generated += 1
+        active_generated += 1
 
-    # 清理超出滚动保留窗口的旧自动生成新闻页（绝不删除 _index.md 或手工页面）
+    archive_generated = 0
+    for item in load_archive_items(exclude_ids=active_ids, archive_dir=ARCHIVE_DIR):
+        news_id = str(item.get('id') or '').strip()
+        if not news_id:
+            continue
+        slug = _safe_page_slug(item.get('slug') or news_id)
+        path = CONTENT_DIR / f'{slug}.md'
+        if path.resolve() in active_paths:
+            continue
+        _write_if_changed(
+            path,
+            build_page({**item, 'id': news_id, 'slug': slug}, list_page=1, archived=True),
+        )
+        active_paths.add(path.resolve())
+        archive_generated += 1
+
+    # 清理不再属于活跃新闻或永久归档的过期自动生成页（绝不删除 _index.md 或手工页面）
     removed = 0
     sanitized = 0
     for path in CONTENT_DIR.glob('*.md'):
@@ -354,7 +413,10 @@ def generate_news_pages():
         elif sanitize_legacy_english_page(path):
             sanitized += 1
 
-    return f'生成 {generated} 个站内新闻页，清理 {removed} 个过期页，修复 {sanitized} 个历史英文页'
+    return (
+        f'生成 {active_generated} 个活跃新闻页 + {archive_generated} 个永久归档页'
+        f'（共 {active_generated + archive_generated} 页），清理 {removed} 个过期页，修复 {sanitized} 个历史英文页'
+    )
 
 
 if __name__ == '__main__':

@@ -1,0 +1,55 @@
+{
+  "codeium": {
+    "action": "alias",
+    "target_tool_id": "windsurf",
+    "name": "Codeium",
+    "category": "编程",
+    "reason": "Codeium 已更名升级为 Windsurf"
+  },
+  "babylon-health": {
+    "action": "redirect",
+    "target_url": "/tools/#cat-健康",
+    "name": "Babylon Health",
+    "category": "健康",
+    "reason": "Babylon Health 已停止原有面向消费者服务，推荐浏览同类 AI 健康工具",
+    "alternatives": [
+      "ada-health",
+      "woebot"
+    ]
+  },
+  "tome": {
+    "action": "redirect",
+    "target_url": "/tools/#cat-办公",
+    "name": "Tome",
+    "category": "办公",
+    "reason": "Tome 已停止 AI 演示文稿服务并转型，推荐浏览同类 AI 办公与演示工具",
+    "alternatives": [
+      "gamma",
+      "beautiful-ai",
+      "aippt"
+    ]
+  },
+  "your-md": {
+    "action": "redirect",
+    "target_url": "/tools/#cat-健康",
+    "name": "Your.MD",
+    "category": "健康",
+    "reason": "Your.MD 已停止独立站点服务，推荐浏览同类 AI 健康助手",
+    "alternatives": [
+      "ada-health",
+      "woebot"
+    ]
+  },
+  "火山写作": {
+    "action": "redirect",
+    "target_url": "/tools/#cat-写作",
+    "name": "火山写作",
+    "category": "写作",
+    "reason": "火山写作已停止独立服务，推荐改用同类中文 AI 写作工具",
+    "alternatives": [
+      "豆包",
+      "秘塔写作猫",
+      "wps-ai"
+    ]
+  }
+}

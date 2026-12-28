@@ -6,6 +6,7 @@ seo_description = "Windsurf：AI 原生编程 IDE（原 Codeium 升级），内�
 seo_keywords = "Windsurf, 编程, AI工具, AI热榜, coding, ide, agent, 免费额度, 替代方案"
 slug = "windsurf"
 type = "tools"
+aliases = ["/tools/codeium/"]
 
 [params]
 id = "windsurf"

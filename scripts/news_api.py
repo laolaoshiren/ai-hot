@@ -4,6 +4,7 @@
 import json
 import os
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 try:
     from scripts.news_rss import strip_html, is_ai_related, prune_old_news
@@ -13,8 +14,7 @@ except ModuleNotFoundError:
 try:
     import requests
 except ImportError:
-    os.system("pip install requests -q")
-    import requests
+    requests = None
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 HEADERS = {
@@ -221,7 +221,11 @@ def collect_api_news():
         item["published"] = normalize_published(item.get("published") or "")
 
     combined.sort(key=sort_key, reverse=True)
-    combined = prune_old_news(combined)
+    combined = prune_old_news(
+        combined,
+        archive_dropped=True,
+        archive_dir=Path(DATA_DIR) / "news_archive",
+    )
 
     with open(news_path, "w", encoding="utf-8") as f:
         json.dump(combined, f, ensure_ascii=False, indent=2)

@@ -27,10 +27,17 @@
         </div>
 
         <div class="flex-wrap-gap">
+            {{ if .Params.archived }}<span class="pill pill-amber">📦 历史归档</span>{{ end }}
             {{ with $source }}<span class="pill pill-brand">{{ . }}</span>{{ end }}
             {{ with $published }}<span class="pill tabular">🗓️ <time datetime="{{ . }}">{{ replace . "T" " " | truncate 16 "" }}</time></span>{{ end }}
             {{ if eq $lang "en" }}<span class="pill pill-info">🌍 英文原文中译</span>{{ end }}
         </div>
+
+        {{ if .Params.archived }}
+        <div class="article-archive-banner" role="note" style="margin-block:0.85rem 0.25rem;padding:0.75rem 1rem;border-radius:var(--radius-md);background:var(--amber-soft);border:1px solid var(--border-subtle);color:var(--ink-secondary);font-size:0.88rem;line-height:1.6">
+            📦 <strong>历史归档资讯</strong>：本文已从滚动热榜归档至永久档案，保留核心摘要与原始出处。如需了解近期前沿动态，可前往 <a href="{{ relURL "/news/" }}" style="color:var(--link);font-weight:600">最新 AI 资讯</a> 或使用 <a href="{{ relURL "/search/" }}" style="color:var(--link);font-weight:600">全站搜索</a>。
+        </div>
+        {{ end }}
 
         <h1 class="article-h1">{{ $displayTitle }}</h1>
         {{ if and $titleEn $displayTitle (ne $titleEn $displayTitle) }}

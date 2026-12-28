@@ -12,6 +12,7 @@ if hasattr(sys.stdout, 'reconfigure'):
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS_JSON = ROOT / 'data' / 'tools.json'
+REDIRECTS_JSON = ROOT / 'data' / 'tools_redirects.json'
 CONTENT_DIR = ROOT / 'site' / 'content' / 'tools'
 GENERATED_MARKER = '<!-- AUTO-GENERATED: tool page -->\n'
 
@@ -153,7 +154,19 @@ def _build_body(tool: dict, tools_by_id: dict) -> list:
     return body
 
 
-def build_page(tool: dict, tools_by_id: dict = None) -> str:
+def load_redirects(path: Path = None) -> dict:
+    """加载退役/更名工具的重定向与别名配置，文件缺失时安全返回空字典。"""
+    target = Path(path) if path is not None else REDIRECTS_JSON
+    if not target.exists():
+        return {}
+    try:
+        data = json.loads(target.read_text(encoding='utf-8'))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def build_page(tool: dict, tools_by_id: dict = None, aliases: list = None) -> str:
     tools_by_id = tools_by_id or {}
     tool_id = single_line(tool.get('id') or slugify(tool.get('name', '')))
     name = single_line(tool.get('name') or tool_id)
@@ -166,6 +179,7 @@ def build_page(tool: dict, tools_by_id: dict = None) -> str:
     for alt_id in alternatives:
         alt = _resolve_tool(alt_id, tools_by_id)
         alternative_names.append(single_line((alt or {}).get('name') or alt_id))
+    alias_paths = sorted({single_line(a) for a in (aliases or []) if single_line(a)})
 
     seo_title = f'{name} 是什么？价格、免费额度、优缺点与替代方案 - AI热榜'
     desc_parts = [f'{name}：{description}']
@@ -185,6 +199,10 @@ def build_page(tool: dict, tools_by_id: dict = None) -> str:
         f'seo_keywords = "{esc(build_keywords(tool))}"',
         f'slug = "{esc(tool_id)}"',
         'type = "tools"',
+    ]
+    if alias_paths:
+        lines.append(f'aliases = {toml_array(alias_paths)}')
+    lines.extend([
         '',
         '[params]',
         f'id = "{esc(tool_id)}"',
@@ -208,27 +226,130 @@ def build_page(tool: dict, tools_by_id: dict = None) -> str:
         '',
         GENERATED_MARKER.rstrip(),
         '',
-    ]
+    ])
     lines.extend(_build_body(tool, tools_by_id))
+    return '\n'.join(lines).rstrip() + '\n'
+
+
+def build_redirect_page(slug: str, entry: dict, tools_by_id: dict = None) -> str:
+    """为已下线/停止服务的工具生成永久归档存根页，确保旧索引 URL 永不 404。"""
+    tools_by_id = tools_by_id or {}
+    slug = single_line(slug)
+    name = single_line(entry.get('name') or slug)
+    category = single_line(entry.get('category') or 'AI工具')
+    target_url = single_line(entry.get('target_url') or f'/tools/#cat-{category}')
+    reason = single_line(entry.get('reason') or f'{name} 已停止原有服务或下架，推荐浏览同类活跃 AI 工具。')
+    alternatives = [single_line(x) for x in (entry.get('alternatives') or []) if single_line(x)]
+    alternative_names = []
+    for alt_id in alternatives:
+        alt = _resolve_tool(alt_id, tools_by_id)
+        alternative_names.append(single_line((alt or {}).get('name') or alt_id))
+
+    alt_hint = f'推荐替代方案：{"、".join(alternative_names)}。' if alternative_names else ''
+    seo_title = f'{name}（已下线归档）｜替代工具推荐 - AI热榜'
+    seo_description = single_line(f'{_ensure_period(reason)} {alt_hint}可前往 AI热榜工具库查看活跃替代品。')[:165]
+    keywords = ', '.join(dict.fromkeys(
+        x for x in [name, category, 'AI工具', '替代方案', '已下线归档', 'AI热榜', *alternative_names[:4]] if x
+    ))
+
+    body = [
+        f'> 📦 **工具归档提示**：{_ensure_period(reason)}',
+        '',
+    ]
+    if alternatives:
+        body.extend(['## 推荐替代方案', ''])
+        for alt_id in alternatives:
+            alt = _resolve_tool(alt_id, tools_by_id)
+            if alt:
+                resolved_id = single_line(alt.get('id') or alt_id)
+                alt_name = single_line(alt.get('name') or resolved_id)
+                alt_desc = single_line(alt.get('description') or '')
+                alt_price = single_line(alt.get('pricing') or '')
+                suffix = f'：{alt_desc}' if alt_desc else ''
+                if alt_price:
+                    suffix += f'（{alt_price}）'
+                body.append(f'- [{alt_name}](/tools/{encode_slug(resolved_id)}/){suffix}')
+            else:
+                body.append(f'- {alt_id}')
+        body.append('')
+    body.append(f'👉 [浏览全部「{category}」分类 AI 工具]({target_url})')
+
+    lines = [
+        '+++',
+        f'title = "{esc(name)}（已下线归档）"',
+        f'description = "{esc(reason)}"',
+        f'seo_title = "{esc(seo_title)}"',
+        f'seo_description = "{esc(seo_description)}"',
+        f'seo_keywords = "{esc(keywords)}"',
+        f'slug = "{esc(slug)}"',
+        'type = "tools"',
+        '',
+        '[params]',
+        f'id = "{esc(slug)}"',
+        f'name = "{esc(name)}"',
+        f'category = "{esc(category)}"',
+        'archived = true',
+        f'redirect_url = "{esc(target_url)}"',
+        f'redirect_reason = "{esc(reason)}"',
+        f'alternatives = {toml_array(alternatives)}',
+        f'alternative_names = {toml_array(alternative_names)}',
+        '+++',
+        '',
+        GENERATED_MARKER.rstrip(),
+        '',
+        *body,
+    ]
     return '\n'.join(lines).rstrip() + '\n'
 
 
 def generate_tool_pages() -> str:
     tools = json.loads(TOOLS_JSON.read_text(encoding='utf-8'))
+    redirects = load_redirects()
     CONTENT_DIR.mkdir(parents=True, exist_ok=True)
     tools_by_id = {
         single_line(t.get('id') or slugify(t.get('name', ''))): t
         for t in tools if isinstance(t, dict)
     }
 
+    aliases_by_target = {}
+    alias_count = 0
+    for raw_slug, entry in sorted(redirects.items()):
+        if not isinstance(entry, dict):
+            continue
+        if single_line(entry.get('action') or '').lower() != 'alias':
+            continue
+        slug = single_line(raw_slug)
+        target_id = single_line(entry.get('target_tool_id') or '')
+        if not slug or not target_id or slug in tools_by_id or target_id not in tools_by_id:
+            continue
+        aliases_by_target.setdefault(target_id, []).append(f'/tools/{slug}/')
+        alias_count += 1
+
     keep = {'_index.md'}
     generated = 0
     for tool in tools:
         tool_id = single_line(tool.get('id') or slugify(tool.get('name', '')))
         path = CONTENT_DIR / f'{tool_id}.md'
-        path.write_text(build_page(tool, tools_by_id=tools_by_id), encoding='utf-8')
+        path.write_text(
+            build_page(tool, tools_by_id=tools_by_id, aliases=aliases_by_target.get(tool_id)),
+            encoding='utf-8',
+        )
         keep.add(path.name)
         generated += 1
+
+    redirect_count = 0
+    for raw_slug, entry in sorted(redirects.items()):
+        if not isinstance(entry, dict):
+            continue
+        if single_line(entry.get('action') or '').lower() != 'redirect':
+            continue
+        slug = single_line(raw_slug)
+        if not slug or slug in tools_by_id:
+            continue
+        path = CONTENT_DIR / f'{slug}.md'
+        path.write_text(build_redirect_page(slug, entry, tools_by_id=tools_by_id), encoding='utf-8')
+        keep.add(path.name)
+        redirect_count += 1
 
     for path in CONTENT_DIR.glob('*.md'):
         if path.name not in keep:
@@ -236,6 +357,8 @@ def generate_tool_pages() -> str:
             if GENERATED_MARKER in text:
                 path.unlink()
 
+    if alias_count or redirect_count:
+        return f'生成 {generated} 个静态工具详情页（含 {alias_count} 条别名重定向、{redirect_count} 个已下线归档页）'
     return f'生成 {generated} 个静态工具详情页'
 
 

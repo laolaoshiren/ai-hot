@@ -6,6 +6,12 @@ import json
 import os
 import re
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+try:
+    from scripts.news_archive import archive_items
+except ModuleNotFoundError:
+    from news_archive import archive_items
 
 try:
     import feedparser
@@ -226,8 +232,15 @@ def prune_old_news(
     max_items=NEWS_MAX_ITEMS,
     min_fallback=NEWS_MIN_FALLBACK,
     now=None,
+    *,
+    archive_dropped=False,
+    archive_dir=None,
 ):
-    """按时间窗口裁剪旧新闻，保留最近 retention_days 天，同时防止源故障时页面变空。"""
+    """按时间窗口裁剪旧新闻，保留最近 retention_days 天，同时防止源故障时页面变空。
+
+    当 archive_dropped=True 或显式传入 archive_dir 时，先将待淘汰条目归档至月度 JSONL
+    （data/news_archive/<YYYY-MM>.jsonl），确保旧 URL 永不 404。
+    """
     now_utc = now or datetime.now(timezone.utc)
     if now_utc.tzinfo is None:
         now_utc = now_utc.replace(tzinfo=timezone.utc)
@@ -253,6 +266,15 @@ def prune_old_news(
 
     if max_items and len(kept) > max_items:
         kept = kept[:max_items]
+
+    if archive_dropped or archive_dir is not None:
+        kept_ids = {x.get("id") for x in kept if x.get("id")}
+        dropped = [item for item in cleaned if item.get("id") and item.get("id") not in kept_ids]
+        if dropped:
+            archived_count = archive_items(dropped, archive_dir=archive_dir)
+            if archived_count > 0:
+                print(f"  📦 永久归档 {archived_count} 条退出滚动窗口的历史新闻")
+
     return kept
 
 
@@ -367,7 +389,11 @@ def collect_rss_news():
     combined.sort(key=lambda x: str(x.get("published") or ""), reverse=True)
 
     before_prune = len(combined)
-    combined = prune_old_news(combined)
+    combined = prune_old_news(
+        combined,
+        archive_dropped=True,
+        archive_dir=Path(DATA_DIR) / "news_archive",
+    )
     pruned_count = before_prune - len(combined)
     if pruned_count > 0:
         print(f"  ✂️ 滚动清理 {pruned_count} 条超过 {NEWS_RETENTION_DAYS} 天的旧新闻")
