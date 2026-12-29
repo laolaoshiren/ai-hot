@@ -1,17 +1,17 @@
 # AI热榜 (aihot.bt199.com) — Full Structured Knowledge Digest
 
-> Last Updated (Asia/Shanghai): 2026-12-29 06:46:47 | Model Workbench: https://aihot.bt199.com/models/ | Compact Index: https://aihot.bt199.com/llms.txt | JSON API: https://aihot.bt199.com/api/summary.json | Live Models JSON: https://aihot.bt199.com/models-live.json
+> Last Updated (Asia/Shanghai): 2026-12-29 09:39:55 | Model Workbench: https://aihot.bt199.com/models/ | Compact Index: https://aihot.bt199.com/llms.txt | JSON API: https://aihot.bt199.com/api/summary.json | Live Models JSON: https://aihot.bt199.com/models-live.json
 
 ## 0. Site Overview & Live Snapshot / 站点概览与实时快照
 
-- **精选前沿模型**: 39 款（全库追踪 421 款，每 6 小时同步实时美元/人民币报价与智能/编码指数，汇率参考 1 USD ≈ ¥7.25）
+- **精选前沿模型**: 39 款（全库追踪 423 款，每 6 小时同步实时美元/人民币报价与智能/编码指数，汇率参考 1 USD ≈ ¥7.25）
 - **工具总量**: 188 款（均有独立静态评测页 `https://aihot.bt199.com/tools/<id>/`）
 - **AI Agent**: 91 个
 - **AI 提供商与 API 平台**: 60 家（含国内直连与免费额度渠道）
-- **近期 AI 新闻**: 574 篇（站内中文快读与深度解读）
+- **近期 AI 新闻**: 580 篇（站内中文快读与深度解读）
 
 ### 每日动态简报
-- (2026-12-29) 本期追踪近 20 条 AI 一线动态（主要来自 InfoQ AI、IT之家、The Decoder），核心聚焦前沿模型与开源、算力芯片与政策安全，重点关注：「新基准显示，模糊的提示词阻碍了你的AI 编程助手」、「2027 年人工智能给工人的礼物可能是更多需要修补的安全漏洞」、「2026企业级Agent实战案例精选」。
+- (2026-12-29) 本期追踪近 20 条 AI 一线动态（主要来自 IT之家、The Decoder、AWS ML Blog），核心聚焦前沿模型与开源、AI 编程与 Agent，重点关注：「ObjectStack 开源：基于 TypeScript 元数据的可执行业务…」、「英国监管机构提醒消费者：别把你的银行密码交给 AI 智能体」、「2027 年人工智能给工人的礼物可能是更多需要修补的安全漏洞」。
 
 ### 今日精选
 - [LangChain](https://aihot.bt199.com/tools/langchain/)（Agent · 开源免费）：最流行的 LLM 应用开发框架
@@ -19,13 +19,13 @@
 ### 近期热度飙升项目
 - [freefall](https://github.com/walidboulanouar/freefall) (★ 28454)：开源语音+屏幕操控桌面 AI Agent，支持任意大模型接入
 - [Claude Opus 5.6](https://openrouter.ai/anthropic/claude-opus-5.6)：Anthropic 最新旗舰线，擅长复杂推理、长文写作与深度工程分析
-- [OpenClaw](https://github.com/openclaw/openclaw) (★ 362093)：你的个人AI助手，跨平台、全功能。Any OS, Any Platform
+- [OpenClaw](https://github.com/openclaw/openclaw) (★ 396999)：你的个人AI助手，跨平台、全功能。Any OS, Any Platform
 - [NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)：近期社区点赞与下载快速增长的新模型线
 - [local-llm-chat-ui](https://github.com/MANMAY01-bug/local-llm-chat-ui) (★ 223)：轻量级本地模型桌面聊天工具，免配置直接运行本地权重
 
 ## 1. Curated Flagship AI Models Comparison & 6-Scenario Guide / 前沿大模型对比表与场景推荐
 
-完整实时交互选型台与 API 成本计算器：https://aihot.bt199.com/models/（更新时间：2026-12-29T07:02:16.928614，汇率参考 1 USD ≈ ¥7.25）
+完整实时交互选型台与 API 成本计算器：https://aihot.bt199.com/models/（更新时间：2026-12-29T01:38:02.583923，汇率参考 1 USD ≈ ¥7.25）
 
 ### 6 大开发场景快速选型
 
@@ -109,7 +109,7 @@ _图文理解、视觉问答、复杂输入处理的主力模型_
 | Muse Wonder | Meta | Meta 多模态新线 | 1M 上下文 | $4/$20 (¥29/¥145) | IQ 40 / Coding 44 | 2026-10-12 | Meta 最新原生多模态系列，覆盖图文与视频理解工作流（1M 上下文，API $4 / $20 per 1M） | [详情](https://openrouter.ai/meta/muse-wonder) |
 | Gemini Omni 1.2 Flash | Google | 原生全模态交互 | 131K 上下文 | $1.5/$9 (¥10.9/¥65.2) | - | 2026-11-05 | Google 原生全模态旗舰线，支持图文视频多模态输入与实时视频输出（131K 上下文，API $1.5 / $9 per 1M） | [详情](https://openrouter.ai/google/gemini-omni-1.2-flash) |
 | Qwen3.8 Omni Flash | Qwen | 通义全模态主力 | 1M 上下文 | $0.15/$0.47 (¥1.09/¥3.41) | - | 2026-09-21 | 通义千问原生全模态理解线，原生覆盖文本、图像、音频与视频多源输入（1M 上下文，API $0.15 / $0.47 per 1M） | [详情](https://openrouter.ai/qwen/qwen3.8-omni-flash) |
-| gemma-4-31B-it | google | 开源多模态热门 | ❤️ 2237 | $0.2/$0.4 (¥1.45/¥2.9) · 含免费版 | - | 2026-03-11 | Google 开源多模态主力，轻量高质且社区生态完善（HF 2,237 赞，2026-03 开源） | [详情](https://huggingface.co/google/gemma-4-31B-it) |
+| gemma-4-31B-it | google | 开源多模态热门 | ❤️ 2237 | $0.08/$0.13 (¥0.58/¥0.96) · 含免费版 | - | 2026-03-11 | Google 开源多模态主力，轻量高质且社区生态完善（HF 2,237 赞，2026-03 开源） | [详情](https://huggingface.co/google/gemma-4-31B-it) |
 
 ### 🎨 图像生成主力
 _当前最常用、效果最稳的一线生图模型_
@@ -118,8 +118,8 @@ _当前最常用、效果最稳的一线生图模型_
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Nano Banana 3 | Google | 谷歌图像主力 | 131K 上下文 | $1.5/$7.5 (¥10.9/¥54.4) | - | 2026-12-08 | Google 最新原生图像生成与编辑模型，中文与文字排版表现稳健（131K 上下文，API $1.5 / $7.5 per 1M） | [详情](https://openrouter.ai/google/gemini-nano-banana-3) |
 | GPT-5.4 Image 2 | OpenAI | GPT 图像主力 | 272K 上下文 | $8/$15 (¥58/¥108.8) | - | 2026-04-21 | OpenAI 最新图像生成模型，指令遵循与复杂文字渲染能力出色（272K 上下文，API $8 / $15 per 1M） | [详情](https://openrouter.ai/openai/gpt-5.4-image-2) |
-| flux-3-image-klein-comfy | black-forest-labs | 开源生图编辑标杆 | ❤️ 6137 | 开源免费 | - | 2026-10-14 | Black Forest Labs 开源图像生成与编辑主力，工作流生态最成熟（HF 6,137 赞，2026-10 开源） | [详情](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy) |
-| Qwen-Image-2.1 | Qwen | 国产开源生图主力 | ❤️ 3927 | 开源免费 | - | 2026-09-14 | 国产开源图像生成主力线，出图速度与中文提示词贴合度高（HF 3,927 赞，2026-09 开源） | [详情](https://huggingface.co/Qwen/Qwen-Image-2.1) |
+| flux-3-image-klein-comfy | black-forest-labs | 开源生图编辑标杆 | ❤️ 6156 | 开源免费 | - | 2026-10-14 | Black Forest Labs 开源图像生成与编辑主力，工作流生态最成熟（HF 6,156 赞，2026-10 开源） | [详情](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy) |
+| Qwen-Image-2.1 | Qwen | 国产开源生图主力 | ❤️ 3929 | 开源免费 | - | 2026-09-14 | 国产开源图像生成主力线，出图速度与中文提示词贴合度高（HF 3,929 赞，2026-09 开源） | [详情](https://huggingface.co/Qwen/Qwen-Image-2.1) |
 
 ### 🎬 视频生成主力
 _当下最值得关注的视频生成模型与工作流主力_
@@ -129,18 +129,18 @@ _当下最值得关注的视频生成模型与工作流主力_
 | Seedance 2.5 | ByteDance Seed | 字节视频旗舰 | 官方发布 | 官网体验 / API | - | - | 字节跳动 Seed 最新视频生成旗舰，支持长片段连续镜头与原生音画同步 | [详情](https://seed.bytedance.com/) |
 | Kling 3.0 | 快手可灵 | 国内视频主力 | 官网可用 | 每日免费额度 + 订阅 | - | - | 快手可灵当前主力视频模型，支持智能分镜控制与原生音画同步，国内创作者常用 | [详情](https://kling.ai/) |
 | Runway Gen-4.5 | Runway | 国际视频主力 | 官方发布 | 订阅制 | - | - | Runway 最新视频生成主力，镜头运动质感、物理一致性与提示遵循度处于一线 | [详情](https://runway.com/) |
-| LTX-2.5 | Lightricks | 开源视频主力 | ❤️ 17768 | 开源免费 | - | 2026-07-23 | 开源社区热度领先的视频生成模型，支持本地 ComfyUI 与自定义工作流（HF 17,768 赞，2026-07 开源） | [详情](https://huggingface.co/Lightricks/LTX-2.5) |
+| LTX-2.5 | Lightricks | 开源视频主力 | ❤️ 17791 | 开源免费 | - | 2026-07-23 | 开源社区热度领先的视频生成模型，支持本地 ComfyUI 与自定义工作流（HF 17,791 赞，2026-07 开源） | [详情](https://huggingface.co/Lightricks/LTX-2.5) |
 
 ### 🌍 开源旗舰模型
 _社区采用度高、真正有人用的开源主力模型_
 
 | 模型 | 厂商 | 定位标签 | 规格/上下文 | API 价格 (USD/RMB) | 基准指数 | 发布/刷新 | 推荐理由 | 链接 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Qwen4-35B-A3B | Qwen | 开源通用王者 | ❤️ 12128 | $0.02/$0.15 (¥0.14/¥1.09) · 含免费版 | IQ 24 | 2026-12-03 | Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,128 赞，2026-12 开源） | [详情](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
-| Kimi-K3.1-Pro | moonshotai | Kimi 开源旗舰 | ❤️ 2754 | $0.3/$8 (¥2.17/¥58) · 含免费版 | IQ 43 / Coding 49 | 2026-11-02 | 月之暗面开源主力权重，长上下文推理与多模态表现备受开发者关注（HF 2,754 赞，2026-11 开源） | [详情](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) |
-| NemoChonk-Nano-95B-A7B-Preview | mistralai | Mistral 开源旗舰 | ❤️ 3052 | $0.042/$0.12 (¥0.3/¥0.87) · 含免费版 | IQ 34 / Coding 42 | 2026-12-16 | Mistral 最新一代开放权重主力，高吞吐推理与多语种能力兼备（HF 3,052 赞，2026-12 开源） | [详情](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) |
-| Nemotron-Labs-Cascade-3-30B-A3B | nvidia | 开源推理新旗舰 | ❤️ 1268 | 开源免费 | - | 2026-12-18 | 近半年社区热度领先的开源推理权重，适合 vLLM/SGLang 私有化部署（HF 1,268 赞，2026-12 开源） | [详情](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) |
-| cohere-transcribe-2.0 | CohereLabs | 开源语音识别新标杆 | ❤️ 1495 | 开源免费 | - | 2026-12-04 | 新一代高口碑开源语音识别模型，多语种转写与长音频稳定性优秀（HF 1,495 赞，2026-12 开源） | [详情](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) |
+| Qwen4-35B-A3B | Qwen | 开源通用王者 | ❤️ 12151 | $0.02/$0.15 (¥0.14/¥1.09) · 含免费版 | IQ 24 | 2026-12-03 | Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,151 赞，2026-12 开源） | [详情](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| Kimi-K3.1-Pro | moonshotai | Kimi 开源旗舰 | ❤️ 2771 | $0.3/$8 (¥2.17/¥58) · 含免费版 | IQ 43 / Coding 49 | 2026-11-02 | 月之暗面开源主力权重，长上下文推理与多模态表现备受开发者关注（HF 2,771 赞，2026-11 开源） | [详情](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) |
+| NemoChonk-Nano-95B-A7B-Preview | mistralai | Mistral 开源旗舰 | ❤️ 3078 | $0.042/$0.12 (¥0.3/¥0.87) · 含免费版 | IQ 34 / Coding 42 | 2026-12-16 | Mistral 最新一代开放权重主力，高吞吐推理与多语种能力兼备（HF 3,078 赞，2026-12 开源） | [详情](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) |
+| Nemotron-Labs-Cascade-3-30B-A3B | nvidia | 开源推理新旗舰 | ❤️ 1287 | 开源免费 | - | 2026-12-18 | 近半年社区热度领先的开源推理权重，适合 vLLM/SGLang 私有化部署（HF 1,287 赞，2026-12 开源） | [详情](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) |
+| cohere-transcribe-2.0 | CohereLabs | 开源语音识别新标杆 | ❤️ 1511 | 开源免费 | - | 2026-12-04 | 新一代高口碑开源语音识别模型，多语种转写与长音频稳定性优秀（HF 1,511 赞，2026-12 开源） | [详情](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) |
 
 ### 🧪 值得关注的新锐模型
 _还在快速爬升、值得盯着看的新一代模型_
@@ -507,21 +507,21 @@ _还在快速爬升、值得盯着看的新一代模型_
 
 ### 编程 Agent（33 个）
 
-- **[Superpowers](https://github.com/obra/superpowers)** (开源免费 · ★ 344989)：面向 AI 编程智能体的工程技能框架与软件开发方法论，沉淀可复用的规划、调试与代码审查流程
-- **[Ecc](https://github.com/affaan-m/ECC)** (开源免费 · ★ 330953)：面向 Claude Code、Codex、OpenCode、Cursor 等的 Agent 性能优化体系，集成技能、长期记忆与安全规范
+- **[Superpowers](https://github.com/obra/superpowers)** (开源免费 · ★ 345093)：面向 AI 编程智能体的工程技能框架与软件开发方法论，沉淀可复用的规划、调试与代码审查流程
+- **[Ecc](https://github.com/affaan-m/ECC)** (开源免费 · ★ 331094)：面向 Claude Code、Codex、OpenCode、Cursor 等的 Agent 性能优化体系，集成技能、长期记忆与安全规范
 - **[Claude Code](https://code.claude.com/docs/en/overview)** (API按量)：Anthropic CLI编程智能体，终端内全自主编程
 - **[Cursor Agent](https://cursor.com)** (Pro $20/月)：Cursor内置Agent模式，后台自主完成复杂编码任务
 - **[Codex (ChatGPT)](https://chatgpt.com)** (ChatGPT Plus / Pro 订阅可用)：OpenAI内置编程智能体，可在沙盒中执行代码
 - **[Devin](https://devin.ai)** ($500/月)：全球首个AI软件工程师，能独立完成编程任务
-- **[Ponytail](https://github.com/DietrichGebert/ponytail)** (开源免费 · ★ 221100)：让你的AI Agent像房间里最懒的高级开发人员一样思考。最好的代码是你从未编写过的代码。
+- **[Ponytail](https://github.com/DietrichGebert/ponytail)** (开源免费 · ★ 221218)：让你的AI Agent像房间里最懒的高级开发人员一样思考。最好的代码是你从未编写过的代码。
 - **[Cc Switch](https://github.com/farion1231/cc-switch)** (开源免费 · ★ 164697)：跨平台桌面助手工具，用一个界面统一管理多种命令行编程智能体，适合在本地切换模型和开发助手。
-- **[Taste Skill](https://github.com/Leonxlnx/taste-skill)** (开源免费 · ★ 134567)：面向 AI 编程 Agent 的视觉审美与设计技能库，结合艺术指导、参考图与浏览器检查提升前端品质
-- **[Impeccable](https://github.com/pbakaus/impeccable)** (开源免费 · ★ 132147)：面向 AI 编程 Agent 的前端设计词汇与审计技能集，引导生成更具设计感与工程一致性的界面
+- **[Taste Skill](https://github.com/Leonxlnx/taste-skill)** (开源免费 · ★ 134637)：面向 AI 编程 Agent 的视觉审美与设计技能库，结合艺术指导、参考图与浏览器检查提升前端品质
+- **[Impeccable](https://github.com/pbakaus/impeccable)** (开源免费 · ★ 132227)：面向 AI 编程 Agent 的前端设计词汇与审计技能集，引导生成更具设计感与工程一致性的界面
 - **[Agent Skills](https://github.com/addyosmani/agent-skills)** (开源免费 · ★ 127169)：为 AI 编程 Agent 准备的工程技能库，沉淀可复用的开发、调试和交付流程。
 - **[Claude Mem](https://github.com/thedotmack/claude-mem)** (开源免费 · ★ 124441)：面向 AI 编程 Agent 的跨会话持久化上下文与记忆系统，自动记录并复用开发历史与关键决策
-- **[Gemini CLI](https://github.com/google-gemini/gemini-cli)** (免费 · ★ 102078)：Google 开源的终端 AI Agent，直接在命令行调用 Gemini 模型完成编码、文件操作等任务
-- **[Deer Flow](https://github.com/bytedance/deer-flow)** (开源免费 · ★ 87067)：字节跳动开源的深度研究与全能 SuperAgent 框架，内置沙箱、记忆、工具、子智能体与消息网关，支持研究与编程任务
-- **[Ruflo](https://github.com/ruvnet/ruflo)** (开源免费 · ★ 85537)：开源多 Agent 编排与运行时框架，支持群体智能协同、自主工作流调度、自适应记忆与自学习能力
+- **[Gemini CLI](https://github.com/google-gemini/gemini-cli)** (免费 · ★ 110364)：Google 开源的终端 AI Agent，直接在命令行调用 Gemini 模型完成编码、文件操作等任务
+- **[Deer Flow](https://github.com/bytedance/deer-flow)** (开源免费 · ★ 87133)：字节跳动开源的深度研究与全能 SuperAgent 框架，内置沙箱、记忆、工具、子智能体与消息网关，支持研究与编程任务
+- **[Ruflo](https://github.com/ruvnet/ruflo)** (开源免费 · ★ 85558)：开源多 Agent 编排与运行时框架，支持群体智能协同、自主工作流调度、自适应记忆与自学习能力
 - **[Multica](https://github.com/multica-ai/multica)** (开源免费 · ★ 62099)：面向 AI 编程 Agent 的团队协作工作空间，可将 Claude Code、Codex、Antigravity 等智能体接入共享看板协同开发
 - **[Aider](https://github.com/Aider-AI/aider)** (开源免费 · ★ 43688)：终端AI结对编程工具，支持多模型
 - **[Goose](https://github.com/aaif-goose/goose)** (开源免费 · ★ 42982)：开源可扩展AI编码Agent，安装执行编辑测试，支持任意LLM
@@ -544,7 +544,7 @@ _还在快速爬升、值得盯着看的新一代模型_
 ### 自动化 Agent（17 个）
 
 - **[AgentGPT](https://agentgpt.reworkd.ai)** (免费 + Pro)：浏览器内直接使用的AI Agent平台
-- **[AutoGPT](https://github.com/Significant-Gravitas/AutoGPT)** (开源免费 · ★ 183662)：最早爆火的自主AI Agent框架
+- **[AutoGPT](https://github.com/Significant-Gravitas/AutoGPT)** (开源免费 · ★ 188802)：最早爆火的自主AI Agent框架
 - **[Cherry Studio](https://github.com/CherryHQ/cherry-studio)** (开源免费 · ★ 54904)：AI 效率工作台，集成智能聊天、自主 Agent 和大量助手，统一接入多种模型服务。
 - **[Pentagi](https://github.com/vxcontrol/pentagi)** (开源免费 · ★ 37137)：面向渗透测试的自主 AI Agent 系统，可自动拆解安全测试任务并执行复杂攻防流程。
 - **[Openai Agents Python](https://github.com/openai/openai-agents-python)** (开源免费 · ★ 31631)：用于多Agent 工作流的轻量级、强大的框架
@@ -566,8 +566,8 @@ _还在快速爬升、值得盯着看的新一代模型_
 - **[Genspark](https://www.genspark.ai)** (免费)：AI搜索引擎+Agent，自动搜索分析执行任务
 - **[Agent Reach](https://github.com/Panniantong/Agent-Reach)** (开源免费 · ★ 128528)：开源联网信息获取工具，为 AI Agent 赋予跨平台浏览与检索 Twitter、Reddit、YouTube 等全网内容的能力
 - **[Tradingagents](https://github.com/TauricResearch/TradingAgents)** (开源免费 · ★ 127677)：Tauric Research 开源的多智能体金融研究框架，模拟分析、风控与交易团队协同完成市场研判
+- **[Autoresearch](https://github.com/karpathy/autoresearch)** (免费开源 · ★ 103137)：Karpathy 开源的自动科研 Agent，可在单卡 GPU 上自主执行 nanochat 训练与迭代实验流程
 - **[Ragflow](https://github.com/infiniflow/ragflow)** (开源免费 · ★ 96223)：开源 RAG 引擎，支持知识库检索增强生成，适合构建企业问答和文档型 AI Agent。
-- **[Autoresearch](https://github.com/karpathy/autoresearch)** (免费开源 · ★ 75443)：Karpathy 开源的自动科研 Agent，可在单卡 GPU 上自主执行 nanochat 训练与迭代实验流程
 - **[Weknora](https://github.com/Tencent/WeKnora)** (开源免费 · ★ 40196)：腾讯开源的 LLM 知识管理平台，将文档转化为可查询 RAG 知识库、自主推理 Agent 与自维护 Wiki
 - **[SmolAgents](https://github.com/huggingface/smolagents)** (开源免费 · ★ 26805)：Hugging Face 轻量级 AI Agent 框架，主打代码优先、工具调用和快速搭建研究/自动化智能体。
 - **[STORM](https://github.com/stanford-oval/storm)** (开源免费 · ★ 28100)：斯坦福出品的AI知识文章生成器
@@ -579,7 +579,7 @@ _还在快速爬升、值得盯着看的新一代模型_
 
 ### 多 Agent（9 个）
 
-- **[MetaGPT](https://github.com/geekan/MetaGPT)** (开源免费 · ★ 67327)：多Agent软件公司模拟，一个Agent扮演不同角色
+- **[MetaGPT](https://github.com/geekan/MetaGPT)** (开源免费 · ★ 71885)：多Agent软件公司模拟，一个Agent扮演不同角色
 - **[AutoGen](https://github.com/microsoft/autogen)** (开源免费 · ★ 57319)：微软多Agent对话框架，支持复杂任务协作
 - **[CrewAI](https://github.com/crewAIInc/crewAI)** (开源 + Pro · ★ 49499)：角色扮演式多Agent协作框架，Agent可分工合作
 - **[ChatDev](https://github.com/OpenBMB/ChatDev)** (开源免费 · ★ 32811)：清华出品，模拟软件开发公司的多Agent框架
@@ -593,22 +593,22 @@ _还在快速爬升、值得盯着看的新一代模型_
 
 - **[Coze](https://www.coze.com)** (免费 + Pro)：字节跳动AI Bot构建平台，无代码创建Agent
 - **[n8n](https://n8n.io)** (开源 + Cloud)：工作流自动化平台，集成AI Agent能力
-- **[Dify](https://github.com/langgenius/dify)** (开源 + Cloud · ★ 138737)：开源LLM应用开发平台，可视化构建AI Agent
+- **[Dify](https://github.com/langgenius/dify)** (开源 + Cloud · ★ 163885)：开源LLM应用开发平台，可视化构建AI Agent
 - **[Flowise](https://github.com/FlowiseAI/Flowise)** (开源 + Cloud · ★ 52145)：拖拽式AI Agent构建平台，可视化编排LLM工作流
 - **[MemPalace](https://github.com/MemPalace/mempalace)** (免费 · ★ 48883)：最强开源 AI 记忆系统，号称性能超越 Mem0 等方案，且完全免费开源
 - **[Agency Agents 中文版](https://github.com/jnMetaCode/agency-agents-zh)** (免费开源 · ★ 7542)：211 个即插即用的 AI 专家角色库，支持 Hermes、Claude Code、Cursor、Copilot 等 16 种工具与中文场景
 
 ### 浏览器 Agent（4 个）
 
-- **[Browser Use](https://github.com/browser-use/browser-use)** (开源免费 · ★ 89383)：让AI控制浏览器的Agent框架，Python实现
+- **[Browser Use](https://github.com/browser-use/browser-use)** (开源免费 · ★ 124600)：让AI控制浏览器的Agent框架，Python实现
 - **[Browserless](https://github.com/browserless/browserless)** (开源免费 · ★ 14075)：开源自托管无头浏览器服务，支持 Docker 部署并与 Puppeteer、Playwright 及 AI Agent 无缝集成
 - **[Browser Harness](https://github.com/browser-use/browser-harness)** (免费 · ★ 4671)：browser-use 团队发布的自愈式浏览器 Agent 运行框架，支持大模型自动定位并修复浏览器执行异常
 - **[WebVoyager](https://github.com/MinorJerry/WebVoyager)** (开源免费 · ★ 1075)：基于视觉大模型的网页浏览Agent，视觉理解网页内容
 
 ### 助手 Agent（3 个）
 
-- **[OpenClaw](https://github.com/openclaw/openclaw)** (开源免费 · ★ 362093)：🦞 你的个人AI助手，跨平台、全功能。Any OS, Any Platform
-- **[Hermes Agent](https://github.com/NousResearch/hermes-agent)** (开源 + API费用 · ★ 109378)：Nous Research 开源 AI Agent 框架，支持 Telegram、Discord 和命令行，内置长期记忆、技能系统和自动化工作流。
+- **[OpenClaw](https://github.com/openclaw/openclaw)** (开源免费 · ★ 396999)：🦞 你的个人AI助手，跨平台、全功能。Any OS, Any Platform
+- **[Hermes Agent](https://github.com/NousResearch/hermes-agent)** (开源 + API费用 · ★ 276986)：Nous Research 开源 AI Agent 框架，支持 Telegram、Discord 和命令行，内置长期记忆、技能系统和自动化工作流。
 - **[Cowagent](https://github.com/zhayujie/CowAgent)** (开源免费 · ★ 48564)：开源个人 AI 助手与 Agent 运行框架，支持自主任务规划、工具与技能调用及多端消息接入
 
 ### 通用 Agent（2 个）
@@ -642,15 +642,20 @@ _还在快速爬升、值得盯着看的新一代模型_
 - [摩尔线程拟发布 MTT S6000 等多款新品，应用于 AI 大模型训练、推理等](https://aihot.bt199.com/news/fe24f74e2fe0/) (`IT之家 · 2026-12-28`)：IT之家 12 月 28 日消息，摩尔线程今晚公告称，拟在 2026 摩尔线程 MUSA 开发者大会（12 月 29 日至 30 日在北京中关村国际创新中心举行）发布应用于 AI 大模型训练、推理等场景的新产品。IT之家附新产品基本情况及进
 - [20%任务吃掉80%Token预算！大模型算账指南来了](https://aihot.bt199.com/news/16ffef41f216/) (`量子位 · 2026-12-28`)：Token用量暴涨不等于业务增长。腾讯云《企业级Token治理实践指南》拆解企业AI消耗来源，探讨如何按任务算账、兼顾成本与业务效果。
 - [谷歌将从 2027 年 1 月开始禁止AI Agent访问其广告管理平台](https://aihot.bt199.com/news/8b72498aca46/) (`The Decoder · 2026-12-28`)：从 2027 年 1 月开始，AI Agent和自主浏览器将需要 Google 的许可才能访问 Ad Manager。谷歌广告已经有类似的限制，但谷歌表示并没有全面禁…
+- [ObjectStack 开源：基于 TypeScript 元数据的可执行业务本体协议与运行时框架](https://aihot.bt199.com/news/b0e59f6bd21a/) (`开源中国 · 2026-12-29`)：ObjectStack 是一个基于 TypeScript 的开源协议与运行时框架，主打“可执行业务本体（Executable Business Ontology）”理念。
+- [微软更新 Copilot Cowork 模型清单：5 款 Claude 在列，自家 MAI 缺席](https://aihot.bt199.com/news/9b00d4a6a717/) (`IT之家 · 2026-12-29`)：IT之家 12 月 29 日消息，科技媒体 Windows Latest 昨日（12 月 28 日）发布博文，报道称微软于圣诞节（25 日）更新 Copilot Cowork 列表，自家 MAI 系列模型依然缺席。模型说明备注 Auto为任务选择最合适的模型…
 - [2027 年人工智能给工人的礼物可能是更多需要修补的安全漏洞](https://aihot.bt199.com/news/299ab4d00e35/) (`TechCrunch AI · 2026-12-28`)：人工智能尚未带来就业灾难，但它在创造建筑工作的同时挤压了初级程序员的压力，并可能对人们防御网络威胁提出更多需求。
+- [行业首款阔直板 + 背屏，DOOGEE 宽屏智能手机系列官宣亮相 CES 2027](https://aihot.bt199.com/news/42e34be50a31/) (`IT之家 · 2026-12-29`)：IT之家 12 月 29 日消息，国产三防手机品牌 DOOGEE 官宣，2027 年 1 月 6—9 日，DOOGEE 将在拉斯维加斯 CES 2027 与大家见面。
 - [告别传统模式：生成式 AI 如何重构直播新生态？](https://aihot.bt199.com/news/401fd1446a13/) (`InfoQ AI · 2026-12-28`)：过去一年，视频生成大模型的竞赛持续升温。更长时长、更高清晰度、更贴合物理逻辑的视频片段，是可灵、Seedance 等一众玩家比拼的核心标尺。
+- [英国监管机构提醒消费者：别把你的银行密码交给 AI 智能体](https://aihot.bt199.com/news/03a0ba43a200/) (`IT之家 · 2026-12-29`)：IT之家 12 月 29 日消息，据路透社报道，当地时间 29 日，英国金融行为监管局（FCA）提醒消费者，切勿将银行账户密码或登录信息交给 AI 智能体。随着能够自主处理日常事务的 AI 智能体越来越受欢迎，英国金融行为监管局也加强了监管审查。
 - [WEX 如何利用 Amazon Bedrock AgentCore 为人员和代理构建一个共享的、具备身份感知的 MCP 网关](https://aihot.bt199.com/news/cae3aa7b44c3/) (`AWS ML Blog · 2026-12-28`)：WEX 和 AWS 专业服务如何在 Amazon Bedrock AgentCore 上构建了一个共享的、具备身份感知的模型上下文协议（MCP） (MCP) 网关。
 - [2026企业级Agent实战案例精选](https://aihot.bt199.com/news/5d2471faf2f9/) (`InfoQ AI · 2026-12-28`)：2026企业级Agent实战案例精选
-- [什么是 MCP？它的运作方式、费用以及不足之处](https://aihot.bt199.com/news/da5b5f73ed9d/) (`MarkTechPost · 2026-12-28`)：MCP（模型上下文协议（MCP））是一种开放标准，用于将人工智能应用程序连接到工具和数据。您只需将系统封装为 MCP 服务器一次，任何支持 MCP 的 AI 应用都可以使用它。
+- [三星首款“安卓本”新线索浮出水面，Bixby 代码暗示 AI 键唤醒、文本拖放等功能](https://aihot.bt199.com/news/4ae08ba347fe/) (`IT之家 · 2026-12-29`)：IT之家 12 月 29 日消息，外媒 Sammobile 今天（29 日）上午披露，三星正在开发搭载安卓和 One UI 的笔记本电脑。新版 Bixby 应用透露了三星语音助手在电脑上的部分使用方式：或支持通过 AI 按键唤醒 Bixby。
 - [隆重推出适用于 OpenAI 的 Amazon Bedrock 托管代理（预览版）](https://aihot.bt199.com/news/d95355a868c5/) (`AWS ML Blog · 2026-12-28`)：Amazon Bedrock Managed Agents for OpenAI (BMA) 在 Amazon Bedrock 上将 OpenAI 的 Codex 代理循环作为托管功能运行…
+- [什么是 MCP？它的运作方式、费用以及不足之处](https://aihot.bt199.com/news/da5b5f73ed9d/) (`MarkTechPost · 2026-12-28`)：MCP（模型上下文协议（MCP））是一种开放标准，用于将人工智能应用程序连接到工具和数据。您只需将系统封装为 MCP 服务器一次，任何支持 MCP 的 AI 应用都可以使用它。
 - [Anthropic 因Claude应用程序中隐藏的数据收集而面临批评](https://aihot.bt199.com/news/8167441bc561/) (`The Decoder · 2026-12-28`)：在用户报告称名为“Umber Finch”的模块在测试期间运行了 153 次系统查询并跟踪键盘和鼠标活动后，Anthropic 关闭了 Claude Desktop 中的设备验证测试。
-- [LG Innotek 将在 CES 2027 展出约 40 款物理 AI 产品，含人形机器人掌心镜头](https://aihot.bt199.com/news/081bb8c36d9d/) (`IT之家 · 2026-12-28`)：IT之家 12 月 28 日消息，据美通社（PR Newswire）于美国东部时间 12 月 28 日发布的官方新闻稿，LG Innotek CEO 文赫洙（Moon Hyuksoo）当天宣布将参加 CES 2027 消费电子展，发布多款面
 - [针对快速变化的模型进行设计：在 Amazon Bedrock 上管理基础模型的生命周期终结](https://aihot.bt199.com/news/58e2e5d0c8af/) (`AWS ML Blog · 2026-12-28`)：Amazon Bedrock 上的基础模型遵循已发布的“活跃”、“旧版”和“停用”生命周期，但许多团队将其视为永久性模型，并在收到“旧版”通知时手忙脚乱。
+- [LG Innotek 将在 CES 2027 展出约 40 款物理 AI 产品，含人形机器人掌心镜头](https://aihot.bt199.com/news/081bb8c36d9d/) (`IT之家 · 2026-12-28`)：IT之家 12 月 28 日消息，据美通社（PR Newswire）于美国东部时间 12 月 28 日发布的官方新闻稿，LG Innotek CEO 文赫洙（Moon Hyuksoo）当天宣布将参加 CES 2027 消费电子展，发布多款面
 - [用户可能要对AI Agent的行为负责，即使他们几乎无法控制它们](https://aihot.bt199.com/news/c892feb157da/) (`The Decoder · 2026-12-28`)：哈佛大学、斯坦福大学和麻省理工学院的研究人员警告说，人工智能提供商可以充当“影子委托人”，在幕后操纵软件，同时让用户为自己的错误承担责任。在审查的 88 个系统…
 - [特朗普拒绝签署更严格的人工智能出口管制法案，但将让它成为法律](https://aihot.bt199.com/news/bb69dc8111a6/) (`The Verge AI · 2026-12-28`)：据 CNBC 早些时候报道，唐纳德·特朗普总统表示，他不会签署限制中国获得先进人工智能芯片的出口管制法案，但将允许该法案…
 - [1B DiT＋三项技术创新，昆仑万维将AI人声演唱推向毫秒级生成时代](https://aihot.bt199.com/news/706c18bca185/) (`雷锋网 · 2026-12-28`)：2023年春天，一位从未走进录音棚的“歌手”，在B站突然走红了。从周杰伦的《发如雪》到南拳妈妈的《下雨天》，多首翻唱曲目在B站接连收获百万级播放量。这位“歌手”，就是当时红极一时的“AI孙燕姿”。这场由网友掀起的AI翻唱热潮，让更多人直观感
@@ -677,8 +682,3 @@ _还在快速爬升、值得盯着看的新一代模型_
 - [当 AI 接手代码编写，软件工程师的角色正在发生怎样的变化？](https://aihot.bt199.com/news/82a754982c73/) (`开源中国 · 2026-12-28`)：一位工程师每天先留出几个小时，亲手写代码。另一位则发现，开发进度开始受制于自己审查代码、重跑测试的速度。南丹麦大学和奥胡斯大学的研究者先在一家软件开发公司研究了 10 名工程师的工作方式，随后又访谈了其他组织的 8 名工程师，追踪代码生成逐
 - [以全栈能力走进专业一线，面壁智能与业界共建法律 AI 可信底座](https://aihot.bt199.com/news/b968be27b033/) (`雷锋网 · 2026-12-28`)：12 月 18 日，2026 法律 AI 洞见大会暨法律专业服务评测集专家研讨活动举行。大会以“可用、可信、可验、可及”为主题，由人民法院出版社《数字法治》编辑部、人民法院电子音像出版社、法律人工智能北京市重点实验室主办，北京面壁智能科技股
 - [猜词游戏能否控制人工智能？](https://aihot.bt199.com/news/25bb7aaa7797/) (`TechCrunch AI · 2026-12-28`)：Perplexity 提供了一种准确衡量前沿人工智能模型能力的方法，但它并不像听起来那么简单
-- [《大教堂与集市》作者重新出山：发起“OSAI Defense”组织、声称要击败 Anthropic](https://aihot.bt199.com/news/1da7571852e0/) (`开源中国 · 2026-12-28`)：写《大教堂与集市》的那位开源软件运动领袖 Eric S. Raymond（下简称 ESR），近日在社交媒体发表长文「击败 Anthropic 的计划 」，正式向阻止开源 AI 的“邪恶势力”宣战。他在帖子里说，自己之所以重新出山，是因为“任
-- [5位AI博士生，拆解顶会里的硬核方向](https://aihot.bt199.com/news/d6eb2da4fd2a/) (`雷锋网 · 2026-12-28`)：不聊空话，只聊真问题，5位AI博士生的顶会之夜分享。 作者丨张岂萍 编辑丨张 驰
-- [强烈推荐开启 ChatGPT 这个功能，提前感受一下 AGI](https://aihot.bt199.com/news/ec82be246273/) (`爱范儿 · 2026-12-28`)：这聊天框比我还懂我
-- [香港中文大学等推出游戏编程智能体评测基准 3DGameAgentBench](https://aihot.bt199.com/news/394a93bd57bc/) (`开源中国 · 2026-12-28`)：给一款游戏加上新功能后，开发者该把哪些旧测试再跑一遍？继续检查用户已经撤销的规则，会让正确的改动被判为错误。可用户没再提起的旧功能，也可能已经悄悄失效。香港中文大学、耶鲁大学、南京大学等机构的研究者为此搭建了 3DGameAgentBenc
-- [港科大饶安逸：为什么现有世界模型还讲不好开放式故事？丨GAIR 2026](https://aihot.bt199.com/news/29ce760b703e/) (`雷锋网 · 2026-12-28`)：社会世界模型，让故事自己长出来。 作者丨邓哲敏 编辑丨齐铖湧

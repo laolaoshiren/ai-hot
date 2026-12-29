@@ -2,13 +2,13 @@
 
 > **中文 AI 前沿大模型排行榜、美元/人民币 API 价格实时对比台与高信噪比 AI 导航**（每 6 小时自动同步）。GitHub 只放核心摘要，**完整版交互选型台与 API 月费计算器请直接去网站看**：https://aihot.bt199.com/models/
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![模型选型台](https://img.shields.io/badge/模型选型台-USD%2FRMB价格对比-blueviolet)](https://aihot.bt199.com/models/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-188-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-421-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-91-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-574-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![模型选型台](https://img.shields.io/badge/模型选型台-USD%2FRMB价格对比-blueviolet)](https://aihot.bt199.com/models/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-188-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-423-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-91-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-580-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🏆 **大模型实时选型台**：https://aihot.bt199.com/models/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
 🤖 **AI / LLM 索引**：[llms.txt](https://aihot.bt199.com/llms.txt) · [llms-full.txt](https://aihot.bt199.com/llms-full.txt) · [models-live.json](https://aihot.bt199.com/models-live.json) · [JSON API](https://aihot.bt199.com/api/summary.json) · [RSS](https://aihot.bt199.com/index.xml)  
-🕐 **最近更新**：2026-12-29 06:46:47
+🕐 **最近更新**：2026-12-29 09:39:55
 
 **国内直连 API 提供商：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用前沿大模型 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -28,7 +28,7 @@
 | **[Kimi K3.2 Flash](https://openrouter.ai/moonshotai/kimi-k3.2-flash)** | MoonshotAI | Kimi 旗舰 | 1M 上下文 | $0.3/$1.2 (¥2.17/¥8.7) | IQ 44 | 2026-12-25 |
 | **[Claude Sonnet 5.6](https://openrouter.ai/anthropic/claude-sonnet-5.6)** | Anthropic | 开发者高频 | 1M 上下文 | $2/$10 (¥14.5/¥72.5) | IQ 59 / 编码 57 | 2026-12-21 |
 | **[Gemini 4 Carbon](https://openrouter.ai/google/gemini-4-carbon)** | Google | 谷歌编码主力 | 1M 上下文 | $4/$20 (¥29/¥145) | IQ 55 / 编码 55 | 2026-11-10 |
-| **[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)** | Qwen | 开源通用王者 | ❤️ 12128 | $0.02/$0.15 (¥0.14/¥1.09) | IQ 24 | 2026-12-03 |
+| **[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)** | Qwen | 开源通用王者 | ❤️ 12151 | $0.02/$0.15 (¥0.14/¥1.09) | IQ 24 | 2026-12-03 |
 | **[Claude Fable 5.2](https://openrouter.ai/anthropic/claude-fable-5.2)** | Anthropic | 全球 Top 高分线 | 1M 上下文 | $8/$40 (¥58/¥290) | IQ 62 / 编码 58 | 2026-11-09 |
 
 👉 [打开完整大模型选型台（USD/RMB 一键换算、交互式 API 月费计算器、30 天上新雷达与 4 模型对比）→](https://aihot.bt199.com/models/)
@@ -77,7 +77,7 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期追踪近 20 条 AI 一线动态（主要来自 InfoQ AI、IT之家、The Decoder），核心聚焦前沿模型与开源、算力芯片与政策安全，重点关注：「新基准显示，模糊的提示词阻碍了你的AI 编程助手」、「2027 年人工智能给工人的礼物可能是更多需要修补的安全漏洞」、「2026企业级Agent实战案例精选」。
+> ⚡ 本期追踪近 20 条 AI 一线动态（主要来自 IT之家、The Decoder、AWS ML Blog），核心聚焦前沿模型与开源、AI 编程与 Agent，重点关注：「ObjectStack 开源：基于 TypeScript 元数据的可执行业务…」、「英国监管机构提醒消费者：别把你的银行密码交给 AI 智能体」、「2027 年人工智能给工人的礼物可能是更多需要修补的安全漏洞」。
 
 `基于 20 条新闻 · 2026-12-29`
 
@@ -116,10 +116,10 @@
 
 ## 📂 分类入口
 
-- [🧠 AI模型（421）](https://aihot.bt199.com/models/)
+- [🧠 AI模型（423）](https://aihot.bt199.com/models/)
 - [🛠️ AI工具（188）](https://aihot.bt199.com/tools/)
 - [🤖 AI Agent（91）](https://aihot.bt199.com/agents/)
-- [📰 AI新闻（574）](https://aihot.bt199.com/news/)
+- [📰 AI新闻（580）](https://aihot.bt199.com/news/)
 - [🏢 AI提供商（60）](https://aihot.bt199.com/providers/)
 - [⚔️ 工具对比](https://aihot.bt199.com/compare/)
 - [🔍 全站搜索](https://aihot.bt199.com/search/)

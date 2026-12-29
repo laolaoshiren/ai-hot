@@ -1,15 +1,16 @@
 {
   "date": "2026-12-29",
-  "content": "本期追踪近 20 条 AI 一线动态（主要来自 InfoQ AI、IT之家、The Decoder），核心聚焦前沿模型与开源、算力芯片与政策安全，重点关注：「新基准显示，模糊的提示词阻碍了你的AI 编程助手」、「2027 年人工智能给工人的礼物可能是更多需要修补的安全漏洞」、「2026企业级Agent实战案例精选」。",
+  "content": "本期追踪近 20 条 AI 一线动态（主要来自 IT之家、The Decoder、AWS ML Blog），核心聚焦前沿模型与开源、AI 编程与 Agent，重点关注：「ObjectStack 开源：基于 TypeScript 元数据的可执行业务…」、「英国监管机构提醒消费者：别把你的银行密码交给 AI 智能体」、「2027 年人工智能给工人的礼物可能是更多需要修补的安全漏洞」。",
   "news_count": 20,
   "sources": {
+    "开源中国": 1,
+    "IT之家": 6,
     "TechCrunch AI": 2,
     "The Decoder": 3,
-    "InfoQ AI": 4,
+    "InfoQ AI": 2,
     "AWS ML Blog": 3,
     "MarkTechPost": 1,
-    "IT之家": 4,
-    "The Verge AI": 2,
+    "The Verge AI": 1,
     "雷锋网": 1
   },
   "themes": [
@@ -18,16 +19,16 @@
       "count": 11
     },
     {
-      "name": "算力芯片与政策安全",
-      "count": 3
-    },
-    {
       "name": "AI 编程与 Agent",
-      "count": 3
+      "count": 5
     },
     {
-      "name": "产品应用与多模态",
+      "name": "算力芯片与政策安全",
       "count": 2
+    },
+    {
+      "name": "行业与应用动态",
+      "count": 1
     }
   ],
   "emoji": "⚡"

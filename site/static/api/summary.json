@@ -12,18 +12,18 @@
     "rss": "https://aihot.bt199.com/index.xml",
     "sitemap": "https://aihot.bt199.com/sitemap.xml"
   },
-  "generated_at": "2026-12-29 07:02:17",
-  "last_update": "2026-12-29 06:46:47",
+  "generated_at": "2026-12-29 09:39:55",
+  "last_update": "2026-12-29 09:39:55",
   "usd_cny": 7.25,
   "stats": {
     "tools": 188,
-    "models": 421,
+    "models": 423,
     "models_curated": 39,
     "models_live": 337,
     "new_30d_models": 26,
     "agents": 91,
     "providers": 60,
-    "news": 574
+    "news": 580
   },
   "model_scenarios": [
     {
@@ -644,7 +644,7 @@
   ],
   "briefing": {
     "date": "2026-12-29",
-    "content": "本期追踪近 20 条 AI 一线动态（主要来自 InfoQ AI、IT之家、The Decoder），核心聚焦前沿模型与开源、算力芯片与政策安全，重点关注：「新基准显示，模糊的提示词阻碍了你的AI 编程助手」、「2027 年人工智能给工人的礼物可能是更多需要修补的安全漏洞」、「2026企业级Agent实战案例精选」。",
+    "content": "本期追踪近 20 条 AI 一线动态（主要来自 IT之家、The Decoder、AWS ML Blog），核心聚焦前沿模型与开源、AI 编程与 Agent，重点关注：「ObjectStack 开源：基于 TypeScript 元数据的可执行业务…」、「英国监管机构提醒消费者：别把你的银行密码交给 AI 智能体」、「2027 年人工智能给工人的礼物可能是更多需要修补的安全漏洞」。",
     "news_count": 20
   },
   "spotlight": {
@@ -677,7 +677,7 @@
       "id": "openclaw",
       "name": "OpenClaw",
       "type": "agent",
-      "stars": 362093,
+      "stars": 396999,
       "reason": "你的个人AI助手，跨平台、全功能。Any OS, Any Platform",
       "url": "https://github.com/openclaw/openclaw"
     },
@@ -791,7 +791,7 @@
     }
   ],
   "models_curated": {
-    "updated_at": "2026-12-29T07:02:16.928614",
+    "updated_at": "2026-12-29T01:38:02.583923",
     "total": 39,
     "categories": [
       {
@@ -1294,10 +1294,10 @@
         "model_id": "google/gemma-4-31b-it",
         "pricing_display": "开源免费",
         "context_length": 262144,
-        "in_usd": 0.2,
-        "out_usd": 0.4,
-        "in_cny": 1.45,
-        "out_cny": 2.9,
+        "in_usd": 0.08,
+        "out_usd": 0.133,
+        "in_cny": 0.58,
+        "out_cny": 0.96,
         "is_open_weight": true,
         "has_free": true
       },
@@ -1353,9 +1353,9 @@
         "category": "image",
         "source": "HuggingFace",
         "badge": "开源生图编辑标杆",
-        "meta": "❤️ 6137",
+        "meta": "❤️ 6156",
         "freshness": "2026-10-14",
-        "why": "Black Forest Labs 开源图像生成与编辑主力，工作流生态最成熟（HF 6,137 赞，2026-10 开源）",
+        "why": "Black Forest Labs 开源图像生成与编辑主力，工作流生态最成熟（HF 6,156 赞，2026-10 开源）",
         "tags": [
           "图像编辑",
           "开源"
@@ -1372,9 +1372,9 @@
         "category": "image",
         "source": "HuggingFace",
         "badge": "国产开源生图主力",
-        "meta": "❤️ 3927",
+        "meta": "❤️ 3929",
         "freshness": "2026-09-14",
-        "why": "国产开源图像生成主力线，出图速度与中文提示词贴合度高（HF 3,927 赞，2026-09 开源）",
+        "why": "国产开源图像生成主力线，出图速度与中文提示词贴合度高（HF 3,929 赞，2026-09 开源）",
         "tags": [
           "图像生成",
           "开源"
@@ -1442,9 +1442,9 @@
         "category": "video",
         "source": "HuggingFace",
         "badge": "开源视频主力",
-        "meta": "❤️ 17768",
+        "meta": "❤️ 17791",
         "freshness": "2026-07-23",
-        "why": "开源社区热度领先的视频生成模型，支持本地 ComfyUI 与自定义工作流（HF 17,768 赞，2026-07 开源）",
+        "why": "开源社区热度领先的视频生成模型，支持本地 ComfyUI 与自定义工作流（HF 17,791 赞，2026-07 开源）",
         "tags": [
           "视频生成",
           "开源"
@@ -1461,9 +1461,9 @@
         "category": "open",
         "source": "HuggingFace",
         "badge": "开源通用王者",
-        "meta": "❤️ 12128",
+        "meta": "❤️ 12151",
         "freshness": "2026-12-03",
-        "why": "Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,128 赞，2026-12 开源）",
+        "why": "Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,151 赞，2026-12 开源）",
         "tags": [
           "多模态",
           "开源"
@@ -1487,9 +1487,9 @@
         "category": "open",
         "source": "HuggingFace",
         "badge": "Kimi 开源旗舰",
-        "meta": "❤️ 2754",
+        "meta": "❤️ 2771",
         "freshness": "2026-11-02",
-        "why": "月之暗面开源主力权重，长上下文推理与多模态表现备受开发者关注（HF 2,754 赞，2026-11 开源）",
+        "why": "月之暗面开源主力权重，长上下文推理与多模态表现备受开发者关注（HF 2,771 赞，2026-11 开源）",
         "tags": [
           "多模态",
           "开源"
@@ -1514,9 +1514,9 @@
         "category": "open",
         "source": "HuggingFace",
         "badge": "Mistral 开源旗舰",
-        "meta": "❤️ 3052",
+        "meta": "❤️ 3078",
         "freshness": "2026-12-16",
-        "why": "Mistral 最新一代开放权重主力，高吞吐推理与多语种能力兼备（HF 3,052 赞，2026-12 开源）",
+        "why": "Mistral 最新一代开放权重主力，高吞吐推理与多语种能力兼备（HF 3,078 赞，2026-12 开源）",
         "tags": [
           "多模态",
           "开源"
@@ -1540,9 +1540,9 @@
         "category": "open",
         "source": "HuggingFace",
         "badge": "开源推理新旗舰",
-        "meta": "❤️ 1268",
+        "meta": "❤️ 1287",
         "freshness": "2026-12-18",
-        "why": "近半年社区热度领先的开源推理权重，适合 vLLM/SGLang 私有化部署（HF 1,268 赞，2026-12 开源）",
+        "why": "近半年社区热度领先的开源推理权重，适合 vLLM/SGLang 私有化部署（HF 1,287 赞，2026-12 开源）",
         "tags": [
           "文本",
           "开源"
@@ -1559,9 +1559,9 @@
         "category": "open",
         "source": "HuggingFace",
         "badge": "开源语音识别新标杆",
-        "meta": "❤️ 1495",
+        "meta": "❤️ 1511",
         "freshness": "2026-12-04",
-        "why": "新一代高口碑开源语音识别模型，多语种转写与长音频稳定性优秀（HF 1,495 赞，2026-12 开源）",
+        "why": "新一代高口碑开源语音识别模型，多语种转写与长音频稳定性优秀（HF 1,511 赞，2026-12 开源）",
         "tags": [
           "语音识别",
           "开源"
@@ -2301,10 +2301,10 @@
       "type": "助手 Agent",
       "description": "🦞 你的个人AI助手，跨平台、全功能。Any OS, Any Platform",
       "pricing": "开源免费",
-      "stars": 362093,
+      "stars": 396999,
       "trending": true,
       "url": "https://github.com/openclaw/openclaw",
-      "rank_score": 380198
+      "rank_score": 416849
     },
     {
       "id": "superpowers",
@@ -2312,10 +2312,10 @@
       "type": "编程 Agent",
       "description": "面向 AI 编程智能体的工程技能框架与软件开发方法论，沉淀可复用的规划、调试与代码审查流程",
       "pricing": "开源免费",
-      "stars": 344989,
+      "stars": 345093,
       "trending": false,
       "url": "https://github.com/obra/superpowers",
-      "rank_score": 344989
+      "rank_score": 345093
     },
     {
       "id": "ecc",
@@ -2323,10 +2323,21 @@
       "type": "编程 Agent",
       "description": "面向 Claude Code、Codex、OpenCode、Cursor 等的 Agent 性能优化体系，集成技能、长期记忆与安全规范",
       "pricing": "开源免费",
-      "stars": 330953,
+      "stars": 331094,
       "trending": false,
       "url": "https://github.com/affaan-m/ECC",
-      "rank_score": 330953
+      "rank_score": 331094
+    },
+    {
+      "id": "hermes-agent",
+      "name": "Hermes Agent",
+      "type": "助手 Agent",
+      "description": "Nous Research 开源 AI Agent 框架，支持 Telegram、Discord 和命令行，内置长期记忆、技能系统和自动化工作流。",
+      "pricing": "开源 + API费用",
+      "stars": 276986,
+      "trending": true,
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "rank_score": 290835
     },
     {
       "id": "claude-code",
@@ -2378,10 +2389,10 @@
       "type": "编程 Agent",
       "description": "让你的AI Agent像房间里最懒的高级开发人员一样思考。最好的代码是你从未编写过的代码。",
       "pricing": "开源免费",
-      "stars": 221100,
+      "stars": 221218,
       "trending": false,
       "url": "https://github.com/DietrichGebert/ponytail",
-      "rank_score": 221100
+      "rank_score": 221218
     },
     {
       "id": "coze",
@@ -2439,6 +2450,17 @@
       "rank_score": 180000
     },
     {
+      "id": "dify",
+      "name": "Dify",
+      "type": "平台 Agent",
+      "description": "开源LLM应用开发平台，可视化构建AI Agent",
+      "pricing": "开源 + Cloud",
+      "stars": 163885,
+      "trending": true,
+      "url": "https://github.com/langgenius/dify",
+      "rank_score": 172079
+    },
+    {
       "id": "cc-switch",
       "name": "Cc Switch",
       "type": "编程 Agent",
@@ -2455,21 +2477,10 @@
       "type": "自动化 Agent",
       "description": "最早爆火的自主AI Agent框架",
       "pricing": "开源免费",
-      "stars": 183662,
+      "stars": 188802,
       "trending": false,
       "url": "https://github.com/Significant-Gravitas/AutoGPT",
-      "rank_score": 156113
-    },
-    {
-      "id": "dify",
-      "name": "Dify",
-      "type": "平台 Agent",
-      "description": "开源LLM应用开发平台，可视化构建AI Agent",
-      "pricing": "开源 + Cloud",
-      "stars": 138737,
-      "trending": true,
-      "url": "https://github.com/langgenius/dify",
-      "rank_score": 145674
+      "rank_score": 160482
     },
     {
       "id": "taste-skill",
@@ -2477,10 +2488,10 @@
       "type": "编程 Agent",
       "description": "面向 AI 编程 Agent 的视觉审美与设计技能库，结合艺术指导、参考图与浏览器检查提升前端品质",
       "pricing": "开源免费",
-      "stars": 134567,
+      "stars": 134637,
       "trending": false,
       "url": "https://github.com/Leonxlnx/taste-skill",
-      "rank_score": 134567
+      "rank_score": 134637
     },
     {
       "id": "impeccable",
@@ -2488,32 +2499,21 @@
       "type": "编程 Agent",
       "description": "面向 AI 编程 Agent 的前端设计词汇与审计技能集，引导生成更具设计感与工程一致性的界面",
       "pricing": "开源免费",
-      "stars": 132147,
+      "stars": 132227,
       "trending": false,
       "url": "https://github.com/pbakaus/impeccable",
-      "rank_score": 132147
+      "rank_score": 132227
     },
     {
-      "id": "agent-reach",
-      "name": "Agent Reach",
-      "type": "研究 Agent",
-      "description": "开源联网信息获取工具，为 AI Agent 赋予跨平台浏览与检索 Twitter、Reddit、YouTube 等全网内容的能力",
+      "id": "browser-use",
+      "name": "Browser Use",
+      "type": "浏览器 Agent",
+      "description": "让AI控制浏览器的Agent框架，Python实现",
       "pricing": "开源免费",
-      "stars": 128528,
-      "trending": false,
-      "url": "https://github.com/Panniantong/Agent-Reach",
-      "rank_score": 128528
-    },
-    {
-      "id": "tradingagents",
-      "name": "Tradingagents",
-      "type": "研究 Agent",
-      "description": "Tauric Research 开源的多智能体金融研究框架，模拟分析、风控与交易团队协同完成市场研判",
-      "pricing": "开源免费",
-      "stars": 127677,
-      "trending": false,
-      "url": "https://github.com/TauricResearch/TradingAgents",
-      "rank_score": 127677
+      "stars": 124600,
+      "trending": true,
+      "url": "https://github.com/browser-use/browser-use",
+      "rank_score": 130830
     }
   ],
   "providers": [

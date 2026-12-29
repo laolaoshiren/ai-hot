@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T06:46:02.999903+08:00",
+  "updated_at": "2026-12-29T09:38:33.594010+08:00",
   "date": "2026-12-29",
   "spotlight": {
     "id": "langchain",
@@ -16,14 +16,14 @@
   },
   "alternates": [
     {
-      "name": "Claude Opus 5.6",
-      "url": "https://openrouter.ai/anthropic/claude-opus-5.6",
+      "name": "Qwen4-35B-A3B",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "type": "model",
-      "description": "Anthropic 最新旗舰线，擅长复杂推理、长文写作与深度工程分析（1M 上下文，API $4 / $20 per 1M）",
-      "pricing": "$4 / $20 per 1M",
-      "category": "长文与复杂任务",
-      "provider": "Anthropic",
-      "icon_url": "https://www.google.com/s2/favicons?domain=anthropic.com&sz=64"
+      "description": "Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,151 赞，2026-12 开源）",
+      "pricing": "开源免费",
+      "category": "开源通用王者",
+      "provider": "Qwen",
+      "icon_url": "https://huggingface.co/Qwen.png"
     },
     {
       "id": "openmythos",

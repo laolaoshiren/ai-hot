@@ -9,11 +9,13 @@
     "difficulty": 2,
     "trending": true,
     "icon": "🦞",
-    "stars": 362093,
+    "stars": 396999,
     "icon_url": "https://github.com/openclaw.png?size=128",
     "link_checked_at": "2026-12-29T04:26:01",
     "link_status": "ok",
-    "rank_score": 380198
+    "rank_score": 416849,
+    "stars_updated_at": "2026-12-29T01:37:50",
+    "created_at": "2025-11-24T10:16:47Z"
   },
   {
     "id": "superpowers",
@@ -25,13 +27,14 @@
     "icon_url": "https://github.com/obra.png?size=128",
     "pricing": "开源免费",
     "difficulty": 2,
-    "stars": 344989,
+    "stars": 345093,
     "created_at": "2025-10-09T19:45:18Z",
     "source": "github",
     "last_seen": "2026-12-29T04:25:24.412046",
-    "rank_score": 344989,
+    "rank_score": 345093,
     "link_checked_at": "2026-12-28T22:45:41",
-    "link_status": "ok"
+    "link_status": "ok",
+    "stars_updated_at": "2026-12-29T01:37:50"
   },
   {
     "id": "ecc",
@@ -43,13 +46,32 @@
     "icon_url": "https://github.com/affaan-m.png?size=128",
     "pricing": "开源免费",
     "difficulty": 2,
-    "stars": 330953,
+    "stars": 331094,
     "created_at": "2026-01-18T00:51:51Z",
     "source": "github",
     "last_seen": "2026-12-29T04:25:34.058199",
-    "rank_score": 330953,
+    "rank_score": 331094,
     "link_checked_at": "2026-12-28T22:45:41",
-    "link_status": "ok"
+    "link_status": "ok",
+    "stars_updated_at": "2026-12-29T01:37:50"
+  },
+  {
+    "id": "hermes-agent",
+    "name": "Hermes Agent",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "description": "Nous Research 开源 AI Agent 框架，支持 Telegram、Discord 和命令行，内置长期记忆、技能系统和自动化工作流。",
+    "type": "助手 Agent",
+    "pricing": "开源 + API费用",
+    "difficulty": 2,
+    "trending": true,
+    "icon": "🤖",
+    "stars": 276986,
+    "icon_url": "https://github.com/NousResearch.png?size=128",
+    "link_checked_at": "2026-12-29T04:26:01",
+    "link_status": "ok",
+    "rank_score": 290835,
+    "stars_updated_at": "2026-12-29T01:37:50",
+    "created_at": "2025-07-22T22:22:28Z"
   },
   {
     "id": "claude-code",
@@ -125,13 +147,14 @@
     "icon_url": "https://github.com/DietrichGebert.png?size=128",
     "pricing": "开源免费",
     "difficulty": 2,
-    "stars": 221100,
+    "stars": 221218,
     "created_at": "2026-06-12T00:52:37Z",
     "source": "github",
     "last_seen": "2026-12-29T04:25:24.785750",
-    "rank_score": 221100,
+    "rank_score": 221218,
     "link_checked_at": "2026-12-28T22:45:41",
-    "link_status": "ok"
+    "link_status": "ok",
+    "stars_updated_at": "2026-12-29T01:37:50"
   },
   {
     "id": "coze",
@@ -212,6 +235,24 @@
     "rank_score": 180000
   },
   {
+    "id": "dify",
+    "name": "Dify",
+    "url": "https://github.com/langgenius/dify",
+    "description": "开源LLM应用开发平台，可视化构建AI Agent",
+    "type": "平台 Agent",
+    "pricing": "开源 + Cloud",
+    "difficulty": 1,
+    "trending": true,
+    "icon": "🏗️",
+    "stars": 163885,
+    "icon_url": "https://github.com/langgenius.png?size=128",
+    "link_checked_at": "2026-12-28T21:10:23",
+    "link_status": "ok",
+    "rank_score": 172079,
+    "stars_updated_at": "2026-12-29T01:37:50",
+    "created_at": "2023-04-12T07:40:24Z"
+  },
+  {
     "id": "cc-switch",
     "name": "Cc Switch",
     "url": "https://github.com/farion1231/cc-switch",
@@ -239,27 +280,13 @@
     "pricing": "开源免费",
     "difficulty": 3,
     "icon": "🚀",
-    "stars": 183662,
+    "stars": 188802,
     "icon_url": "https://github.com/Significant-Gravitas.png?size=128",
     "link_checked_at": "2026-12-29T04:26:01",
     "link_status": "ok",
-    "rank_score": 156113
-  },
-  {
-    "id": "dify",
-    "name": "Dify",
-    "url": "https://github.com/langgenius/dify",
-    "description": "开源LLM应用开发平台，可视化构建AI Agent",
-    "type": "平台 Agent",
-    "pricing": "开源 + Cloud",
-    "difficulty": 1,
-    "trending": true,
-    "icon": "🏗️",
-    "stars": 138737,
-    "icon_url": "https://github.com/langgenius.png?size=128",
-    "link_checked_at": "2026-12-28T21:10:23",
-    "link_status": "ok",
-    "rank_score": 145674
+    "rank_score": 160482,
+    "stars_updated_at": "2026-12-29T01:37:50",
+    "created_at": "2023-03-16T09:21:07Z"
   },
   {
     "id": "taste-skill",
@@ -271,13 +298,14 @@
     "icon_url": "https://github.com/Leonxlnx.png?size=128",
     "pricing": "开源免费",
     "difficulty": 2,
-    "stars": 134567,
+    "stars": 134637,
     "created_at": "2026-02-19T21:44:05Z",
     "source": "github",
     "last_seen": "2026-12-29T04:25:25.719816",
-    "rank_score": 134567,
+    "rank_score": 134637,
     "link_checked_at": "2026-12-28T22:45:41",
-    "link_status": "ok"
+    "link_status": "ok",
+    "stars_updated_at": "2026-12-29T01:37:50"
   },
   {
     "id": "impeccable",
@@ -289,13 +317,32 @@
     "icon_url": "https://github.com/pbakaus.png?size=128",
     "pricing": "开源免费",
     "difficulty": 2,
-    "stars": 132147,
+    "stars": 132227,
     "created_at": "2025-11-16T01:52:04Z",
     "source": "github",
     "last_seen": "2026-12-29T04:25:26.068265",
-    "rank_score": 132147,
+    "rank_score": 132227,
     "link_checked_at": "2026-12-28T22:45:41",
-    "link_status": "ok"
+    "link_status": "ok",
+    "stars_updated_at": "2026-12-29T01:37:50"
+  },
+  {
+    "id": "browser-use",
+    "name": "Browser Use",
+    "url": "https://github.com/browser-use/browser-use",
+    "description": "让AI控制浏览器的Agent框架，Python实现",
+    "type": "浏览器 Agent",
+    "pricing": "开源免费",
+    "difficulty": 2,
+    "trending": true,
+    "icon": "🌐",
+    "stars": 124600,
+    "icon_url": "https://github.com/browser-use.png?size=128",
+    "link_checked_at": "2026-12-28T21:10:23",
+    "link_status": "ok",
+    "rank_score": 130830,
+    "stars_updated_at": "2026-12-29T01:37:50",
+    "created_at": "2024-10-31T16:00:56Z"
   },
   {
     "id": "agent-reach",
@@ -391,22 +438,6 @@
     "link_checked_at": "2026-12-28T22:45:41"
   },
   {
-    "id": "hermes-agent",
-    "name": "Hermes Agent",
-    "url": "https://github.com/NousResearch/hermes-agent",
-    "description": "Nous Research 开源 AI Agent 框架，支持 Telegram、Discord 和命令行，内置长期记忆、技能系统和自动化工作流。",
-    "type": "助手 Agent",
-    "pricing": "开源 + API费用",
-    "difficulty": 2,
-    "trending": true,
-    "icon": "🤖",
-    "stars": 109378,
-    "icon_url": "https://github.com/NousResearch.png?size=128",
-    "link_checked_at": "2026-12-29T04:26:01",
-    "link_status": "ok",
-    "rank_score": 114847
-  },
-  {
     "id": "gemini-cli",
     "name": "Gemini CLI",
     "url": "https://github.com/google-gemini/gemini-cli",
@@ -418,11 +449,33 @@
     "source": "hermes_discover",
     "last_seen": "2026-04-22",
     "icon": "🔮",
-    "stars": 102078,
+    "stars": 110364,
     "icon_url": "https://github.com/google-gemini.png?size=128",
-    "rank_score": 107182,
+    "rank_score": 115882,
     "link_checked_at": "2026-12-28T22:45:41",
-    "link_status": "ok"
+    "link_status": "ok",
+    "stars_updated_at": "2026-12-29T01:37:50",
+    "created_at": "2025-04-17T17:04:31Z"
+  },
+  {
+    "id": "autoresearch",
+    "name": "Autoresearch",
+    "url": "https://github.com/karpathy/autoresearch",
+    "description": "Karpathy 开源的自动科研 Agent，可在单卡 GPU 上自主执行 nanochat 训练与迭代实验流程",
+    "type": "研究 Agent",
+    "pricing": "免费开源",
+    "difficulty": 3,
+    "trending": true,
+    "source": "hermes_discover",
+    "last_seen": "2026-04-22",
+    "icon": "🔬",
+    "stars": 103137,
+    "icon_url": "https://github.com/karpathy.png?size=128",
+    "rank_score": 108294,
+    "stars_updated_at": "2026-12-29T01:37:50",
+    "link_status": "ok",
+    "created_at": "2026-03-06T22:00:43Z",
+    "link_checked_at": "2026-12-29T01:38:02"
   },
   {
     "id": "ragflow",
@@ -444,22 +497,6 @@
     "link_checked_at": "2026-12-28T22:45:41"
   },
   {
-    "id": "browser-use",
-    "name": "Browser Use",
-    "url": "https://github.com/browser-use/browser-use",
-    "description": "让AI控制浏览器的Agent框架，Python实现",
-    "type": "浏览器 Agent",
-    "pricing": "开源免费",
-    "difficulty": 2,
-    "trending": true,
-    "icon": "🌐",
-    "stars": 89383,
-    "icon_url": "https://github.com/browser-use.png?size=128",
-    "link_checked_at": "2026-12-28T21:10:23",
-    "link_status": "ok",
-    "rank_score": 93852
-  },
-  {
     "id": "deer-flow",
     "name": "Deer Flow",
     "url": "https://github.com/bytedance/deer-flow",
@@ -469,13 +506,14 @@
     "icon_url": "https://github.com/bytedance.png?size=128",
     "pricing": "开源免费",
     "difficulty": 2,
-    "stars": 87067,
+    "stars": 87133,
     "created_at": "2025-05-07T02:50:19Z",
     "source": "github",
     "last_seen": "2026-12-29T04:25:35.130834",
-    "rank_score": 87067,
+    "rank_score": 87133,
     "link_checked_at": "2026-12-28T22:45:41",
-    "link_status": "ok"
+    "link_status": "ok",
+    "stars_updated_at": "2026-12-29T01:37:50"
   },
   {
     "id": "ruflo",
@@ -487,29 +525,14 @@
     "icon_url": "https://github.com/ruvnet.png?size=128",
     "pricing": "开源免费",
     "difficulty": 2,
-    "stars": 85537,
+    "stars": 85558,
     "created_at": "2025-06-02T21:24:20Z",
     "source": "github",
     "last_seen": "2026-12-29T04:25:22.891220",
-    "rank_score": 85537,
+    "rank_score": 85558,
     "link_checked_at": "2026-12-28T22:45:41",
-    "link_status": "ok"
-  },
-  {
-    "id": "autoresearch",
-    "name": "Autoresearch",
-    "url": "https://github.com/karpathy/autoresearch",
-    "description": "Karpathy 开源的自动科研 Agent，可在单卡 GPU 上自主执行 nanochat 训练与迭代实验流程",
-    "type": "研究 Agent",
-    "pricing": "免费开源",
-    "difficulty": 3,
-    "trending": true,
-    "source": "hermes_discover",
-    "last_seen": "2026-04-22",
-    "icon": "🔬",
-    "stars": 75443,
-    "icon_url": "https://github.com/karpathy.png?size=128",
-    "rank_score": 79215
+    "link_status": "ok",
+    "stars_updated_at": "2026-12-29T01:37:50"
   },
   {
     "id": "metagpt",
@@ -520,11 +543,13 @@
     "pricing": "开源免费",
     "difficulty": 3,
     "icon": "🏢",
-    "stars": 67327,
+    "stars": 71885,
     "icon_url": "https://github.com/geekan.png?size=128",
     "link_checked_at": "2026-12-28T21:10:23",
     "link_status": "ok",
-    "rank_score": 67327
+    "rank_score": 71885,
+    "stars_updated_at": "2026-12-29T01:37:50",
+    "created_at": "2023-06-30T09:04:55Z"
   },
   {
     "id": "multica",
@@ -542,7 +567,8 @@
     "stars_updated_at": "2026-12-28T21:10:12",
     "link_status": "ok",
     "created_at": "2026-01-13T17:59:46Z",
-    "rank_score": 62099
+    "rank_score": 62099,
+    "link_checked_at": "2026-12-29T01:38:02"
   },
   {
     "id": "autogen",
@@ -576,7 +602,8 @@
     "stars_updated_at": "2026-12-28T21:10:12",
     "link_status": "ok",
     "created_at": "2024-05-24T01:56:26Z",
-    "rank_score": 54904
+    "rank_score": 54904,
+    "link_checked_at": "2026-12-29T01:38:02"
   },
   {
     "id": "flowise",
@@ -626,7 +653,9 @@
     "icon": "🏰",
     "stars": 48883,
     "icon_url": "https://github.com/MemPalace.png?size=128",
-    "rank_score": 51327
+    "rank_score": 51327,
+    "link_checked_at": "2026-12-29T01:38:02",
+    "link_status": "ok"
   },
   {
     "id": "cowagent",
@@ -643,7 +672,8 @@
     "stars": 48564,
     "stars_updated_at": "2026-12-29T06:12:07",
     "link_status": "ok",
-    "rank_score": 48564
+    "rank_score": 48564,
+    "link_checked_at": "2026-12-29T01:38:02"
   },
   {
     "id": "aider",
@@ -675,7 +705,9 @@
     "icon": "🪿",
     "stars": 42982,
     "icon_url": "https://github.com/aaif-goose.png?size=128",
-    "rank_score": 45131
+    "rank_score": 45131,
+    "link_checked_at": "2026-12-29T01:38:02",
+    "link_status": "ok"
   },
   {
     "id": "fabric",
@@ -706,7 +738,9 @@
     "created_at": "2025-07-22T08:01:23Z",
     "source": "github",
     "last_seen": "2026-12-29T04:25:23.252176",
-    "rank_score": 40196
+    "rank_score": 40196,
+    "link_checked_at": "2026-12-29T01:38:02",
+    "link_status": "ok"
   },
   {
     "id": "khoj",
@@ -722,7 +756,9 @@
     "created_at": "2021-08-16T01:48:44Z",
     "source": "github",
     "last_seen": "2026-12-29T04:25:35.574261",
-    "rank_score": 38558
+    "rank_score": 38558,
+    "link_checked_at": "2026-12-29T01:38:02",
+    "link_status": "ok"
   },
   {
     "id": "pentagi",
@@ -740,7 +776,8 @@
     "stars_updated_at": "2026-12-29T04:25:37",
     "link_status": "ok",
     "created_at": "2025-01-06T22:22:48Z",
-    "rank_score": 37137
+    "rank_score": 37137,
+    "link_checked_at": "2026-12-29T01:38:02"
   },
   {
     "id": "tabby",
@@ -756,7 +793,9 @@
     "icon": "🏷️",
     "stars": 33442,
     "icon_url": "https://github.com/TabbyML.png?size=128",
-    "rank_score": 35114
+    "rank_score": 35114,
+    "link_checked_at": "2026-12-29T01:38:02",
+    "link_status": "ok"
   },
   {
     "id": "graphify",
@@ -772,7 +811,9 @@
     "icon": "🌐",
     "stars": 32623,
     "icon_url": "https://github.com/safishamsi.png?size=128",
-    "rank_score": 34254
+    "rank_score": 34254,
+    "link_checked_at": "2026-12-29T01:38:02",
+    "link_status": "ok"
   },
   {
     "id": "chatdev",
@@ -805,7 +846,8 @@
     "stars_updated_at": "2026-12-29T06:12:07",
     "link_status": "ok",
     "created_at": "2025-06-26T01:37:46Z",
-    "rank_score": 31645
+    "rank_score": 31645,
+    "link_checked_at": "2026-12-29T01:38:02"
   },
   {
     "id": "openai-agents-python",
@@ -821,7 +863,9 @@
     "created_at": "2025-03-11T03:42:36Z",
     "source": "github",
     "last_seen": "2026-12-29T04:25:27.379579",
-    "rank_score": 31631
+    "rank_score": 31631,
+    "link_checked_at": "2026-12-29T01:38:02",
+    "link_status": "ok"
   },
   {
     "id": "langgraph",
@@ -855,7 +899,8 @@
     "stars_updated_at": "2026-12-28T21:10:12",
     "link_status": "ok",
     "created_at": "2026-02-25T07:32:52Z",
-    "rank_score": 31167
+    "rank_score": 31167,
+    "link_checked_at": "2026-12-29T01:38:02"
   },
   {
     "id": "cmux",
@@ -873,7 +918,8 @@
     "stars_updated_at": "2026-12-29T04:25:37",
     "link_status": "ok",
     "created_at": "2026-01-28T10:03:24Z",
-    "rank_score": 29340
+    "rank_score": 29340,
+    "link_checked_at": "2026-12-29T01:38:02"
   },
   {
     "id": "open-deep-research",
