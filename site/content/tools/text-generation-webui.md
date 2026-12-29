@@ -17,8 +17,12 @@ free_quota = "完全免费"
 difficulty = 0
 trending = false
 featured = false
+activity_status = "active"
+is_archived = false
+stars_per_day = 32.52
+days_since_push = 133.4
 use_cases = ""
-score = 71
+score = 51
 tags = ["#local", "#webui", "#advanced"]
 pros = []
 cons = []
@@ -36,5 +40,6 @@ text-generation-webui 是一款面向「本地模型」场景的 AI 工具。本
 - **所属分类**：本地模型
 - **定价方式**：开源免费
 - **免费额度**：完全免费
+- **开源活跃度**：★ 47,773 · 近期增速 +33★/天
 - **官方网站**：[https://github.com/oobabooga/text-generation-webui](https://github.com/oobabooga/text-generation-webui)
 - **关键标签**：#local / #webui / #advanced

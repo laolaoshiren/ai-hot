@@ -13,7 +13,7 @@ data/                    # Single source of truth (JSON + data/news_archive/<YYY
 scripts/                 # Aggregation, archive, page/GEO/SEO generators, quality & weight gates (shared helpers in scripts/common.py)
 site/                    # Hugo static site (hugo.toml, layouts/, static/, content/tools/*.md; site/data/*.json & site/content/news/*.md are gitignored)
 tests/                   # unittest regression & invariant test suite
-.github/workflows/       # aggregate.yml (every 6h) & deploy.yml (dynamic build -> Hugo -> weight gate -> gh-pages)
+.github/workflows/       # aggregate.yml (daily 08:23 UTC+8) & deploy.yml (dynamic build -> Hugo -> weight gate -> gh-pages)
 .agents/                 # Native Antigravity rules (.agents/rules/) and operational skills (.agents/skills/)
 docs/ARCHITECTURE.md     # Full system architecture reference
 ```

@@ -16,9 +16,13 @@ pricing = "开源免费"
 free_quota = "完全免费"
 difficulty = 0
 trending = false
-featured = false
+featured = true
+activity_status = "hot"
+is_archived = false
+stars_per_day = 12.53
+days_since_push = 0.2
 use_cases = ""
-score = 69
+score = 79
 tags = ["#inference", "#nvidia", "#performance"]
 pros = []
 cons = []
@@ -36,5 +40,6 @@ TensorRT-LLM 是一款面向「推理引擎」场景的 AI 工具。NVIDIA出品
 - **所属分类**：推理引擎
 - **定价方式**：开源免费
 - **免费额度**：完全免费
+- **开源活跃度**：★ 15,412 · 近期增速 +13★/天 · 近期高热
 - **官方网站**：[https://github.com/NVIDIA/TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM)
 - **关键标签**：#inference / #nvidia / #performance

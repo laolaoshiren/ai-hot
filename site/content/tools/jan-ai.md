@@ -16,9 +16,13 @@ pricing = "开源免费"
 free_quota = "完全免费"
 difficulty = 0
 trending = false
-featured = false
+featured = true
+activity_status = "hot"
+is_archived = false
+stars_per_day = 38.16
+days_since_push = 0.8
 use_cases = ""
-score = 50
+score = 79
 tags = ["#local", "#desktop", "#chat"]
 pros = []
 cons = []
@@ -36,5 +40,6 @@ Jan 是一款面向「本地模型」场景的 AI 工具。本地运行AI的桌�
 - **所属分类**：本地模型
 - **定价方式**：开源免费
 - **免费额度**：完全免费
+- **开源活跃度**：★ 46,939 · 近期增速 +38★/天 · 近期高热
 - **官方网站**：[https://jan.ai](https://jan.ai)
 - **关键标签**：#local / #desktop / #chat

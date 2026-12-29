@@ -15,10 +15,14 @@ category = "语音"
 pricing = "开源免费"
 free_quota = "完全免费"
 difficulty = 0
-trending = true
+trending = false
 featured = false
+activity_status = "cooling"
+is_archived = false
+stars_per_day = 42.55
+days_since_push = 262.5
 use_cases = ""
-score = 79
+score = 37
 tags = ["#tts", "#opensource", "#chinese"]
 pros = []
 cons = []
@@ -36,5 +40,6 @@ ChatTTS 是一款面向「语音」场景的 AI 工具。开源对话式语音�
 - **所属分类**：语音
 - **定价方式**：开源免费
 - **免费额度**：完全免费
+- **开源活跃度**：★ 40,229 · 近期增速 +43★/天 · 更新放缓
 - **官方网站**：[https://github.com/2noise/ChatTTS](https://github.com/2noise/ChatTTS)
 - **关键标签**：#tts / #opensource / #chinese

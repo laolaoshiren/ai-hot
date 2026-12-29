@@ -17,8 +17,12 @@ free_quota = "完全免费"
 difficulty = 2
 trending = true
 featured = true
+activity_status = "hot"
+is_archived = false
+stars_per_day = 149.65
+days_since_push = 0.2
 use_cases = "本地模型运行、离线使用、隐私保护、开发测试"
-score = 97
+score = 99
 tags = ["#local", "#opensource", "#llm"]
 pros = ["本地运行", "完全隐私", "支持多种模型", "简单易用"]
 cons = ["需要硬件配置", "模型选择有限", "无云端同步"]
@@ -36,6 +40,7 @@ Ollama 是一款面向「本地模型」场景的 AI 工具。本地运行大模
 - **所属分类**：本地模型
 - **定价方式**：开源免费
 - **免费额度**：完全免费
+- **开源活跃度**：★ 191,748 · 近期增速 +150★/天 · 近期高热
 - **官方网站**：[https://ollama.com](https://ollama.com)
 - **关键标签**：#local / #opensource / #llm
 

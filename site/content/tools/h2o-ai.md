@@ -17,8 +17,12 @@ free_quota = "开源免费"
 difficulty = 3
 trending = false
 featured = false
+activity_status = "active"
+is_archived = false
+stars_per_day = 1.61
+days_since_push = 48.1
 use_cases = "机器学习、预测分析、开源AI"
-score = 52
+score = 55
 tags = ["#data", "#open-source", "#machine-learning"]
 pros = []
 cons = []
@@ -36,6 +40,7 @@ H2O.ai 是一款面向「数据分析」场景的 AI 工具。开源AI平台，�
 - **所属分类**：数据分析
 - **定价方式**：开源 + 企业版
 - **免费额度**：开源免费
+- **开源活跃度**：★ 7,545
 - **官方网站**：[https://h2o.ai](https://h2o.ai)
 - **关键标签**：#data / #open-source / #machine-learning
 

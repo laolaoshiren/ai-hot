@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-29T09:38:33.594010+08:00",
+  "updated_at": "2026-12-29T11:30:36.636835+08:00",
   "date": "2026-12-29",
   "spotlight": {
-    "id": "langchain",
-    "name": "LangChain",
-    "url": "https://langchain.com",
-    "internal_url": "/tools/langchain/",
+    "id": "dify",
+    "name": "Dify",
+    "url": "https://dify.ai",
+    "internal_url": "/tools/dify/",
     "type": "tool",
-    "description": "最流行的 LLM 应用开发框架",
-    "pricing": "开源免费",
+    "description": "开源 LLM 应用开发平台，可视化搭建 AI 应用",
+    "pricing": "开源 + 云服务",
     "category": "Agent",
-    "icon_url": "https://www.google.com/s2/favicons?domain=langchain.com&sz=64",
-    "score": 80,
-    "heat_score": 80
+    "icon_url": "https://www.google.com/s2/favicons?domain=dify.ai&sz=64",
+    "score": 99,
+    "heat_score": 99
   },
   "alternates": [
     {
@@ -26,29 +26,29 @@
       "icon_url": "https://huggingface.co/Qwen.png"
     },
     {
-      "id": "openmythos",
-      "name": "OpenMythos",
-      "url": "https://github.com/kyegomez/OpenMythos",
+      "id": "open-deep-research",
+      "name": "SmolAgents",
+      "url": "https://github.com/huggingface/smolagents",
       "type": "agent",
-      "description": "Claude Mythos 架构的开源复现版，基于公开研究论文还原 Anthropic 最新模型设计",
-      "pricing": "免费",
+      "description": "Hugging Face 轻量级 AI Agent 框架，主打代码优先、工具调用和快速搭建研究/自动化智能体。",
+      "pricing": "开源免费",
       "category": "研究 Agent",
-      "icon_url": "https://github.com/kyegomez.png?size=128",
-      "stars": 8024,
-      "rank_score": 8425
+      "icon_url": "https://github.com/huggingface.png?size=128",
+      "stars": 31025,
+      "rank_score": 454
     },
     {
-      "id": "claude-code",
-      "name": "Claude Code",
-      "url": "https://code.claude.com/docs/en/overview",
-      "internal_url": "/tools/claude-code/",
+      "id": "可灵",
+      "name": "可灵 AI",
+      "url": "https://klingai.com",
+      "internal_url": "/tools/可灵/",
       "type": "tool",
-      "description": "Anthropic 官方 CLI 编程助手，终端内直接 AI 编程",
-      "pricing": "Claude Pro/Max 订阅或按 API 用量计费",
-      "category": "编程",
-      "icon_url": "https://www.google.com/s2/favicons?domain=anthropic.com&sz=64",
-      "score": 81,
-      "heat_score": 81
+      "description": "快手出品的 AI 视频生成工具，国产最强",
+      "pricing": "免费 + 会员",
+      "category": "视频",
+      "icon_url": "https://www.google.com/s2/favicons?domain=klingai.com&sz=64",
+      "score": 96,
+      "heat_score": 96
     }
   ]
 }

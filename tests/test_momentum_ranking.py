@@ -456,6 +456,20 @@ class ProvidersFrontierPowerTests(unittest.TestCase):
         self.assertEqual(frontier_m["max_iq_180d"], 65)
         self.assertEqual(frontier_m["max_ca_180d"], 60)
 
+        # When live_prefixes is supplied, openrouter_slug must exist in live_prefixes (zero empty drilldowns)
+        filtered_miss = openrouter_providers.compute_author_frontier_metrics(
+            frontier_models, now_ts=now_ts, live_prefixes={"openai", "google"}
+        )
+        self.assertEqual(filtered_miss["openrouter_slug"], "")
+        mixed_meta = [
+            {"id": "meta-llama/llama-4-scout", "name": "Meta: Llama 4 Scout", "created": now_ts - 20 * 86400, "benchmarks": {}},
+            {"id": "meta/muse-spark", "name": "Meta: Muse Spark", "created": now_ts - 5 * 86400, "benchmarks": {}},
+        ]
+        filtered_hit = openrouter_providers.compute_author_frontier_metrics(
+            mixed_meta, now_ts=now_ts, live_prefixes={"meta-llama"}
+        )
+        self.assertEqual(filtered_hit["openrouter_slug"], "meta-llama")
+
     def test_shipped_providers_frontier_top10_platforms_and_protected_affiliates(self):
         providers = json.loads((ROOT / "data" / "providers.json").read_text(encoding="utf-8"))
         by_id = {p["id"]: p for p in providers}
@@ -473,9 +487,19 @@ class ProvidersFrontierPowerTests(unittest.TestCase):
         for key_lab in ("anthropic", "openai", "google", "meta", "mistral", "moonshot", "deepseek", "alibaba", "zhipu", "minimax"):
             self.assertIn(key_lab, top12_ids, f"frontier lab missing from Top 12: {key_lab}")
 
+        models_live = json.loads((ROOT / "site" / "static" / "models-live.json").read_text(encoding="utf-8"))
+        live_prefixes = {str(m.get("p") or "").lower() for m in models_live.get("models", []) if m.get("p")}
+        self.assertGreater(len(live_prefixes), 20)
+
+        for p in providers:
+            slug = str(p.get("openrouter_slug") or "").lower()
+            if slug:
+                self.assertIn(slug, live_prefixes, f"openrouter_slug {slug!r} on {p['id']} has 0 models in models-live.json")
+
         for a in authors:
             self.assertGreater(a["model_count"], 0, f"0-model author should be demoted to manual: {a['id']}")
-            self.assertTrue(a.get("openrouter_slug"), f"author missing openrouter_slug: {a['id']}")
+            if a["id"] in top12_ids:
+                self.assertTrue(a.get("openrouter_slug"), f"top-12 frontier author missing openrouter_slug: {a['id']}")
             for field in ("provider_score", "max_iq_180d", "max_ca_180d", "launches_90d", "latest_launch_date", "best_model_name", "openrouter_slug"):
                 self.assertIn(field, a)
 

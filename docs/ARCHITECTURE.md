@@ -6,12 +6,12 @@
 
 AI热榜是一个**零维护、全自动更新、零 404 的静态站点**（Hugo Extended + Python 3.11 + GitHub Actions + GitHub Pages）：
 
-- **数据层（`data/`）**：每 6 小时由 GitHub Actions 运行 `scripts/aggregate.py` 自动采集、清洗、增强并提交到 `main`。
+- **数据层（`data/`）**：每日（08:23 UTC+8）由 GitHub Actions 运行 `scripts/aggregate.py` 自动采集、清洗、增强并提交到 `main`。
   - 顶层 `data/*.json` 保存活跃窗口数据（最近 30 天 / 600 条新闻、工具、模型、Agent、提供商、热点、飙升榜、简报与元数据）。
   - `data/news_archive/<YYYY-MM>.jsonl` 按月分片永久保存过期滚出活跃窗口的历史新闻精简索引（仅保留核心字段，不含大段正文，历史月份不可变，零 Git 历史膨胀）。
   - `data/tools_redirects.json` 登记已更名或下线的历史工具 Slug，构建期自动输出 Hugo 别名跳转或归档提示页，保证历史 `/tools/<slug>/` 永不 404。
 - **静态构建层（`site/`）**：Hugo 根据 `site/data/`、`site/content/`、`site/layouts/` 和 `site/static/` 构建全站静态文件并部署至 `gh-pages`。
-- **防膨胀策略**：`site/data/*.json`（数据副本）和 `site/content/news/*.md`（新闻静态页）列入 `.gitignore`、**不入库**，在每次部署构建前由 `deploy.yml` 动态同步顶层 `data/*.json` 并为所有活跃 + 归档新闻生成静态页，避免每轮 6 小时聚合产生数千文件 diff 膨胀 Git 历史。
+- **防膨胀策略**：`site/data/*.json`（数据副本）和 `site/content/news/*.md`（新闻静态页）列入 `.gitignore`、**不入库**，在每次部署构建前由 `deploy.yml` 动态同步顶层 `data/*.json` 并为所有活跃 + 归档新闻生成静态页，避免每日自动聚合产生数千文件 diff 膨胀 Git 历史。
 
 ## 2. 目录结构
 
@@ -25,7 +25,7 @@ AI热榜是一个**零维护、全自动更新、零 404 的静态站点**（Hug
 │       ├── triage-submissions/   # 社区工具 Issue/PR 审核收录 Runbook
 │       └── release-verify/       # 本地构建、门禁校验与线上发布验收 Runbook
 ├── .github/workflows/
-│   ├── aggregate.yml        # 每 6 小时自动采集、测试、脱敏、质量门禁、Step Summary 并提交
+│   ├── aggregate.yml        # 每日（08:23 UTC+8）自动采集、测试、脱敏、质量门禁、Step Summary 并提交
 │   └── deploy.yml           # 动态生成静态页 -> 脱敏检查 -> Hugo 构建 -> 体积门禁 -> Step Summary -> Pages 发布
 ├── data/                    # 唯一数据源（顶层 *.json + news_archive/<YYYY-MM>.jsonl + tools_redirects.json）
 ├── docs/
@@ -84,8 +84,8 @@ AI热榜是一个**零维护、全自动更新、零 404 的静态站点**（Hug
 
 ## 6. CI/CD 与质量门禁
 
-### 数据聚合工作流（`.github/workflows/aggregate.yml`）
-- 触发：`cron: '0 */6 * * *'` 与 `workflow_dispatch`。
+### 数据聚合工作流（`.github/workflows/aggregate.yml` — `Daily AI Data Aggregation`）
+- 触发：`cron: '23 0 * * *'`（每日 08:23 UTC+8，低频单次同步）与 `workflow_dispatch`。
 - 稳定性：`concurrency`（`cancel-in-progress: false`）防止重叠提交、`timeout-minutes: 15` 防止任务挂死、推送前自动 `git pull --rebase --autostash origin main` 并重试以规避并发推送冲突。
 - 校验链与可观测性：聚合前单测 → `aggregate.py` → `sanitize_secrets.py` 脱敏与 `--check` → 聚合后单测 → `quality_gate.py` → 输出 `$GITHUB_STEP_SUMMARY`（记录活跃/归档条数、耗时、静态产物体积与失败步骤）→ 仅提交 `data/`（含 `news_archive/` 与 `tools_redirects.json`）、`README.md`、`site/content/tools/`、`site/static/`。
 

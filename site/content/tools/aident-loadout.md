@@ -17,8 +17,11 @@ free_quota = "免费注册接入，按实际调用计费"
 difficulty = 2
 trending = false
 featured = false
+activity_status = ""
+is_archived = false
+stars_per_day = 0.0
 use_cases = "让编程 Agent 直接调用 Gmail/Slack/GitHub/Notion、跨 Agent 复用账号授权与 Skills"
-score = 57
+score = 46
 tags = ["#agent", "#mcp", "#skills", "#automation"]
 pros = ["凭证托管在 Vault，Agent 不直接接触原始 API Key", "内置 400+ 预置 Skills，且支持调用费用预览与审计日志"]
 cons = ["属于托管服务需注册账号", "界面与文档目前以英文为主"]
@@ -51,5 +54,5 @@ Aident Loadout 是一款面向「Agent」场景的 AI 工具。面向 Claude Cod
 
 ## 常见替代方案
 
-- n8n
+- [n8n](/tools/n8n/)：最受欢迎的开源可视化工作流与 AI Agent 编排平台，内置 400+ 应用连接器，支持私有化部署（自部署免费 + 云服务）
 - [Dify](/tools/dify/)：开源 LLM 应用开发平台，可视化搭建 AI 应用（开源 + 云服务）

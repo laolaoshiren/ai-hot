@@ -1,14 +1,14 @@
 # 🔥 AI热榜 — 🏆 前沿大模型实时雷达 & 选型决策台
 
-> **中文 AI 前沿大模型排行榜、美元/人民币 API 价格实时对比台与高信噪比 AI 导航**（每 6 小时自动同步）。GitHub 只放核心摘要，**完整版交互选型台与 API 月费计算器请直接去网站看**：https://aihot.bt199.com/models/
+> **中文 AI 前沿大模型排行榜、美元/人民币 API 价格实时对比台与高信噪比 AI 导航**（每日自动更新）。GitHub 只放核心摘要，**完整版交互选型台与 API 月费计算器请直接去网站看**：https://aihot.bt199.com/models/
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![模型选型台](https://img.shields.io/badge/模型选型台-USD%2FRMB价格对比-blueviolet)](https://aihot.bt199.com/models/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-188-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-423-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-91-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-580-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![模型选型台](https://img.shields.io/badge/模型选型台-USD%2FRMB价格对比-blueviolet)](https://aihot.bt199.com/models/) [![更新频率](https://img.shields.io/badge/更新频率-每日自动更新-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-219-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-423-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-86-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-580-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🏆 **大模型实时选型台**：https://aihot.bt199.com/models/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
 🤖 **AI / LLM 索引**：[llms.txt](https://aihot.bt199.com/llms.txt) · [llms-full.txt](https://aihot.bt199.com/llms-full.txt) · [models-live.json](https://aihot.bt199.com/models-live.json) · [JSON API](https://aihot.bt199.com/api/summary.json) · [RSS](https://aihot.bt199.com/index.xml)  
-🕐 **最近更新**：2026-12-29 09:39:55
+🕐 **最近更新**：2026-12-29 11:30:50
 
 **国内直连 API 提供商：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用前沿大模型 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -67,13 +67,13 @@
    - IT之家 12 月 28 日消息，摩尔线程今晚公告称，拟在 2026 摩尔线程 MUSA 开发者大会（12 月 29 日至 30 日在北京中关村国际创新中心举行）发布应用于 AI…
    - `IT之家 · 2026-12-28 · 算力与芯片 / 大模型发布`
 
-9. [20%任务吃掉80%Token预算！大模型算账指南来了](https://aihot.bt199.com/news/16ffef41f216/)
-   - Token用量暴涨不等于业务增长。腾讯云《企业级Token治理实践指南》拆解企业AI消耗来源，探讨如何按任务算账、兼顾成本与业务效果。
-   - `量子位 · 2026-12-28 · 行业与安全 / 大模型发布`
-
-10. [谷歌将从 2027 年 1 月开始禁止AI Agent访问其广告管理平台](https://aihot.bt199.com/news/8b72498aca46/)
+9. [谷歌将从 2027 年 1 月开始禁止AI Agent访问其广告管理平台](https://aihot.bt199.com/news/8b72498aca46/)
    - 从 2027 年 1 月开始，AI Agent和自主浏览器将需要 Google 的许可才能访问 Ad Manager。谷歌广告已经有类似的限制，但谷歌表示并没有全面禁…
    - `The Decoder · 2026-12-28 · Agent与MCP / 行业与安全`
+
+10. [认识超智能 1：一个 7290 万参数的推理模型](https://aihot.bt199.com/news/18953d043cc3/)
+   - CyberTofue 发布了 Superintelligence 1，这是一个具有 7290 万个参数的推理模型，在 200 亿个 token 上进行了预训练。
+   - `MarkTechPost · 2026-12-27 · 大模型发布 / 开源权重`
 
 ## 🤖 AI 简报
 
@@ -85,9 +85,9 @@
 
 ## ⭐ 今日精选
 
-**[LangChain](https://aihot.bt199.com/tools/langchain/)**
-- 最流行的 LLM 应用开发框架
-- `Agent · 开源免费`
+**[Dify](https://aihot.bt199.com/tools/dify/)**
+- 开源 LLM 应用开发平台，可视化搭建 AI 应用
+- `Agent · 开源 + 云服务`
 
 👉 [去网站直接体验更多精选工具 →](https://aihot.bt199.com/tools/)
 
@@ -103,24 +103,28 @@
 
 ## 🛠️ 值得先看的工具
 
-- [ComfyUI](https://aihot.bt199.com/tools/comfyui/)：节点式 AI 绘画工作流引擎，最强可控性 · `开源免费`
-- [Whisper](https://aihot.bt199.com/tools/whisper/)：OpenAI 开源语音识别模型 · `开源免费`
-- [vLLM](https://aihot.bt199.com/tools/vllm/)：高性能 LLM 推理引擎，PagedAttention · `开源免费`
-- [MetaGPT](https://aihot.bt199.com/tools/metagpt/)：多Agent软件公司模拟 · `开源免费`
+- [OpenClaw](https://aihot.bt199.com/tools/openclaw/)：现象级开源个人 AI 助手与全平台智能体框架，支持跨系统自动化、多端消息通道与丰富技能生态 · `开源免费` `⚡+993★/天`
+- [OpenCode](https://aihot.bt199.com/tools/opencode/)：爆火的开源终端 AI 编程智能体，支持多模型路由、TUI 交互与整库自主开发 · `开源免费（自带 API Key 或订阅）` `⚡+391★/天`
+- [Ollama](https://aihot.bt199.com/tools/ollama/)：本地运行大模型的最简单方式 · `开源免费` `⚡+150★/天`
+- [vLLM](https://aihot.bt199.com/tools/vllm/)：高性能 LLM 推理引擎，PagedAttention · `开源免费` `⚡+70★/天`
+- [ComfyUI](https://aihot.bt199.com/tools/comfyui/)：节点式 AI 绘画工作流引擎，最强可控性 · `开源免费` `⚡+107★/天`
 - [DeepSeek](https://aihot.bt199.com/tools/deepseek/)：深度求索出品，国产最强开源大模型对话工具 · `免费 + API 按量`
-- [Ollama](https://aihot.bt199.com/tools/ollama/)：本地运行大模型的最简单方式 · `开源免费`
-- [Cursor](https://aihot.bt199.com/tools/cursor/)：AI-first 代码编辑器，基于 VS Code 深度集成 AI 能力 · `免费 + Pro $20/月`
 - [可灵 AI](https://aihot.bt199.com/tools/%E5%8F%AF%E7%81%B5/)：快手出品的 AI 视频生成工具，国产最强 · `免费 + 会员`
+- [Fish Speech](https://aihot.bt199.com/tools/fish-speech/)：开源 TTS 语音合成模型，中文效果好 · `开源免费` `⚡+29★/天`
+
+**🤖 核心高动量 Agent：** [OpenClaw](https://github.com/openclaw/openclaw) · [Hermes Agent](https://github.com/NousResearch/hermes-agent) · [Cursor Agent](https://cursor.com) · [Devin](https://devin.ai) · [OpenCode](https://github.com/anomalyco/opencode)
+
+**🏆 前沿模型原厂 Top 5：** [Anthropic (IQ 65)](https://aihot.bt199.com/models/?provider=anthropic) · [OpenAI (IQ 61)](https://aihot.bt199.com/models/?provider=openai) · [Google AI (IQ 59)](https://aihot.bt199.com/models/?provider=google) · [Meta Llama (IQ 40)](https://aihot.bt199.com/models/?provider=meta) · [Mistral AI (IQ 37)](https://aihot.bt199.com/models/?provider=mistralai)
 
 👉 [去网站看更多工具详情、对比和相关推荐 →](https://aihot.bt199.com/tools/)
 
 ## 📂 分类入口
 
 - [🧠 AI模型（423）](https://aihot.bt199.com/models/)
-- [🛠️ AI工具（188）](https://aihot.bt199.com/tools/)
-- [🤖 AI Agent（91）](https://aihot.bt199.com/agents/)
+- [🛠️ AI工具（219）](https://aihot.bt199.com/tools/)
+- [🤖 AI Agent（86）](https://aihot.bt199.com/agents/)
 - [📰 AI新闻（580）](https://aihot.bt199.com/news/)
-- [🏢 AI提供商（60）](https://aihot.bt199.com/providers/)
+- [🏢 AI提供商（71）](https://aihot.bt199.com/providers/)
 - [⚔️ 工具对比](https://aihot.bt199.com/compare/)
 - [🔍 全站搜索](https://aihot.bt199.com/search/)
 
@@ -134,7 +138,7 @@
 
 ## 🤖 面向 AI 助手与开发者的开放接口
 
-AI热榜每 6 小时自动生成面向大模型、AI Agent 与 AI 搜索引擎的结构化发现文件，欢迎引用：
+AI热榜每日自动生成面向大模型、AI Agent 与 AI 搜索引擎的结构化发现文件，欢迎引用：
 
 - **[llms.txt](https://aihot.bt199.com/llms.txt)**：遵循 llmstxt.org 规范的站点核心索引（含 6 大场景模型推荐、USD/RMB 报价、30 天上新与国内直连指南）
 - **[llms-full.txt](https://aihot.bt199.com/llms-full.txt)**：完整结构化知识库（模型对比表、分类工具评测、Agent 与热点摘要）

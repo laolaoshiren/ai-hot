@@ -17,8 +17,11 @@ free_quota = "自建无限路由调用，内置 37 家提供商共 248 个免费
 difficulty = 2
 trending = false
 featured = false
+activity_status = ""
+is_archived = false
+stars_per_day = 0.0
 use_cases = "为 Claude Code、Cursor、Cline、Codex 提供统一本地端点，实现多渠道自动故障转移、工具输出上下文压缩省 Token 与按 Key 预算控制"
-score = 71
+score = 52
 tags = ["#coding", "#llm-gateway", "#open-source", "#self-hosted"]
 pros = ["Go 单二进制一键部署（支持 npm 与多平台发布包），内置 Svelte 5 控制台与 SQLite", "支持 OpenAI / Anthropic / Gemini 协议互转，并附带 10 个 MCP 工具", "支持熔断与自动故障转移、可逆上下文压缩及按客户端 Key 的用量预算管理"]
 cons = ["需要用户在本地或服务器自行运行并维护服务", "内置免费与免 Key 模型目录的可用性与速率取决于上游提供商条款与实时状态"]
@@ -36,6 +39,7 @@ alternative_names = ["9Router", "CodeBurn", "Claude Code"]
 - **所属分类**：编程
 - **定价方式**：开源免费（MIT）
 - **免费额度**：自建无限路由调用，内置 37 家提供商共 248 个免费模型条目（含 24 个免 Key 模型）
+- **开源活跃度**：★ 427
 - **官方网站**：[https://9routerx.yanstd.dev/](https://9routerx.yanstd.dev/)
 - **关键标签**：#coding / #llm-gateway / #open-source / #self-hosted
 

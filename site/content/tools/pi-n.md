@@ -17,8 +17,12 @@ free_quota = "软件本体 MIT 开源免费，需自行接入模型账号或 API
 difficulty = 2
 trending = false
 featured = false
+activity_status = "active"
+is_archived = false
+stars_per_day = 0.55
+days_since_push = 0.6
 use_cases = "降低编程 Agent 首轮上下文开销、将复杂开发任务编译为多 Agent 并行执行图、独立审查与返工复验"
-score = 65
+score = 50
 tags = ["#coding", "#agent", "#open-source", "#git"]
 pros = ["精简系统提示与工具说明，实测首轮上下文占用显著低于常规重型编程封装", "Compile 模式通过 Git 工作区直接交接改动，减少主管模型转述导致的上下文失真", "MIT 开源，提供 macOS/Windows 原生桌面端与中文文档，内置断流续跑与联网搜索扩展"]
 cons = ["项目处于早期快速迭代阶段，社区生态与文档规模尚小", "需要开发者自行配置模型接入并熟悉 Git 工作流"]
@@ -36,6 +40,7 @@ pi-n 是一款面向「编程」场景的 AI 工具。基于 Pi 的本地桌面�
 - **所属分类**：编程
 - **定价方式**：开源免费（MIT，模型费用由用户自有接入方计费）
 - **免费额度**：软件本体 MIT 开源免费，需自行接入模型账号或 API
+- **开源活跃度**：★ 18
 - **官方网站**：[https://github.com/zhexusun10/pi-n](https://github.com/zhexusun10/pi-n)
 - **关键标签**：#coding / #agent / #open-source / #git
 

@@ -3,26 +3,26 @@
     "name": "AI热榜",
     "url": "https://aihot.bt199.com/",
     "models_workbench": "https://aihot.bt199.com/models/",
-    "description": "中文 AI 前沿大模型实时雷达、API 价格对比台（美元/人民币实时换算）与结构化导航站：每 6 小时自动更新大模型、AI 工具、AI Agent、API 提供商与行业新闻。",
+    "description": "中文 AI 前沿大模型实时雷达、API 价格对比台（美元/人民币实时换算）与结构化导航站：每日自动更新大模型、AI 工具、AI Agent、API 提供商与行业新闻。",
     "language": "zh-CN",
-    "update_frequency": "every_6_hours",
+    "update_frequency": "daily",
     "llms_txt": "https://aihot.bt199.com/llms.txt",
     "llms_full_txt": "https://aihot.bt199.com/llms-full.txt",
     "models_live_json": "https://aihot.bt199.com/models-live.json",
     "rss": "https://aihot.bt199.com/index.xml",
     "sitemap": "https://aihot.bt199.com/sitemap.xml"
   },
-  "generated_at": "2026-12-29 09:39:55",
-  "last_update": "2026-12-29 09:39:55",
+  "generated_at": "2026-12-29 11:30:50",
+  "last_update": "2026-12-29 11:30:50",
   "usd_cny": 7.25,
   "stats": {
-    "tools": 188,
+    "tools": 219,
     "models": 423,
     "models_curated": 39,
     "models_live": 337,
     "new_30d_models": 26,
-    "agents": 91,
-    "providers": 60,
+    "agents": 86,
+    "providers": 71,
     "news": 580
   },
   "model_scenarios": [
@@ -648,13 +648,13 @@
     "news_count": 20
   },
   "spotlight": {
-    "id": "langchain",
-    "name": "LangChain",
+    "id": "dify",
+    "name": "Dify",
     "type": "tool",
     "category": "Agent",
-    "pricing": "开源免费",
-    "description": "最流行的 LLM 应用开发框架",
-    "url": "https://aihot.bt199.com/tools/langchain/"
+    "pricing": "开源 + 云服务",
+    "description": "开源 LLM 应用开发平台，可视化搭建 AI 应用",
+    "url": "https://aihot.bt199.com/tools/dify/"
   },
   "rising": [
     {
@@ -677,7 +677,7 @@
       "id": "openclaw",
       "name": "OpenClaw",
       "type": "agent",
-      "stars": 396999,
+      "stars": 396992,
       "reason": "你的个人AI助手，跨平台、全功能。Any OS, Any Platform",
       "url": "https://github.com/openclaw/openclaw"
     },
@@ -772,15 +772,6 @@
       "summary": "IT之家 12 月 28 日消息，摩尔线程今晚公告称，拟在 2026 摩尔线程 MUSA 开发者大会（12 月 29 日至 30 日在北京中关村国际创新中心举行）发布应用于 AI 大模型训练、推理等场景的新产品。IT之家附新产品基本情况及进"
     },
     {
-      "id": "16ffef41f216",
-      "title": "20%任务吃掉80%Token预算！大模型算账指南来了",
-      "url": "https://aihot.bt199.com/news/16ffef41f216/",
-      "original_url": "https://www.qbitai.com/2026/12/519889.html",
-      "source": "量子位",
-      "date": "2026-12-28",
-      "summary": "Token用量暴涨不等于业务增长。腾讯云《企业级Token治理实践指南》拆解企业AI消耗来源，探讨如何按任务算账、兼顾成本与业务效果。"
-    },
-    {
       "id": "8b72498aca46",
       "title": "谷歌将从 2027 年 1 月开始禁止AI Agent访问其广告管理平台",
       "url": "https://aihot.bt199.com/news/8b72498aca46/",
@@ -788,6 +779,15 @@
       "source": "The Decoder",
       "date": "2026-12-28",
       "summary": "从 2027 年 1 月开始，AI Agent和自主浏览器将需要 Google 的许可才能访问 Ad Manager。谷歌广告已经有类似的限制，但谷歌表示并没有全面禁…"
+    },
+    {
+      "id": "18953d043cc3",
+      "title": "认识超智能 1：一个 7290 万参数的推理模型",
+      "url": "https://aihot.bt199.com/news/18953d043cc3/",
+      "original_url": "https://www.marktechpost.com/2026/12/27/cybertofue-superintelligence-1-release/",
+      "source": "MarkTechPost",
+      "date": "2026-12-27",
+      "summary": "CyberTofue 发布了 Superintelligence 1，这是一个具有 7290 万个参数的推理模型，在 200 亿个 token 上进行了预训练。"
     }
   ],
   "models_curated": {
@@ -1783,43 +1783,10 @@
   },
   "featured_tools": [
     {
-      "id": "cursor",
-      "name": "Cursor",
-      "category": "编程",
-      "description": "AI-first 代码编辑器，基于 VS Code 深度集成 AI 能力",
-      "pricing": "免费 + Pro $20/月",
-      "free_quota": "免费版可用（每月含基础补全与高级模型试用额度）",
-      "use_cases": "代码补全、多文件重构、Bug修复、代码解释",
-      "pros": [
-        "AI代码补全智能",
-        "基于VS Code，生态丰富",
-        "支持多模型切换",
-        "中文友好"
-      ],
-      "cons": [
-        "高级功能需付费",
-        "偶有延迟",
-        "隐私顾虑"
-      ],
-      "best_for": [
-        "个人开发者",
-        "小团队",
-        "全栈工程师"
-      ],
-      "alternatives": [
-        "github-copilot",
-        "windsurf",
-        "claude-code"
-      ],
-      "score": 95,
-      "detail_url": "https://aihot.bt199.com/tools/cursor/",
-      "url": "https://cursor.com"
-    },
-    {
-      "id": "metagpt",
-      "name": "MetaGPT",
+      "id": "openclaw",
+      "name": "OpenClaw",
       "category": "Agent",
-      "description": "多Agent软件公司模拟",
+      "description": "现象级开源个人 AI 助手与全平台智能体框架，支持跨系统自动化、多端消息通道与丰富技能生态",
       "pricing": "开源免费",
       "free_quota": "完全免费",
       "use_cases": "",
@@ -1828,8 +1795,121 @@
       "best_for": [],
       "alternatives": [],
       "score": 99,
-      "detail_url": "https://aihot.bt199.com/tools/metagpt/",
-      "url": "https://github.com/geekan/MetaGPT"
+      "detail_url": "https://aihot.bt199.com/tools/openclaw/",
+      "url": "https://openclaw.ai",
+      "stars": 396992,
+      "stars_per_day": 993.22,
+      "activity_status": "hot"
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "category": "编程",
+      "description": "爆火的开源终端 AI 编程智能体，支持多模型路由、TUI 交互与整库自主开发",
+      "pricing": "开源免费（自带 API Key 或订阅）",
+      "free_quota": "开源免费",
+      "use_cases": "",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 99,
+      "detail_url": "https://aihot.bt199.com/tools/opencode/",
+      "url": "https://opencode.ai",
+      "stars": 237266,
+      "stars_per_day": 390.69,
+      "activity_status": "hot"
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "category": "本地模型",
+      "description": "本地运行大模型的最简单方式",
+      "pricing": "开源免费",
+      "free_quota": "完全免费",
+      "use_cases": "本地模型运行、离线使用、隐私保护、开发测试",
+      "pros": [
+        "本地运行",
+        "完全隐私",
+        "支持多种模型",
+        "简单易用"
+      ],
+      "cons": [
+        "需要硬件配置",
+        "模型选择有限",
+        "无云端同步"
+      ],
+      "best_for": [
+        "隐私敏感用户",
+        "技术爱好者",
+        "离线场景"
+      ],
+      "alternatives": [
+        "lmstudio",
+        "jan-ai",
+        "text-generation-webui"
+      ],
+      "score": 99,
+      "detail_url": "https://aihot.bt199.com/tools/ollama/",
+      "url": "https://ollama.com",
+      "stars": 191748,
+      "stars_per_day": 149.65,
+      "activity_status": "hot"
+    },
+    {
+      "id": "vllm",
+      "name": "vLLM",
+      "category": "推理引擎",
+      "description": "高性能 LLM 推理引擎，PagedAttention",
+      "pricing": "开源免费",
+      "free_quota": "完全免费",
+      "use_cases": "",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 99,
+      "detail_url": "https://aihot.bt199.com/tools/vllm/",
+      "url": "https://github.com/vllm-project/vllm",
+      "stars": 99781,
+      "stars_per_day": 70.33,
+      "activity_status": "hot"
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "category": "绘画",
+      "description": "节点式 AI 绘画工作流引擎，最强可控性",
+      "pricing": "开源免费",
+      "free_quota": "完全免费",
+      "use_cases": "复杂图像工作流、批量生成、自定义pipeline",
+      "pros": [
+        "节点式工作流",
+        "高度灵活",
+        "社区活跃",
+        "免费开源"
+      ],
+      "cons": [
+        "学习曲线陡",
+        "需要技术基础",
+        "界面不直观"
+      ],
+      "best_for": [
+        "高级用户",
+        "AI艺术家",
+        "研究人员"
+      ],
+      "alternatives": [
+        "stable-diffusion-webui",
+        "fooocus",
+        "automatic1111"
+      ],
+      "score": 98,
+      "detail_url": "https://aihot.bt199.com/tools/comfyui/",
+      "url": "https://github.com/comfyanonymous/ComfyUI",
+      "stars": 153624,
+      "stars_per_day": 106.54,
+      "activity_status": "hot"
     },
     {
       "id": "deepseek",
@@ -1862,116 +1942,46 @@
       ],
       "score": 98,
       "detail_url": "https://aihot.bt199.com/tools/deepseek/",
-      "url": "https://chat.deepseek.com"
+      "url": "https://chat.deepseek.com",
+      "stars_per_day": 0.0,
+      "activity_status": "hot"
     },
     {
-      "id": "comfyui",
-      "name": "ComfyUI",
-      "category": "绘画",
-      "description": "节点式 AI 绘画工作流引擎，最强可控性",
+      "id": "可灵",
+      "name": "可灵 AI",
+      "category": "视频",
+      "description": "快手出品的 AI 视频生成工具，国产最强",
+      "pricing": "免费 + 会员",
+      "free_quota": "每日免费额度",
+      "use_cases": "",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 96,
+      "detail_url": "https://aihot.bt199.com/tools/%E5%8F%AF%E7%81%B5/",
+      "url": "https://klingai.com",
+      "stars_per_day": 0.0,
+      "activity_status": "hot"
+    },
+    {
+      "id": "fish-speech",
+      "name": "Fish Speech",
+      "category": "语音",
+      "description": "开源 TTS 语音合成模型，中文效果好",
       "pricing": "开源免费",
       "free_quota": "完全免费",
-      "use_cases": "复杂图像工作流、批量生成、自定义pipeline",
-      "pros": [
-        "节点式工作流",
-        "高度灵活",
-        "社区活跃",
-        "免费开源"
-      ],
-      "cons": [
-        "学习曲线陡",
-        "需要技术基础",
-        "界面不直观"
-      ],
-      "best_for": [
-        "高级用户",
-        "AI艺术家",
-        "研究人员"
-      ],
-      "alternatives": [
-        "stable-diffusion-webui",
-        "fooocus",
-        "automatic1111"
-      ],
-      "score": 99,
-      "detail_url": "https://aihot.bt199.com/tools/comfyui/",
-      "url": "https://github.com/comfyanonymous/ComfyUI"
-    },
-    {
-      "id": "notebooklm",
-      "name": "NotebookLM",
-      "category": "办公",
-      "description": "Google 出品的 AI 笔记/知识管理工具",
-      "pricing": "免费",
-      "free_quota": "完全免费",
-      "use_cases": "笔记整理、知识管理、文档问答、学习辅助",
+      "use_cases": "",
       "pros": [],
       "cons": [],
       "best_for": [],
       "alternatives": [],
-      "score": 82,
-      "detail_url": "https://aihot.bt199.com/tools/notebooklm/",
-      "url": "https://notebooklm.google.com"
-    },
-    {
-      "id": "jobemerge",
-      "name": "JobEmerge",
-      "category": "简历",
-      "description": "AI 求职助手，提供职位匹配分析、19 种语言简历翻译和 Markdown 简历编辑",
-      "pricing": "免费 + 一次性付费",
-      "free_quota": "职位匹配检查和翻译预览免费",
-      "use_cases": "职位匹配分析、多语言简历翻译、简历编辑、求职申请跟踪",
-      "pros": [
-        "支持 19 种预设语言和自定义语言",
-        "支持 PDF、Word、PNG 和 Markdown 导出"
-      ],
-      "cons": [
-        "完整职位匹配报告和完整正文翻译需要 Pro"
-      ],
-      "best_for": [
-        "求职者",
-        "跨语言求职者"
-      ],
-      "alternatives": [
-        "teal",
-        "rezi",
-        "jobscan"
-      ],
-      "score": 57,
-      "detail_url": "https://aihot.bt199.com/tools/jobemerge/",
-      "url": "https://www.jobemerge.work"
-    },
-    {
-      "id": "khan-academy-ai",
-      "name": "Khan Academy AI",
-      "category": "教育",
-      "description": "AI导师提供个性化数学、科学学习路径",
-      "pricing": "免费",
-      "free_quota": "完全免费",
-      "use_cases": "数学学习、科学教育、个性化辅导",
-      "pros": [],
-      "cons": [],
-      "best_for": [],
-      "alternatives": [],
-      "score": 52,
-      "detail_url": "https://aihot.bt199.com/tools/khan-academy-ai/",
-      "url": "https://khanacademy.org"
-    },
-    {
-      "id": "h2o-ai",
-      "name": "H2O.ai",
-      "category": "数据分析",
-      "description": "开源AI平台，自动化机器学习",
-      "pricing": "开源 + 企业版",
-      "free_quota": "开源免费",
-      "use_cases": "机器学习、预测分析、开源AI",
-      "pros": [],
-      "cons": [],
-      "best_for": [],
-      "alternatives": [],
-      "score": 52,
-      "detail_url": "https://aihot.bt199.com/tools/h2o-ai/",
-      "url": "https://h2o.ai"
+      "score": 94,
+      "detail_url": "https://aihot.bt199.com/tools/fish-speech/",
+      "url": "https://github.com/fishaudio/fish-speech",
+      "stars": 34400,
+      "stars_per_day": 29.25,
+      "activity_status": "hot"
     },
     {
       "id": "perplexity",
@@ -2002,9 +2012,28 @@
         "claude",
         "bing-copilot"
       ],
-      "score": 87,
+      "score": 90,
       "detail_url": "https://aihot.bt199.com/tools/perplexity/",
-      "url": "https://perplexity.ai"
+      "url": "https://perplexity.ai",
+      "stars_per_day": 0.0,
+      "activity_status": "hot"
+    },
+    {
+      "id": "gamma",
+      "name": "Gamma",
+      "category": "办公",
+      "description": "AI 一键生成 PPT/演示文稿",
+      "pricing": "免费 + Plus $10/月",
+      "free_quota": "10 次免费生成",
+      "use_cases": "PPT自动生成、演示文稿、报告制作",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 84,
+      "detail_url": "https://aihot.bt199.com/tools/gamma/",
+      "url": "https://gamma.app",
+      "stars_per_day": 0.0
     },
     {
       "id": "suno",
@@ -2018,9 +2047,80 @@
       "cons": [],
       "best_for": [],
       "alternatives": [],
-      "score": 80,
+      "score": 84,
       "detail_url": "https://aihot.bt199.com/tools/suno/",
-      "url": "https://suno.com"
+      "url": "https://suno.com",
+      "stars_per_day": 0.0
+    },
+    {
+      "id": "deepl",
+      "name": "DeepL",
+      "category": "翻译",
+      "description": "高质量AI翻译，支持30+语言",
+      "pricing": "免费 + Pro $7/月",
+      "free_quota": "每月50万字符",
+      "use_cases": "文档翻译、网页翻译、专业翻译",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 84,
+      "detail_url": "https://aihot.bt199.com/tools/deepl/",
+      "url": "https://deepl.com",
+      "stars_per_day": 0.0
+    },
+    {
+      "id": "wispr-flow",
+      "name": "Wispr Flow",
+      "category": "效率",
+      "description": "新一代 AI 全局语音输入效率工具，支持跨应用低延迟口述转润色文本与中英混合自然识别",
+      "pricing": "免费版 + Pro $12/月",
+      "free_quota": "每周免费字数额度",
+      "use_cases": "",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 84,
+      "detail_url": "https://aihot.bt199.com/tools/wispr-flow/",
+      "url": "https://wisprflow.ai",
+      "stars_per_day": 0.0
+    },
+    {
+      "id": "adobe-firefly",
+      "name": "Adobe Firefly",
+      "category": "设计",
+      "description": "Adobe的AI图像生成，与Creative Cloud集成",
+      "pricing": "订阅制",
+      "free_quota": "每月25积分",
+      "use_cases": "图像生成、创意设计、内容创作",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 58,
+      "detail_url": "https://aihot.bt199.com/tools/adobe-firefly/",
+      "url": "https://firefly.adobe.com",
+      "stars_per_day": 0.0
+    },
+    {
+      "id": "h2o-ai",
+      "name": "H2O.ai",
+      "category": "数据分析",
+      "description": "开源AI平台，自动化机器学习",
+      "pricing": "开源 + 企业版",
+      "free_quota": "开源免费",
+      "use_cases": "机器学习、预测分析、开源AI",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 55,
+      "detail_url": "https://aihot.bt199.com/tools/h2o-ai/",
+      "url": "https://h2o.ai",
+      "stars": 7545,
+      "stars_per_day": 1.61,
+      "activity_status": "active"
     },
     {
       "id": "crestgeo",
@@ -2047,202 +2147,10 @@
         "marketmuse",
         "perplexity"
       ],
-      "score": 60,
+      "score": 48,
       "detail_url": "https://aihot.bt199.com/tools/crestgeo/",
-      "url": "https://crestgeo.com/"
-    },
-    {
-      "id": "alphasense",
-      "name": "AlphaSense",
-      "category": "金融",
-      "description": "AI市场情报平台，分析财报和新闻",
-      "pricing": "企业定价",
-      "free_quota": "企业试用",
-      "use_cases": "市场研究、财报分析、投资决策",
-      "pros": [],
-      "cons": [],
-      "best_for": [],
-      "alternatives": [],
-      "score": 50,
-      "detail_url": "https://aihot.bt199.com/tools/alphasense/",
-      "url": "https://alpha-sense.com"
-    },
-    {
-      "id": "whisper",
-      "name": "Whisper",
-      "category": "语音",
-      "description": "OpenAI 开源语音识别模型",
-      "pricing": "开源免费",
-      "free_quota": "完全免费",
-      "use_cases": "",
-      "pros": [],
-      "cons": [],
-      "best_for": [],
-      "alternatives": [],
-      "score": 99,
-      "detail_url": "https://aihot.bt199.com/tools/whisper/",
-      "url": "https://github.com/openai/whisper"
-    },
-    {
-      "id": "ollama",
-      "name": "Ollama",
-      "category": "本地模型",
-      "description": "本地运行大模型的最简单方式",
-      "pricing": "开源免费",
-      "free_quota": "完全免费",
-      "use_cases": "本地模型运行、离线使用、隐私保护、开发测试",
-      "pros": [
-        "本地运行",
-        "完全隐私",
-        "支持多种模型",
-        "简单易用"
-      ],
-      "cons": [
-        "需要硬件配置",
-        "模型选择有限",
-        "无云端同步"
-      ],
-      "best_for": [
-        "隐私敏感用户",
-        "技术爱好者",
-        "离线场景"
-      ],
-      "alternatives": [
-        "lmstudio",
-        "jan-ai",
-        "text-generation-webui"
-      ],
-      "score": 97,
-      "detail_url": "https://aihot.bt199.com/tools/ollama/",
-      "url": "https://ollama.com"
-    },
-    {
-      "id": "可灵",
-      "name": "可灵 AI",
-      "category": "视频",
-      "description": "快手出品的 AI 视频生成工具，国产最强",
-      "pricing": "免费 + 会员",
-      "free_quota": "每日免费额度",
-      "use_cases": "",
-      "pros": [],
-      "cons": [],
-      "best_for": [],
-      "alternatives": [],
-      "score": 89,
-      "detail_url": "https://aihot.bt199.com/tools/%E5%8F%AF%E7%81%B5/",
-      "url": "https://klingai.com"
-    },
-    {
-      "id": "runway-ml",
-      "name": "Runway ML",
-      "category": "设计",
-      "description": "AI创意工具套件，视频和图像编辑",
-      "pricing": "订阅制 $15-35/月",
-      "free_quota": "有限免费试用",
-      "use_cases": "视频编辑、特效制作、创意内容",
-      "pros": [],
-      "cons": [],
-      "best_for": [],
-      "alternatives": [],
-      "score": 80,
-      "detail_url": "https://aihot.bt199.com/tools/runway-ml/",
-      "url": "https://runwayml.com"
-    },
-    {
-      "id": "google-translate",
-      "name": "Google Translate",
-      "category": "翻译",
-      "description": "谷歌AI翻译，支持100+语言",
-      "pricing": "免费",
-      "free_quota": "完全免费",
-      "use_cases": "实时翻译、网页翻译、多语言交流",
-      "pros": [],
-      "cons": [],
-      "best_for": [],
-      "alternatives": [],
-      "score": 52,
-      "detail_url": "https://aihot.bt199.com/tools/google-translate/",
-      "url": "https://translate.google.com"
-    },
-    {
-      "id": "fathom",
-      "name": "Fathom",
-      "category": "会议",
-      "description": "AI会议记录，自动总结行动项",
-      "pricing": "免费",
-      "free_quota": "完全免费",
-      "use_cases": "会议总结、行动项跟踪、团队同步",
-      "pros": [],
-      "cons": [],
-      "best_for": [],
-      "alternatives": [],
-      "score": 52,
-      "detail_url": "https://aihot.bt199.com/tools/fathom/",
-      "url": "https://fathom.video"
-    },
-    {
-      "id": "juro",
-      "name": "Juro",
-      "category": "法律",
-      "description": "AI合同管理平台，自动化合同生命周期",
-      "pricing": "企业定价",
-      "free_quota": "企业试用",
-      "use_cases": "合同管理、审批流程、电子签名",
-      "pros": [],
-      "cons": [],
-      "best_for": [],
-      "alternatives": [],
-      "score": 50,
-      "detail_url": "https://aihot.bt199.com/tools/juro/",
-      "url": "https://juro.com"
-    },
-    {
-      "id": "ada",
-      "name": "Ada",
-      "category": "客服",
-      "description": "AI客服平台，无需编码的聊天机器人",
-      "pricing": "企业定价",
-      "free_quota": "企业试用",
-      "use_cases": "客服自动化、多渠道支持、问题解决",
-      "pros": [],
-      "cons": [],
-      "best_for": [],
-      "alternatives": [],
-      "score": 50,
-      "detail_url": "https://aihot.bt199.com/tools/ada/",
-      "url": "https://ada.cx"
-    },
-    {
-      "id": "bloomreach",
-      "name": "Bloomreach",
-      "category": "电商",
-      "description": "AI电商搜索和 merchandising",
-      "pricing": "企业定价",
-      "free_quota": "企业试用",
-      "use_cases": "商品搜索、产品发现、 merchandising",
-      "pros": [],
-      "cons": [],
-      "best_for": [],
-      "alternatives": [],
-      "score": 50,
-      "detail_url": "https://aihot.bt199.com/tools/bloomreach/",
-      "url": "https://bloomreach.com"
-    },
-    {
-      "id": "quotio",
-      "name": "Quotio",
-      "category": "效率",
-      "description": "macOS菜单栏应用，统一管理Claude/Gemini/OpenAI等AI订阅，实时配额追踪和智能故障转移",
-      "pricing": "开源免费",
-      "free_quota": "N/A",
-      "use_cases": "['AI订阅管理', '配额监控']",
-      "pros": [],
-      "cons": [],
-      "best_for": [],
-      "alternatives": [],
-      "score": 69,
-      "detail_url": "https://aihot.bt199.com/tools/quotio/",
-      "url": "https://github.com/nguyenphutrong/quotio"
+      "url": "https://crestgeo.com/",
+      "stars_per_day": 0.0
     },
     {
       "id": "notion-ai",
@@ -2273,25 +2181,141 @@
         "claude",
         "grammarly"
       ],
-      "score": 57,
+      "score": 46,
       "detail_url": "https://aihot.bt199.com/tools/notion-ai/",
-      "url": "https://notion.so"
+      "url": "https://notion.so",
+      "stars_per_day": 0.0
     },
     {
-      "id": "vllm",
-      "name": "vLLM",
-      "category": "推理引擎",
-      "description": "高性能 LLM 推理引擎，PagedAttention",
-      "pricing": "开源免费",
-      "free_quota": "完全免费",
-      "use_cases": "",
+      "id": "jobemerge",
+      "name": "JobEmerge",
+      "category": "简历",
+      "description": "AI 求职助手，提供职位匹配分析、19 种语言简历翻译和 Markdown 简历编辑",
+      "pricing": "免费 + 一次性付费",
+      "free_quota": "职位匹配检查和翻译预览免费",
+      "use_cases": "职位匹配分析、多语言简历翻译、简历编辑、求职申请跟踪",
+      "pros": [
+        "支持 19 种预设语言和自定义语言",
+        "支持 PDF、Word、PNG 和 Markdown 导出"
+      ],
+      "cons": [
+        "完整职位匹配报告和完整正文翻译需要 Pro"
+      ],
+      "best_for": [
+        "求职者",
+        "跨语言求职者"
+      ],
+      "alternatives": [
+        "teal",
+        "rezi",
+        "jobscan"
+      ],
+      "score": 46,
+      "detail_url": "https://aihot.bt199.com/tools/jobemerge/",
+      "url": "https://www.jobemerge.work",
+      "stars_per_day": 0.0
+    },
+    {
+      "id": "century-tech",
+      "name": "Century Tech",
+      "category": "教育",
+      "description": "AI个性化学习平台，为学校和企业提供定制课程",
+      "pricing": "企业定价",
+      "free_quota": "学校免费试用",
+      "use_cases": "企业培训、学校教育、个性化学习",
       "pros": [],
       "cons": [],
       "best_for": [],
       "alternatives": [],
-      "score": 99,
-      "detail_url": "https://aihot.bt199.com/tools/vllm/",
-      "url": "https://github.com/vllm-project/vllm"
+      "score": 44,
+      "detail_url": "https://aihot.bt199.com/tools/century-tech/",
+      "url": "https://www.century.tech",
+      "stars_per_day": 0.0
+    },
+    {
+      "id": "ada-health",
+      "name": "Ada Health",
+      "category": "健康",
+      "description": "AI症状检查器，提供健康评估和建议",
+      "pricing": "免费",
+      "free_quota": "完全免费",
+      "use_cases": "症状检查、健康评估、医疗建议",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 44,
+      "detail_url": "https://aihot.bt199.com/tools/ada-health/",
+      "url": "https://ada.com",
+      "stars_per_day": 0.0
+    },
+    {
+      "id": "juro",
+      "name": "Juro",
+      "category": "法律",
+      "description": "AI合同管理平台，自动化合同生命周期",
+      "pricing": "企业定价",
+      "free_quota": "企业试用",
+      "use_cases": "合同管理、审批流程、电子签名",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 44,
+      "detail_url": "https://aihot.bt199.com/tools/juro/",
+      "url": "https://juro.com",
+      "stars_per_day": 0.0
+    },
+    {
+      "id": "alphasense",
+      "name": "AlphaSense",
+      "category": "金融",
+      "description": "AI市场情报平台，分析财报和新闻",
+      "pricing": "企业定价",
+      "free_quota": "企业试用",
+      "use_cases": "市场研究、财报分析、投资决策",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 44,
+      "detail_url": "https://aihot.bt199.com/tools/alphasense/",
+      "url": "https://alpha-sense.com",
+      "stars_per_day": 0.0
+    },
+    {
+      "id": "ada",
+      "name": "Ada",
+      "category": "客服",
+      "description": "AI客服平台，无需编码的聊天机器人",
+      "pricing": "企业定价",
+      "free_quota": "企业试用",
+      "use_cases": "客服自动化、多渠道支持、问题解决",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 44,
+      "detail_url": "https://aihot.bt199.com/tools/ada/",
+      "url": "https://ada.cx",
+      "stars_per_day": 0.0
+    },
+    {
+      "id": "avoma",
+      "name": "Avoma",
+      "category": "会议",
+      "description": "AI会议助手，销售通话分析和辅导",
+      "pricing": "订阅制 $17+/月",
+      "free_quota": "14天免费试用",
+      "use_cases": "销售分析、通话辅导、客户洞察",
+      "pros": [],
+      "cons": [],
+      "best_for": [],
+      "alternatives": [],
+      "score": 44,
+      "detail_url": "https://aihot.bt199.com/tools/avoma/",
+      "url": "https://avoma.com",
+      "stars_per_day": 0.0
     }
   ],
   "top_agents": [
@@ -2301,32 +2325,13 @@
       "type": "助手 Agent",
       "description": "🦞 你的个人AI助手，跨平台、全功能。Any OS, Any Platform",
       "pricing": "开源免费",
-      "stars": 396999,
+      "stars": 396992,
       "trending": true,
       "url": "https://github.com/openclaw/openclaw",
-      "rank_score": 416849
-    },
-    {
-      "id": "superpowers",
-      "name": "Superpowers",
-      "type": "编程 Agent",
-      "description": "面向 AI 编程智能体的工程技能框架与软件开发方法论，沉淀可复用的规划、调试与代码审查流程",
-      "pricing": "开源免费",
-      "stars": 345093,
-      "trending": false,
-      "url": "https://github.com/obra/superpowers",
-      "rank_score": 345093
-    },
-    {
-      "id": "ecc",
-      "name": "Ecc",
-      "type": "编程 Agent",
-      "description": "面向 Claude Code、Codex、OpenCode、Cursor 等的 Agent 性能优化体系，集成技能、长期记忆与安全规范",
-      "pricing": "开源免费",
-      "stars": 331094,
-      "trending": false,
-      "url": "https://github.com/affaan-m/ECC",
-      "rank_score": 331094
+      "rank_score": 759,
+      "stars_per_day": 993.22,
+      "agent_role": "core",
+      "activity_status": "hot"
     },
     {
       "id": "hermes-agent",
@@ -2334,21 +2339,13 @@
       "type": "助手 Agent",
       "description": "Nous Research 开源 AI Agent 框架，支持 Telegram、Discord 和命令行，内置长期记忆、技能系统和自动化工作流。",
       "pricing": "开源 + API费用",
-      "stars": 276986,
+      "stars": 276968,
       "trending": true,
       "url": "https://github.com/NousResearch/hermes-agent",
-      "rank_score": 290835
-    },
-    {
-      "id": "claude-code",
-      "name": "Claude Code",
-      "type": "编程 Agent",
-      "description": "Anthropic CLI编程智能体，终端内全自主编程",
-      "pricing": "API按量",
-      "stars": null,
-      "trending": true,
-      "url": "https://code.claude.com/docs/en/overview",
-      "rank_score": 260000
+      "rank_score": 711,
+      "stars_per_day": 528.36,
+      "agent_role": "core",
+      "activity_status": "hot"
     },
     {
       "id": "cursor-agent",
@@ -2356,21 +2353,12 @@
       "type": "编程 Agent",
       "description": "Cursor内置Agent模式，后台自主完成复杂编码任务",
       "pricing": "Pro $20/月",
-      "stars": null,
+      "stars": 0,
       "trending": true,
       "url": "https://cursor.com",
-      "rank_score": 250000
-    },
-    {
-      "id": "codex-agent",
-      "name": "Codex (ChatGPT)",
-      "type": "编程 Agent",
-      "description": "OpenAI内置编程智能体，可在沙盒中执行代码",
-      "pricing": "ChatGPT Plus / Pro 订阅可用",
-      "stars": null,
-      "trending": true,
-      "url": "https://chatgpt.com",
-      "rank_score": 240000
+      "rank_score": 699,
+      "stars_per_day": 0.0,
+      "agent_role": "core"
     },
     {
       "id": "devin",
@@ -2378,43 +2366,41 @@
       "type": "编程 Agent",
       "description": "全球首个AI软件工程师，能独立完成编程任务",
       "pricing": "$500/月",
-      "stars": null,
+      "stars": 0,
       "trending": true,
       "url": "https://devin.ai",
-      "rank_score": 225000
+      "rank_score": 688,
+      "stars_per_day": 0.0,
+      "agent_role": "core",
+      "activity_status": "hot"
     },
     {
-      "id": "ponytail",
-      "name": "Ponytail",
+      "id": "opencode",
+      "name": "OpenCode",
       "type": "编程 Agent",
-      "description": "让你的AI Agent像房间里最懒的高级开发人员一样思考。最好的代码是你从未编写过的代码。",
+      "description": "爆火的开源终端 AI 编程智能体，支持多模型路由、TUI 交互与整库自主开发",
       "pricing": "开源免费",
-      "stars": 221218,
-      "trending": false,
-      "url": "https://github.com/DietrichGebert/ponytail",
-      "rank_score": 221218
+      "stars": 237266,
+      "trending": true,
+      "url": "https://github.com/anomalyco/opencode",
+      "rank_score": 676,
+      "stars_per_day": 390.69,
+      "agent_role": "core",
+      "activity_status": "hot"
     },
     {
-      "id": "coze",
-      "name": "Coze",
-      "type": "平台 Agent",
-      "description": "字节跳动AI Bot构建平台，无代码创建Agent",
-      "pricing": "免费 + Pro",
-      "stars": null,
+      "id": "codex-agent",
+      "name": "Codex (ChatGPT)",
+      "type": "编程 Agent",
+      "description": "OpenAI内置编程智能体，可在沙盒中执行代码",
+      "pricing": "ChatGPT Plus / Pro 订阅可用",
+      "stars": 140434,
       "trending": true,
-      "url": "https://www.coze.com",
-      "rank_score": 220000
-    },
-    {
-      "id": "n8n-ai",
-      "name": "n8n",
-      "type": "平台 Agent",
-      "description": "工作流自动化平台，集成AI Agent能力",
-      "pricing": "开源 + Cloud",
-      "stars": null,
-      "trending": true,
-      "url": "https://n8n.io",
-      "rank_score": 215000
+      "url": "https://chatgpt.com",
+      "rank_score": 670,
+      "stars_per_day": 224.73,
+      "agent_role": "core",
+      "activity_status": "hot"
     },
     {
       "id": "manus",
@@ -2422,10 +2408,67 @@
       "type": "通用 Agent",
       "description": "通用AI Agent，能自主完成复杂任务链",
       "pricing": "免费试用",
-      "stars": null,
+      "stars": 0,
       "trending": true,
       "url": "https://manus.im",
-      "rank_score": 210000
+      "rank_score": 670,
+      "stars_per_day": 0.0,
+      "agent_role": "core"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "type": "编程 Agent",
+      "description": "Anthropic CLI编程智能体，终端内全自主编程",
+      "pricing": "API按量",
+      "stars": 160817,
+      "trending": true,
+      "url": "https://code.claude.com/docs/en/overview",
+      "rank_score": 667,
+      "stars_per_day": 238.46,
+      "agent_role": "core",
+      "activity_status": "hot"
+    },
+    {
+      "id": "paperclip",
+      "name": "Paperclip",
+      "type": "通用 Agent",
+      "description": "开源 AI Agent 团队协作与工作流管理平台，统一调度、监控和协作管理工作场景中的多智能体任务",
+      "pricing": "开源免费",
+      "stars": 125018,
+      "trending": false,
+      "url": "https://github.com/paperclipai/paperclip",
+      "rank_score": 660,
+      "stars_per_day": 414.65,
+      "agent_role": "core",
+      "activity_status": "hot"
+    },
+    {
+      "id": "coze",
+      "name": "Coze",
+      "type": "平台 Agent",
+      "description": "字节跳动AI Bot构建平台，无代码创建Agent",
+      "pricing": "免费 + Pro",
+      "stars": 0,
+      "trending": true,
+      "url": "https://www.coze.com",
+      "rank_score": 642,
+      "stars_per_day": 0.0,
+      "agent_role": "core"
+    },
+    {
+      "id": "openmontage",
+      "name": "OpenMontage",
+      "type": "创作 Agent",
+      "description": "全球首个开源 Agent 视频制作系统，12 条流水线 52 个工具覆盖全流程",
+      "pricing": "免费开源",
+      "stars": 91652,
+      "trending": true,
+      "url": "https://github.com/calesthio/OpenMontage",
+      "rank_score": 639,
+      "stars_per_day": 333.89,
+      "agent_role": "core",
+      "activity_status": "hot"
     },
     {
       "id": "genspark",
@@ -2433,76 +2476,68 @@
       "type": "研究 Agent",
       "description": "AI搜索引擎+Agent，自动搜索分析执行任务",
       "pricing": "免费",
-      "stars": null,
+      "stars": 0,
       "trending": false,
       "url": "https://www.genspark.ai",
-      "rank_score": 195000
+      "rank_score": 615,
+      "stars_per_day": 0.0,
+      "agent_role": "core"
     },
     {
-      "id": "agentgpt",
-      "name": "AgentGPT",
-      "type": "自动化 Agent",
-      "description": "浏览器内直接使用的AI Agent平台",
-      "pricing": "免费 + Pro",
-      "stars": null,
-      "trending": false,
-      "url": "https://agentgpt.reworkd.ai",
-      "rank_score": 180000
-    },
-    {
-      "id": "dify",
-      "name": "Dify",
-      "type": "平台 Agent",
-      "description": "开源LLM应用开发平台，可视化构建AI Agent",
-      "pricing": "开源 + Cloud",
-      "stars": 163885,
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "type": "编程 Agent",
+      "description": "Google 开源的终端 AI Agent，直接在命令行调用 Gemini 模型完成编码、文件操作等任务",
+      "pricing": "免费",
+      "stars": 110361,
       "trending": true,
-      "url": "https://github.com/langgenius/dify",
-      "rank_score": 172079
+      "url": "https://github.com/google-gemini/gemini-cli",
+      "rank_score": 607,
+      "stars_per_day": 177.89,
+      "agent_role": "core",
+      "activity_status": "hot"
     },
     {
-      "id": "cc-switch",
-      "name": "Cc Switch",
+      "id": "ruflo",
+      "name": "Ruflo",
       "type": "编程 Agent",
-      "description": "跨平台桌面助手工具，用一个界面统一管理多种命令行编程智能体，适合在本地切换模型和开发助手。",
+      "description": "开源多 Agent 编排与运行时框架，支持群体智能协同、自主工作流调度、自适应记忆与自学习能力",
       "pricing": "开源免费",
-      "stars": 164697,
+      "stars": 85548,
       "trending": false,
-      "url": "https://github.com/farion1231/cc-switch",
-      "rank_score": 164697
+      "url": "https://github.com/ruvnet/ruflo",
+      "rank_score": 581,
+      "stars_per_day": 148.96,
+      "agent_role": "core",
+      "activity_status": "hot"
     },
     {
-      "id": "autogpt",
-      "name": "AutoGPT",
-      "type": "自动化 Agent",
-      "description": "最早爆火的自主AI Agent框架",
-      "pricing": "开源免费",
-      "stars": 188802,
-      "trending": false,
-      "url": "https://github.com/Significant-Gravitas/AutoGPT",
-      "rank_score": 160482
-    },
-    {
-      "id": "taste-skill",
-      "name": "Taste Skill",
+      "id": "deer-flow",
+      "name": "Deer Flow",
       "type": "编程 Agent",
-      "description": "面向 AI 编程 Agent 的视觉审美与设计技能库，结合艺术指导、参考图与浏览器检查提升前端品质",
+      "description": "字节跳动开源的深度研究与全能 SuperAgent 框架，内置沙箱、记忆、工具、子智能体与消息网关，支持研究与编程任务",
       "pricing": "开源免费",
-      "stars": 134637,
+      "stars": 87087,
       "trending": false,
-      "url": "https://github.com/Leonxlnx/taste-skill",
-      "rank_score": 134637
+      "url": "https://github.com/bytedance/deer-flow",
+      "rank_score": 576,
+      "stars_per_day": 144.9,
+      "agent_role": "core",
+      "activity_status": "hot"
     },
     {
-      "id": "impeccable",
-      "name": "Impeccable",
-      "type": "编程 Agent",
-      "description": "面向 AI 编程 Agent 的前端设计词汇与审计技能集，引导生成更具设计感与工程一致性的界面",
+      "id": "tradingagents",
+      "name": "Tradingagents",
+      "type": "研究 Agent",
+      "description": "Tauric Research 开源的多智能体金融研究框架，模拟分析、风控与交易团队协同完成市场研判",
       "pricing": "开源免费",
-      "stars": 132227,
+      "stars": 127680,
       "trending": false,
-      "url": "https://github.com/pbakaus/impeccable",
-      "rank_score": 132227
+      "url": "https://github.com/TauricResearch/TradingAgents",
+      "rank_score": 574,
+      "stars_per_day": 174.66,
+      "agent_role": "core",
+      "activity_status": "hot"
     },
     {
       "id": "browser-use",
@@ -2510,26 +2545,77 @@
       "type": "浏览器 Agent",
       "description": "让AI控制浏览器的Agent框架，Python实现",
       "pricing": "开源免费",
-      "stars": 124600,
+      "stars": 124592,
       "trending": true,
       "url": "https://github.com/browser-use/browser-use",
-      "rank_score": 130830
+      "rank_score": 558,
+      "stars_per_day": 158.01,
+      "agent_role": "core",
+      "activity_status": "hot"
+    },
+    {
+      "id": "weknora",
+      "name": "Weknora",
+      "type": "研究 Agent",
+      "description": "腾讯开源的 LLM 知识管理平台，将文档转化为可查询 RAG 知识库、自主推理 Agent 与自维护 Wiki",
+      "pricing": "开源免费",
+      "stars": 40200,
+      "trending": false,
+      "url": "https://github.com/Tencent/WeKnora",
+      "rank_score": 527,
+      "stars_per_day": 76.6,
+      "agent_role": "core",
+      "activity_status": "hot"
+    },
+    {
+      "id": "qwen-code",
+      "name": "Qwen Code",
+      "type": "编程 Agent",
+      "description": "通义千问官方开源的终端与多端 AI 编程 Agent，支持 CLI、IDE、MCP 协议与多子智能体协作",
+      "pricing": "开源免费",
+      "stars": 31647,
+      "trending": false,
+      "url": "https://github.com/QwenLM/qwen-code",
+      "rank_score": 519,
+      "stars_per_day": 57.43,
+      "agent_role": "core",
+      "activity_status": "hot"
+    },
+    {
+      "id": "noca",
+      "name": "Noca",
+      "type": "自动化 Agent",
+      "description": "NVIDIA 开源计算机操作智能体（NOCA），提供面向桌面、浏览器与终端工作流的隔离执行 Agent 与 CLI",
+      "pricing": "开源免费",
+      "stars": 14024,
+      "trending": false,
+      "url": "https://github.com/NVIDIA/NOCA",
+      "rank_score": 510,
+      "stars_per_day": 87.54,
+      "agent_role": "core",
+      "activity_status": "hot"
     }
   ],
   "providers": [
     {
-      "id": "xiaomi",
-      "name": "小米 MiMo",
-      "type": "国产",
+      "id": "anthropic",
+      "name": "Anthropic",
+      "type": "国际",
       "provider_kind": "model_author",
       "pricing": "按量计费",
-      "live_summary": "OpenRouter 已收录 4 个该厂商独立模型，最新上线 MiMo-V2.6-Flash-MOPD（2026-11-23）",
+      "live_summary": "OpenRouter 已收录 21 个独立模型，最新上线 Claude Opus 5.6（2026-12-21）",
       "latest_models": [
-        "MiMo-V2.6-Flash-MOPD",
-        "MiMo-V2.6-Pro-UltraSpeed",
-        "MiMo-V2.6-Flash"
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "Claude Fable 5.2"
       ],
-      "url": "https://platform.xiaomimimo.com?ref=A3JKSD"
+      "url": "https://anthropic.com",
+      "provider_score": 110.0,
+      "max_iq_180d": 65,
+      "max_ca_180d": 60,
+      "launches_90d": 7,
+      "best_model_name": "Claude Opus 5.6",
+      "openrouter_slug": "anthropic"
     },
     {
       "id": "openai",
@@ -2537,27 +2623,19 @@
       "type": "国际",
       "provider_kind": "model_author",
       "pricing": "按量计费",
-      "live_summary": "OpenRouter 已收录 57 个该厂商独立模型，最新上线 GPT-6.2 Cyber（2026-12-21）",
+      "live_summary": "OpenRouter 已收录 57 个独立模型，最新上线 GPT-6.2 Cyber（2026-12-21）",
       "latest_models": [
         "GPT-6.2 Cyber",
         "GPT-6.3 Astra",
         "GPT-6.2 Astra Pro"
       ],
-      "url": "https://openai.com"
-    },
-    {
-      "id": "alibaba",
-      "name": "阿里云 通义",
-      "type": "国产",
-      "provider_kind": "model_author",
-      "pricing": "免费额度+按量",
-      "live_summary": "OpenRouter 已收录 40 个该厂商独立模型，最新上线 Qwen4 35B A3B（2026-12-04）",
-      "latest_models": [
-        "Qwen4 35B A3B",
-        "Qwen4 Max",
-        "Qwen3.8 Max Prime"
-      ],
-      "url": "https://tongyi.aliyun.com"
+      "url": "https://openai.com",
+      "provider_score": 106.4,
+      "max_iq_180d": 61,
+      "max_ca_180d": 55,
+      "launches_90d": 9,
+      "best_model_name": "GPT-6.3 Astra",
+      "openrouter_slug": "openai"
     },
     {
       "id": "google",
@@ -2565,27 +2643,19 @@
       "type": "国际",
       "provider_kind": "model_author",
       "pricing": "按量计费",
-      "live_summary": "OpenRouter 已收录 32 个该厂商独立模型，最新上线 Gemini Helium（2026-12-18）",
+      "live_summary": "OpenRouter 已收录 32 个独立模型，最新上线 Gemini Helium（2026-12-18）",
       "latest_models": [
         "Gemini Helium",
         "Lyria 4",
         "Nano Banana 3"
       ],
-      "url": "https://ai.google.dev"
-    },
-    {
-      "id": "anthropic",
-      "name": "Anthropic",
-      "type": "国际",
-      "provider_kind": "model_author",
-      "pricing": "按量计费",
-      "live_summary": "OpenRouter 已收录 21 个该厂商独立模型，最新上线 Claude Opus 5.6（2026-12-21）",
-      "latest_models": [
-        "Claude Opus 5.6",
-        "Claude Sonnet 5.6",
-        "Claude Fable 5.2"
-      ],
-      "url": "https://anthropic.com"
+      "url": "https://ai.google.dev",
+      "provider_score": 105.7,
+      "max_iq_180d": 59,
+      "max_ca_180d": 59,
+      "launches_90d": 10,
+      "best_model_name": "Gemini 4 Neon",
+      "openrouter_slug": "google"
     },
     {
       "id": "meta",
@@ -2593,13 +2663,19 @@
       "type": "国际",
       "provider_kind": "model_author",
       "pricing": "开源免费",
-      "live_summary": "OpenRouter 已收录 16 个该厂商独立模型，最新上线 Muse Glimmer 1.5（2026-12-18）",
+      "live_summary": "OpenRouter 已收录 16 个独立模型，最新上线 Muse Glimmer 1.5（2026-12-18）",
       "latest_models": [
         "Muse Glimmer 1.5",
         "Muse Ember 1.1",
         "Muse Ember"
       ],
-      "url": "https://llama.meta.com"
+      "url": "https://llama.meta.com",
+      "provider_score": 86.1,
+      "max_iq_180d": 40,
+      "max_ca_180d": 46,
+      "launches_90d": 5,
+      "best_model_name": "Muse Wonder",
+      "openrouter_slug": "meta"
     },
     {
       "id": "mistral",
@@ -2607,83 +2683,19 @@
       "type": "国际",
       "provider_kind": "model_author",
       "pricing": "按量计费",
-      "live_summary": "OpenRouter 已收录 16 个该厂商独立模型，最新上线 Mistral 5 Flash（2026-12-17）",
+      "live_summary": "OpenRouter 已收录 16 个独立模型，最新上线 Mistral 5 Flash（2026-12-17）",
       "latest_models": [
         "Mistral 5 Flash",
         "Mistral 5 Nano",
         "Pixtral Large 2502"
       ],
-      "url": "https://mistral.ai"
-    },
-    {
-      "id": "deepseek",
-      "name": "DeepSeek",
-      "type": "国产",
-      "provider_kind": "model_author",
-      "pricing": "超低价",
-      "live_summary": "OpenRouter 已收录 15 个该厂商独立模型，最新上线 DeepSeek V4.1 Flash 1214（2026-12-14）",
-      "latest_models": [
-        "DeepSeek V4.1 Flash 1214",
-        "DeepSeek V4.1 Flash 1017",
-        "DeepSeek V4.1 Flash"
-      ],
-      "url": "https://deepseek.com"
-    },
-    {
-      "id": "zhipu",
-      "name": "智谱 GLM",
-      "type": "国产",
-      "provider_kind": "model_author",
-      "pricing": "免费额度+按量",
-      "live_summary": "OpenRouter 已收录 15 个该厂商独立模型，最新上线 GLM 5.4（2026-12-02）",
-      "latest_models": [
-        "GLM 5.4",
-        "GLM 5.3 FlashX Legal",
-        "GLM 5.3 Prime"
-      ],
-      "url": "https://open.bigmodel.cn"
-    },
-    {
-      "id": "aion-labs",
-      "name": "AionLabs",
-      "type": "国际",
-      "provider_kind": "model_author",
-      "pricing": "按量计费",
-      "live_summary": "OpenRouter 已收录 6 个该厂商独立模型，最新上线 Aion 3.5 Mini（2026-09-23）",
-      "latest_models": [
-        "Aion 3.5 Mini",
-        "Aion 3.5",
-        "Aion-3.0-Mini"
-      ],
-      "url": "https://openrouter.ai/aion-labs"
-    },
-    {
-      "id": "nvidia",
-      "name": "NVIDIA NIM",
-      "type": "国际",
-      "provider_kind": "model_author",
-      "pricing": "免费额度",
-      "live_summary": "OpenRouter 已收录 6 个该厂商独立模型，最新上线 Nemotron 3.5 Super VL（2026-10-15）",
-      "latest_models": [
-        "Nemotron 3.5 Super VL",
-        "Switchyard",
-        "Nemotron 3.5 Lightning"
-      ],
-      "url": "https://build.nvidia.com/explore/reasoning"
-    },
-    {
-      "id": "xai",
-      "name": "xAI Grok",
-      "type": "国际",
-      "provider_kind": "model_author",
-      "pricing": "X Premium+",
-      "live_summary": "OpenRouter 已收录 6 个该厂商独立模型，最新上线 Grok 4.7（2026-09-21）",
-      "latest_models": [
-        "Grok 4.7",
-        "Grok 4.6",
-        "Grok 4.5"
-      ],
-      "url": "https://x.ai"
+      "url": "https://mistral.ai",
+      "provider_score": 83.5,
+      "max_iq_180d": 37,
+      "max_ca_180d": 47,
+      "launches_90d": 4,
+      "best_model_name": "Mistral 5 Flash",
+      "openrouter_slug": "mistralai"
     },
     {
       "id": "moonshot",
@@ -2691,55 +2703,58 @@
       "type": "国产",
       "provider_kind": "model_author",
       "pricing": "免费额度",
-      "live_summary": "OpenRouter 已收录 6 个该厂商独立模型，最新上线 Kimi K3.2 Flash（2026-12-25）",
+      "live_summary": "OpenRouter 已收录 6 个独立模型，最新上线 Kimi K3.2 Flash（2026-12-25）",
       "latest_models": [
         "Kimi K3.2 Flash",
         "Kimi K3.1 Pro",
         "Kimi K3"
       ],
-      "url": "https://kimi.moonshot.cn"
+      "url": "https://kimi.moonshot.cn",
+      "provider_score": 83.3,
+      "max_iq_180d": 44,
+      "max_ca_180d": 49,
+      "launches_90d": 2,
+      "best_model_name": "Kimi K3.2 Flash",
+      "openrouter_slug": "moonshotai"
     },
     {
-      "id": "tencent",
-      "name": "腾讯 混元",
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "type": "国产",
+      "provider_kind": "model_author",
+      "pricing": "超低价",
+      "live_summary": "OpenRouter 已收录 15 个独立模型，最新上线 DeepSeek V4.1 Flash 1214（2026-12-14）",
+      "latest_models": [
+        "DeepSeek V4.1 Flash 1214",
+        "DeepSeek V4.1 Flash 1017",
+        "DeepSeek V4.1 Flash"
+      ],
+      "url": "https://deepseek.com",
+      "provider_score": 82.1,
+      "max_iq_180d": 40,
+      "max_ca_180d": 49,
+      "launches_90d": 2,
+      "best_model_name": "DeepSeek V4.1 Flash 1214",
+      "openrouter_slug": "deepseek"
+    },
+    {
+      "id": "alibaba",
+      "name": "阿里云 通义",
       "type": "国产",
       "provider_kind": "model_author",
       "pricing": "免费额度+按量",
-      "live_summary": "OpenRouter 已收录 6 个该厂商独立模型，最新上线 Hy4.1 flash（2026-12-24）",
+      "live_summary": "OpenRouter 已收录 40 个独立模型，最新上线 Qwen4 35B A3B（2026-12-04）",
       "latest_models": [
-        "Hy4.1 flash",
-        "Hy4 flash",
-        "Hy4"
+        "Qwen4 35B A3B",
+        "Qwen4 Max",
+        "Qwen3.8 Max Prime"
       ],
-      "url": "https://hunyuan.tencent.com"
-    },
-    {
-      "id": "amazon",
-      "name": "Amazon",
-      "type": "国际",
-      "provider_kind": "model_author",
-      "pricing": "按量计费",
-      "live_summary": "OpenRouter 已收录 5 个该厂商独立模型，最新上线 Amazon Ergo（2026-12-01）",
-      "latest_models": [
-        "Amazon Ergo",
-        "Nova 2 Lite",
-        "Nova Lite 1.0"
-      ],
-      "url": "https://openrouter.ai/amazon"
-    },
-    {
-      "id": "cohere",
-      "name": "Cohere",
-      "type": "国际",
-      "provider_kind": "model_author",
-      "pricing": "按量计费",
-      "live_summary": "OpenRouter 已收录 5 个该厂商独立模型，最新上线 Command A+（2026-09-22）",
-      "latest_models": [
-        "Command A+",
-        "Command A",
-        "Command R7B (12-2024)"
-      ],
-      "url": "https://openrouter.ai/cohere"
+      "url": "https://tongyi.aliyun.com",
+      "provider_score": 82.0,
+      "max_iq_180d": 39,
+      "launches_90d": 2,
+      "best_model_name": "Qwen4 Max",
+      "openrouter_slug": "qwen"
     },
     {
       "id": "minimax",
@@ -2747,27 +2762,57 @@
       "type": "国产",
       "provider_kind": "model_author",
       "pricing": "按量计费",
-      "live_summary": "OpenRouter 已收录 5 个该厂商独立模型，最新上线 MiniMax M4（2026-12-03）",
+      "live_summary": "OpenRouter 已收录 5 个独立模型，最新上线 MiniMax M4（2026-12-03）",
       "latest_models": [
         "MiniMax M4",
         "MiniMax M3.1 Flash",
         "MiniMax M3"
       ],
-      "url": "https://minimaxi.com"
+      "url": "https://minimaxi.com",
+      "provider_score": 75.3,
+      "max_iq_180d": 43,
+      "launches_90d": 2,
+      "best_model_name": "MiniMax M4",
+      "openrouter_slug": "minimax"
     },
     {
-      "id": "perplexity",
-      "name": "Perplexity",
-      "type": "国际",
+      "id": "tencent",
+      "name": "腾讯 混元",
+      "type": "国产",
       "provider_kind": "model_author",
-      "pricing": "按量计费",
-      "live_summary": "OpenRouter 已收录 5 个该厂商独立模型，最新上线 Sonar Pro Search（2025-10-30）",
+      "pricing": "免费额度+按量",
+      "live_summary": "OpenRouter 已收录 6 个独立模型，最新上线 Hy4.1 flash（2026-12-24）",
       "latest_models": [
-        "Sonar Pro Search",
-        "Sonar Reasoning Pro",
-        "Sonar Pro"
+        "Hy4.1 flash",
+        "Hy4 flash",
+        "Hy4"
       ],
-      "url": "https://openrouter.ai/perplexity"
+      "url": "https://hunyuan.tencent.com",
+      "provider_score": 75.1,
+      "max_iq_180d": 32,
+      "launches_90d": 3,
+      "best_model_name": "Hy4",
+      "openrouter_slug": "tencent"
+    },
+    {
+      "id": "zhipu",
+      "name": "智谱 GLM",
+      "type": "国产",
+      "provider_kind": "model_author",
+      "pricing": "免费额度+按量",
+      "live_summary": "OpenRouter 已收录 15 个独立模型，最新上线 GLM 5.4（2026-12-02）",
+      "latest_models": [
+        "GLM 5.4",
+        "GLM 5.3 FlashX Legal",
+        "GLM 5.3 Prime"
+      ],
+      "url": "https://open.bigmodel.cn",
+      "provider_score": 73.3,
+      "max_iq_180d": 37,
+      "max_ca_180d": 40,
+      "launches_90d": 2,
+      "best_model_name": "GLM 5.4",
+      "openrouter_slug": "z-ai"
     },
     {
       "id": "inclusionai",
@@ -2775,27 +2820,170 @@
       "type": "国产",
       "provider_kind": "model_author",
       "pricing": "按量计费",
-      "live_summary": "OpenRouter 已收录 4 个该厂商独立模型，最新上线 LingSante 3.1 Air VL（2026-11-26）",
+      "live_summary": "OpenRouter 已收录 4 个独立模型，最新上线 LingSante 3.1 Air VL（2026-11-26）",
       "latest_models": [
         "LingSante 3.1 Air VL",
         "Ling 3.2 Air",
         "Ling 3.2 Flash"
       ],
-      "url": "https://openrouter.ai/inclusionai"
+      "url": "https://openrouter.ai/inclusionai",
+      "provider_score": 65.8,
+      "max_iq_180d": 30,
+      "launches_90d": 4,
+      "best_model_name": "Ling 3.2 Flash",
+      "openrouter_slug": "inclusionai"
     },
     {
-      "id": "sakana",
-      "name": "Sakana",
+      "id": "stepfun",
+      "name": "StepFun",
+      "type": "国产",
+      "provider_kind": "model_author",
+      "pricing": "按量计费",
+      "live_summary": "OpenRouter 已收录 2 个独立模型，最新上线 Step 5（2026-11-30）",
+      "latest_models": [
+        "Step 5",
+        "Step 3.7 Flash"
+      ],
+      "url": "https://openrouter.ai/stepfun",
+      "provider_score": 64.1,
+      "max_iq_180d": 37,
+      "launches_90d": 1,
+      "best_model_name": "Step 5",
+      "openrouter_slug": "stepfun"
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
       "type": "国际",
       "provider_kind": "model_author",
       "pricing": "按量计费",
-      "live_summary": "OpenRouter 已收录 4 个该厂商独立模型，最新上线 Fugu Ultra v2（2026-09-11）",
+      "live_summary": "OpenRouter 已收录 5 个独立模型，最新上线 Amazon Ergo（2026-12-01）",
       "latest_models": [
-        "Fugu Ultra v2",
-        "Fugu Max",
-        "Sakana Namazu"
+        "Amazon Ergo",
+        "Nova 2 Lite",
+        "Nova Lite 1.0"
       ],
-      "url": "https://openrouter.ai/sakana"
+      "url": "https://openrouter.ai/amazon",
+      "provider_score": 62.8,
+      "max_iq_180d": 35,
+      "launches_90d": 1,
+      "best_model_name": "Amazon Ergo",
+      "openrouter_slug": "amazon"
+    },
+    {
+      "id": "thinkingmachines",
+      "name": "Thinking Machines",
+      "type": "国际",
+      "provider_kind": "model_author",
+      "pricing": "按量计费",
+      "live_summary": "OpenRouter 已收录 3 个独立模型，最新上线 Inkling 2 Mini（2026-11-21）",
+      "latest_models": [
+        "Inkling 2 Mini",
+        "Inkling 2 Small",
+        "Inkling"
+      ],
+      "url": "https://openrouter.ai/thinkingmachines",
+      "provider_score": 58.1,
+      "max_iq_180d": 28,
+      "launches_90d": 2,
+      "best_model_name": "Inkling 2 Small",
+      "openrouter_slug": "thinkingmachines"
+    },
+    {
+      "id": "baidu",
+      "name": "百度 文心",
+      "type": "国产",
+      "provider_kind": "model_author",
+      "pricing": "免费额度+按量",
+      "live_summary": "OpenRouter 已收录 2 个独立模型，最新上线 ERNIE-5.5-Flash-Preview（2026-11-10）",
+      "latest_models": [
+        "ERNIE-5.5-Flash-Preview",
+        "ERNIE-Light-DT-1.0"
+      ],
+      "url": "https://yiyan.baidu.com",
+      "provider_score": 54.7,
+      "max_iq_180d": 29,
+      "max_ca_180d": 34,
+      "launches_90d": 2,
+      "best_model_name": "ERNIE-5.5-Flash-Preview",
+      "openrouter_slug": "baidu"
+    },
+    {
+      "id": "xiaomi",
+      "name": "小米 MiMo",
+      "type": "国产",
+      "provider_kind": "model_author",
+      "pricing": "按量计费",
+      "live_summary": "OpenRouter 已收录 4 个独立模型，最新上线 MiMo-V2.6-Flash-MOPD（2026-11-23）",
+      "latest_models": [
+        "MiMo-V2.6-Flash-MOPD",
+        "MiMo-V2.6-Pro-UltraSpeed",
+        "MiMo-V2.6-Flash"
+      ],
+      "url": "https://platform.xiaomimimo.com?ref=A3JKSD",
+      "provider_score": 54.5,
+      "max_iq_180d": 27,
+      "launches_90d": 1,
+      "best_model_name": "MiMo-V2.6-Pro",
+      "openrouter_slug": "xiaomi"
+    },
+    {
+      "id": "xai",
+      "name": "xAI Grok",
+      "type": "国际",
+      "provider_kind": "model_author",
+      "pricing": "X Premium+",
+      "live_summary": "OpenRouter 已收录 6 个独立模型，最新上线 Grok 4.7（2026-09-21）",
+      "latest_models": [
+        "Grok 4.7",
+        "Grok 4.6",
+        "Grok 4.5"
+      ],
+      "url": "https://x.ai",
+      "provider_score": 53.6,
+      "max_iq_180d": 34,
+      "max_ca_180d": 42,
+      "launches_90d": 0,
+      "best_model_name": "Grok 4.7",
+      "openrouter_slug": "x-ai"
+    },
+    {
+      "id": "upstage",
+      "name": "Upstage",
+      "type": "国际",
+      "provider_kind": "model_author",
+      "pricing": "按量计费",
+      "live_summary": "OpenRouter 已收录 3 个独立模型，最新上线 Solar Mini 4.5（2026-11-24）",
+      "latest_models": [
+        "Solar Mini 4.5",
+        "Solar Pro 4 Contributor",
+        "Solar Pro 4"
+      ],
+      "url": "https://openrouter.ai/upstage",
+      "provider_score": 52.4,
+      "max_iq_180d": 23,
+      "launches_90d": 2,
+      "best_model_name": "Solar Mini 4.5",
+      "openrouter_slug": "upstage"
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA NIM",
+      "type": "国际",
+      "provider_kind": "model_author",
+      "pricing": "免费额度",
+      "live_summary": "OpenRouter 已收录 6 个独立模型，最新上线 Nemotron 3.5 Super VL（2026-10-15）",
+      "latest_models": [
+        "Nemotron 3.5 Super VL",
+        "Switchyard",
+        "Nemotron 3.5 Lightning"
+      ],
+      "url": "https://build.nvidia.com/explore/reasoning",
+      "provider_score": 35.7,
+      "max_iq_180d": 13,
+      "launches_90d": 1,
+      "best_model_name": "Nemotron 3.5 Super VL",
+      "openrouter_slug": "nvidia"
     }
   ],
   "hot_keywords": [

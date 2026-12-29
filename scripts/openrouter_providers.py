@@ -21,6 +21,7 @@ except ModuleNotFoundError:
 DATA_DIR = os.path.join(os.path.dirname(__file__), '..', 'data')
 PROVIDERS_PATH = os.path.join(DATA_DIR, 'providers.json')
 OPENROUTER_SNAPSHOT_PATH = os.path.join(DATA_DIR, 'openrouter_models_snapshot.json')
+MODELS_LIVE_PATH = os.path.join(os.path.dirname(__file__), '..', 'site', 'static', 'models-live.json')
 OPENROUTER_MODELS_URL = 'https://openrouter.ai/api/v1/models'
 
 # 严禁改写或丢失的 4 条核心合作/邀请链接（按 provider id 强保护）
@@ -326,10 +327,37 @@ def _as_float(val: Any) -> float | None:
         return None
 
 
+def load_live_model_prefixes(path: str = MODELS_LIVE_PATH) -> set[str] | None:
+    """读取 site/static/models-live.json 中实际可筛选的厂商前缀集合，保证 /models/?provider= 零空跳转。"""
+    if not path or not os.path.exists(path):
+        return None
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            payload = json.load(f)
+    except (OSError, json.JSONDecodeError):
+        return None
+    models = payload.get('models', payload) if isinstance(payload, dict) else payload
+    if not isinstance(models, list) or not models:
+        return None
+    prefixes: set[str] = set()
+    for m in models:
+        if not isinstance(m, dict):
+            continue
+        p = str(m.get('p') or '').strip().lower()
+        if not p:
+            mid = str(m.get('id') or '')
+            if '/' in mid:
+                p = mid.split('/', 1)[0].strip().lower()
+        if p:
+            prefixes.add(p)
+    return prefixes or None
+
+
 def compute_author_frontier_metrics(
     clean_matched: list[dict[str, Any]],
     *,
     now_ts: int | None = None,
+    live_prefixes: set[str] | None = None,
 ) -> dict[str, Any]:
     """基于近 180 天 OpenRouter 实时基准（IQ / Coding Agent / Engineering）与发新节奏计算客观实力分。"""
     if not clean_matched:
@@ -408,19 +436,29 @@ def compute_author_frontier_metrics(
         score *= 0.55
 
     # 选择与 /models/?provider=<slug>（models-live.json `p` 字段）完全匹配的主力前缀
-    openrouter_slug = ''
+    pref_counts: dict[str, int] = {}
+    for m in clean_matched:
+        mid = str(m.get('id') or '')
+        if '/' in mid:
+            pref = mid.split('/', 1)[0].lower()
+            pref_counts[pref] = pref_counts.get(pref, 0) + 1
+
+    candidate_prefixes: list[str] = []
     best_mid = str(best_model.get('id') or '')
     if '/' in best_mid:
-        openrouter_slug = best_mid.split('/', 1)[0].lower()
-    else:
-        pref_counts: dict[str, int] = {}
-        for m in clean_matched:
-            mid = str(m.get('id') or '')
-            if '/' in mid:
-                pref = mid.split('/', 1)[0].lower()
-                pref_counts[pref] = pref_counts.get(pref, 0) + 1
-        if pref_counts:
-            openrouter_slug = max(pref_counts.items(), key=lambda kv: kv[1])[0]
+        candidate_prefixes.append(best_mid.split('/', 1)[0].lower())
+    for pref, _ in sorted(pref_counts.items(), key=lambda kv: (-kv[1], kv[0])):
+        if pref not in candidate_prefixes:
+            candidate_prefixes.append(pref)
+
+    openrouter_slug = ''
+    if live_prefixes is not None:
+        for pref in candidate_prefixes:
+            if pref in live_prefixes:
+                openrouter_slug = pref
+                break
+    elif candidate_prefixes:
+        openrouter_slug = candidate_prefixes[0]
 
     return {
         'provider_score': round(score, 1),
@@ -439,6 +477,7 @@ def summarize_provider(
     total_openrouter_models: int = 0,
     *,
     now_ts: int | None = None,
+    live_prefixes: set[str] | None = None,
 ) -> dict[str, Any]:
     pid = provider.get('id')
     if pid in PROTECTED_AFFILIATE_URLS:
@@ -499,7 +538,7 @@ def summarize_provider(
 
     latest = clean_matched[:3]
     latest_names = [clean_model_name(m.get('name') or m.get('id')) for m in latest]
-    metrics = compute_author_frontier_metrics(clean_matched, now_ts=now_ts)
+    metrics = compute_author_frontier_metrics(clean_matched, now_ts=now_ts, live_prefixes=live_prefixes)
 
     provider['source'] = 'openrouter'
     provider['models'] = latest_names
@@ -520,7 +559,12 @@ def summarize_provider(
     return provider
 
 
-def infer_provider_candidates(models: list[dict[str, Any]], *, now_ts: int | None = None) -> list[dict[str, Any]]:
+def infer_provider_candidates(
+    models: list[dict[str, Any]],
+    *,
+    now_ts: int | None = None,
+    live_prefixes: set[str] | None = None,
+) -> list[dict[str, Any]]:
     by_prefix: dict[str, list[dict[str, Any]]] = {}
     for model in models:
         model_id = model.get('id', '')
@@ -549,7 +593,7 @@ def infer_provider_candidates(models: list[dict[str, Any]], *, now_ts: int | Non
             'api': True,
         }
         provider['icon_url'] = resolve_icon(provider, 'provider') or f'https://www.google.com/s2/favicons?domain={prefix}.com&sz=64'
-        candidates.append(summarize_provider(provider, clean_matched, now_ts=now_ts))
+        candidates.append(summarize_provider(provider, clean_matched, now_ts=now_ts, live_prefixes=live_prefixes))
     return candidates
 
 
@@ -584,9 +628,17 @@ def merge_provider_records(existing: list[dict[str, Any]], inferred: list[dict[s
     return list(merged.values())
 
 
-def update_providers(*, skip_network: bool = False, now_ts: int | None = None) -> str:
+def update_providers(
+    *,
+    skip_network: bool = False,
+    now_ts: int | None = None,
+    live_prefixes: set[str] | None = None,
+) -> str:
     with open(PROVIDERS_PATH, 'r', encoding='utf-8') as f:
         providers = json.load(f)
+
+    if live_prefixes is None:
+        live_prefixes = load_live_model_prefixes()
 
     models = fetch_openrouter_models(skip_network=skip_network)
     by_prefix: dict[str, list[dict[str, Any]]] = {}
@@ -611,12 +663,18 @@ def update_providers(*, skip_network: bool = False, now_ts: int | None = None) -
         matched = []
         for prefix in prefixes:
             matched.extend(by_prefix.get(prefix, []))
-        summarize_provider(provider, matched, total_openrouter_models=total_clean, now_ts=now_ts)
+        summarize_provider(
+            provider,
+            matched,
+            total_openrouter_models=total_clean,
+            now_ts=now_ts,
+            live_prefixes=live_prefixes,
+        )
         if matched and provider.get('source') == 'openrouter':
             live_count += 1
         updated.append(provider)
 
-    inferred = infer_provider_candidates(models, now_ts=now_ts)
+    inferred = infer_provider_candidates(models, now_ts=now_ts, live_prefixes=live_prefixes)
     updated = merge_provider_records(updated, inferred)
 
     # 强制复核 4 条合作/邀请链接完好无损并保留 affiliate=True，规范国产标签

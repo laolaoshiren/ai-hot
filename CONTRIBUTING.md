@@ -20,7 +20,7 @@
 
 - `site/content/tools/*.md` 由 `scripts/generate_tool_pages.py` 根据 `data/tools.json` 与 `data/tools_redirects.json` 自动生成；
 - `site/content/news/*.md`（含活跃新闻与 `data/news_archive/*.jsonl` 归档新闻）与 `site/data/*.json` 不入库（见 `.gitignore`），部署前动态生成与同步；
-- `data/models_curated.json`、`site/static/llms*.txt`、`site/static/api/summary.json`、`site/static/search-index.json`、`site/static/sitemap*.xml` 与 `README.md` 的动态板块由每 6 小时运行的聚合流水线自动刷新。
+- `data/models_curated.json`、`site/static/llms*.txt`、`site/static/api/summary.json`、`site/static/search-index.json`、`site/static/sitemap*.xml` 与 `README.md` 的动态板块由每日（08:23 UTC+8）运行的聚合流水线自动刷新。
 
 手改生成产物会在下一次数据聚合时被覆盖。
 

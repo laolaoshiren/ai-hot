@@ -17,8 +17,12 @@ free_quota = "完全免费"
 difficulty = 3
 trending = false
 featured = true
+activity_status = "hot"
+is_archived = false
+stars_per_day = 106.54
+days_since_push = 0.2
 use_cases = "复杂图像工作流、批量生成、自定义pipeline"
-score = 99
+score = 98
 tags = ["#image", "#workflow", "#opensource"]
 pros = ["节点式工作流", "高度灵活", "社区活跃", "免费开源"]
 cons = ["学习曲线陡", "需要技术基础", "界面不直观"]
@@ -36,6 +40,7 @@ ComfyUI 是一款面向「绘画」场景的 AI 工具。节点式 AI 绘画工�
 - **所属分类**：绘画
 - **定价方式**：开源免费
 - **免费额度**：完全免费
+- **开源活跃度**：★ 153,624 · 近期增速 +107★/天 · 近期高热
 - **官方网站**：[https://github.com/comfyanonymous/ComfyUI](https://github.com/comfyanonymous/ComfyUI)
 - **关键标签**：#image / #workflow / #opensource
 

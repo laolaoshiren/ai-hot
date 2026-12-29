@@ -17,8 +17,12 @@ free_quota = "随 Claude 订阅套餐包含或按 API 计费"
 difficulty = 2
 trending = false
 featured = true
+activity_status = "hot"
+is_archived = false
+stars_per_day = 238.46
+days_since_push = 0.4
 use_cases = "终端编程、代码重构、PR生成、自动化开发"
-score = 81
+score = 99
 tags = ["#coding", "#cli", "#anthropic"]
 pros = ["深度理解整库代码上下文", "终端内直接编辑、跑测试并提交 PR", "原生支持 MCP 工具与多 Agent 协作"]
 cons = ["重度使用消耗 Token 较快", "面向命令行开发工作流"]
@@ -36,6 +40,7 @@ Claude Code 是一款面向「编程」场景的 AI 工具。Anthropic 官方 CL
 - **所属分类**：编程
 - **定价方式**：Claude Pro/Max 订阅或按 API 用量计费
 - **免费额度**：随 Claude 订阅套餐包含或按 API 计费
+- **开源活跃度**：★ 160,817 · 近期增速 +238★/天 · 近期高热
 - **官方网站**：[https://code.claude.com/docs/en/overview](https://code.claude.com/docs/en/overview)
 - **关键标签**：#coding / #cli / #anthropic
 
