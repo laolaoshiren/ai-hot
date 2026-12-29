@@ -325,7 +325,8 @@
     const cmp = {
       relevance: function (a, b) { return b.score - a.score; },
       hot: function (a, b) {
-        return ((b.stars || b.likes || 0) - (a.stars || a.likes || 0))
+        const scoreOf = (x) => (x.raw && (x.raw.heat_score || x.raw.rank_score || x.raw.provider_score)) || 0;
+        return ((b.stars || b.likes || scoreOf(b)) - (a.stars || a.likes || scoreOf(a)))
           || String(b.published || '').localeCompare(String(a.published || ''))
           || (b.score - a.score);
       },
@@ -672,119 +673,110 @@
     window.AIHotOpenCmd = openPalette;
   }
 
-  /* ---------- Directory Filter & Sort Engine (/tools/, /models/, /agents/, /providers/) ---------- */
+  /* ---------- Directory Filter & Momentum Sort Engine ---------- */
   function initDirectoryFilters() {
     const root = document.querySelector('[data-dir-scope]');
     if (!root) return;
 
     const searchInput = root.querySelector('[data-dir-search]');
     const sortSelect = root.querySelector('[data-dir-sort]');
-    const chipBtns = Array.prototype.slice.call(root.querySelectorAll('[data-dir-filter]'));
-    const tabBtns = Array.prototype.slice.call(root.querySelectorAll('[data-dir-tab]'));
+    const chipBtns = Array.from(root.querySelectorAll('[data-dir-filter]'));
+    const roleBtns = Array.from(root.querySelectorAll('[data-dir-role]'));
+    const tabBtns = Array.from(root.querySelectorAll('[data-dir-tab]'));
     const statusEl = root.querySelector('[data-dir-status]');
-    const emptyEl = root.querySelector('[data-dir-empty]');
-    const resetBtn = root.querySelector('[data-dir-reset]');
-    const sections = Array.prototype.slice.call(document.querySelectorAll('[data-dir-section]'));
-    const jumpPills = Array.prototype.slice.call(document.querySelectorAll('[data-jump-target]'));
+    const sortStatusEl = root.querySelector('[data-dir-sort-status]');
+    const emptyEl = document.querySelector('[data-dir-empty]');
+    const resetBtn = document.querySelector('[data-dir-reset]');
+    const sections = Array.from(document.querySelectorAll('[data-dir-section]'));
+    const jumpPills = Array.from(document.querySelectorAll('[data-jump-target]'));
+    const hasMoveBefore = typeof Element !== 'undefined' && Object.prototype.hasOwnProperty.call(Element.prototype, 'moveBefore');
 
-    let activeFilter = 'all';
-    let activeTab = 'all';
-
-    // Read initial query params (?filter=free, ?tab=platform, ?q=...)
+    let activeFilter = 'all', activeRole = 'all', activeTab = 'all';
     const urlParams = new URLSearchParams(window.location.search);
-    const initFilter = urlParams.get('filter');
-    const initTab = urlParams.get('tab');
-    const initQ = urlParams.get('q');
+    const initFilter = urlParams.get('filter'), initRole = urlParams.get('role'), initTab = urlParams.get('tab');
+    const initSort = urlParams.get('sort'), initQ = urlParams.get('q');
 
-    if (initFilter && chipBtns.some(function (b) { return b.dataset.dirFilter === initFilter; })) {
-      activeFilter = initFilter;
-    }
-    if (initTab && tabBtns.some(function (b) { return b.dataset.dirTab === initTab; })) {
-      activeTab = initTab;
-    }
-    if (initQ && searchInput) {
-      searchInput.value = initQ;
-    }
+    if (initFilter && chipBtns.some((b) => b.dataset.dirFilter === initFilter)) activeFilter = initFilter;
+    if (initRole && roleBtns.some((b) => b.dataset.dirRole === initRole)) activeRole = initRole;
+    if (initTab && tabBtns.some((b) => b.dataset.dirTab === initTab)) activeTab = initTab;
+    if (initSort && sortSelect && Array.from(sortSelect.options).some((o) => o.value === initSort)) sortSelect.value = initSort;
+    if (initQ && searchInput) searchInput.value = initQ;
+
+    const num = (el, k) => Number(el.dataset[k] || 0);
+    const reorderNodes = (grid, ordered) => {
+      for (let i = 0; i < ordered.length; i++) {
+        if (hasMoveBefore) grid.moveBefore(ordered[i], null);
+        else grid.appendChild(ordered[i]);
+      }
+    };
 
     function syncPressedStates() {
-      chipBtns.forEach(function (b) {
-        b.setAttribute('aria-pressed', b.dataset.dirFilter === activeFilter ? 'true' : 'false');
+      chipBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dirFilter === activeFilter)));
+      roleBtns.forEach((b) => {
+        const on = b.dataset.dirRole === activeRole;
+        b.setAttribute('aria-pressed', String(on));
+        b.classList.toggle('is-active', on);
       });
-      tabBtns.forEach(function (b) {
-        const isOn = b.dataset.dirTab === activeTab;
-        b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
-        b.classList.toggle('is-active', isOn);
+      tabBtns.forEach((b) => {
+        const on = b.dataset.dirTab === activeTab;
+        b.setAttribute('aria-pressed', String(on));
+        b.classList.toggle('is-active', on);
       });
     }
 
-    function applyFilterAndSort() {
+    function applyFilterAndSort(announceSort) {
       const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
       const sortMode = sortSelect ? sortSelect.value : 'default';
       let totalVisible = 0;
 
-      sections.forEach(function (sec) {
+      sections.forEach((sec) => {
         const secKind = sec.dataset.sectionKind || '';
         const sectionTabMatch = activeTab === 'all' || secKind === activeTab;
         const grid = sec.querySelector('.entity-grid');
-        const cards = Array.prototype.slice.call(sec.querySelectorAll('[data-dir-item]'));
+        const cards = Array.from(sec.querySelectorAll('[data-dir-item]'));
         let secVisible = 0;
 
-        cards.forEach(function (card) {
+        cards.forEach((card) => {
           let ok = sectionTabMatch;
-
-          if (ok && q) {
-            const hay = (card.dataset.search || '').toLowerCase();
-            if (!hay.includes(q)) ok = false;
-          }
-
+          if (ok && activeRole !== 'all') ok = (card.dataset.role || 'core') === activeRole;
+          if (ok && q && !(card.dataset.search || '').toLowerCase().includes(q)) ok = false;
           if (ok && activeFilter !== 'all') {
-            if (activeFilter === 'free') {
-              ok = card.dataset.free === '1';
-            } else if (activeFilter === 'opensource') {
-              ok = card.dataset.opensource === '1';
-            } else if (activeFilter === 'hot') {
-              ok = card.dataset.hot === '1';
-            } else if (activeFilter === 'domestic') {
-              ok = card.dataset.region === 'domestic';
-            } else if (activeFilter === 'global') {
-              ok = card.dataset.region === 'global';
-            } else if (activeFilter === 'api') {
-              ok = card.dataset.api === '1';
-            } else {
-              // Exact source or type match (e.g. OpenRouter / HuggingFace / agent type)
-              ok = (card.dataset.source || '') === activeFilter || (card.dataset.type || '') === activeFilter;
-            }
+            if (activeFilter === 'free') ok = card.dataset.free === '1';
+            else if (activeFilter === 'opensource') ok = card.dataset.opensource === '1';
+            else if (activeFilter === 'hot') ok = card.dataset.hot === '1' || card.dataset.activity === 'hot';
+            else if (activeFilter === 'domestic') ok = card.dataset.region === 'domestic';
+            else if (activeFilter === 'global') ok = card.dataset.region === 'global';
+            else if (activeFilter === 'api') ok = card.dataset.api === '1';
+            else ok = (card.dataset.source || '') === activeFilter || (card.dataset.type || '') === activeFilter;
           }
-
           card.classList.toggle('hidden', !ok);
           if (ok) secVisible++;
         });
 
-        if (grid && sortMode && sortMode !== 'default') {
-          const sorted = cards.slice().sort(function (a, b) {
-            if (sortMode === 'stars') {
-              return (Number(b.dataset.stars || 0) - Number(a.dataset.stars || 0))
-                || (Number(a.dataset.idx || 0) - Number(b.dataset.idx || 0));
+        if (grid && cards.length > 1) {
+          const sorted = cards.slice().sort((a, b) => {
+            if (sortMode === 'heat' || sortMode === 'score') {
+              return ((num(b, 'heat') || num(b, 'score')) - (num(a, 'heat') || num(a, 'score')))
+                || (num(b, 'spd') - num(a, 'spd')) || (num(a, 'idx') - num(b, 'idx'));
             }
-            if (sortMode === 'score') {
-              return (Number(b.dataset.score || 0) - Number(a.dataset.score || 0))
-                || (Number(b.dataset.stars || 0) - Number(a.dataset.stars || 0));
+            if (sortMode === 'rank') {
+              return (num(b, 'rank') - num(a, 'rank')) || (num(b, 'spd') - num(a, 'spd')) || (num(a, 'idx') - num(b, 'idx'));
+            }
+            if (sortMode === 'spd') {
+              return (num(b, 'spd') - num(a, 'spd'))
+                || ((num(b, 'heat') || num(b, 'rank')) - (num(a, 'heat') || num(a, 'rank')))
+                || (num(b, 'stars') - num(a, 'stars')) || (num(a, 'idx') - num(b, 'idx'));
+            }
+            if (sortMode === 'stars') {
+              return (num(b, 'stars') - num(a, 'stars')) || (num(b, 'spd') - num(a, 'spd')) || (num(a, 'idx') - num(b, 'idx'));
             }
             if (sortMode === 'hot') {
-              return (Number(b.dataset.hot || 0) - Number(a.dataset.hot || 0))
-                || (Number(b.dataset.stars || 0) - Number(a.dataset.stars || 0));
+              return (num(b, 'hot') - num(a, 'hot')) || (num(b, 'spd') - num(a, 'spd')) || (num(b, 'stars') - num(a, 'stars'));
             }
-            if (sortMode === 'name') {
-              return String(a.dataset.name || '').localeCompare(String(b.dataset.name || ''), 'zh-CN');
-            }
-            return Number(a.dataset.idx || 0) - Number(b.dataset.idx || 0);
+            if (sortMode === 'name') return String(a.dataset.name || '').localeCompare(String(b.dataset.name || ''), 'zh-CN');
+            return num(a, 'idx') - num(b, 'idx');
           });
-          sorted.forEach(function (c) { grid.appendChild(c); });
-        } else if (grid && sortMode === 'default') {
-          const origOrder = cards.slice().sort(function (a, b) {
-            return Number(a.dataset.idx || 0) - Number(b.dataset.idx || 0);
-          });
-          origOrder.forEach(function (c) { grid.appendChild(c); });
+          if (sorted.some((c, i) => c !== cards[i])) reorderNodes(grid, sorted);
         }
 
         const badge = sec.querySelector('[data-section-count]');
@@ -793,62 +785,46 @@
         totalVisible += secVisible;
       });
 
-      jumpPills.forEach(function (pill) {
+      jumpPills.forEach((pill) => {
         const targetSec = document.getElementById(pill.dataset.jumpTarget);
-        if (targetSec) {
-          pill.classList.toggle('hidden', targetSec.classList.contains('hidden'));
-        }
+        if (targetSec) pill.classList.toggle('hidden', targetSec.classList.contains('hidden'));
       });
-
-      if (statusEl) {
-        statusEl.textContent = '当前显示 ' + totalVisible + ' 项';
+      if (statusEl) statusEl.textContent = '当前显示 ' + totalVisible + ' 项';
+      if (announceSort && sortStatusEl && sortSelect) {
+        const opt = sortSelect.options[sortSelect.selectedIndex];
+        sortStatusEl.textContent = '已按' + (opt ? opt.textContent.trim() : sortMode) + '排序，共 ' + totalVisible + ' 项';
       }
-      if (emptyEl) {
-        emptyEl.classList.toggle('hidden', totalVisible > 0);
-      }
+      if (emptyEl) emptyEl.classList.toggle('hidden', totalVisible > 0);
     }
 
-    chipBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        activeFilter = btn.dataset.dirFilter || 'all';
-        syncPressedStates();
-        applyFilterAndSort();
-      });
-    });
-
-    tabBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        activeTab = btn.dataset.dirTab || 'all';
-        syncPressedStates();
-        applyFilterAndSort();
-      });
-    });
-
+    chipBtns.forEach((btn) => btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.dirFilter || 'all';
+      syncPressedStates(); applyFilterAndSort(false);
+    }));
+    roleBtns.forEach((btn) => btn.addEventListener('click', () => {
+      activeRole = btn.dataset.dirRole || 'all';
+      syncPressedStates(); applyFilterAndSort(false);
+    }));
+    tabBtns.forEach((btn) => btn.addEventListener('click', () => {
+      activeTab = btn.dataset.dirTab || 'all';
+      syncPressedStates(); applyFilterAndSort(false);
+    }));
     if (searchInput) {
       let timer = null;
-      searchInput.addEventListener('input', function () {
-        window.clearTimeout(timer);
-        timer = window.setTimeout(applyFilterAndSort, 100);
-      });
+      searchInput.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => applyFilterAndSort(false), 100); });
     }
-
-    if (sortSelect) {
-      sortSelect.addEventListener('change', applyFilterAndSort);
-    }
-
+    if (sortSelect) sortSelect.addEventListener('change', () => applyFilterAndSort(true));
     if (resetBtn) {
-      resetBtn.addEventListener('click', function () {
-        activeFilter = 'all';
-        activeTab = 'all';
+      resetBtn.addEventListener('click', () => {
+        activeFilter = 'all'; activeRole = 'all'; activeTab = 'all';
         if (searchInput) searchInput.value = '';
-        if (sortSelect) sortSelect.value = 'default';
-        syncPressedStates();
-        applyFilterAndSort();
+        if (sortSelect) sortSelect.selectedIndex = 0;
+        syncPressedStates(); applyFilterAndSort(false);
       });
     }
 
     syncPressedStates();
-    applyFilterAndSort();
+    applyFilterAndSort(false);
   }
 
   /* ---------- Global Toast, Currency Manager & Model ID Copy ---------- */
