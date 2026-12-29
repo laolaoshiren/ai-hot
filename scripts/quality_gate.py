@@ -60,14 +60,14 @@ REQUIRED_AFFILIATE_URLS = {
     'volcengine': 'volcengine.com/L/A3Cm9GB_3J4/',
 }
 
-# 按主流模型家族做存在性校验（零写死版本号，模型跨代自动兼容）
+# 按主流模型家族做存在性校验（零写死版本号，模型跨代/改后缀自动兼容）
 REQUIRED_MODEL_FAMILIES = (
-    ('openai-gpt', r'\bgpt-\d'),
-    ('z-ai-glm', r'\bglm-\d'),
-    ('minimax', r'\bminimax-m\d'),
-    ('qwen', r'\bqwen\d'),
-    ('deepseek', r'\bdeepseek-v\d'),
-    ('anthropic-claude', r'\bclaude-'),
+    ('openai-gpt', r'\bgpt[-\s]?\d'),
+    ('z-ai-glm', r'\bglm[-\s]?\d'),
+    ('minimax', r'\bminimax[-/\s]'),
+    ('qwen', r'\bqwen[-\s]?\d'),
+    ('deepseek', r'\bdeepseek[-/\s]'),
+    ('anthropic-claude', r'\bclaude[-/\s]'),
     ('google-gemini', r'\bgemini'),
 )
 
@@ -655,7 +655,8 @@ def main() -> int:
         errors.append(f'meta last_update invalid: {last_update_raw}')
     else:
         age_hours = (datetime.now(SH_TZ) - last_update).total_seconds() / 3600
-        if age_hours > 24:
+        # 每日一次（24h）调度预留 12h GitHub Actions 队列抖动缓冲
+        if age_hours > 36:
             errors.append(f'data stale: last_update {last_update_raw}, age {age_hours:.1f}h')
         expected_date = last_update.strftime('%Y-%m-%d')
         check_readme_sync(errors, expected_date)

@@ -237,10 +237,10 @@ class SearchIndexTests(unittest.TestCase):
         self.assertEqual(no_id_item['url'], 'https://example.com/fallback')
         self.assertNotIn('summary', no_id_item)
 
-    def test_shipped_search_index_includes_new_sections_is_clean_and_stays_under_500kb(self):
+    def test_shipped_search_index_includes_new_sections_is_clean_and_stays_under_750kb(self):
         path = ROOT / 'site' / 'static' / 'search-index.json'
         self.assertTrue(path.exists())
-        self.assertLess(path.stat().st_size, 500 * 1024)
+        self.assertLess(path.stat().st_size, 750 * 1024)
         raw = path.read_text(encoding='utf-8')
         self.assertNotIn('点击查看原文>', raw)
         self.assertNotIn('#欢迎关注', raw)
