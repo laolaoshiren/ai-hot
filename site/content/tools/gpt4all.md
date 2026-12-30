@@ -19,8 +19,8 @@ trending = false
 featured = false
 activity_status = "cooling"
 is_archived = false
-stars_per_day = 56.35
-days_since_push = 580.3
+stars_per_day = 56.3
+days_since_push = 581.5
 use_cases = ""
 score = 20
 tags = ["#local", "#desktop", "#opensource"]
@@ -40,6 +40,6 @@ GPT4All 是一款面向「本地模型」场景的 AI 工具。本地运行大�
 - **所属分类**：本地模型
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 77,335 · 近期增速 +56★/天 · 更新放缓
+- **开源活跃度**：★ 77,332 · 近期增速 +56★/天 · 更新放缓
 - **官方网站**：[https://gpt4all.io](https://gpt4all.io)
 - **关键标签**：#local / #desktop / #opensource

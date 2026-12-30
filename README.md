@@ -2,13 +2,13 @@
 
 > **中文 AI 前沿大模型排行榜、美元/人民币 API 价格实时对比台与高信噪比 AI 导航**（每日自动更新）。GitHub 只放核心摘要，**完整版交互选型台与 API 月费计算器请直接去网站看**：https://aihot.bt199.com/models/
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![模型选型台](https://img.shields.io/badge/模型选型台-USD%2FRMB价格对比-blueviolet)](https://aihot.bt199.com/models/) [![更新频率](https://img.shields.io/badge/更新频率-每日自动更新-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-219-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-423-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-86-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-580-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![模型选型台](https://img.shields.io/badge/模型选型台-USD%2FRMB价格对比-blueviolet)](https://aihot.bt199.com/models/) [![更新频率](https://img.shields.io/badge/更新频率-每日自动更新-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-219-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-424-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-86-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-600-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🏆 **大模型实时选型台**：https://aihot.bt199.com/models/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
 🤖 **AI / LLM 索引**：[llms.txt](https://aihot.bt199.com/llms.txt) · [llms-full.txt](https://aihot.bt199.com/llms-full.txt) · [models-live.json](https://aihot.bt199.com/models-live.json) · [JSON API](https://aihot.bt199.com/api/summary.json) · [RSS](https://aihot.bt199.com/index.xml)  
-🕐 **最近更新**：2026-12-29 11:30:50
+🕐 **最近更新**：2026-12-30 14:57:10
 
 **国内直连 API 提供商：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用前沿大模型 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -28,7 +28,7 @@
 | **[Kimi K3.2 Flash](https://openrouter.ai/moonshotai/kimi-k3.2-flash)** | MoonshotAI | Kimi 旗舰 | 1M 上下文 | $0.3/$1.2 (¥2.17/¥8.7) | IQ 44 | 2026-12-25 |
 | **[Claude Sonnet 5.6](https://openrouter.ai/anthropic/claude-sonnet-5.6)** | Anthropic | 开发者高频 | 1M 上下文 | $2/$10 (¥14.5/¥72.5) | IQ 59 / 编码 57 | 2026-12-21 |
 | **[Gemini 4 Carbon](https://openrouter.ai/google/gemini-4-carbon)** | Google | 谷歌编码主力 | 1M 上下文 | $4/$20 (¥29/¥145) | IQ 55 / 编码 55 | 2026-11-10 |
-| **[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)** | Qwen | 开源通用王者 | ❤️ 12151 | $0.02/$0.15 (¥0.14/¥1.09) | IQ 24 | 2026-12-03 |
+| **[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)** | Qwen | 开源通用王者 | ❤️ 12349 | $0.06/$0.36 (¥0.43/¥2.61) | IQ 24 | 2026-12-03 |
 | **[Claude Fable 5.2](https://openrouter.ai/anthropic/claude-fable-5.2)** | Anthropic | 全球 Top 高分线 | 1M 上下文 | $8/$40 (¥58/¥290) | IQ 62 / 编码 58 | 2026-11-09 |
 
 👉 [打开完整大模型选型台（USD/RMB 一键换算、交互式 API 月费计算器、30 天上新雷达与 4 模型对比）→](https://aihot.bt199.com/models/)
@@ -39,55 +39,55 @@
    - 12月28日消息，蚂蚁百灵最新开源的原生多模态MoE模型Ling-3.3-flash已适配平头哥真武系列AI芯片。
    - `雷锋网 · 2026-12-28 · 算力与芯片 / 大模型发布`
 
-2. [BIS新规下，谁拿到了确定性？](https://aihot.bt199.com/news/4f9aab85ee9a/)
+2. [我们挖掘、我们纠缠、我们发布：我们最喜欢的 2026 年独家新闻](https://aihot.bt199.com/news/4e4637d23586/)
+   - 以下是我们最喜欢的一些项目列表，涵盖网络安全和国防、人工智能、电动汽车和自动驾驶汽车、风险投资和气候技术。
+   - `TechCrunch AI · 2026-12-29 · 行业与安全`
+
+3. [有人可能用AI证明了“数学大统一理论”的一部分](https://aihot.bt199.com/news/74afc8eb544b/)
+   - 一位匿名作者在 GitHub 上发布了朗兰兹计划部分内容的人工智能辅助证明。它包含 1800 万行代码和近 100 GB 的数据。
+   - `The Decoder · 2026-12-29 · AI编程`
+
+4. [BIS新规下，谁拿到了确定性？](https://aihot.bt199.com/news/4f9aab85ee9a/)
    - 2026年11月19日，美国商务部工业与安全局（BIS）发布的《限制远程获取先进半导体》临时最终规则正式生效。
    - `雷锋网 · 2026-12-28 · 算力与芯片 / 行业与安全`
 
-3. [新基准显示，模糊的提示词阻碍了你的AI 编程助手](https://aihot.bt199.com/news/cf3c0413fa8b/)
+5. [真闹心！最强 Gemini 被「零元购」了，2026 年 AI 圈迎来荒诞收尾](https://aihot.bt199.com/news/4f1cce249006/)
+   - 圣诞节期间，有黑客给自己准备了一份来自谷歌的「圣诞礼物」——两款 Gemini 模型的代码。 谷歌昨晚发布公告，证实其托管 Gemini 模型的一个独立云端测试环境遭到入侵…
+   - `爱范儿 · 2026-12-30 · 大模型发布 / 行业与安全`
+
+6. [96GB 显存！摩尔线程发布新游戏显卡，但瞄准的还是 AI](https://aihot.bt199.com/news/67e9f0a0ed75/)
+   - 现在没有玩不了的游戏，只有还没出来的游戏。 放完一段《黑神话：悟空》《赛博朋克 2077》等游戏的集锦，摩尔线程创始人张建中给自家新显卡下了这么个结论。
+   - `爱范儿 · 2026-12-29 · 算力与芯片 / 大模型发布`
+
+7. [谷歌 DeepMind 为 Gemini Carbon 和 Neon 添加了密码分析保护措施](https://aihot.bt199.com/news/4b54eebf689c/)
+   - 谷歌 DeepMind 正在 Carbon 和 Neon 上推出 Gemini 密码分析保护措施，以阻止帮助破解广泛使用的密码学。
+   - `MarkTechPost · 2026-12-29 · 大模型发布 / 行业与安全`
+
+8. [2026 年我们发布的 60 项重大公告](https://aihot.bt199.com/news/aa712122c3bd/)
+   - 大型奶油色 2026 位于动画 3D 彩色块的深色网格上，显示 Google 产品、硬件和 AI 发布视觉效果
+   - `Google AI Blog · 2026-12-29 · 多模态生图视频 / 大模型发布`
+
+9. [新基准显示，模糊的提示词阻碍了你的AI 编程助手](https://aihot.bt199.com/news/cf3c0413fa8b/)
    - 新的 Senior SWE-bench 基准测试为 18 个领先的 AI 模型提供了编程任务的简要说明，而不是详细的提示。
    - `The Decoder · 2026-12-28 · AI编程 / Agent与MCP`
 
-4. [为 AI 驱动的系统现代化改造构建信任度：基于证据的分析、明确规范与有界智能体循环](https://aihot.bt199.com/news/bec01563e493/)
+10. [为 AI 驱动的系统现代化改造构建信任度：基于证据的分析、明确规范与有界智能体循环](https://aihot.bt199.com/news/bec01563e493/)
    - 本文作者为 QCon 认证架构师在线项目学员。文章是他们课程结业的收尾之作，反映了他们对于 AI 与现代软件架构交叉领域的集体学习成果。
    - `InfoQ AI · 2026-12-28 · Agent与MCP / 行业与安全`
 
-5. [OpenAI内部怎么用智能体？一次狂删3万行代码，却有一件事死活不敢放手](https://aihot.bt199.com/news/0c84524af0a6/)
-   - 每次 OpenAI 发布新模型，社交媒体上最先刷屏的，往往是各种令人惊艳的 3D 场景、动画和游戏演示。
-   - `InfoQ AI · 2026-12-27 · Agent与MCP / 大模型发布`
-
-6. [当 OpenAI 发布你的路线图时：2027 年人工智能创始人的 5 堂课](https://aihot.bt199.com/news/3352176bbec7/)
-   - 随着 OpenAI 和 Anthropic 向新市场扩张，一位风险投资家和两位科技高管为希望在 2027 年保持竞争力并取得成功的 AI 初创公司创始人分享了五…
-   - `TechCrunch AI · 2026-12-28 · 行业与安全`
-
-7. [腾讯混元发布物理世界智能体 Hypa，让通用 AI 智能体也能操控机器人](https://aihot.bt199.com/news/afe6c96aea1d/)
-   - IT之家 12 月 28 日消息，腾讯混元今日公布了物理世界智能体研究成果 Hypa（Hunyuan Physical Agent）…
-   - `IT之家 · 2026-12-28 · Agent与MCP / 大模型发布`
-
-8. [摩尔线程拟发布 MTT S6000 等多款新品，应用于 AI 大模型训练、推理等](https://aihot.bt199.com/news/fe24f74e2fe0/)
-   - IT之家 12 月 28 日消息，摩尔线程今晚公告称，拟在 2026 摩尔线程 MUSA 开发者大会（12 月 29 日至 30 日在北京中关村国际创新中心举行）发布应用于 AI…
-   - `IT之家 · 2026-12-28 · 算力与芯片 / 大模型发布`
-
-9. [谷歌将从 2027 年 1 月开始禁止AI Agent访问其广告管理平台](https://aihot.bt199.com/news/8b72498aca46/)
-   - 从 2027 年 1 月开始，AI Agent和自主浏览器将需要 Google 的许可才能访问 Ad Manager。谷歌广告已经有类似的限制，但谷歌表示并没有全面禁…
-   - `The Decoder · 2026-12-28 · Agent与MCP / 行业与安全`
-
-10. [认识超智能 1：一个 7290 万参数的推理模型](https://aihot.bt199.com/news/18953d043cc3/)
-   - CyberTofue 发布了 Superintelligence 1，这是一个具有 7290 万个参数的推理模型，在 200 亿个 token 上进行了预训练。
-   - `MarkTechPost · 2026-12-27 · 大模型发布 / 开源权重`
-
 ## 🤖 AI 简报
 
-> ⚡ 本期追踪近 20 条 AI 一线动态（主要来自 IT之家、The Decoder、AWS ML Blog），核心聚焦前沿模型与开源、AI 编程与 Agent，重点关注：「ObjectStack 开源：基于 TypeScript 元数据的可执行业务…」、「英国监管机构提醒消费者：别把你的银行密码交给 AI 智能体」、「2027 年人工智能给工人的礼物可能是更多需要修补的安全漏洞」。
+> ⚡ 本期追踪近 20 条 AI 一线动态（主要来自 InfoQ AI、IT之家、TechCrunch AI），核心聚焦前沿模型与开源、AI 编程与 Agent，重点关注：「GFlow v1.6.0 发布：Go 生态、轻量级、极易扩展、国产数据库开箱…」、「Anthropic 遭全球开发者社区抵制，约 1.8 万个 GitHub 代…」、「AI 时代，我们该如何守住人类的主体性」。
 
-`基于 20 条新闻 · 2026-12-29`
+`基于 20 条新闻 · 2026-12-30`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
 ## ⭐ 今日精选
 
-**[Dify](https://aihot.bt199.com/tools/dify/)**
-- 开源 LLM 应用开发平台，可视化搭建 AI 应用
-- `Agent · 开源 + 云服务`
+**[Gemini 4 Carbon](https://openrouter.ai/google/gemini-4-carbon)**
+- Google 编码与 Agent 基准领先线，长上下文多文件重构表现出色（1M 上下文，API $4 / $20 per 1M）
+- `谷歌编码主力 · $4 / $20 per 1M`
 
 👉 [去网站直接体验更多精选工具 →](https://aihot.bt199.com/tools/)
 
@@ -103,12 +103,12 @@
 
 ## 🛠️ 值得先看的工具
 
-- [OpenClaw](https://aihot.bt199.com/tools/openclaw/)：现象级开源个人 AI 助手与全平台智能体框架，支持跨系统自动化、多端消息通道与丰富技能生态 · `开源免费` `⚡+993★/天`
+- [OpenClaw](https://aihot.bt199.com/tools/openclaw/)：现象级开源个人 AI 助手与全平台智能体框架，支持跨系统自动化、多端消息通道与丰富技能生态 · `开源免费` `⚡+990★/天`
 - [OpenCode](https://aihot.bt199.com/tools/opencode/)：爆火的开源终端 AI 编程智能体，支持多模型路由、TUI 交互与整库自主开发 · `开源免费（自带 API Key 或订阅）` `⚡+391★/天`
 - [Ollama](https://aihot.bt199.com/tools/ollama/)：本地运行大模型的最简单方式 · `开源免费` `⚡+150★/天`
 - [vLLM](https://aihot.bt199.com/tools/vllm/)：高性能 LLM 推理引擎，PagedAttention · `开源免费` `⚡+70★/天`
-- [ComfyUI](https://aihot.bt199.com/tools/comfyui/)：节点式 AI 绘画工作流引擎，最强可控性 · `开源免费` `⚡+107★/天`
 - [DeepSeek](https://aihot.bt199.com/tools/deepseek/)：深度求索出品，国产最强开源大模型对话工具 · `免费 + API 按量`
+- [ComfyUI](https://aihot.bt199.com/tools/comfyui/)：节点式 AI 绘画工作流引擎，最强可控性 · `开源免费` `⚡+107★/天`
 - [可灵 AI](https://aihot.bt199.com/tools/%E5%8F%AF%E7%81%B5/)：快手出品的 AI 视频生成工具，国产最强 · `免费 + 会员`
 - [Fish Speech](https://aihot.bt199.com/tools/fish-speech/)：开源 TTS 语音合成模型，中文效果好 · `开源免费` `⚡+29★/天`
 
@@ -120,10 +120,10 @@
 
 ## 📂 分类入口
 
-- [🧠 AI模型（423）](https://aihot.bt199.com/models/)
+- [🧠 AI模型（424）](https://aihot.bt199.com/models/)
 - [🛠️ AI工具（219）](https://aihot.bt199.com/tools/)
 - [🤖 AI Agent（86）](https://aihot.bt199.com/agents/)
-- [📰 AI新闻（580）](https://aihot.bt199.com/news/)
+- [📰 AI新闻（600）](https://aihot.bt199.com/news/)
 - [🏢 AI提供商（71）](https://aihot.bt199.com/providers/)
 - [⚔️ 工具对比](https://aihot.bt199.com/compare/)
 - [🔍 全站搜索](https://aihot.bt199.com/search/)

@@ -19,8 +19,8 @@ trending = true
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 120.79
-days_since_push = 0.2
+stars_per_day = 120.74
+days_since_push = 0.0
 use_cases = "AI应用搭建、工作流编排、知识库问答、Agent开发"
 score = 99
 tags = ["#agent", "#platform", "#opensource"]
@@ -40,7 +40,7 @@ Dify 是一款面向「Agent」场景的 AI 工具。开源 LLM 应用开发平�
 - **所属分类**：Agent
 - **定价方式**：开源 + 云服务
 - **免费额度**：自部署免费
-- **开源活跃度**：★ 163,882 · 近期增速 +121★/天 · 近期高热
+- **开源活跃度**：★ 163,969 · 近期增速 +121★/天 · 近期高热
 - **官方网站**：[https://dify.ai](https://dify.ai)
 - **关键标签**：#agent / #platform / #opensource
 

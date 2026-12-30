@@ -20,7 +20,7 @@ featured = true
 activity_status = "hot"
 is_archived = false
 stars_per_day = 27.55
-days_since_push = 17.8
+days_since_push = 19.0
 use_cases = ""
 score = 93
 tags = ["#tts", "#speech", "#opensource", "#chinese"]
@@ -40,6 +40,6 @@ CosyVoice 是一款面向「语音」场景的 AI 工具。阿里通义实验室
 - **所属分类**：语音
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 25,040 · 近期增速 +28★/天 · 近期高热
+- **开源活跃度**：★ 25,074 · 近期增速 +28★/天 · 近期高热
 - **官方网站**：[https://github.com/QwenAudio/CosyVoice](https://github.com/QwenAudio/CosyVoice)
 - **关键标签**：#tts / #speech / #opensource / #chinese

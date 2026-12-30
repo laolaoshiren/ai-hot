@@ -19,7 +19,7 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 94.62
+stars_per_day = 94.6
 days_since_push = 0.6
 use_cases = ""
 score = 95
@@ -40,6 +40,6 @@ OpenHands 是一款面向「Agent」场景的 AI 工具。开源全栈软件开�
 - **所属分类**：Agent
 - **定价方式**：开源免费 + 云服务
 - **免费额度**：开源免费
-- **开源活跃度**：★ 96,608 · 近期增速 +95★/天 · 近期高热
+- **开源活跃度**：★ 96,694 · 近期增速 +95★/天 · 近期高热
 - **官方网站**：[https://openhands.dev](https://openhands.dev)
 - **关键标签**：#agent / #coding / #opensource

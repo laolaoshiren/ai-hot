@@ -19,8 +19,8 @@ trending = false
 featured = false
 activity_status = "archived"
 is_archived = true
-stars_per_day = 50.5
-days_since_push = 46.7
+stars_per_day = 50.45
+days_since_push = 47.9
 use_cases = ""
 score = 20
 tags = ["#agent", "#multi-agent", "#microsoft"]
@@ -40,6 +40,6 @@ AutoGen 是一款面向「Agent」场景的 AI 工具。微软出品的多 Agent
 - **所属分类**：Agent
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 62,047 · 近期增速 +50★/天 · 仓库已归档
+- **开源活跃度**：★ 62,040 · 近期增速 +50★/天 · 仓库已归档
 - **官方网站**：[https://github.com/microsoft/autogen](https://github.com/microsoft/autogen)
 - **关键标签**：#agent / #multi-agent / #microsoft

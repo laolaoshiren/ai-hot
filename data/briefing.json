@@ -1,33 +1,34 @@
 {
-  "date": "2026-12-29",
-  "content": "本期追踪近 20 条 AI 一线动态（主要来自 IT之家、The Decoder、AWS ML Blog），核心聚焦前沿模型与开源、AI 编程与 Agent，重点关注：「ObjectStack 开源：基于 TypeScript 元数据的可执行业务…」、「英国监管机构提醒消费者：别把你的银行密码交给 AI 智能体」、「2027 年人工智能给工人的礼物可能是更多需要修补的安全漏洞」。",
+  "date": "2026-12-30",
+  "content": "本期追踪近 20 条 AI 一线动态（主要来自 InfoQ AI、IT之家、TechCrunch AI），核心聚焦前沿模型与开源、AI 编程与 Agent，重点关注：「GFlow v1.6.0 发布：Go 生态、轻量级、极易扩展、国产数据库开箱…」、「Anthropic 遭全球开发者社区抵制，约 1.8 万个 GitHub 代…」、「AI 时代，我们该如何守住人类的主体性」。",
   "news_count": 20,
   "sources": {
+    "InfoQ AI": 5,
+    "IT之家": 3,
     "开源中国": 1,
-    "IT之家": 6,
-    "TechCrunch AI": 2,
-    "The Decoder": 3,
-    "InfoQ AI": 2,
-    "AWS ML Blog": 3,
-    "MarkTechPost": 1,
+    "爱范儿": 1,
+    "TechCrunch AI": 3,
     "The Verge AI": 1,
-    "雷锋网": 1
+    "The Decoder": 2,
+    "PyTorch Blog": 1,
+    "AWS ML Blog": 2,
+    "GitHub Blog AI": 1
   },
   "themes": [
     {
       "name": "前沿模型与开源",
-      "count": 11
+      "count": 9
     },
     {
       "name": "AI 编程与 Agent",
-      "count": 5
-    },
-    {
-      "name": "算力芯片与政策安全",
-      "count": 2
+      "count": 6
     },
     {
       "name": "行业与应用动态",
+      "count": 4
+    },
+    {
+      "name": "算力芯片与政策安全",
       "count": 1
     }
   ],

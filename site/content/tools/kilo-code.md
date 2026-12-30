@@ -19,10 +19,10 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 43.17
-days_since_push = 0.2
+stars_per_day = 43.12
+days_since_push = 0.0
 use_cases = ""
-score = 78
+score = 77
 tags = ["#coding", "#vscode", "#opensource", "#agent"]
 pros = []
 cons = []
@@ -40,6 +40,6 @@ Kilo Code 是一款面向「编程」场景的 AI 工具。开源全能 AI 编�
 - **所属分类**：编程
 - **定价方式**：开源免费 + 按量积分
 - **免费额度**：开源免费
-- **开源活跃度**：★ 28,430 · 近期增速 +43★/天 · 近期高热
+- **开源活跃度**：★ 28,444 · 近期增速 +43★/天 · 近期高热
 - **官方网站**：[https://kilo.ai](https://kilo.ai)
 - **关键标签**：#coding / #vscode / #opensource / #agent

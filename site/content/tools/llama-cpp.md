@@ -19,8 +19,8 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 101.55
-days_since_push = 0.2
+stars_per_day = 101.57
+days_since_push = 0.0
 use_cases = ""
 score = 96
 tags = ["#local", "#opensource", "#gguf", "#inference"]
@@ -40,6 +40,6 @@ llama.cpp 是一款面向「本地模型」场景的 AI 工具。C/C++ 编写的
 - **所属分类**：本地模型
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 141,095 · 近期增速 +102★/天 · 近期高热
+- **开源活跃度**：★ 141,240 · 近期增速 +102★/天 · 近期高热
 - **官方网站**：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)
 - **关键标签**：#local / #opensource / #gguf / #inference

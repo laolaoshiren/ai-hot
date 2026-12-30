@@ -19,8 +19,8 @@ trending = true
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 390.69
-days_since_push = 0.2
+stars_per_day = 390.75
+days_since_push = 0.0
 use_cases = ""
 score = 99
 tags = ["#coding", "#cli", "#opensource", "#agent"]
@@ -40,6 +40,6 @@ OpenCode 是一款面向「编程」场景的 AI 工具。爆火的开源终端 
 - **所属分类**：编程
 - **定价方式**：开源免费（自带 API Key 或订阅）
 - **免费额度**：开源免费
-- **开源活跃度**：★ 237,266 · 近期增速 +391★/天 · 近期高热
+- **开源活跃度**：★ 237,730 · 近期增速 +391★/天 · 近期高热
 - **官方网站**：[https://opencode.ai](https://opencode.ai)
 - **关键标签**：#coding / #cli / #opensource / #agent

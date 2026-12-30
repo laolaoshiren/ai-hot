@@ -19,10 +19,10 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 137.69
-days_since_push = 0.2
+stars_per_day = 137.66
+days_since_push = 0.1
 use_cases = ""
-score = 97
+score = 96
 tags = ["#local", "#opensource", "#webui", "#rag"]
 pros = []
 cons = []
@@ -40,6 +40,6 @@ Open WebUI 是一款面向「本地模型」场景的 AI 工具。最受欢迎�
 - **所属分类**：本地模型
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 162,368 · 近期增速 +138★/天 · 近期高热
+- **开源活跃度**：★ 162,493 · 近期增速 +138★/天 · 近期高热
 - **官方网站**：[https://openwebui.com](https://openwebui.com)
 - **关键标签**：#local / #opensource / #webui / #rag

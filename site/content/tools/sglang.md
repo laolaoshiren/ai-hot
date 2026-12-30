@@ -20,7 +20,7 @@ featured = false
 activity_status = "hot"
 is_archived = false
 stars_per_day = 37.09
-days_since_push = 0.2
+days_since_push = 0.0
 use_cases = "高性能推理、API服务、模型部署"
 score = 99
 tags = ["#inference", "#performance", "#serving"]
@@ -40,7 +40,7 @@ SGLang 是一款面向「推理引擎」场景的 AI 工具。高性能LLM推理
 - **所属分类**：推理引擎
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 40,275 · 近期增速 +37★/天 · 近期高热
+- **开源活跃度**：★ 40,317 · 近期增速 +37★/天 · 近期高热
 - **官方网站**：[https://github.com/sgl-project/sglang](https://github.com/sgl-project/sglang)
 - **关键标签**：#inference / #performance / #serving
 

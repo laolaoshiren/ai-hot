@@ -19,8 +19,8 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 37.92
-days_since_push = 0.4
+stars_per_day = 37.94
+days_since_push = 0.1
 use_cases = ""
 score = 79
 tags = ["#agent", "#workflow", "#opensource", "#python"]
@@ -40,6 +40,6 @@ LangGraph 是一款面向「Agent」场景的 AI 工具。LangChain 推出的有
 - **所属分类**：Agent
 - **定价方式**：开源免费 + 托管平台
 - **免费额度**：开源免费
-- **开源活跃度**：★ 46,922 · 近期增速 +38★/天 · 近期高热
+- **开源活跃度**：★ 46,994 · 近期增速 +38★/天 · 近期高热
 - **官方网站**：[https://docs.langchain.com/oss/python/langgraph/](https://docs.langchain.com/oss/python/langgraph/)
 - **关键标签**：#agent / #workflow / #opensource / #python

@@ -19,10 +19,10 @@ trending = true
 featured = false
 activity_status = "hot"
 is_archived = false
-stars_per_day = 47.11
-days_since_push = 0.5
+stars_per_day = 46.92
+days_since_push = 0.2
 use_cases = ""
-score = 69
+score = 68
 tags = ["编码", "成本", "监控"]
 pros = []
 cons = []
@@ -40,6 +40,6 @@ CodeBurn 是一款面向「编程」场景的 AI 工具。AI 编码成本可视�
 - **所属分类**：编程
 - **定价方式**：免费
 - **免费额度**：完全免费开源
-- **开源活跃度**：★ 12,211 · 近期增速 +47★/天 · 近期高热
+- **开源活跃度**：★ 12,219 · 近期增速 +47★/天 · 近期高热
 - **官方网站**：[https://github.com/getagentseal/codeburn](https://github.com/getagentseal/codeburn)
 - **关键标签**：编码 / 成本 / 监控

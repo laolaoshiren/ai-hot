@@ -1,54 +1,51 @@
 {
-  "updated_at": "2026-12-29T11:30:36.636835+08:00",
-  "date": "2026-12-29",
+  "updated_at": "2026-12-30T14:55:54.379458+08:00",
+  "date": "2026-12-30",
   "spotlight": {
-    "id": "dify",
-    "name": "Dify",
-    "url": "https://dify.ai",
-    "internal_url": "/tools/dify/",
-    "type": "tool",
-    "description": "开源 LLM 应用开发平台，可视化搭建 AI 应用",
-    "pricing": "开源 + 云服务",
-    "category": "Agent",
-    "icon_url": "https://www.google.com/s2/favicons?domain=dify.ai&sz=64",
-    "score": 99,
-    "heat_score": 99
+    "name": "Gemini 4 Carbon",
+    "url": "https://openrouter.ai/google/gemini-4-carbon",
+    "type": "model",
+    "description": "Google 编码与 Agent 基准领先线，长上下文多文件重构表现出色（1M 上下文，API $4 / $20 per 1M）",
+    "pricing": "$4 / $20 per 1M",
+    "category": "谷歌编码主力",
+    "provider": "Google",
+    "icon_url": "https://www.google.com/s2/favicons?domain=google.com&sz=64"
   },
   "alternates": [
     {
-      "name": "Qwen4-35B-A3B",
-      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-      "type": "model",
-      "description": "Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,151 赞，2026-12 开源）",
-      "pricing": "开源免费",
-      "category": "开源通用王者",
-      "provider": "Qwen",
-      "icon_url": "https://huggingface.co/Qwen.png"
-    },
-    {
-      "id": "open-deep-research",
-      "name": "SmolAgents",
-      "url": "https://github.com/huggingface/smolagents",
-      "type": "agent",
-      "description": "Hugging Face 轻量级 AI Agent 框架，主打代码优先、工具调用和快速搭建研究/自动化智能体。",
-      "pricing": "开源免费",
-      "category": "研究 Agent",
-      "icon_url": "https://github.com/huggingface.png?size=128",
-      "stars": 31025,
-      "rank_score": 454
-    },
-    {
-      "id": "可灵",
-      "name": "可灵 AI",
-      "url": "https://klingai.com",
-      "internal_url": "/tools/可灵/",
+      "id": "devin",
+      "name": "Devin",
+      "url": "https://devin.ai",
+      "internal_url": "/tools/devin/",
       "type": "tool",
-      "description": "快手出品的 AI 视频生成工具，国产最强",
-      "pricing": "免费 + 会员",
-      "category": "视频",
-      "icon_url": "https://www.google.com/s2/favicons?domain=klingai.com&sz=64",
-      "score": 96,
-      "heat_score": 96
+      "description": "Cognition 出品的自主 AI 软件工程师，内置沙箱终端与浏览器，可端到端承接需求并提 PR",
+      "pricing": "按量/团队订阅 $20+/月",
+      "category": "编程",
+      "icon_url": "https://www.google.com/s2/favicons?domain=devin.ai&sz=64",
+      "score": 84,
+      "heat_score": 84
+    },
+    {
+      "id": "manus",
+      "name": "Manus",
+      "url": "https://manus.im",
+      "type": "agent",
+      "description": "通用AI Agent，能自主完成复杂任务链",
+      "pricing": "免费试用",
+      "category": "通用 Agent",
+      "icon_url": "https://www.google.com/s2/favicons?domain=manus.im&sz=64",
+      "stars": 0,
+      "rank_score": 644
+    },
+    {
+      "name": "Qwen3.8 Omni Flash",
+      "url": "https://openrouter.ai/qwen/qwen3.8-omni-flash",
+      "type": "model",
+      "description": "通义千问原生全模态理解线，原生覆盖文本、图像、音频与视频多源输入（1M 上下文，API $0.15 / $0.47 per 1M）",
+      "pricing": "$0.15 / $0.47 per 1M",
+      "category": "通义全模态主力",
+      "provider": "Qwen",
+      "icon_url": "https://www.google.com/s2/favicons?domain=qwenlm.github.io&sz=64"
     }
   ]
 }

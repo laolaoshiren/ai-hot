@@ -19,10 +19,10 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 86.48
-days_since_push = 0.5
+stars_per_day = 86.94
+days_since_push = 0.0
 use_cases = ""
-score = 97
+score = 99
 tags = ["#agent", "#rag", "#opensource", "#chinese"]
 pros = []
 cons = []
@@ -40,6 +40,6 @@ RAGFlow 是一款面向「Agent」场景的 AI 工具。国产开源深度文档
 - **所属分类**：Agent
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 96,245 · 近期增速 +86★/天 · 近期高热
+- **开源活跃度**：★ 96,850 · 近期增速 +87★/天 · 近期高热
 - **官方网站**：[https://ragflow.io](https://ragflow.io)
 - **关键标签**：#agent / #rag / #opensource / #chinese

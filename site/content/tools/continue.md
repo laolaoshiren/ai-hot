@@ -19,10 +19,10 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 27.95
-days_since_push = 1.1
+stars_per_day = 27.93
+days_since_push = 2.2
 use_cases = "VS Code/JetBrains AI助手、自定义模型、私有部署"
-score = 78
+score = 76
 tags = ["#coding", "#opensource", "#custom-llm"]
 pros = []
 cons = []
@@ -40,7 +40,7 @@ Continue 是一款面向「编程」场景的 AI 工具。开源 AI 编程助手
 - **所属分类**：编程
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 36,748 · 近期增速 +28★/天 · 近期高热
+- **开源活跃度**：★ 36,756 · 近期增速 +28★/天 · 近期高热
 - **官方网站**：[https://continue.dev](https://continue.dev)
 - **关键标签**：#coding / #opensource / #custom-llm
 

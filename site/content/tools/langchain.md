@@ -19,10 +19,10 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 98.63
-days_since_push = 0.2
+stars_per_day = 98.58
+days_since_push = 0.3
 use_cases = ""
-score = 96
+score = 95
 tags = ["#agent", "#framework", "#opensource", "#python"]
 pros = []
 cons = []
@@ -40,6 +40,6 @@ LangChain 是一款面向「Agent」场景的 AI 工具。最流行的 LLM 应�
 - **所属分类**：Agent
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 151,301 · 近期增速 +99★/天 · 近期高热
+- **开源活跃度**：★ 151,343 · 近期增速 +99★/天 · 近期高热
 - **官方网站**：[https://langchain.com](https://langchain.com)
 - **关键标签**：#agent / #framework / #opensource / #python

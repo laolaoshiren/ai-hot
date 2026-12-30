@@ -19,10 +19,10 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 78.58
-days_since_push = 0.2
+stars_per_day = 78.61
+days_since_push = 0.0
 use_cases = ""
-score = 96
+score = 95
 tags = ["#agent", "#workflow", "#opensource", "#automation"]
 pros = []
 cons = []
@@ -40,6 +40,6 @@ n8n 是一款面向「Agent」场景的 AI 工具。最受欢迎的开源可视�
 - **所属分类**：Agent
 - **定价方式**：自部署免费 + 云服务
 - **免费额度**：自部署免费
-- **开源活跃度**：★ 215,855 · 近期增速 +79★/天 · 近期高热
+- **开源活跃度**：★ 216,009 · 近期增速 +79★/天 · 近期高热
 - **官方网站**：[https://n8n.io](https://n8n.io)
 - **关键标签**：#agent / #workflow / #opensource / #automation
