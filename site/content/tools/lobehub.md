@@ -19,7 +19,7 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 65.97
+stars_per_day = 65.93
 days_since_push = 0.0
 use_cases = ""
 score = 95
@@ -40,6 +40,6 @@ LobeHub 是一款面向「本地模型」场景的 AI 工具。高颜值开源�
 - **所属分类**：本地模型
 - **定价方式**：开源免费 + 云服务
 - **免费额度**：自部署免费
-- **开源活跃度**：★ 87,015 · 近期增速 +66★/天 · 近期高热
+- **开源活跃度**：★ 87,029 · 近期增速 +66★/天 · 近期高热
 - **官方网站**：[https://lobehub.com](https://lobehub.com)
 - **关键标签**：#local / #opensource / #chinese / #mcp

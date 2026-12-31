@@ -12,12 +12,12 @@
     "rss": "https://aihot.bt199.com/index.xml",
     "sitemap": "https://aihot.bt199.com/sitemap.xml"
   },
-  "generated_at": "2026-12-30 14:57:10",
-  "last_update": "2026-12-30 14:57:10",
+  "generated_at": "2026-12-31 14:59:18",
+  "last_update": "2026-12-31 14:59:18",
   "usd_cny": 7.25,
   "stats": {
     "tools": 219,
-    "models": 424,
+    "models": 425,
     "models_curated": 39,
     "models_live": 337,
     "new_30d_models": 25,
@@ -643,18 +643,18 @@
     }
   ],
   "briefing": {
-    "date": "2026-12-30",
-    "content": "本期追踪近 20 条 AI 一线动态（主要来自 InfoQ AI、IT之家、TechCrunch AI），核心聚焦前沿模型与开源、AI 编程与 Agent，重点关注：「GFlow v1.6.0 发布：Go 生态、轻量级、极易扩展、国产数据库开箱…」、「Anthropic 遭全球开发者社区抵制，约 1.8 万个 GitHub 代…」、「AI 时代，我们该如何守住人类的主体性」。",
+    "date": "2026-12-31",
+    "content": "本期追踪近 20 条 AI 一线动态（主要来自 InfoQ AI、开源中国、IT之家），核心聚焦前沿模型与开源、AI 编程与 Agent，重点关注：「AI Agent 上下文越聊越长？我给 Agent 腾出了 4 万 Toke…」、「黑客已经用上Agent，企业还跑着20年前的代码？腾讯云专家谈AI时代的攻防…」、「Amazon SageMaker Optimized Generative…」。",
     "news_count": 20
   },
   "spotlight": {
-    "id": "",
-    "name": "Gemini 4 Carbon",
-    "type": "model",
-    "category": "谷歌编码主力",
-    "pricing": "$4 / $20 per 1M",
-    "description": "Google 编码与 Agent 基准领先线，长上下文多文件重构表现出色（1M 上下文，API $4 / $20 per 1M）",
-    "url": "https://openrouter.ai/google/gemini-4-carbon"
+    "id": "manus",
+    "name": "Manus",
+    "type": "agent",
+    "category": "通用 Agent",
+    "pricing": "免费试用",
+    "description": "通用AI Agent，能自主完成复杂任务链",
+    "url": "https://manus.im"
   },
   "rising": [
     {
@@ -677,17 +677,17 @@
       "id": "openclaw",
       "name": "OpenClaw",
       "type": "agent",
-      "stars": 397070,
+      "stars": 397163,
       "reason": "你的个人AI助手，跨平台、全功能。Any OS, Any Platform",
       "url": "https://github.com/openclaw/openclaw"
     },
     {
-      "id": "hf-mistralai--NemoChonk-Nano-95B-A7B-Preview",
-      "name": "NemoChonk-Nano-95B-A7B-Preview",
+      "id": "subq-savant-1-5",
+      "name": "SubQ Savant 1.5",
       "type": "model",
       "stars": null,
-      "reason": "近期社区点赞与下载快速增长的新模型线",
-      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+      "reason": "Subquadratic 新发布主力模型",
+      "url": "https://openrouter.ai/subquadratic/subq-savant-1.5"
     },
     {
       "id": "github-1493090724",
@@ -700,6 +700,78 @@
   ],
   "hot_news": [
     {
+      "id": "6a4aed5728ae",
+      "title": "花旗 2027 网安七大预测：企业被迫交“AI 税”，小众软件迎商业化爆发",
+      "url": "https://aihot.bt199.com/news/6a4aed5728ae/",
+      "original_url": "https://www.ithome.com/1/050/241.htm",
+      "source": "IT之家",
+      "date": "2026-12-31",
+      "summary": "IT之家 12 月 31 日消息，花旗分析师 Fatima Boolani 团队昨日（12 月 30 日）发布研报，对 2027 年网络安全行业提出 7 项预测，涵盖漏洞修复、AI 智能体治理、后量子迁移、系统韧性…"
+    },
+    {
+      "id": "00bd9b54f2d2",
+      "title": "边看、边听、边说，还能边干活，实时交互 AI 又有了新玩法｜实测面壁智能 MiniCPM-o 5.5",
+      "url": "https://aihot.bt199.com/news/00bd9b54f2d2/",
+      "original_url": "https://www.ifanr.com/1705424?utm_source=rss&utm_medium=rss&utm_campaign",
+      "source": "爱范儿",
+      "date": "2026-12-30",
+      "summary": "如果把 OpenAI 最新发布的 Skydive 和 GPT-Live-1.2 合在一起，再装进一部手机里，会是什么体验？ 我们可以像给朋友打视频电话一样，随时和 AI 分享眼前看到的东西。"
+    },
+    {
+      "id": "e4a685329a69",
+      "title": "阿里巴巴称Qwen-Image-3.5可以通过数百次编辑保留图像细节",
+      "url": "https://aihot.bt199.com/news/e4a685329a69/",
+      "original_url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+      "source": "The Decoder",
+      "date": "2026-12-30",
+      "summary": "阿里巴巴ATH发布了Qwen-Image-3.5，一种用于生成和编辑图像的新AI模型。该公司表示，它可以通过数百次编辑保留细节，组合最多 10 个参考图像，并立即生成具有透明背景的文件。"
+    },
+    {
+      "id": "768ae9b3b5ec",
+      "title": "阿里巴巴 Qwen 发布 Qwen-Image-3.5，支持 100+ 圆形图像编辑",
+      "url": "https://aihot.bt199.com/news/768ae9b3b5ec/",
+      "original_url": "https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/",
+      "source": "MarkTechPost",
+      "date": "2026-12-30",
+      "summary": "阿里巴巴Qwen团队发布了托管图像生成和编辑模型Qwen-Image-3.5。它在 Arena 的单图像编辑板上得分为 1,481，接受 10 个参考图像，每 1K 输出收费 0.012 美元。没有可用的重量。"
+    },
+    {
+      "id": "10f5e4ab99e0",
+      "title": "15 款最佳特工安全带比较：相同型号，不同账单",
+      "url": "https://aihot.bt199.com/news/10f5e4ab99e0/",
+      "original_url": "https://www.marktechpost.com/2026/12/30/best-agent-harnesses-compared/",
+      "source": "MarkTechPost",
+      "date": "2026-12-30",
+      "summary": "我们根据每个解决任务的成本、权限、模型选择、许可证和提示大小对 15 个代理工具进行了排名。相同型号的情况下，一根安全带的价格可能是另一根的 4 倍。 Codex CLI 名列第一。"
+    },
+    {
+      "id": "7ec73079d257",
+      "title": "早报｜华为今年营收预计破万亿/微信聊天记录云备份曝光 /超1.8万个GitHub仓库采用「拒绝Claude」许可",
+      "url": "https://aihot.bt199.com/news/7ec73079d257/",
+      "original_url": "https://www.ifanr.com/1705509?utm_source=rss&utm_medium=rss&utm_campaign",
+      "source": "爱范儿",
+      "date": "2026-12-31",
+      "summary": "· 曝 Anthropic 拦下多次入侵尝试，未发现模型权重被盗 · Counterpoint 预计 2035 年全球物理 AI 设备出货量将突破 3500 万台 · 高盛预计，AI 相关安全支出年增速或达 45% 至 50%"
+    },
+    {
+      "id": "2d4ca2a92ba3",
+      "title": "亚马逊云科技 re:Invent 2026：以五层技术栈，推动 Agent 从演示走向生产",
+      "url": "https://aihot.bt199.com/news/2d4ca2a92ba3/",
+      "original_url": "https://www.oschina.net/news/504672",
+      "source": "开源中国",
+      "date": "2026-12-31",
+      "summary": "在 12 月初于拉斯维加斯举办的第十五届 re:Invent 上，亚马逊云科技围绕 \"如何把 Agent 从演示带向生产\" 这一核心命题，发布了一系列新品与升级，覆盖面向Agent的5层技术栈：芯片算力、数据、推理…"
+    },
+    {
+      "id": "6e90decc566a",
+      "title": "国芯训国模！摩尔线程发布旗舰 GPU S6000：DeepSeek 跑出 480 Token/s，万亿科学模型已开训",
+      "url": "https://aihot.bt199.com/news/6e90decc566a/",
+      "original_url": "https://www.infoq.cn/article/RaY62YGCUvPPq8Pa9aUC?utm_source=rss&utm_medium=article",
+      "source": "InfoQ AI",
+      "date": "2026-12-30",
+      "summary": "国芯训国模！摩尔线程发布旗舰 GPU S6000：DeepSeek 跑出 480 Token/s，万亿科学模型已开训"
+    },
+    {
       "id": "7681e6527250",
       "title": "蚂蚁联合平头哥完成多款模型的推理优化，单卡吞吐显著提升",
       "url": "https://aihot.bt199.com/news/7681e6527250/",
@@ -709,89 +781,17 @@
       "summary": "12月28日消息，蚂蚁百灵最新开源的原生多模态MoE模型Ling-3.3-flash已适配平头哥真武系列AI芯片。目前，蚂蚁集团联合平头哥已完成Qwen、Ling、DeepSeek、Kimi等多款模型在真武AI芯片上的适配与推理优化，多项关"
     },
     {
-      "id": "4e4637d23586",
-      "title": "我们挖掘、我们纠缠、我们发布：我们最喜欢的 2026 年独家新闻",
-      "url": "https://aihot.bt199.com/news/4e4637d23586/",
-      "original_url": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
-      "source": "TechCrunch AI",
-      "date": "2026-12-29",
-      "summary": "以下是我们最喜欢的一些项目列表，涵盖网络安全和国防、人工智能、电动汽车和自动驾驶汽车、风险投资和气候技术。"
-    },
-    {
-      "id": "74afc8eb544b",
-      "title": "有人可能用AI证明了“数学大统一理论”的一部分",
-      "url": "https://aihot.bt199.com/news/74afc8eb544b/",
-      "original_url": "https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/",
-      "source": "The Decoder",
-      "date": "2026-12-29",
-      "summary": "一位匿名作者在 GitHub 上发布了朗兰兹计划部分内容的人工智能辅助证明。它包含 1800 万行代码和近 100 GB 的数据。一些人怀疑Anthropic数学家 Levent Alpöge 是幕后黑手。"
-    },
-    {
-      "id": "4f9aab85ee9a",
-      "title": "BIS新规下，谁拿到了确定性？",
-      "url": "https://aihot.bt199.com/news/4f9aab85ee9a/",
-      "original_url": "https://www.leiphone.com/category/chipdesign/yYAtUchKGfabiRwf.html",
-      "source": "雷锋网",
-      "date": "2026-12-28",
-      "summary": "2026年11月19日，美国商务部工业与安全局（BIS）发布的《限制远程获取先进半导体》临时最终规则正式生效。相比备受关注的海外算力获取限制，新规中另一项变化，对中国AI芯片设计公司的影响可能更加直接：对于中国等特定地区的芯片设计企业，海外"
-    },
-    {
-      "id": "4f1cce249006",
-      "title": "真闹心！最强 Gemini 被「零元购」了，2026 年 AI 圈迎来荒诞收尾",
-      "url": "https://aihot.bt199.com/news/4f1cce249006/",
-      "original_url": "https://www.ifanr.com/1705335?utm_source=rss&utm_medium=rss&utm_campaign",
-      "source": "爱范儿",
-      "date": "2026-12-30",
-      "summary": "圣诞节期间，有黑客给自己准备了一份来自谷歌的「圣诞礼物」——两款 Gemini 模型的代码。 谷歌昨晚发布公告，证实其托管 Gemini 模型的一个独立云端测试环境遭到入侵…"
-    },
-    {
-      "id": "67e9f0a0ed75",
-      "title": "96GB 显存！摩尔线程发布新游戏显卡，但瞄准的还是 AI",
-      "url": "https://aihot.bt199.com/news/67e9f0a0ed75/",
-      "original_url": "https://www.ifanr.com/1705261?utm_source=rss&utm_medium=rss&utm_campaign",
-      "source": "爱范儿",
-      "date": "2026-12-29",
-      "summary": "现在没有玩不了的游戏，只有还没出来的游戏。 放完一段《黑神话：悟空》《赛博朋克 2077》等游戏的集锦，摩尔线程创始人张建中给自家新显卡下了这么个结论。 这句轻描淡写的话，贯穿了今天两个多小时的发布会。"
-    },
-    {
-      "id": "4b54eebf689c",
-      "title": "谷歌 DeepMind 为 Gemini Carbon 和 Neon 添加了密码分析保护措施",
-      "url": "https://aihot.bt199.com/news/4b54eebf689c/",
-      "original_url": "https://www.marktechpost.com/2026/12/28/google-deepmind-gemini-cryptanalysis-safeguards/",
-      "source": "MarkTechPost",
-      "date": "2026-12-29",
-      "summary": "谷歌 DeepMind 正在 Carbon 和 Neon 上推出 Gemini 密码分析保护措施，以阻止帮助破解广泛使用的密码学。允许后量子迁移、安全审查和教科书学习停留，但没有公布拒绝率。"
-    },
-    {
-      "id": "aa712122c3bd",
-      "title": "2026 年我们发布的 60 项重大公告",
-      "url": "https://aihot.bt199.com/news/aa712122c3bd/",
-      "original_url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
-      "source": "Google AI Blog",
-      "date": "2026-12-29",
-      "summary": "大型奶油色 2026 位于动画 3D 彩色块的深色网格上，显示 Google 产品、硬件和 AI 发布视觉效果"
-    },
-    {
-      "id": "cf3c0413fa8b",
-      "title": "新基准显示，模糊的提示词阻碍了你的AI 编程助手",
-      "url": "https://aihot.bt199.com/news/cf3c0413fa8b/",
-      "original_url": "https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows/",
-      "source": "The Decoder",
-      "date": "2026-12-28",
-      "summary": "新的 Senior SWE-bench 基准测试为 18 个领先的 AI 模型提供了编程任务的简要说明，而不是详细的提示。即使是表现最好的Claude Fable 5，在正确性和代码质量都重要的情况下，得分也仅为 34.6%。"
-    },
-    {
-      "id": "bec01563e493",
-      "title": "为 AI 驱动的系统现代化改造构建信任度：基于证据的分析、明确规范与有界智能体循环",
-      "url": "https://aihot.bt199.com/news/bec01563e493/",
-      "original_url": "https://www.infoq.cn/article/0Kmu6KXktcZZIVoP1p9E?utm_source=rss&utm_medium=article",
+      "id": "1a7ca9f31f34",
+      "title": "黑客已经用上Agent，企业还跑着20年前的代码？腾讯云专家谈AI时代的攻防失衡",
+      "url": "https://aihot.bt199.com/news/1a7ca9f31f34/",
+      "original_url": "https://www.infoq.cn/article/Mp45OWoI4KeVqE0EyLcg?utm_source=rss&utm_medium=article",
       "source": "InfoQ AI",
-      "date": "2026-12-28",
-      "summary": "本文作者为 QCon 认证架构师在线项目学员。文章是他们课程结业的收尾之作，反映了他们对于 AI 与现代软件架构交叉领域的集体学习成果。 软件现代化始终受成本、风险和不确定性的制约。"
+      "date": "2026-12-31",
+      "summary": "黑客已经用上Agent，企业还跑着20年前的代码？腾讯云专家谈AI时代的攻防失衡"
     }
   ],
   "models_curated": {
-    "updated_at": "2026-12-30T06:55:36.988983",
+    "updated_at": "2026-12-31T06:57:43.919195",
     "total": 39,
     "categories": [
       {
@@ -1294,10 +1294,10 @@
         "model_id": "google/gemma-4-31b-it",
         "pricing_display": "开源免费",
         "context_length": 262144,
-        "in_usd": 0.079,
-        "out_usd": 0.132,
-        "in_cny": 0.57,
-        "out_cny": 0.96,
+        "in_usd": 0.076,
+        "out_usd": 0.127,
+        "in_cny": 0.55,
+        "out_cny": 0.92,
         "is_open_weight": true,
         "has_free": true
       },
@@ -1353,9 +1353,9 @@
         "category": "image",
         "source": "HuggingFace",
         "badge": "开源生图编辑标杆",
-        "meta": "❤️ 6288",
+        "meta": "❤️ 6402",
         "freshness": "2026-10-14",
-        "why": "Black Forest Labs 开源图像生成与编辑主力，工作流生态最成熟（HF 6,288 赞，2026-10 开源）",
+        "why": "Black Forest Labs 开源图像生成与编辑主力，工作流生态最成熟（HF 6,402 赞，2026-10 开源）",
         "tags": [
           "图像编辑",
           "开源"
@@ -1372,9 +1372,9 @@
         "category": "image",
         "source": "HuggingFace",
         "badge": "国产开源生图主力",
-        "meta": "❤️ 3953",
+        "meta": "❤️ 4003",
         "freshness": "2026-09-14",
-        "why": "国产开源图像生成主力线，出图速度与中文提示词贴合度高（HF 3,953 赞，2026-09 开源）",
+        "why": "国产开源图像生成主力线，出图速度与中文提示词贴合度高（HF 4,003 赞，2026-09 开源）",
         "tags": [
           "图像生成",
           "开源"
@@ -1442,9 +1442,9 @@
         "category": "video",
         "source": "HuggingFace",
         "badge": "开源视频主力",
-        "meta": "❤️ 18031",
+        "meta": "❤️ 18206",
         "freshness": "2026-07-23",
-        "why": "开源社区热度领先的视频生成模型，支持本地 ComfyUI 与自定义工作流（HF 18,031 赞，2026-07 开源）",
+        "why": "开源社区热度领先的视频生成模型，支持本地 ComfyUI 与自定义工作流（HF 18,206 赞，2026-07 开源）",
         "tags": [
           "视频生成",
           "开源"
@@ -1461,9 +1461,9 @@
         "category": "open",
         "source": "HuggingFace",
         "badge": "开源通用王者",
-        "meta": "❤️ 12349",
+        "meta": "❤️ 12550",
         "freshness": "2026-12-03",
-        "why": "Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,349 赞，2026-12 开源）",
+        "why": "Qwen 最新一代开源旗舰权重，社区点赞与生态采用度长期领跑（HF 12,550 赞，2026-12 开源）",
         "tags": [
           "多模态",
           "开源"
@@ -1487,9 +1487,9 @@
         "category": "open",
         "source": "HuggingFace",
         "badge": "Kimi 开源旗舰",
-        "meta": "❤️ 2825",
+        "meta": "❤️ 2869",
         "freshness": "2026-11-02",
-        "why": "月之暗面开源主力权重，长上下文推理与多模态表现备受开发者关注（HF 2,825 赞，2026-11 开源）",
+        "why": "月之暗面开源主力权重，长上下文推理与多模态表现备受开发者关注（HF 2,869 赞，2026-11 开源）",
         "tags": [
           "多模态",
           "开源"
@@ -1514,9 +1514,9 @@
         "category": "open",
         "source": "HuggingFace",
         "badge": "Mistral 开源旗舰",
-        "meta": "❤️ 3192",
+        "meta": "❤️ 3270",
         "freshness": "2026-12-16",
-        "why": "Mistral 最新一代开放权重主力，高吞吐推理与多语种能力兼备（HF 3,192 赞，2026-12 开源）",
+        "why": "Mistral 最新一代开放权重主力，高吞吐推理与多语种能力兼备（HF 3,270 赞，2026-12 开源）",
         "tags": [
           "多模态",
           "开源"
@@ -1540,9 +1540,9 @@
         "category": "open",
         "source": "HuggingFace",
         "badge": "开源推理新旗舰",
-        "meta": "❤️ 1343",
+        "meta": "❤️ 1430",
         "freshness": "2026-12-18",
-        "why": "近半年社区热度领先的开源推理权重，适合 vLLM/SGLang 私有化部署（HF 1,343 赞，2026-12 开源）",
+        "why": "近半年社区热度领先的开源推理权重，适合 vLLM/SGLang 私有化部署（HF 1,430 赞，2026-12 开源）",
         "tags": [
           "文本",
           "开源"
@@ -1559,9 +1559,9 @@
         "category": "open",
         "source": "HuggingFace",
         "badge": "开源语音识别新标杆",
-        "meta": "❤️ 1561",
+        "meta": "❤️ 1589",
         "freshness": "2026-12-04",
-        "why": "新一代高口碑开源语音识别模型，多语种转写与长音频稳定性优秀（HF 1,561 赞，2026-12 开源）",
+        "why": "新一代高口碑开源语音识别模型，多语种转写与长音频稳定性优秀（HF 1,589 赞，2026-12 开源）",
         "tags": [
           "语音识别",
           "开源"
@@ -1797,8 +1797,8 @@
       "score": 99,
       "detail_url": "https://aihot.bt199.com/tools/openclaw/",
       "url": "https://openclaw.ai",
-      "stars": 397070,
-      "stars_per_day": 990.45,
+      "stars": 397163,
+      "stars_per_day": 988.21,
       "activity_status": "hot"
     },
     {
@@ -1816,8 +1816,8 @@
       "score": 99,
       "detail_url": "https://aihot.bt199.com/tools/opencode/",
       "url": "https://opencode.ai",
-      "stars": 237730,
-      "stars_per_day": 390.75,
+      "stars": 238103,
+      "stars_per_day": 390.65,
       "activity_status": "hot"
     },
     {
@@ -1852,8 +1852,44 @@
       "score": 99,
       "detail_url": "https://aihot.bt199.com/tools/ollama/",
       "url": "https://ollama.com",
-      "stars": 191898,
-      "stars_per_day": 149.63,
+      "stars": 192007,
+      "stars_per_day": 149.6,
+      "activity_status": "hot"
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "category": "绘画",
+      "description": "节点式 AI 绘画工作流引擎，最强可控性",
+      "pricing": "开源免费",
+      "free_quota": "完全免费",
+      "use_cases": "复杂图像工作流、批量生成、自定义pipeline",
+      "pros": [
+        "节点式工作流",
+        "高度灵活",
+        "社区活跃",
+        "免费开源"
+      ],
+      "cons": [
+        "学习曲线陡",
+        "需要技术基础",
+        "界面不直观"
+      ],
+      "best_for": [
+        "高级用户",
+        "AI艺术家",
+        "研究人员"
+      ],
+      "alternatives": [
+        "stable-diffusion-webui",
+        "fooocus",
+        "automatic1111"
+      ],
+      "score": 99,
+      "detail_url": "https://aihot.bt199.com/tools/comfyui/",
+      "url": "https://github.com/comfyanonymous/ComfyUI",
+      "stars": 154039,
+      "stars_per_day": 106.66,
       "activity_status": "hot"
     },
     {
@@ -1871,8 +1907,8 @@
       "score": 99,
       "detail_url": "https://aihot.bt199.com/tools/vllm/",
       "url": "https://github.com/vllm-project/vllm",
-      "stars": 99857,
-      "stars_per_day": 70.33,
+      "stars": 99945,
+      "stars_per_day": 70.34,
       "activity_status": "hot"
     },
     {
@@ -1911,42 +1947,6 @@
       "activity_status": "hot"
     },
     {
-      "id": "comfyui",
-      "name": "ComfyUI",
-      "category": "绘画",
-      "description": "节点式 AI 绘画工作流引擎，最强可控性",
-      "pricing": "开源免费",
-      "free_quota": "完全免费",
-      "use_cases": "复杂图像工作流、批量生成、自定义pipeline",
-      "pros": [
-        "节点式工作流",
-        "高度灵活",
-        "社区活跃",
-        "免费开源"
-      ],
-      "cons": [
-        "学习曲线陡",
-        "需要技术基础",
-        "界面不直观"
-      ],
-      "best_for": [
-        "高级用户",
-        "AI艺术家",
-        "研究人员"
-      ],
-      "alternatives": [
-        "stable-diffusion-webui",
-        "fooocus",
-        "automatic1111"
-      ],
-      "score": 98,
-      "detail_url": "https://aihot.bt199.com/tools/comfyui/",
-      "url": "https://github.com/comfyanonymous/ComfyUI",
-      "stars": 153861,
-      "stars_per_day": 106.61,
-      "activity_status": "hot"
-    },
-    {
       "id": "可灵",
       "name": "可灵 AI",
       "category": "视频",
@@ -1958,11 +1958,10 @@
       "cons": [],
       "best_for": [],
       "alternatives": [],
-      "score": 96,
+      "score": 94,
       "detail_url": "https://aihot.bt199.com/tools/%E5%8F%AF%E7%81%B5/",
       "url": "https://klingai.com",
-      "stars_per_day": 0.0,
-      "activity_status": "hot"
+      "stars_per_day": 0.0
     },
     {
       "id": "fish-speech",
@@ -1979,8 +1978,8 @@
       "score": 93,
       "detail_url": "https://aihot.bt199.com/tools/fish-speech/",
       "url": "https://github.com/fishaudio/fish-speech",
-      "stars": 34420,
-      "stars_per_day": 29.24,
+      "stars": 34437,
+      "stars_per_day": 29.23,
       "activity_status": "hot"
     },
     {
@@ -2325,11 +2324,11 @@
       "type": "助手 Agent",
       "description": "🦞 你的个人AI助手，跨平台、全功能。Any OS, Any Platform",
       "pricing": "开源免费",
-      "stars": 397070,
+      "stars": 397163,
       "trending": true,
       "url": "https://github.com/openclaw/openclaw",
-      "rank_score": 705,
-      "stars_per_day": 990.45,
+      "rank_score": 690,
+      "stars_per_day": 988.21,
       "agent_role": "core",
       "activity_status": "hot"
     },
@@ -2339,11 +2338,11 @@
       "type": "助手 Agent",
       "description": "Nous Research 开源 AI Agent 框架，支持 Telegram、Discord 和命令行，内置长期记忆、技能系统和自动化工作流。",
       "pricing": "开源 + API费用",
-      "stars": 277713,
+      "stars": 278390,
       "trending": true,
       "url": "https://github.com/NousResearch/hermes-agent",
-      "rank_score": 699,
-      "stars_per_day": 528.57,
+      "rank_score": 690,
+      "stars_per_day": 528.86,
       "agent_role": "core",
       "activity_status": "hot"
     },
@@ -2356,7 +2355,7 @@
       "stars": 0,
       "trending": true,
       "url": "https://cursor.com",
-      "rank_score": 685,
+      "rank_score": 675,
       "stars_per_day": 0.0,
       "agent_role": "core"
     },
@@ -2369,22 +2368,8 @@
       "stars": 0,
       "trending": true,
       "url": "https://devin.ai",
-      "rank_score": 663,
+      "rank_score": 665,
       "stars_per_day": 0.0,
-      "agent_role": "core",
-      "activity_status": "hot"
-    },
-    {
-      "id": "opencode",
-      "name": "OpenCode",
-      "type": "编程 Agent",
-      "description": "爆火的开源终端 AI 编程智能体，支持多模型路由、TUI 交互与整库自主开发",
-      "pricing": "开源免费",
-      "stars": 237730,
-      "trending": true,
-      "url": "https://github.com/anomalyco/opencode",
-      "rank_score": 658,
-      "stars_per_day": 390.75,
       "agent_role": "core",
       "activity_status": "hot"
     },
@@ -2394,11 +2379,25 @@
       "type": "编程 Agent",
       "description": "OpenAI内置编程智能体，可在沙盒中执行代码",
       "pricing": "ChatGPT Plus / Pro 订阅可用",
-      "stars": 140646,
+      "stars": 140773,
       "trending": true,
       "url": "https://chatgpt.com",
-      "rank_score": 646,
-      "stars_per_day": 224.64,
+      "rank_score": 648,
+      "stars_per_day": 224.48,
+      "agent_role": "core",
+      "activity_status": "hot"
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "type": "编程 Agent",
+      "description": "爆火的开源终端 AI 编程智能体，支持多模型路由、TUI 交互与整库自主开发",
+      "pricing": "开源免费",
+      "stars": 238103,
+      "trending": true,
+      "url": "https://github.com/anomalyco/opencode",
+      "rank_score": 647,
+      "stars_per_day": 390.65,
       "agent_role": "core",
       "activity_status": "hot"
     },
@@ -2411,7 +2410,7 @@
       "stars": 0,
       "trending": true,
       "url": "https://manus.im",
-      "rank_score": 644,
+      "rank_score": 647,
       "stars_per_day": 0.0,
       "agent_role": "core"
     },
@@ -2421,11 +2420,11 @@
       "type": "通用 Agent",
       "description": "开源 AI Agent 团队协作与工作流管理平台，统一调度、监控和协作管理工作场景中的多智能体任务",
       "pricing": "开源免费",
-      "stars": 125407,
+      "stars": 125793,
       "trending": false,
       "url": "https://github.com/paperclipai/paperclip",
-      "rank_score": 636,
-      "stars_per_day": 414.29,
+      "rank_score": 644,
+      "stars_per_day": 414.2,
       "agent_role": "core",
       "activity_status": "hot"
     },
@@ -2435,11 +2434,11 @@
       "type": "编程 Agent",
       "description": "Anthropic CLI编程智能体，终端内全自主编程",
       "pricing": "API按量",
-      "stars": 160952,
+      "stars": 161045,
       "trending": true,
       "url": "https://code.claude.com/docs/en/overview",
-      "rank_score": 634,
-      "stars_per_day": 238.24,
+      "rank_score": 636,
+      "stars_per_day": 238.02,
       "agent_role": "core",
       "activity_status": "hot"
     },
@@ -2452,7 +2451,7 @@
       "stars": 0,
       "trending": true,
       "url": "https://www.coze.com",
-      "rank_score": 616,
+      "rank_score": 619,
       "stars_per_day": 0.0,
       "agent_role": "core"
     },
@@ -2462,11 +2461,11 @@
       "type": "创作 Agent",
       "description": "全球首个开源 Agent 视频制作系统，12 条流水线 52 个工具覆盖全流程",
       "pricing": "免费开源",
-      "stars": 91943,
+      "stars": 92136,
       "trending": true,
       "url": "https://github.com/calesthio/OpenMontage",
-      "rank_score": 613,
-      "stars_per_day": 333.61,
+      "rank_score": 616,
+      "stars_per_day": 333.1,
       "agent_role": "core",
       "activity_status": "hot"
     },
@@ -2479,7 +2478,7 @@
       "stars": 0,
       "trending": false,
       "url": "https://www.genspark.ai",
-      "rank_score": 601,
+      "rank_score": 606,
       "stars_per_day": 0.0,
       "agent_role": "core"
     },
@@ -2489,11 +2488,11 @@
       "type": "编程 Agent",
       "description": "字节跳动开源的深度研究与全能 SuperAgent 框架，内置沙箱、记忆、工具、子智能体与消息网关，支持研究与编程任务",
       "pricing": "开源免费",
-      "stars": 87577,
+      "stars": 87931,
       "trending": false,
       "url": "https://github.com/bytedance/deer-flow",
-      "rank_score": 597,
-      "stars_per_day": 145.43,
+      "rank_score": 603,
+      "stars_per_day": 145.77,
       "agent_role": "core",
       "activity_status": "hot"
     },
@@ -2503,11 +2502,11 @@
       "type": "自动化 Agent",
       "description": "NVIDIA 开源计算机操作智能体（NOCA），提供面向桌面、浏览器与终端工作流的隔离执行 Agent 与 CLI",
       "pricing": "开源免费",
-      "stars": 14648,
+      "stars": 15064,
       "trending": false,
       "url": "https://github.com/NVIDIA/NOCA",
-      "rank_score": 570,
-      "stars_per_day": 90.76,
+      "rank_score": 577,
+      "stars_per_day": 92.76,
       "agent_role": "core",
       "activity_status": "hot"
     },
@@ -2517,11 +2516,11 @@
       "type": "编程 Agent",
       "description": "Google 开源的终端 AI Agent，直接在命令行调用 Gemini 模型完成编码、文件操作等任务",
       "pricing": "免费",
-      "stars": 110410,
+      "stars": 110468,
       "trending": true,
       "url": "https://github.com/google-gemini/gemini-cli",
-      "rank_score": 562,
-      "stars_per_day": 177.62,
+      "rank_score": 567,
+      "stars_per_day": 177.43,
       "agent_role": "core",
       "activity_status": "hot"
     },
@@ -2531,11 +2530,11 @@
       "type": "研究 Agent",
       "description": "Tauric Research 开源的多智能体金融研究框架，模拟分析、风控与交易团队协同完成市场研判",
       "pricing": "开源免费",
-      "stars": 127909,
+      "stars": 128038,
       "trending": false,
       "url": "https://github.com/TauricResearch/TradingAgents",
-      "rank_score": 560,
-      "stars_per_day": 174.72,
+      "rank_score": 561,
+      "stars_per_day": 174.65,
       "agent_role": "core",
       "activity_status": "hot"
     },
@@ -2545,11 +2544,11 @@
       "type": "编程 Agent",
       "description": "开源多 Agent 编排与运行时框架，支持群体智能协同、自主工作流调度、自适应记忆与自学习能力",
       "pricing": "开源免费",
-      "stars": 85651,
+      "stars": 85770,
       "trending": false,
       "url": "https://github.com/ruvnet/ruflo",
-      "rank_score": 550,
-      "stars_per_day": 148.85,
+      "rank_score": 559,
+      "stars_per_day": 148.8,
       "agent_role": "core",
       "activity_status": "hot"
     },
@@ -2559,11 +2558,11 @@
       "type": "浏览器 Agent",
       "description": "让AI控制浏览器的Agent框架，Python实现",
       "pricing": "开源免费",
-      "stars": 124668,
+      "stars": 124743,
       "trending": true,
       "url": "https://github.com/browser-use/browser-use",
-      "rank_score": 523,
-      "stars_per_day": 157.89,
+      "rank_score": 527,
+      "stars_per_day": 157.78,
       "agent_role": "core",
       "activity_status": "hot"
     },
@@ -2573,11 +2572,11 @@
       "type": "研究 Agent",
       "description": "开源 RAG 引擎，支持知识库检索增强生成，适合构建企业问答和文档型 AI Agent。",
       "pricing": "开源免费",
-      "stars": 96850,
+      "stars": 97361,
       "trending": false,
       "url": "https://github.com/infiniflow/ragflow",
-      "rank_score": 515,
-      "stars_per_day": 86.94,
+      "rank_score": 525,
+      "stars_per_day": 87.32,
       "agent_role": "core",
       "activity_status": "hot"
     },
@@ -2587,11 +2586,11 @@
       "type": "研究 Agent",
       "description": "腾讯开源的 LLM 知识管理平台，将文档转化为可查询 RAG 知识库、自主推理 Agent 与自维护 Wiki",
       "pricing": "开源免费",
-      "stars": 40275,
+      "stars": 40323,
       "trending": false,
       "url": "https://github.com/Tencent/WeKnora",
-      "rank_score": 505,
-      "stars_per_day": 76.57,
+      "rank_score": 507,
+      "stars_per_day": 76.51,
       "agent_role": "core",
       "activity_status": "hot"
     }
@@ -2610,7 +2609,7 @@
         "Claude Fable 5.2"
       ],
       "url": "https://anthropic.com",
-      "provider_score": 109.7,
+      "provider_score": 109.4,
       "max_iq_180d": 65,
       "max_ca_180d": 60,
       "launches_90d": 7,
@@ -2630,7 +2629,7 @@
         "GPT-6.2 Astra Pro"
       ],
       "url": "https://openai.com",
-      "provider_score": 106.1,
+      "provider_score": 105.8,
       "max_iq_180d": 61,
       "max_ca_180d": 55,
       "launches_90d": 9,
@@ -2650,7 +2649,7 @@
         "Nano Banana 3"
       ],
       "url": "https://ai.google.dev",
-      "provider_score": 105.4,
+      "provider_score": 105.2,
       "max_iq_180d": 59,
       "max_ca_180d": 59,
       "launches_90d": 10,
@@ -2670,7 +2669,7 @@
         "Muse Ember"
       ],
       "url": "https://llama.meta.com",
-      "provider_score": 85.8,
+      "provider_score": 85.6,
       "max_iq_180d": 40,
       "max_ca_180d": 46,
       "launches_90d": 5,
@@ -2690,7 +2689,7 @@
         "Pixtral Large 2502"
       ],
       "url": "https://mistral.ai",
-      "provider_score": 83.2,
+      "provider_score": 83.0,
       "max_iq_180d": 37,
       "max_ca_180d": 47,
       "launches_90d": 4,
@@ -2710,32 +2709,12 @@
         "Kimi K3"
       ],
       "url": "https://kimi.moonshot.cn",
-      "provider_score": 83.0,
+      "provider_score": 82.7,
       "max_iq_180d": 44,
       "max_ca_180d": 49,
       "launches_90d": 2,
       "best_model_name": "Kimi K3.2 Flash",
       "openrouter_slug": "moonshotai"
-    },
-    {
-      "id": "deepseek",
-      "name": "DeepSeek",
-      "type": "国产",
-      "provider_kind": "model_author",
-      "pricing": "超低价",
-      "live_summary": "OpenRouter 已收录 15 个独立模型，最新上线 DeepSeek V4.1 Flash 1214（2026-12-14）",
-      "latest_models": [
-        "DeepSeek V4.1 Flash 1214",
-        "DeepSeek V4.1 Flash 1017",
-        "DeepSeek V4.1 Flash"
-      ],
-      "url": "https://deepseek.com",
-      "provider_score": 81.8,
-      "max_iq_180d": 40,
-      "max_ca_180d": 49,
-      "launches_90d": 2,
-      "best_model_name": "DeepSeek V4.1 Flash 1214",
-      "openrouter_slug": "deepseek"
     },
     {
       "id": "alibaba",
@@ -2750,11 +2729,31 @@
         "Qwen3.8 Max Prime"
       ],
       "url": "https://tongyi.aliyun.com",
-      "provider_score": 81.8,
+      "provider_score": 81.6,
       "max_iq_180d": 39,
       "launches_90d": 2,
       "best_model_name": "Qwen4 Max",
       "openrouter_slug": "qwen"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "type": "国产",
+      "provider_kind": "model_author",
+      "pricing": "超低价",
+      "live_summary": "OpenRouter 已收录 15 个独立模型，最新上线 DeepSeek V4.1 Flash 1214（2026-12-14）",
+      "latest_models": [
+        "DeepSeek V4.1 Flash 1214",
+        "DeepSeek V4.1 Flash 1017",
+        "DeepSeek V4.1 Flash"
+      ],
+      "url": "https://deepseek.com",
+      "provider_score": 81.5,
+      "max_iq_180d": 40,
+      "max_ca_180d": 49,
+      "launches_90d": 2,
+      "best_model_name": "DeepSeek V4.1 Flash 1214",
+      "openrouter_slug": "deepseek"
     },
     {
       "id": "minimax",
@@ -2769,7 +2768,7 @@
         "MiniMax M3"
       ],
       "url": "https://minimaxi.com",
-      "provider_score": 75.1,
+      "provider_score": 74.9,
       "max_iq_180d": 43,
       "launches_90d": 2,
       "best_model_name": "MiniMax M4",
@@ -2788,7 +2787,7 @@
         "Hy4"
       ],
       "url": "https://hunyuan.tencent.com",
-      "provider_score": 74.8,
+      "provider_score": 74.5,
       "max_iq_180d": 32,
       "launches_90d": 3,
       "best_model_name": "Hy4",
@@ -2807,7 +2806,7 @@
         "GLM 5.3 Prime"
       ],
       "url": "https://open.bigmodel.cn",
-      "provider_score": 73.1,
+      "provider_score": 72.9,
       "max_iq_180d": 37,
       "max_ca_180d": 40,
       "launches_90d": 2,
@@ -2827,7 +2826,7 @@
         "Ling 3.2 Flash"
       ],
       "url": "https://openrouter.ai/inclusionai",
-      "provider_score": 65.6,
+      "provider_score": 65.4,
       "max_iq_180d": 30,
       "launches_90d": 4,
       "best_model_name": "Ling 3.2 Flash",
@@ -2845,7 +2844,7 @@
         "Step 3.7 Flash"
       ],
       "url": "https://openrouter.ai/stepfun",
-      "provider_score": 63.9,
+      "provider_score": 63.7,
       "max_iq_180d": 37,
       "launches_90d": 1,
       "best_model_name": "Step 5",
@@ -2864,7 +2863,7 @@
         "Nova Lite 1.0"
       ],
       "url": "https://openrouter.ai/amazon",
-      "provider_score": 62.6,
+      "provider_score": 62.4,
       "max_iq_180d": 35,
       "launches_90d": 1,
       "best_model_name": "Amazon Ergo",
@@ -2883,7 +2882,7 @@
         "Inkling"
       ],
       "url": "https://openrouter.ai/thinkingmachines",
-      "provider_score": 57.9,
+      "provider_score": 57.7,
       "max_iq_180d": 28,
       "launches_90d": 2,
       "best_model_name": "Inkling 2 Small",
@@ -2901,7 +2900,7 @@
         "ERNIE-Light-DT-1.0"
       ],
       "url": "https://yiyan.baidu.com",
-      "provider_score": 54.5,
+      "provider_score": 54.4,
       "max_iq_180d": 29,
       "max_ca_180d": 34,
       "launches_90d": 2,
@@ -2921,7 +2920,7 @@
         "MiMo-V2.6-Flash"
       ],
       "url": "https://platform.xiaomimimo.com?ref=A3JKSD",
-      "provider_score": 54.3,
+      "provider_score": 54.1,
       "max_iq_180d": 27,
       "launches_90d": 1,
       "best_model_name": "MiMo-V2.6-Pro",
@@ -2940,7 +2939,7 @@
         "Grok 4.5"
       ],
       "url": "https://x.ai",
-      "provider_score": 53.5,
+      "provider_score": 53.4,
       "max_iq_180d": 34,
       "max_ca_180d": 42,
       "launches_90d": 0,
@@ -2960,7 +2959,7 @@
         "Solar Pro 4"
       ],
       "url": "https://openrouter.ai/upstage",
-      "provider_score": 52.2,
+      "provider_score": 52.0,
       "max_iq_180d": 23,
       "launches_90d": 2,
       "best_model_name": "Solar Mini 4.5",
@@ -2979,7 +2978,7 @@
         "Nemotron 3.5 Lightning"
       ],
       "url": "https://build.nvidia.com/explore/reasoning",
-      "provider_score": 35.6,
+      "provider_score": 35.4,
       "max_iq_180d": 13,
       "launches_90d": 1,
       "best_model_name": "Nemotron 3.5 Super VL",

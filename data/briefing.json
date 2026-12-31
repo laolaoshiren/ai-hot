@@ -1,35 +1,28 @@
 {
-  "date": "2026-12-30",
-  "content": "本期追踪近 20 条 AI 一线动态（主要来自 InfoQ AI、IT之家、TechCrunch AI），核心聚焦前沿模型与开源、AI 编程与 Agent，重点关注：「GFlow v1.6.0 发布：Go 生态、轻量级、极易扩展、国产数据库开箱…」、「Anthropic 遭全球开发者社区抵制，约 1.8 万个 GitHub 代…」、「AI 时代，我们该如何守住人类的主体性」。",
+  "date": "2026-12-31",
+  "content": "本期追踪近 20 条 AI 一线动态（主要来自 InfoQ AI、开源中国、IT之家），核心聚焦前沿模型与开源、AI 编程与 Agent，重点关注：「AI Agent 上下文越聊越长？我给 Agent 腾出了 4 万 Toke…」、「黑客已经用上Agent，企业还跑着20年前的代码？腾讯云专家谈AI时代的攻防…」、「Amazon SageMaker Optimized Generative…」。",
   "news_count": 20,
   "sources": {
-    "InfoQ AI": 5,
-    "IT之家": 3,
-    "开源中国": 1,
-    "爱范儿": 1,
-    "TechCrunch AI": 3,
-    "The Verge AI": 1,
-    "The Decoder": 2,
-    "PyTorch Blog": 1,
-    "AWS ML Blog": 2,
-    "GitHub Blog AI": 1
+    "InfoQ AI": 6,
+    "开源中国": 4,
+    "爱范儿": 2,
+    "IT之家": 4,
+    "量子位": 2,
+    "AWS ML Blog": 1,
+    "MarkTechPost": 1
   },
   "themes": [
     {
       "name": "前沿模型与开源",
-      "count": 9
+      "count": 13
     },
     {
       "name": "AI 编程与 Agent",
-      "count": 6
+      "count": 5
     },
     {
       "name": "行业与应用动态",
-      "count": 4
-    },
-    {
-      "name": "算力芯片与政策安全",
-      "count": 1
+      "count": 2
     }
   ],
   "emoji": "⚡"

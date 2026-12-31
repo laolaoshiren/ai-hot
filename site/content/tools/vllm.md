@@ -19,7 +19,7 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 70.33
+stars_per_day = 70.34
 days_since_push = 0.0
 use_cases = ""
 score = 99
@@ -40,6 +40,6 @@ vLLM 是一款面向「推理引擎」场景的 AI 工具。高性能 LLM 推理
 - **所属分类**：推理引擎
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 99,857 · 近期增速 +70★/天 · 近期高热
+- **开源活跃度**：★ 99,945 · 近期增速 +70★/天 · 近期高热
 - **官方网站**：[https://github.com/vllm-project/vllm](https://github.com/vllm-project/vllm)
 - **关键标签**：#inference / #opensource / #performance

@@ -19,7 +19,7 @@ trending = true
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 990.45
+stars_per_day = 988.21
 days_since_push = 0.0
 use_cases = ""
 score = 99
@@ -40,6 +40,6 @@ OpenClaw 是一款面向「Agent」场景的 AI 工具。现象级开源个人 A
 - **所属分类**：Agent
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 397,070 · 近期增速 +990★/天 · 近期高热
+- **开源活跃度**：★ 397,163 · 近期增速 +988★/天 · 近期高热
 - **官方网站**：[https://openclaw.ai](https://openclaw.ai)
 - **关键标签**：#agent / #opensource / #assistant

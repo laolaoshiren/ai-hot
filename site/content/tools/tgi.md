@@ -20,7 +20,7 @@ featured = false
 activity_status = "archived"
 is_archived = true
 stars_per_day = 7.03
-days_since_push = 283.8
+days_since_push = 284.8
 use_cases = ""
 score = 20
 tags = ["#inference", "#huggingface", "#server"]
@@ -40,6 +40,6 @@ Text Generation Inference 是一款面向「推理引擎」场景的 AI 工具�
 - **所属分类**：推理引擎
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 10,859 · 仓库已归档
+- **开源活跃度**：★ 10,856 · 仓库已归档
 - **官方网站**：[https://github.com/huggingface/text-generation-inference](https://github.com/huggingface/text-generation-inference)
 - **关键标签**：#inference / #huggingface / #server

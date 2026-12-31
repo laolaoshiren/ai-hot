@@ -19,8 +19,8 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 228.29
-days_since_push = 0.2
+stars_per_day = 229.11
+days_since_push = 0.0
 use_cases = ""
 score = 98
 tags = ["#agent", "#crawler", "#rag", "#opensource"]
@@ -40,6 +40,6 @@ Firecrawl 是一款面向「Agent」场景的 AI 工具。专为 AI Agent 与 RA
 - **所属分类**：Agent
 - **定价方式**：开源免费 + 云 API
 - **免费额度**：免费额度 + 开源自建
-- **开源活跃度**：★ 225,641 · 近期增速 +228★/天 · 近期高热
+- **开源活跃度**：★ 226,684 · 近期增速 +229★/天 · 近期高热
 - **官方网站**：[https://firecrawl.dev](https://firecrawl.dev)
 - **关键标签**：#agent / #crawler / #rag / #opensource

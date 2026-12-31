@@ -19,8 +19,8 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 29.24
-days_since_push = 22.5
+stars_per_day = 29.23
+days_since_push = 23.5
 use_cases = ""
 score = 93
 tags = ["#tts", "#opensource", "#chinese"]
@@ -40,6 +40,6 @@ Fish Speech 是一款面向「语音」场景的 AI 工具。开源 TTS 语音�
 - **所属分类**：语音
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 34,420 · 近期增速 +29★/天 · 近期高热
+- **开源活跃度**：★ 34,437 · 近期增速 +29★/天 · 近期高热
 - **官方网站**：[https://github.com/fishaudio/fish-speech](https://github.com/fishaudio/fish-speech)
 - **关键标签**：#tts / #opensource / #chinese

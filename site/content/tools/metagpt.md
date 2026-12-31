@@ -19,8 +19,8 @@ trending = false
 featured = false
 activity_status = "cooling"
 is_archived = false
-stars_per_day = 56.21
-days_since_push = 342.9
+stars_per_day = 56.17
+days_since_push = 343.9
 use_cases = ""
 score = 36
 tags = ["#agent", "#multi", "#software"]
@@ -40,6 +40,6 @@ MetaGPT 是一款面向「Agent」场景的 AI 工具。多Agent软件公司模�
 - **所属分类**：Agent
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 71,891 · 近期增速 +56★/天 · 更新放缓
+- **开源活跃度**：★ 71,898 · 近期增速 +56★/天 · 更新放缓
 - **官方网站**：[https://github.com/geekan/MetaGPT](https://github.com/geekan/MetaGPT)
 - **关键标签**：#agent / #multi / #software

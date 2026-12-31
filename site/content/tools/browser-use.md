@@ -19,10 +19,10 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 157.89
-days_since_push = 1.5
+stars_per_day = 157.78
+days_since_push = 2.5
 use_cases = ""
-score = 95
+score = 96
 tags = ["#agent", "#browser", "#opensource"]
 pros = []
 cons = []
@@ -40,6 +40,6 @@ Browser-Use 是一款面向「Agent」场景的 AI 工具。最热门的开源�
 - **所属分类**：Agent
 - **定价方式**：开源免费 + 云端浏览器
 - **免费额度**：开源免费
-- **开源活跃度**：★ 124,668 · 近期增速 +158★/天 · 近期高热
+- **开源活跃度**：★ 124,743 · 近期增速 +158★/天 · 近期高热
 - **官方网站**：[https://browser-use.com](https://browser-use.com)
 - **关键标签**：#agent / #browser / #opensource

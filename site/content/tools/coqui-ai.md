@@ -19,8 +19,8 @@ trending = false
 featured = false
 activity_status = "cooling"
 is_archived = false
-stars_per_day = 19.21
-days_since_push = 865.8
+stars_per_day = 19.2
+days_since_push = 866.8
 use_cases = ""
 score = 20
 tags = ["#tts", "#opensource", "#clone"]
@@ -40,6 +40,6 @@ Coqui AI 是一款面向「语音」场景的 AI 工具。开源语音克隆和 
 - **所属分类**：语音
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 46,374 · 近期增速 +19★/天 · 更新放缓
+- **开源活跃度**：★ 46,380 · 近期增速 +19★/天 · 更新放缓
 - **官方网站**：[https://coqui.ai](https://coqui.ai)
 - **关键标签**：#tts / #opensource / #clone

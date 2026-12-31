@@ -19,8 +19,8 @@ trending = false
 featured = true
 activity_status = "cooling"
 is_archived = false
-stars_per_day = 38.07
-days_since_push = 221.7
+stars_per_day = 38.05
+days_since_push = 222.7
 use_cases = "终端编程、Git集成、多文件编辑、代码审查"
 score = 42
 tags = ["#coding", "#terminal", "#opensource"]
@@ -40,7 +40,7 @@ Aider 是一款面向「编程」场景的 AI 工具。终端内的AI结对编�
 - **所属分类**：编程
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 50,650 · 近期增速 +38★/天 · 更新放缓
+- **开源活跃度**：★ 50,657 · 近期增速 +38★/天 · 更新放缓
 - **官方网站**：[https://aider.chat](https://aider.chat)
 - **关键标签**：#coding / #terminal / #opensource
 

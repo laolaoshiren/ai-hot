@@ -19,8 +19,8 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 79.87
-days_since_push = 6.4
+stars_per_day = 79.8
+days_since_push = 0.4
 use_cases = ""
 score = 93
 tags = ["#coding", "#vscode", "#opensource", "#mcp"]
@@ -40,6 +40,6 @@ Cline 是一款面向「编程」场景的 AI 工具。开源 VS Code 自主编�
 - **所属分类**：编程
 - **定价方式**：开源免费（按自有 API 计费）
 - **免费额度**：开源免费
-- **开源活跃度**：★ 72,443 · 近期增速 +80★/天 · 近期高热
+- **开源活跃度**：★ 72,462 · 近期增速 +80★/天 · 近期高热
 - **官方网站**：[https://cline.bot](https://cline.bot)
 - **关键标签**：#coding / #vscode / #opensource / #mcp

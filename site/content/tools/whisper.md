@@ -19,8 +19,8 @@ trending = false
 featured = true
 activity_status = "active"
 is_archived = false
-stars_per_day = 74.68
-days_since_push = 120.6
+stars_per_day = 74.73
+days_since_push = 121.6
 use_cases = ""
 score = 74
 tags = ["#speech", "#opensource", "#openai"]
@@ -40,6 +40,6 @@ Whisper 是一款面向「语音」场景的 AI 工具。OpenAI 开源语音识�
 - **所属分类**：语音
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 116,910 · 近期增速 +75★/天
+- **开源活跃度**：★ 117,061 · 近期增速 +75★/天
 - **官方网站**：[https://github.com/openai/whisper](https://github.com/openai/whisper)
 - **关键标签**：#speech / #opensource / #openai

@@ -19,8 +19,8 @@ trending = false
 featured = false
 activity_status = "active"
 is_archived = false
-stars_per_day = 13.33
-days_since_push = 1.1
+stars_per_day = 13.3
+days_since_push = 0.6
 use_cases = "['AI订阅管理', '配额监控']"
 score = 58
 tags = ["订阅管理", "macOS", "多模型"]
@@ -40,7 +40,7 @@ Quotio 是一款面向「效率」场景的 AI 工具。macOS菜单栏应用，�
 - **所属分类**：效率
 - **定价方式**：开源免费
 - **免费额度**：N/A
-- **开源活跃度**：★ 4,942 · 近期增速 +13★/天
+- **开源活跃度**：★ 4,943 · 近期增速 +13★/天
 - **官方网站**：[https://github.com/nguyenphutrong/quotio](https://github.com/nguyenphutrong/quotio)
 - **关键标签**：订阅管理 / macOS / 多模型
 

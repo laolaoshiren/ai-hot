@@ -1,51 +1,53 @@
 {
-  "updated_at": "2026-12-30T14:55:54.379458+08:00",
-  "date": "2026-12-30",
+  "updated_at": "2026-12-31T14:58:09.940296+08:00",
+  "date": "2026-12-31",
   "spotlight": {
-    "name": "Gemini 4 Carbon",
-    "url": "https://openrouter.ai/google/gemini-4-carbon",
-    "type": "model",
-    "description": "Google 编码与 Agent 基准领先线，长上下文多文件重构表现出色（1M 上下文，API $4 / $20 per 1M）",
-    "pricing": "$4 / $20 per 1M",
-    "category": "谷歌编码主力",
-    "provider": "Google",
-    "icon_url": "https://www.google.com/s2/favicons?domain=google.com&sz=64"
+    "id": "manus",
+    "name": "Manus",
+    "url": "https://manus.im",
+    "type": "agent",
+    "description": "通用AI Agent，能自主完成复杂任务链",
+    "pricing": "免费试用",
+    "category": "通用 Agent",
+    "icon_url": "https://www.google.com/s2/favicons?domain=manus.im&sz=64",
+    "stars": 0,
+    "rank_score": 647
   },
   "alternates": [
     {
-      "id": "devin",
-      "name": "Devin",
-      "url": "https://devin.ai",
-      "internal_url": "/tools/devin/",
+      "id": "lobehub",
+      "name": "LobeHub",
+      "url": "https://lobehub.com",
+      "internal_url": "/tools/lobehub/",
       "type": "tool",
-      "description": "Cognition 出品的自主 AI 软件工程师，内置沙箱终端与浏览器，可端到端承接需求并提 PR",
-      "pricing": "按量/团队订阅 $20+/月",
-      "category": "编程",
-      "icon_url": "https://www.google.com/s2/favicons?domain=devin.ai&sz=64",
-      "score": 84,
-      "heat_score": 84
+      "description": "高颜值开源多模型 AI 工作台（原 LobeChat），支持知识库、MCP 插件市场与一键私有化部署",
+      "pricing": "开源免费 + 云服务",
+      "category": "本地模型",
+      "icon_url": "https://www.google.com/s2/favicons?domain=lobehub.com&sz=64",
+      "score": 95,
+      "heat_score": 95
     },
     {
-      "id": "manus",
-      "name": "Manus",
-      "url": "https://manus.im",
-      "type": "agent",
-      "description": "通用AI Agent，能自主完成复杂任务链",
-      "pricing": "免费试用",
-      "category": "通用 Agent",
-      "icon_url": "https://www.google.com/s2/favicons?domain=manus.im&sz=64",
-      "stars": 0,
-      "rank_score": 644
-    },
-    {
-      "name": "Qwen3.8 Omni Flash",
-      "url": "https://openrouter.ai/qwen/qwen3.8-omni-flash",
+      "name": "MiniMax M4",
+      "url": "https://openrouter.ai/minimax/minimax-m4",
       "type": "model",
-      "description": "通义千问原生全模态理解线，原生覆盖文本、图像、音频与视频多源输入（1M 上下文，API $0.15 / $0.47 per 1M）",
-      "pricing": "$0.15 / $0.47 per 1M",
-      "category": "通义全模态主力",
-      "provider": "Qwen",
-      "icon_url": "https://www.google.com/s2/favicons?domain=qwenlm.github.io&sz=64"
+      "description": "MiniMax 最新旗舰通用线，主打长上下文与多模态任务处理（1M 上下文，API $0.8 / $3.1 per 1M）",
+      "pricing": "$0.8 / $3.1 per 1M",
+      "category": "国产长上下文主力",
+      "provider": "MiniMax",
+      "icon_url": "https://www.google.com/s2/favicons?domain=minimax.io&sz=64"
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "url": "https://github.com/openclaw/openclaw",
+      "type": "agent",
+      "description": "🦞 你的个人AI助手，跨平台、全功能。Any OS, Any Platform",
+      "pricing": "开源免费",
+      "category": "助手 Agent",
+      "icon_url": "https://github.com/openclaw.png?size=128",
+      "stars": 397163,
+      "rank_score": 690
     }
   ]
 }

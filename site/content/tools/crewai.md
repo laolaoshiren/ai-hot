@@ -19,7 +19,7 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 53.78
+stars_per_day = 53.77
 days_since_push = 0.3
 use_cases = ""
 score = 79
@@ -40,6 +40,6 @@ CrewAI 是一款面向「Agent」场景的 AI 工具。多 Agent 协作框架，
 - **所属分类**：Agent
 - **定价方式**：开源 + 企业版
 - **免费额度**：开源版免费
-- **开源活跃度**：★ 62,395 · 近期增速 +54★/天 · 近期高热
+- **开源活跃度**：★ 62,431 · 近期增速 +54★/天 · 近期高热
 - **官方网站**：[https://crewai.com](https://crewai.com)
 - **关键标签**：#agent / #multi-agent / #easy

@@ -19,8 +19,8 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 120.98
-days_since_push = 4.2
+stars_per_day = 120.87
+days_since_push = 0.1
 use_cases = ""
 score = 98
 tags = ["#agent", "#mcp", "#opensource", "#protocol"]
@@ -40,6 +40,6 @@ MCP Servers 是一款面向「Agent」场景的 AI 工具。Model Context Protoc
 - **所属分类**：Agent
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 93,299 · 近期增速 +121★/天 · 近期高热
+- **开源活跃度**：★ 93,333 · 近期增速 +121★/天 · 近期高热
 - **官方网站**：[https://modelcontextprotocol.io](https://modelcontextprotocol.io)
 - **关键标签**：#agent / #mcp / #opensource / #protocol

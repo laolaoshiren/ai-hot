@@ -19,7 +19,7 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 57.85
+stars_per_day = 57.82
 days_since_push = 0.0
 use_cases = ""
 score = 95
@@ -40,6 +40,6 @@ Cherry Studio 是一款面向「本地模型」场景的 AI 工具。跨平台�
 - **所属分类**：本地模型
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 54,967 · 近期增速 +58★/天 · 近期高热
+- **开源活跃度**：★ 54,994 · 近期增速 +58★/天 · 近期高热
 - **官方网站**：[https://cherryai.com](https://cherryai.com)
 - **关键标签**：#local / #desktop / #chinese / #opensource

@@ -19,8 +19,8 @@ trending = false
 featured = true
 activity_status = "hot"
 is_archived = false
-stars_per_day = 177.62
-days_since_push = 0.3
+stars_per_day = 177.43
+days_since_push = 0.2
 use_cases = ""
 score = 98
 tags = ["#coding", "#cli", "#google", "#opensource"]
@@ -40,6 +40,6 @@ Gemini CLI 是一款面向「编程」场景的 AI 工具。Google 官方开源�
 - **所属分类**：编程
 - **定价方式**：开源免费 + 免费每日额度
 - **免费额度**：免费额度
-- **开源活跃度**：★ 110,410 · 近期增速 +178★/天 · 近期高热
+- **开源活跃度**：★ 110,468 · 近期增速 +177★/天 · 近期高热
 - **官方网站**：[https://geminicli.com](https://geminicli.com)
 - **关键标签**：#coding / #cli / #google / #opensource

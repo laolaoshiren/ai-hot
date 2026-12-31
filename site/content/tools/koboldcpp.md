@@ -20,7 +20,7 @@ featured = false
 activity_status = "active"
 is_archived = false
 stars_per_day = 9.14
-days_since_push = 0.6
+days_since_push = 0.9
 use_cases = ""
 score = 60
 tags = ["#local", "#gguf", "#lightweight"]
@@ -40,6 +40,6 @@ KoboldCpp 是一款面向「本地模型」场景的 AI 工具。本地运行GGU
 - **所属分类**：本地模型
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 12,664
+- **开源活跃度**：★ 12,670
 - **官方网站**：[https://github.com/LostRuins/koboldcpp](https://github.com/LostRuins/koboldcpp)
 - **关键标签**：#local / #gguf / #lightweight

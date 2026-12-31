@@ -22,7 +22,7 @@ is_archived = false
 stars_per_day = 23.88
 days_since_push = 0.1
 use_cases = ""
-score = 75
+score = 76
 tags = ["#agent", "#python", "#opensource", "#framework"]
 pros = []
 cons = []
@@ -40,6 +40,6 @@ PydanticAI 是一款面向「Agent」场景的 AI 工具。Pydantic 团队打造
 - **所属分类**：Agent
 - **定价方式**：开源免费
 - **免费额度**：完全免费
-- **开源活跃度**：★ 22,008 · 近期增速 +24★/天 · 近期高热
+- **开源活跃度**：★ 22,028 · 近期增速 +24★/天 · 近期高热
 - **官方网站**：[https://pydantic.dev/pydantic-ai](https://pydantic.dev/pydantic-ai)
 - **关键标签**：#agent / #python / #opensource / #framework

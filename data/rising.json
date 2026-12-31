@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T06:55:37.000637+00:00",
+  "updated_at": "2026-12-31T06:57:43.927517+00:00",
   "window_days": 14,
   "candidate_count": 12,
   "items": [
@@ -29,7 +29,7 @@
       "mainstream_provider": true,
       "iq": 65,
       "ca": 60,
-      "score": 7082.461833941648,
+      "score": 6393.170973872273,
       "reason": "Anthropic 最新旗舰线，擅长复杂推理、长文写作与深度工程分析"
     },
     {
@@ -38,27 +38,27 @@
       "url": "https://github.com/openclaw/openclaw",
       "description": "🦞 你的个人AI助手，跨平台、全功能。Any OS, Any Platform",
       "type": "agent",
-      "stars": 397070,
-      "score": 447070,
+      "stars": 397163,
+      "score": 447163,
       "window_days": 14,
       "reason": "你的个人AI助手，跨平台、全功能。Any OS, Any Platform"
     },
     {
-      "id": "hf-mistralai--NemoChonk-Nano-95B-A7B-Preview",
-      "name": "NemoChonk-Nano-95B-A7B-Preview",
-      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "description": "mistralai",
+      "id": "subq-savant-1-5",
+      "name": "SubQ Savant 1.5",
+      "url": "https://openrouter.ai/subquadratic/subq-savant-1.5",
+      "description": "Subquadratic 新发布主力模型（4M 上下文，API $0.05/$0.25/1M）",
       "type": "model",
-      "likes": 3192,
-      "downloads": 57587,
-      "created_at": "2026-12-16T13:29:19.000Z",
+      "likes": 1000,
+      "downloads": 50000,
+      "created_at": "2026-12-21",
       "window_days": 14,
-      "openrouter_available": false,
-      "mainstream_provider": true,
-      "iq": null,
-      "ca": null,
-      "score": 5954.215984406812,
-      "reason": "近期社区点赞与下载快速增长的新模型线"
+      "openrouter_available": true,
+      "mainstream_provider": false,
+      "iq": 38,
+      "ca": 51,
+      "score": 4948.28590356251,
+      "reason": "Subquadratic 新发布主力模型"
     },
     {
       "id": "github-1493090724",
