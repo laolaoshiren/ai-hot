@@ -1056,6 +1056,44 @@
     "activity_status": ""
   },
   {
+    "id": "dsh-explore",
+    "name": "DSH Explore",
+    "url": "https://github.com/beacon-ai-labs/dsh-explore",
+    "description": "DeepSeek Harness 创意编程插件，可在侧栏试玩互动网页，将支持改编的作品转为带出处的提示词草稿",
+    "category": "编程",
+    "pricing": "公开作品和提示词模板免费，生成代码所用模型费用另计",
+    "free_quota": "可免登录浏览并试玩公开作品",
+    "difficulty": 1,
+    "tags": [
+      "#coding",
+      "#deepseek",
+      "#3d",
+      "#prompt"
+    ],
+    "use_cases": "对照试玩效果设计交互，用模板中的测试步骤检查 AI 生成的原型",
+    "pros": [
+      "可在对话中检索游戏、三维场景和交互图表",
+      "改编提示词保留原作者和作品链接"
+    ],
+    "cons": [
+      "部分作品仅提供预览",
+      "只有支持改编的作品可以生成改编草稿"
+    ],
+    "best_for": [
+      "创意编程初学者",
+      "交互原型设计者"
+    ],
+    "icon_url": "https://github.com/beacon-ai-labs.png?size=128",
+    "score": 0,
+    "heat_score": 0,
+    "news_mentions_30d": 0,
+    "stars": 80,
+    "stars_per_day": 0.0,
+    "days_since_push": 0,
+    "is_archived": false,
+    "activity_status": ""
+  },
+  {
     "id": "comfyui",
     "name": "ComfyUI",
     "url": "https://github.com/comfyanonymous/ComfyUI",
